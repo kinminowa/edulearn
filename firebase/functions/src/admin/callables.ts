@@ -9,13 +9,18 @@ import { db, soft } from '../shared';
 import { candidateCodes, colorIndexFor } from './codes';
 
 // ------------------------------------------------------------------ guards
+/** users/{uid} is checked as well as the claim, so a revoked admin's still-valid token is not enough. */
+async function adminRecordActive(uid: string): Promise<boolean> {
+  const account = await db.collection('users').doc(uid).get();
+  return account.get('active') === true && (account.get('role') === 'admin' || account.get('admin') === true);
+}
+
 async function requireAdmin(req: CallableRequest<unknown>): Promise<string> {
   if (!req.auth) throw new HttpsError('unauthenticated', 'Please sign in.');
   if (req.auth.token.role !== 'admin') {
     throw new HttpsError('permission-denied', 'Only administrators can do this.');
   }
-  const account = await db.collection('users').doc(req.auth.uid).get();
-  if (account.get('active') !== true || !(account.get('role') === 'admin' || account.get('admin') === true)) {
+  if (!(await adminRecordActive(req.auth.uid))) {
     throw new HttpsError('permission-denied', 'Administrator access is inactive.');
   }
   return req.auth.uid;
@@ -183,7 +188,7 @@ export const declineClassRequest = onCall(async (req) => {
 /** Admins, and the class's own teacher (Class settings → Reset code). */
 export const regenerateClassCode = onCall(async (req) => {
   if (!req.auth) throw new HttpsError('unauthenticated', 'Please sign in.');
-  const isAdmin = req.auth.token.role === 'admin';
+  const isAdmin = req.auth.token.role === 'admin' && (await adminRecordActive(req.auth.uid));
   const classRef = db.collection('classes').doc(text(input(req).classId, 'Class', 128));
 
   return db.runTransaction(async (tx) => {

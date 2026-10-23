@@ -20,5 +20,10 @@ test('revoked admin is denied despite a still-valid admin token',{timeout:90000}
   const firestore=getFirestore(app);connectFirestoreEmulator(firestore,'127.0.0.1',8080);
   await assert.rejects(httpsCallable(functions,'createClass')({}),e=>e.code==='functions/permission-denied');
   await assert.rejects(getDocs(collection(firestore,'classes')),e=>e.code==='permission-denied');
+  const classId=`revoked-${randomUUID()}`;
+  await db.doc(`classes/${classId}`).set({teacherId:'another-teacher',gradeLevel:4,section:'Revocation',classCode:'',status:'active',seed:true});
+  try {
+   await assert.rejects(httpsCallable(functions,'regenerateClassCode')({classId}),e=>e.code==='functions/permission-denied');
+  } finally {await db.doc(`classes/${classId}`).delete();}
  } finally {if(app)await deleteApp(app);await deleteAdmin(server);}
 });
