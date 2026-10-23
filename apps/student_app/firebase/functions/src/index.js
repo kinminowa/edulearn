@@ -18,6 +18,7 @@ exports.listStudentActivities=classroomWork.listStudentActivities;
 exports.getStudentClassroom=classroomWork.getStudentClassroom;
 exports.beginStudentActivity=classroomWork.beginStudentActivity;
 exports.submitStudentActivity=classroomWork.submitStudentActivity;
+exports.reopenStudentAttempt=classroomWork.reopenStudentAttempt;
 exports.updateStudentRoster=require('./roster-management').updateStudentRoster;
 const db = getFirestore();
 const emulator = process.env.FUNCTIONS_EMULATOR === 'true';

@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/firebase_backend.dart';
 import 'connected_classroom.dart' show classroomDate;
 
+/// Amber rather than red for "Missing": a reminder, not an alarm, for 9–12 year olds.
+const missingColor = Color(0xFFB45309);
+
 class ActivityDetail extends StatelessWidget {
   const ActivityDetail({super.key, required this.item});
   final Map<String, dynamic> item;
@@ -55,7 +58,7 @@ class ActivityDetail extends StatelessWidget {
                         '${item['status'] ?? 'Assigned'}',
                         style: TextStyle(
                           color: item['status'] == 'Missing'
-                              ? Colors.red.shade700
+                              ? missingColor
                               : const Color(0xFF116B50),
                           fontWeight: FontWeight.w700,
                         ),
@@ -67,6 +70,13 @@ class ActivityDetail extends StatelessWidget {
                     Text(
                       '${item['score']} / ${item['maxScore']} points',
                       style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  if (done && ((item['attemptsAllowed'] as num?) ?? 1) > 1)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        'Attempt ${item['attemptsUsed']} of ${item['attemptsAllowed']} · your best score counts',
+                      ),
                     ),
                   if ('${item['feedback'] ?? ''}'.isNotEmpty) ...[
                     const SizedBox(height: 12),
@@ -152,6 +162,51 @@ class ActivityDetail extends StatelessWidget {
                           : 'Start / continue activity',
                     ),
                   ),
+                  if (done && item['canRetake'] == true) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                      ),
+                      onPressed: () async {
+                        final again = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('Try again?'),
+                            content: Text(
+                              'This starts attempt ${((item['attemptsUsed'] as num?) ?? 1) + 1} of ${item['attemptsAllowed']}. Your best score is kept.'
+                              '${item['timeLimitMinutes'] == null ? '' : ' You have ${item['timeLimitMinutes']} minutes, and the timer keeps running if you leave.'}',
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: const Text('Not now'),
+                              ),
+                              FilledButton(
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size(0, 48),
+                                ),
+                                onPressed: () => Navigator.pop(context, true),
+                                child: const Text('Start'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (again != true || !context.mounted) return;
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => StudentActivityScreen(
+                              workId: item['id'] as String,
+                              retake: true,
+                            ),
+                          ),
+                        );
+                        if (context.mounted) Navigator.pop(context);
+                      },
+                      child: const Text('Try again'),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -245,8 +300,15 @@ class _AssignedActivitiesState extends State<AssignedActivities> {
 }
 
 class StudentActivityScreen extends StatefulWidget {
-  const StudentActivityScreen({super.key, required this.workId});
+  const StudentActivityScreen({
+    super.key,
+    required this.workId,
+    this.retake = false,
+  });
   final String workId;
+
+  /// Start the next attempt of turned-in work (the server checks the limit).
+  final bool retake;
   @override
   State<StudentActivityScreen> createState() => _ActivityState();
 }
@@ -256,6 +318,7 @@ class _ActivityState extends State<StudentActivityScreen> {
   Future<Map<String, dynamic>> load() async {
     final work = await FirebaseBackend.call('beginStudentActivity', {
       'workId': widget.workId,
+      if (widget.retake) 'retake': true,
     });
     if (work['submitted'] != true) {
       final deadline = work['deadline'] as num?;
@@ -426,6 +489,9 @@ class _ActivityState extends State<StudentActivityScreen> {
           Text(
             data['score'] == null
                 ? 'Your teacher will review your work or share your score.'
+                : ((data['attemptsUsed'] as num?) ?? 1) > 1 &&
+                      data['attemptScore'] != null
+                ? 'This attempt: ${data['attemptScore']} / ${data['maxScore']} · Best: ${data['score']} / ${data['maxScore']}'
                 : 'Score: ${data['score']} / ${data['maxScore']}',
           ),
           const Text(

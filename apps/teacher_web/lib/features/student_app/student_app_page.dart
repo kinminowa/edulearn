@@ -6,6 +6,7 @@ import '../../data/student_app_repository.dart';
 import '../../providers/core_providers.dart';
 import '../classes/widgets/class_dialogs.dart' show showRequestClassDialog;
 import 'quest_plan_panel.dart';
+import 'reopen_attempt_dialog.dart';
 import 'guardian_reports.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
@@ -273,6 +274,23 @@ class _StudentAppPageState extends ConsumerState<StudentAppPage> {
                                 ),
                                 icon: const Icon(Icons.fact_check_outlined),
                                 label: const Text('Review submissions'),
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: busy
+                                    ? null
+                                    : () async {
+                                        final done =
+                                            await showReopenAttemptDialog(
+                                              context,
+                                              repo,
+                                              classId,
+                                            );
+                                        if (done != null && mounted) {
+                                          setState(() => message = done);
+                                        }
+                                      },
+                                icon: const Icon(Icons.restart_alt),
+                                label: const Text('Reopen an attempt'),
                               ),
                             ],
                           ),

@@ -563,7 +563,7 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
               ? 'Material · Tap to read'
               : '${item['status']} · ${item['dueAt'] == null ? 'No due date' : 'Due ${classroomDate(item['dueAt'])}'}${item['score'] == null ? '' : '\n${item['score']} / ${item['maxScore']} points'}',
           style: TextStyle(
-            color: item['status'] == 'Missing' ? Colors.red.shade700 : null,
+            color: item['status'] == 'Missing' ? missingColor : null,
           ),
         ),
       ),
