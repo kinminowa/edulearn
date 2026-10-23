@@ -3,19 +3,62 @@ import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import '../../core/firebase_backend.dart';
 
 class ManuscriptScreen extends StatelessWidget {
   const ManuscriptScreen({super.key, required this.enrollment});
   final StudentEnrollment enrollment;
+  Stream<List<Map<String, dynamic>>> lessons() {
+    if (EdulearnBackend.enabled) {
+      return EdulearnBackend.watch(
+        'lessons',
+        column: 'class_id',
+        equals: enrollment.classId,
+      ).map(
+        (rows) => rows
+            .map(
+              (row) => <String, dynamic>{
+                'id': row['id'],
+                'title': row['title'],
+                'body': row['body'],
+                'contentType': row['content_type'],
+                'storagePath': row['storage_path'],
+                'publishedAt':
+                    DateTime.tryParse(
+                      row['published_at'] as String? ?? '',
+                    )?.millisecondsSinceEpoch ??
+                    0,
+              },
+            )
+            .toList(),
+      );
+    }
+    return FirebaseBackend.db
+        .collection('classes/${enrollment.classId}/lessons')
+        .where('status', isEqualTo: 'published')
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map(
+                (doc) => <String, dynamic>{
+                  ...doc.data(),
+                  'id': doc.id,
+                  'publishedAt':
+                      (doc.data()['publishedAt'] as Timestamp?)
+                          ?.millisecondsSinceEpoch ??
+                      0,
+                },
+              )
+              .toList(),
+        );
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Manuscript')),
-    body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-      stream: FirebaseBackend.db
-          .collection('classes/${enrollment.classId}/lessons')
-          .where('status', isEqualTo: 'published')
-          .snapshots(),
+    body: StreamBuilder<List<Map<String, dynamic>>>(
+      stream: lessons(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Center(
@@ -28,17 +71,10 @@ class ManuscriptScreen extends StatelessWidget {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
-        final lessons = snapshot.data!.docs.toList()
+        final lessons = snapshot.data!.toList()
           ..sort(
             (a, b) =>
-                ((b.data()['publishedAt'] as Timestamp?)
-                            ?.millisecondsSinceEpoch ??
-                        0)
-                    .compareTo(
-                      (a.data()['publishedAt'] as Timestamp?)
-                              ?.millisecondsSinceEpoch ??
-                          0,
-                    ),
+                (b['publishedAt'] as num).compareTo(a['publishedAt'] as num),
           );
         if (lessons.isEmpty) {
           return const Center(
@@ -56,18 +92,20 @@ class ManuscriptScreen extends StatelessWidget {
             final lesson = lessons[index];
             return ListTile(
               leading: Icon(
-                lesson.data()['contentType'] == 'application/pdf'
+                lesson['contentType'] == 'application/pdf'
                     ? Icons.picture_as_pdf_outlined
                     : Icons.menu_book_outlined,
               ),
-              title: Text(lesson.data()['title'] as String),
+              title: Text(lesson['title'] as String),
               subtitle: Text(enrollment.className),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) =>
-                      LessonReader(lessonId: lesson.id, lesson: lesson.data()),
+                  builder: (_) => LessonReader(
+                    lessonId: lesson['id'] as String,
+                    lesson: lesson,
+                  ),
                 ),
               ),
             );

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:flutter/material.dart';
 import '../../core/firebase_backend.dart';
 import '../../core/student_store.dart';
@@ -54,10 +55,17 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
   String search = '', filter = 'All';
   String? topic;
   Timer? timer;
+  StreamSubscription<void>? updates;
   @override
   void initState() {
     super.initState();
     refresh();
+    if (EdulearnBackend.enabled && !widget.offline && widget.load == null) {
+      updates = EdulearnBackend.changes([
+        'classroom_events',
+        'enrollments',
+      ]).listen((_) => refresh());
+    }
     timer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (ModalRoute.of(context)?.isCurrent == true) refresh();
     });
@@ -66,6 +74,7 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
   @override
   void dispose() {
     timer?.cancel();
+    updates?.cancel();
     super.dispose();
   }
 

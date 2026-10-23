@@ -31,10 +31,21 @@ class AdminFunctions {
         };
         return EdulearnBackend.rpc(rpcName, params);
       }
-      throw const BackendFailure(
-        'migration_pending',
-        'Staff account management is not available in this pilot yet.',
-      );
+      try {
+        final response = await EdulearnBackend.client.functions.invoke(
+          'staff-admin',
+          body: {'action': name, ...data},
+        );
+        return Map<String, dynamic>.from(response.data as Map);
+      } on FunctionException catch (e) {
+        final details = e.details;
+        throw AdminActionException(
+          details is Map
+              ? details['message']?.toString() ??
+                    'Staff management failed. Please retry.'
+              : 'Staff management failed. Please retry.',
+        );
+      }
     }
     try {
       final result = await _functions.httpsCallable(name).call<Object?>(data);

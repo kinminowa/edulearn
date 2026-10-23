@@ -1,4 +1,5 @@
 import 'package:edulearn_core/edulearn_core.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,13 @@ class SchoolReportsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (EdulearnBackend.enabled) {
+      return const PageScaffold(
+        header: AdminPageHeader(icon: Icons.assessment_outlined, title: 'School Reports',
+          subtitle: 'Connected classroom pilot'),
+        children: [EmptyNote('School-wide reports and exports are coming in a later release. Teachers can review live student progress and submissions in the teacher portal.')],
+      );
+    }
     final classes = ref.watch(activeClassesProvider);
     final teachers = ref.watch(teacherByIdProvider);
     final rows = <_Row>[

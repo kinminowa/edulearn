@@ -120,6 +120,60 @@ class FirebaseBackend {
     Map<String, dynamic> data,
   ) async {
     if (EdulearnBackend.enabled) {
+      final classroom = switch (name) {
+        'getStudentClassroom' || 'listStudentActivities' => (
+          'get_student_classroom',
+          <String, dynamic>{},
+        ),
+        'beginStudentActivity' => (
+          'begin_student_activity',
+          <String, dynamic>{
+            'work_id': data['workId'],
+            'retake': data['retake'] == true,
+          },
+        ),
+        'submitStudentActivity' => (
+          'submit_student_activity',
+          <String, dynamic>{
+            'work_id': data['workId'],
+            'answers': data['answers'] ?? [],
+            'text_response': data['textResponse'] ?? '',
+          },
+        ),
+        'recordLessonRead' => (
+          'record_lesson_read',
+          <String, dynamic>{'lesson_id': data['lessonId']},
+        ),
+        _ => null,
+      };
+      if (classroom != null) {
+        try {
+          return await EdulearnBackend.rpc(classroom.$1, classroom.$2);
+        } on PostgrestException catch (e) {
+          throw BackendFailure(
+            e.code ?? 'unavailable',
+            e.code == '22023'
+                ? e.message
+                : e.code == '42501'
+                ? 'This class or activity is no longer available. Please check with your teacher.'
+                : 'Could not connect to your classroom. Please try again.',
+          );
+        }
+      }
+      if (name == 'getLessonFile') {
+        try {
+          final response = await EdulearnBackend.client.functions.invoke(
+            'lesson-api',
+            body: {'action': 'read', 'lessonId': data['lessonId']},
+          );
+          return Map<String, dynamic>.from(response.data as Map);
+        } catch (_) {
+          throw const BackendFailure(
+            'unavailable',
+            'This manuscript could not be loaded. Please check your class access and try again.',
+          );
+        }
+      }
       if (!['getStudentQuestTrack', 'studentAction'].contains(name)) {
         throw const BackendFailure(
           'migration_pending',

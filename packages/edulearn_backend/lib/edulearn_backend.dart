@@ -25,18 +25,32 @@ class BackendFailure implements Exception {
 
 void validateClientConfiguration(String url, String key) {
   final uri = Uri.tryParse(url);
-  if (uri == null || uri.host.isEmpty || uri.userInfo.isNotEmpty ||
-      !(uri.scheme == 'https' || (uri.scheme == 'http' && ['127.0.0.1','localhost','10.0.2.2'].contains(uri.host)))) {
-    throw const BackendFailure('configuration','A valid Supabase HTTPS URL is required.');
+  if (uri == null ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty ||
+      !(uri.scheme == 'https' ||
+          (uri.scheme == 'http' &&
+              ['127.0.0.1', 'localhost', '10.0.2.2'].contains(uri.host)))) {
+    throw const BackendFailure(
+      'configuration',
+      'A valid Supabase HTTPS URL is required.',
+    );
   }
   if (key.startsWith('sb_publishable_') && key.length > 20) return;
   if (key.split('.').length == 3) {
     try {
-      final claims = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(key.split('.')[1]))));
+      final claims = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(key.split('.')[1]))),
+      );
       if (claims is Map && claims['role'] == 'anon') return;
-    } catch (_) { /* Reject malformed client keys without logging their contents. */ }
+    } catch (_) {
+      /* Reject malformed client keys without logging their contents. */
+    }
   }
-  throw const BackendFailure('configuration','Use a Supabase publishable or anon key. Server keys are not allowed in apps.');
+  throw const BackendFailure(
+    'configuration',
+    'Use a Supabase publishable or anon key. Server keys are not allowed in apps.',
+  );
 }
 
 class EdulearnBackend {
@@ -56,11 +70,15 @@ class EdulearnBackend {
   }
 
   static Future<void> initialize() {
-    return _initialization ??= _initialize().catchError((Object error, StackTrace stack) {
+    return _initialization ??= _initialize().catchError((
+      Object error,
+      StackTrace stack,
+    ) {
       _initialization = null;
       Error.throwWithStackTrace(error, stack);
     });
   }
+
   static Future<void> _initialize() async {
     const url = String.fromEnvironment('SUPABASE_URL');
     const key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
@@ -75,6 +93,45 @@ class EdulearnBackend {
     final id = account?.uid;
     if (id == null) return null;
     return client.from('profiles').select().eq('user_id', id).maybeSingle();
+  }
+
+  static Future<void> updatePassword(String password) async {
+    await client.auth.updateUser(UserAttributes(password: password));
+  }
+
+  static int _channelCount = 0;
+
+  /// Only invalidation signals leave this boundary; every refresh rechecks RLS.
+  static Stream<void> changes(List<String> tables) {
+    RealtimeChannel? channel;
+    late StreamController<void> controller;
+    controller = StreamController<void>(
+      onListen: () {
+        channel = client.channel(
+          'edulearn.${++_channelCount}.${DateTime.now().microsecondsSinceEpoch}',
+        );
+        for (final table in tables.toSet()) {
+          channel!.onPostgresChanges(
+            event: PostgresChangeEvent.all,
+            schema: 'public',
+            table: table,
+            callback: (_) {
+              if (!controller.isClosed) controller.add(null);
+            },
+          );
+        }
+        channel!.subscribe((status, error) {
+          if (status == RealtimeSubscribeStatus.subscribed &&
+              !controller.isClosed) {
+            controller.add(null);
+          }
+        });
+      },
+      onCancel: () async {
+        if (channel != null) await client.removeChannel(channel!);
+      },
+    );
+    return controller.stream;
   }
 
   static Future<bool> hasAccess(String role) async {

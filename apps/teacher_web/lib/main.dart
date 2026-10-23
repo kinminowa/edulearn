@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
+import 'features/connected/teacher_portal.dart';
 import 'package:edulearn_core/edulearn_core.dart' show prepareLocalAuthEmulator;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -23,6 +25,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Clean URLs on the web (/classes/abc instead of /#/classes/abc).
   usePathUrlStrategy();
+  if (EdulearnBackend.enabled) {
+    await EdulearnBackend.initialize();
+    runApp(const ConnectedTeacherPortal());
+    return;
+  }
   if (_forceEmulators ||
       DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-')) {
     prepareLocalAuthEmulator();
