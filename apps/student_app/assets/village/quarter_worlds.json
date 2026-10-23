@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "sourceDocument": "https://docs.google.com/document/d/1XlWfTO76evq9JXJloxLffb_wMjkFKpqr/edit",
+  "gradeLevel": 6,
+  "schoolYear": "2025-2026",
+  "revision": 3,
+  "worlds": [
+    {
+      "quarter": 2,
+      "title": "Q2 \u2022 Bayan ng mga Tala",
+      "theme": "Supplied Q2 gameplay place",
+      "blend": "apps/student_app/design_sources/q2_integration/v001/Q2_Gameplay_Place.blend",
+      "model": "quarters/q2/place_v001/world.glb",
+      "navigation": "quarters/q2/place_v001/navigation.json",
+      "mapImage": "assets/images/q2-place-c1-v001.png",
+      "mapPoints": [
+        {
+          "x": 0.758778,
+          "y": 0.606314
+        },
+        {
+          "x": 0.702111,
+          "y": 0.407782
+        },
+        {
+          "x": 0.466,
+          "y": 0.56538
+        },
+        {
+          "x": 0.352667,
+          "y": 0.401642
+        },
+        {
+          "x": 0.220444,
+          "y": 0.518881
+        }
+      ],
+      "stages": [
+        {
+          "entry": {
+            "x": -87.5,
+            "z": -61.5
+          },
+          "position": {
+            "x": -84.0,
+            "z": -65.0
+          },
+          "destination": {
+            "x": -80.5,
+            "z": -62.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -108.5,
+            "z": -42.5
+          },
+          "position": {
+            "x": -105.0,
+            "z": -46.0
+          },
+          "destination": {
+            "x": -101.5,
+            "z": -43.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -89.5,
+            "z": -21.5
+          },
+          "position": {
+            "x": -86.0,
+            "z": -25.0
+          },
+          "destination": {
+            "x": -82.5,
+            "z": -22.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -68.5,
+            "z": -40.5
+          },
+          "position": {
+            "x": -65.0,
+            "z": -44.0
+          },
+          "destination": {
+            "x": -61.5,
+            "z": -41.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -88.5,
+            "z": -41.5
+          },
+          "position": {
+            "x": -85.0,
+            "z": -45.0
+          },
+          "destination": {
+            "x": -81.5,
+            "z": -42.5
+          },
+          "frontierZ": -145
+        }
+      ],
+      "preview": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\EduLearn-Q2-new-map-preview.png",
+      "sourceOpenedAgain": true,
+      "walkableCells": 241769,
+      "blendSha256": "f79f2ba35d74c820e0ad89f19eed29f59fd146d777131dec280f3dedbb755a33",
+      "glbBytes": 8272516,
+      "mapBlend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\q2_integration\\v001\\Q2_TwoMaps.blend",
+      "mapBlendSha256": "32fd4ce34b5c7ae1c7d8083ae495dd65215abadd43394bb6658be980526fef92",
+      "layoutRevision": "q2-place-v001",
+      "chapterLayouts": {
+        "1": {
+          "mapImage": "assets/images/q2-place-c1-v001.png",
+          "mapPoints": [
+            {
+              "x": 0.758778,
+              "y": 0.606314
+            },
+            {
+              "x": 0.702111,
+              "y": 0.407782
+            },
+            {
+              "x": 0.466,
+              "y": 0.56538
+            },
+            {
+              "x": 0.352667,
+              "y": 0.401642
+            },
+            {
+              "x": 0.220444,
+              "y": 0.518881
+            }
+          ],
+          "stages": [
+            {
+              "entry": {
+                "x": -87.5,
+                "z": -61.5
+              },
+              "position": {
+                "x": -84.0,
+                "z": -65.0
+              },
+              "destination": {
+                "x": -80.5,
+                "z": -62.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -108.5,
+                "z": -42.5
+              },
+              "position": {
+                "x": -105.0,
+                "z": -46.0
+              },
+              "destination": {
+                "x": -101.5,
+                "z": -43.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -89.5,
+                "z": -21.5
+              },
+              "position": {
+                "x": -86.0,
+                "z": -25.0
+              },
+              "destination": {
+                "x": -82.5,
+                "z": -22.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -68.5,
+                "z": -40.5
+              },
+              "position": {
+                "x": -65.0,
+                "z": -44.0
+              },
+              "destination": {
+                "x": -61.5,
+                "z": -41.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -88.5,
+                "z": -41.5
+              },
+              "position": {
+                "x": -85.0,
+                "z": -45.0
+              },
+              "destination": {
+                "x": -81.5,
+                "z": -42.5
+              },
+              "frontierZ": -145
+            }
+          ]
+        },
+        "2": {
+          "mapImage": "assets/images/q2-place-c2-v001.png",
+          "mapPoints": [
+            {
+              "x": 0.728333,
+              "y": 0.405976
+            },
+            {
+              "x": 0.678333,
+              "y": 0.581152
+            },
+            {
+              "x": 0.47,
+              "y": 0.442095
+            },
+            {
+              "x": 0.37,
+              "y": 0.58657
+            },
+            {
+              "x": 0.253333,
+              "y": 0.484208
+            }
+          ],
+          "stages": [
+            {
+              "entry": {
+                "x": 10.5,
+                "z": -88.5
+              },
+              "position": {
+                "x": 14.0,
+                "z": -92.0
+              },
+              "destination": {
+                "x": 17.5,
+                "z": -89.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -17.5,
+                "z": -88.5
+              },
+              "position": {
+                "x": -14.0,
+                "z": -92.0
+              },
+              "destination": {
+                "x": -10.5,
+                "z": -89.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -17.5,
+                "z": -60.5
+              },
+              "position": {
+                "x": -14.0,
+                "z": -64.0
+              },
+              "destination": {
+                "x": -10.5,
+                "z": -61.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 10.5,
+                "z": -60.5
+              },
+              "position": {
+                "x": 14.0,
+                "z": -64.0
+              },
+              "destination": {
+                "x": 17.5,
+                "z": -61.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -3.5,
+                "z": -74.5
+              },
+              "position": {
+                "x": 0.0,
+                "z": -78.0
+              },
+              "destination": {
+                "x": 3.5,
+                "z": -75.5
+              },
+              "frontierZ": -145
+            }
+          ]
+        },
+        "3": {
+          "mapImage": "assets/images/q2-place-c3-v001.png",
+          "mapPoints": [
+            {
+              "x": 0.758778,
+              "y": 0.606314
+            },
+            {
+              "x": 0.702111,
+              "y": 0.407782
+            },
+            {
+              "x": 0.466,
+              "y": 0.56538
+            },
+            {
+              "x": 0.352667,
+              "y": 0.401642
+            },
+            {
+              "x": 0.220444,
+              "y": 0.518881
+            }
+          ],
+          "stages": [
+            {
+              "entry": {
+                "x": 101.5,
+                "z": -42.5
+              },
+              "position": {
+                "x": 105.0,
+                "z": -46.0
+              },
+              "destination": {
+                "x": 108.5,
+                "z": -43.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 80.5,
+                "z": -61.5
+              },
+              "position": {
+                "x": 84.0,
+                "z": -65.0
+              },
+              "destination": {
+                "x": 87.5,
+                "z": -62.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 61.5,
+                "z": -40.5
+              },
+              "position": {
+                "x": 65.0,
+                "z": -44.0
+              },
+              "destination": {
+                "x": 68.5,
+                "z": -41.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 82.5,
+                "z": -21.5
+              },
+              "position": {
+                "x": 86.0,
+                "z": -25.0
+              },
+              "destination": {
+                "x": 89.5,
+                "z": -22.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 81.5,
+                "z": -41.5
+              },
+              "position": {
+                "x": 85.0,
+                "z": -45.0
+              },
+              "destination": {
+                "x": 88.5,
+                "z": -42.5
+              },
+              "frontierZ": -145
+            }
+          ]
+        },
+        "4": {
+          "mapImage": "assets/images/q2-place-c4-v001.png",
+          "mapPoints": [
+            {
+              "x": 0.758778,
+              "y": 0.393455
+            },
+            {
+              "x": 0.702111,
+              "y": 0.591987
+            },
+            {
+              "x": 0.466,
+              "y": 0.434389
+            },
+            {
+              "x": 0.352667,
+              "y": 0.598127
+            },
+            {
+              "x": 0.220444,
+              "y": 0.48204
+            }
+          ],
+          "stages": [
+            {
+              "entry": {
+                "x": -93.5,
+                "z": 49.5
+              },
+              "position": {
+                "x": -90.0,
+                "z": 46.0
+              },
+              "destination": {
+                "x": -86.5,
+                "z": 48.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -57.5,
+                "z": 67.5
+              },
+              "position": {
+                "x": -54.0,
+                "z": 64.0
+              },
+              "destination": {
+                "x": -50.5,
+                "z": 66.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -84.5,
+                "z": 76.5
+              },
+              "position": {
+                "x": -81.0,
+                "z": 73.0
+              },
+              "destination": {
+                "x": -77.5,
+                "z": 75.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -66.5,
+                "z": 40.5
+              },
+              "position": {
+                "x": -63.0,
+                "z": 37.0
+              },
+              "destination": {
+                "x": -59.5,
+                "z": 39.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": -75.5,
+                "z": 58.5
+              },
+              "position": {
+                "x": -72.0,
+                "z": 55.0
+              },
+              "destination": {
+                "x": -68.5,
+                "z": 57.5
+              },
+              "frontierZ": -145
+            }
+          ]
+        },
+        "5": {
+          "mapImage": "assets/images/q2-place-c5-v001.png",
+          "mapPoints": [
+            {
+              "x": 0.758778,
+              "y": 0.606314
+            },
+            {
+              "x": 0.702111,
+              "y": 0.407782
+            },
+            {
+              "x": 0.466,
+              "y": 0.56538
+            },
+            {
+              "x": 0.352667,
+              "y": 0.401642
+            },
+            {
+              "x": 0.220444,
+              "y": 0.518881
+            }
+          ],
+          "stages": [
+            {
+              "entry": {
+                "x": 59.5,
+                "z": 40.5
+              },
+              "position": {
+                "x": 63.0,
+                "z": 37.0
+              },
+              "destination": {
+                "x": 66.5,
+                "z": 39.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 50.5,
+                "z": 67.5
+              },
+              "position": {
+                "x": 54.0,
+                "z": 64.0
+              },
+              "destination": {
+                "x": 57.5,
+                "z": 66.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 77.5,
+                "z": 76.5
+              },
+              "position": {
+                "x": 81.0,
+                "z": 73.0
+              },
+              "destination": {
+                "x": 84.5,
+                "z": 75.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 86.5,
+                "z": 49.5
+              },
+              "position": {
+                "x": 90.0,
+                "z": 46.0
+              },
+              "destination": {
+                "x": 93.5,
+                "z": 48.5
+              },
+              "frontierZ": -145
+            },
+            {
+              "entry": {
+                "x": 68.5,
+                "z": 58.5
+              },
+              "position": {
+                "x": 72.0,
+                "z": 55.0
+              },
+              "destination": {
+                "x": 75.5,
+                "z": 57.5
+              },
+              "frontierZ": -145
+            }
+          ]
+        }
+      }
+    },
+    {
+      "quarter": 3,
+      "title": "Q3 \u2022 Lungsod ng Pagbangon",
+      "theme": "Rebuilding civic district",
+      "blend": "apps\\student_app\\design_sources\\quarter_worlds\\v002\\Q3_QuestWorld.blend",
+      "model": "quarters/q3/v002/world.glb",
+      "navigation": "quarters/q3/v002/navigation.json",
+      "mapImage": "assets/images/quest-q3-restored-v2.png",
+      "mapPoints": [
+        {
+          "x": 0.750935,
+          "y": 0.804373
+        },
+        {
+          "x": 0.267756,
+          "y": 0.704713
+        },
+        {
+          "x": 0.701765,
+          "y": 0.536394
+        },
+        {
+          "x": 0.316559,
+          "y": 0.400806
+        },
+        {
+          "x": 0.667907,
+          "y": 0.354948
+        }
+      ],
+      "stages": [
+        {
+          "number": 1,
+          "entry": {
+            "x": -8,
+            "z": -2
+          },
+          "destination": {
+            "x": -8,
+            "z": -6
+          },
+          "position": {
+            "x": -6.5,
+            "z": -4
+          },
+          "frontierZ": -9
+        },
+        {
+          "number": 2,
+          "entry": {
+            "x": 8,
+            "z": -14
+          },
+          "destination": {
+            "x": 8,
+            "z": -18
+          },
+          "position": {
+            "x": 9.5,
+            "z": -16
+          },
+          "frontierZ": -21
+        },
+        {
+          "number": 3,
+          "entry": {
+            "x": -8,
+            "z": -26
+          },
+          "destination": {
+            "x": -8,
+            "z": -30
+          },
+          "position": {
+            "x": -6.5,
+            "z": -28
+          },
+          "frontierZ": -33
+        },
+        {
+          "number": 4,
+          "entry": {
+            "x": 8,
+            "z": -38
+          },
+          "destination": {
+            "x": 8,
+            "z": -42
+          },
+          "position": {
+            "x": 9.5,
+            "z": -40
+          },
+          "frontierZ": -45
+        },
+        {
+          "number": 5,
+          "entry": {
+            "x": 0,
+            "z": -51
+          },
+          "destination": {
+            "x": 0,
+            "z": -55
+          },
+          "position": {
+            "x": 1.5,
+            "z": -53
+          },
+          "frontierZ": -58
+        }
+      ],
+      "preview": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\AP6-Q3-world-preview.png",
+      "sourceOpenedAgain": true,
+      "walkableCells": 34052,
+      "blendSha256": "750541c660bf126a81d9760115d6c9494f00fedc803b57ff427bce3f5ede2832",
+      "glbBytes": 138260,
+      "mapBlend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q3_QuestMap.blend",
+      "mapBlendSha256": "3d927eb6f2dfc4be727e18e03bdae4de8ca571a33a15948a92c3ef3fee11a894"
+    },
+    {
+      "quarter": 4,
+      "title": "Q4 \u2022 Hardin ng Demokrasya",
+      "theme": "Democracy and community garden",
+      "blend": "apps\\student_app\\design_sources\\quarter_worlds\\v002\\Q4_QuestWorld.blend",
+      "model": "quarters/q4/v002/world.glb",
+      "navigation": "quarters/q4/v002/navigation.json",
+      "mapImage": "assets/images/quest-q4-restored-v2.png",
+      "mapPoints": [
+        {
+          "x": 0.750935,
+          "y": 0.804373
+        },
+        {
+          "x": 0.267756,
+          "y": 0.704713
+        },
+        {
+          "x": 0.701765,
+          "y": 0.536394
+        },
+        {
+          "x": 0.316559,
+          "y": 0.400806
+        },
+        {
+          "x": 0.667907,
+          "y": 0.354948
+        }
+      ],
+      "stages": [
+        {
+          "number": 1,
+          "entry": {
+            "x": 0,
+            "z": -2
+          },
+          "destination": {
+            "x": 0,
+            "z": -6
+          },
+          "position": {
+            "x": 1.5,
+            "z": -4
+          },
+          "frontierZ": -9
+        },
+        {
+          "number": 2,
+          "entry": {
+            "x": -7,
+            "z": -14
+          },
+          "destination": {
+            "x": -7,
+            "z": -18
+          },
+          "position": {
+            "x": -5.5,
+            "z": -16
+          },
+          "frontierZ": -21
+        },
+        {
+          "number": 3,
+          "entry": {
+            "x": 7,
+            "z": -26
+          },
+          "destination": {
+            "x": 7,
+            "z": -30
+          },
+          "position": {
+            "x": 8.5,
+            "z": -28
+          },
+          "frontierZ": -33
+        },
+        {
+          "number": 4,
+          "entry": {
+            "x": -6,
+            "z": -38
+          },
+          "destination": {
+            "x": -6,
+            "z": -42
+          },
+          "position": {
+            "x": -4.5,
+            "z": -40
+          },
+          "frontierZ": -45
+        },
+        {
+          "number": 5,
+          "entry": {
+            "x": 0,
+            "z": -51
+          },
+          "destination": {
+            "x": 0,
+            "z": -55
+          },
+          "position": {
+            "x": 1.5,
+            "z": -53
+          },
+          "frontierZ": -58
+        }
+      ],
+      "preview": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\AP6-Q4-world-preview.png",
+      "sourceOpenedAgain": true,
+      "walkableCells": 7155,
+      "blendSha256": "978477fa0de9858988efd2c9f8588137445a8ee05c270fa8e7cffc0562aed5e8",
+      "glbBytes": 155416,
+      "mapBlend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q4_QuestMap.blend",
+      "mapBlendSha256": "d9e485d0947680df742301545906f6ba30a9dba506b0fcb3b58eeaa4eb515338"
+    }
+  ]
+}

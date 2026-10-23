@@ -1,0 +1,656 @@
+{
+  "revision": "q2-full-background-five-levels-v004",
+  "quarter": 2,
+  "model": "quarters/q2/place_v001/world.glb",
+  "navigation": "quarters/q2/place_v001/navigation.json",
+  "chapters": {
+    "1": {
+      "mapImage": "assets/images/q2-whole-map-v002.png",
+      "mapPoints": [
+        {
+          "x": 0.214044,
+          "y": 0.717529
+        },
+        {
+          "x": 0.141083,
+          "y": 0.502218
+        },
+        {
+          "x": 0.214044,
+          "y": 0.341066
+        },
+        {
+          "x": 0.604905,
+          "y": 0.641458
+        },
+        {
+          "x": 0.604905,
+          "y": 0.420461
+        }
+      ],
+      "stages": [
+        {
+          "entry": {
+            "x": -87.5,
+            "z": -61.5
+          },
+          "position": {
+            "x": -84.0,
+            "z": -65.0
+          },
+          "destination": {
+            "x": -80.5,
+            "z": -62.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -108.5,
+            "z": -42.5
+          },
+          "position": {
+            "x": -105.0,
+            "z": -46.0
+          },
+          "destination": {
+            "x": -101.5,
+            "z": -43.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -89.5,
+            "z": -21.5
+          },
+          "position": {
+            "x": -86.0,
+            "z": -25.0
+          },
+          "destination": {
+            "x": -82.5,
+            "z": -22.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -68.5,
+            "z": -40.5
+          },
+          "position": {
+            "x": -65.0,
+            "z": -44.0
+          },
+          "destination": {
+            "x": -61.5,
+            "z": -41.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -88.5,
+            "z": -41.5
+          },
+          "position": {
+            "x": -85.0,
+            "z": -45.0
+          },
+          "destination": {
+            "x": -81.5,
+            "z": -42.5
+          },
+          "frontierZ": -145
+        }
+      ]
+    },
+    "2": {
+      "mapImage": "assets/images/q2-whole-map-v002.png",
+      "mapPoints": [
+        {
+          "x": 0.214044,
+          "y": 0.717529
+        },
+        {
+          "x": 0.141083,
+          "y": 0.502218
+        },
+        {
+          "x": 0.214044,
+          "y": 0.341066
+        },
+        {
+          "x": 0.604905,
+          "y": 0.641458
+        },
+        {
+          "x": 0.604905,
+          "y": 0.420461
+        }
+      ],
+      "stages": [
+        {
+          "entry": {
+            "x": 10.5,
+            "z": -88.5
+          },
+          "position": {
+            "x": 14.0,
+            "z": -92.0
+          },
+          "destination": {
+            "x": 17.5,
+            "z": -89.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -17.5,
+            "z": -88.5
+          },
+          "position": {
+            "x": -14.0,
+            "z": -92.0
+          },
+          "destination": {
+            "x": -10.5,
+            "z": -89.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -17.5,
+            "z": -60.5
+          },
+          "position": {
+            "x": -14.0,
+            "z": -64.0
+          },
+          "destination": {
+            "x": -10.5,
+            "z": -61.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 10.5,
+            "z": -60.5
+          },
+          "position": {
+            "x": 14.0,
+            "z": -64.0
+          },
+          "destination": {
+            "x": 17.5,
+            "z": -61.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -3.5,
+            "z": -74.5
+          },
+          "position": {
+            "x": 0.0,
+            "z": -78.0
+          },
+          "destination": {
+            "x": 3.5,
+            "z": -75.5
+          },
+          "frontierZ": -145
+        }
+      ]
+    },
+    "3": {
+      "mapImage": "assets/images/q2-whole-map-v002.png",
+      "mapPoints": [
+        {
+          "x": 0.214044,
+          "y": 0.717529
+        },
+        {
+          "x": 0.141083,
+          "y": 0.502218
+        },
+        {
+          "x": 0.214044,
+          "y": 0.341066
+        },
+        {
+          "x": 0.604905,
+          "y": 0.641458
+        },
+        {
+          "x": 0.604905,
+          "y": 0.420461
+        }
+      ],
+      "stages": [
+        {
+          "entry": {
+            "x": 101.5,
+            "z": -42.5
+          },
+          "position": {
+            "x": 105.0,
+            "z": -46.0
+          },
+          "destination": {
+            "x": 108.5,
+            "z": -43.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 80.5,
+            "z": -61.5
+          },
+          "position": {
+            "x": 84.0,
+            "z": -65.0
+          },
+          "destination": {
+            "x": 87.5,
+            "z": -62.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 61.5,
+            "z": -40.5
+          },
+          "position": {
+            "x": 65.0,
+            "z": -44.0
+          },
+          "destination": {
+            "x": 68.5,
+            "z": -41.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 82.5,
+            "z": -21.5
+          },
+          "position": {
+            "x": 86.0,
+            "z": -25.0
+          },
+          "destination": {
+            "x": 89.5,
+            "z": -22.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 81.5,
+            "z": -41.5
+          },
+          "position": {
+            "x": 85.0,
+            "z": -45.0
+          },
+          "destination": {
+            "x": 88.5,
+            "z": -42.5
+          },
+          "frontierZ": -145
+        }
+      ]
+    },
+    "4": {
+      "mapImage": "assets/images/q2-whole-map-v002.png",
+      "mapPoints": [
+        {
+          "x": 0.214044,
+          "y": 0.717529
+        },
+        {
+          "x": 0.141083,
+          "y": 0.502218
+        },
+        {
+          "x": 0.214044,
+          "y": 0.341066
+        },
+        {
+          "x": 0.604905,
+          "y": 0.641458
+        },
+        {
+          "x": 0.604905,
+          "y": 0.420461
+        }
+      ],
+      "stages": [
+        {
+          "entry": {
+            "x": -93.5,
+            "z": 49.5
+          },
+          "position": {
+            "x": -90.0,
+            "z": 46.0
+          },
+          "destination": {
+            "x": -86.5,
+            "z": 48.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -57.5,
+            "z": 67.5
+          },
+          "position": {
+            "x": -54.0,
+            "z": 64.0
+          },
+          "destination": {
+            "x": -50.5,
+            "z": 66.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -84.5,
+            "z": 76.5
+          },
+          "position": {
+            "x": -81.0,
+            "z": 73.0
+          },
+          "destination": {
+            "x": -77.5,
+            "z": 75.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -66.5,
+            "z": 40.5
+          },
+          "position": {
+            "x": -63.0,
+            "z": 37.0
+          },
+          "destination": {
+            "x": -59.5,
+            "z": 39.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": -75.5,
+            "z": 58.5
+          },
+          "position": {
+            "x": -72.0,
+            "z": 55.0
+          },
+          "destination": {
+            "x": -68.5,
+            "z": 57.5
+          },
+          "frontierZ": -145
+        }
+      ]
+    },
+    "5": {
+      "mapImage": "assets/images/q2-whole-map-v002.png",
+      "mapPoints": [
+        {
+          "x": 0.214044,
+          "y": 0.717529
+        },
+        {
+          "x": 0.141083,
+          "y": 0.502218
+        },
+        {
+          "x": 0.214044,
+          "y": 0.341066
+        },
+        {
+          "x": 0.604905,
+          "y": 0.641458
+        },
+        {
+          "x": 0.604905,
+          "y": 0.420461
+        }
+      ],
+      "stages": [
+        {
+          "entry": {
+            "x": 59.5,
+            "z": 40.5
+          },
+          "position": {
+            "x": 63.0,
+            "z": 37.0
+          },
+          "destination": {
+            "x": 66.5,
+            "z": 39.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 50.5,
+            "z": 67.5
+          },
+          "position": {
+            "x": 54.0,
+            "z": 64.0
+          },
+          "destination": {
+            "x": 57.5,
+            "z": 66.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 77.5,
+            "z": 76.5
+          },
+          "position": {
+            "x": 81.0,
+            "z": 73.0
+          },
+          "destination": {
+            "x": 84.5,
+            "z": 75.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 86.5,
+            "z": 49.5
+          },
+          "position": {
+            "x": 90.0,
+            "z": 46.0
+          },
+          "destination": {
+            "x": 93.5,
+            "z": 48.5
+          },
+          "frontierZ": -145
+        },
+        {
+          "entry": {
+            "x": 68.5,
+            "z": 58.5
+          },
+          "position": {
+            "x": 72.0,
+            "z": 55.0
+          },
+          "destination": {
+            "x": 75.5,
+            "z": 57.5
+          },
+          "frontierZ": -145
+        }
+      ]
+    }
+  },
+  "sourceMap": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\q2_integration\\v001\\Q2_TwoMaps.blend",
+  "sourceGameplay": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\q2_integration\\v001\\Q2_Gameplay_Place.blend",
+  "walkableCells": 241769,
+  "sourceHashes": {
+    "Q2_TwoMaps": "32fd4ce34b5c7ae1c7d8083ae495dd65215abadd43394bb6658be980526fef92",
+    "Q2_Gameplay_Place": "f79f2ba35d74c820e0ad89f19eed29f59fd146d777131dec280f3dedbb755a33"
+  },
+  "overview": {
+    "mapImage": "assets/images/q2-whole-map-v002.png",
+    "mapPoints": [
+      {
+        "x": 0.424458,
+        "y": 0.751703,
+        "dayId": "pcc6.q2.c1.d1"
+      },
+      {
+        "x": 0.402309,
+        "y": 0.674105,
+        "dayId": "pcc6.q2.c1.d2"
+      },
+      {
+        "x": 0.310022,
+        "y": 0.735704,
+        "dayId": "pcc6.q2.c1.d3"
+      },
+      {
+        "x": 0.265725,
+        "y": 0.671705,
+        "dayId": "pcc6.q2.c1.d4"
+      },
+      {
+        "x": 0.214044,
+        "y": 0.717529,
+        "dayId": "pcc6.q2.c1.d5"
+      },
+      {
+        "x": 0.326742,
+        "y": 0.47164,
+        "dayId": "pcc6.q2.c2.d1"
+      },
+      {
+        "x": 0.307199,
+        "y": 0.54011,
+        "dayId": "pcc6.q2.c2.d2"
+      },
+      {
+        "x": 0.22577,
+        "y": 0.485758,
+        "dayId": "pcc6.q2.c2.d3"
+      },
+      {
+        "x": 0.186684,
+        "y": 0.542227,
+        "dayId": "pcc6.q2.c2.d4"
+      },
+      {
+        "x": 0.141083,
+        "y": 0.502218,
+        "dayId": "pcc6.q2.c2.d5"
+      },
+      {
+        "x": 0.424458,
+        "y": 0.37524,
+        "dayId": "pcc6.q2.c3.d1"
+      },
+      {
+        "x": 0.402309,
+        "y": 0.297641,
+        "dayId": "pcc6.q2.c3.d2"
+      },
+      {
+        "x": 0.310022,
+        "y": 0.35924,
+        "dayId": "pcc6.q2.c3.d3"
+      },
+      {
+        "x": 0.265724,
+        "y": 0.295241,
+        "dayId": "pcc6.q2.c3.d4"
+      },
+      {
+        "x": 0.214044,
+        "y": 0.341066,
+        "dayId": "pcc6.q2.c3.d5"
+      },
+      {
+        "x": 0.815319,
+        "y": 0.606833,
+        "dayId": "pcc6.q2.c4.d1"
+      },
+      {
+        "x": 0.79317,
+        "y": 0.684432,
+        "dayId": "pcc6.q2.c4.d2"
+      },
+      {
+        "x": 0.700883,
+        "y": 0.622833,
+        "dayId": "pcc6.q2.c4.d3"
+      },
+      {
+        "x": 0.656586,
+        "y": 0.686832,
+        "dayId": "pcc6.q2.c4.d4"
+      },
+      {
+        "x": 0.604905,
+        "y": 0.641458,
+        "dayId": "pcc6.q2.c4.d5"
+      },
+      {
+        "x": 0.815319,
+        "y": 0.454635,
+        "dayId": "pcc6.q2.c5.d1"
+      },
+      {
+        "x": 0.79317,
+        "y": 0.377036,
+        "dayId": "pcc6.q2.c5.d2"
+      },
+      {
+        "x": 0.700883,
+        "y": 0.438635,
+        "dayId": "pcc6.q2.c5.d3"
+      },
+      {
+        "x": 0.656586,
+        "y": 0.374636,
+        "dayId": "pcc6.q2.c5.d4"
+      },
+      {
+        "x": 0.604905,
+        "y": 0.420461,
+        "dayId": "pcc6.q2.c5.d5"
+      }
+    ],
+    "mapScope": "quarter"
+  }
+}

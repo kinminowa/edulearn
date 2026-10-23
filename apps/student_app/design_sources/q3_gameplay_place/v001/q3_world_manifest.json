@@ -1,0 +1,914 @@
+{
+  "world": "Q3_Gameplay_World",
+  "markahan": "Ikatlong Markahan",
+  "topic": "Pagtugon sa mga Suliranin, Isyu, at Hamon sa Kasarinlan ng Bansa (1946-1972)",
+  "units": "meters",
+  "coords": "glTF: x, y up, z = -blenderY",
+  "playerSpawn": {
+    "x": -134.0,
+    "y": 1.875,
+    "z": 101.0
+  },
+  "colliders": "COL_* objects (buildings), COL_TreeTrunks, COL_Coastline_WorldEdge",
+  "walkable": "Terrain plus Road_* objects (walkable=true); water is not walkable",
+  "quests": [
+    {
+      "quest": 1,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q3.c1",
+      "chapterTitle": "Pananakop ng mga Hapones sa Pilipinas",
+      "dayId": "pcc6.q3.c1.d1",
+      "dayTitle": "Kilalanin: Alaala ng pananakop",
+      "landmark": "Malinta Tunnel, Corregidor",
+      "trigger": "QUEST_01",
+      "position": {
+        "x": -121.0,
+        "y": 4.76,
+        "z": 122.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_01",
+      "npcPosition": {
+        "x": -118.5,
+        "y": 5.0,
+        "z": 122.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_01",
+      "collectiblePosition": {
+        "x": -123.25,
+        "y": 4.218,
+        "z": 120.0
+      }
+    },
+    {
+      "quest": 2,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q3.c1",
+      "chapterTitle": "Pananakop ng mga Hapones sa Pilipinas",
+      "dayId": "pcc6.q3.c1.d2",
+      "dayTitle": "Iugnay: Alaala ng pananakop",
+      "landmark": "Gun battery ruins, Corregidor",
+      "trigger": "QUEST_02",
+      "position": {
+        "x": -105.0,
+        "y": 8.327,
+        "z": 131.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_02",
+      "npcPosition": {
+        "x": -102.5,
+        "y": 7.539,
+        "z": 131.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_02",
+      "collectiblePosition": {
+        "x": -107.25,
+        "y": 8.995,
+        "z": 129.0
+      }
+    },
+    {
+      "quest": 3,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q3.c1",
+      "chapterTitle": "Pananakop ng mga Hapones sa Pilipinas",
+      "dayId": "pcc6.q3.c1.d3",
+      "dayTitle": "Siyasatin: Alaala ng pananakop",
+      "landmark": "Death March Km 0 marker, Mariveles",
+      "trigger": "QUEST_03",
+      "position": {
+        "x": -136.0,
+        "y": 2.056,
+        "z": 86.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_03",
+      "npcPosition": {
+        "x": -133.5,
+        "y": 1.844,
+        "z": 86.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_03",
+      "collectiblePosition": {
+        "x": -138.25,
+        "y": 3.363,
+        "z": 84.0
+      }
+    },
+    {
+      "quest": 4,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q3.c1",
+      "chapterTitle": "Pananakop ng mga Hapones sa Pilipinas",
+      "dayId": "pcc6.q3.c1.d4",
+      "dayTitle": "Ayusin: Alaala ng pananakop",
+      "landmark": "Dambana ng Kagitingan, Mt Samat",
+      "trigger": "QUEST_04",
+      "position": {
+        "x": -159.0,
+        "y": 10.801,
+        "z": -3.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_04",
+      "npcPosition": {
+        "x": -156.5,
+        "y": 9.302,
+        "z": -3.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_04",
+      "collectiblePosition": {
+        "x": -161.25,
+        "y": 13.699,
+        "z": -5.0
+      }
+    },
+    {
+      "quest": 5,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q3.c2",
+      "chapterTitle": "Pamamahala sa Panahon ng mga Hapones",
+      "dayId": "pcc6.q3.c2.d1",
+      "dayTitle": "Kilalanin: Pamamahala sa panahon ng digmaan",
+      "landmark": "San Fernando railway station",
+      "trigger": "QUEST_05",
+      "position": {
+        "x": -30.0,
+        "y": 1.811,
+        "z": -99.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_05",
+      "npcPosition": {
+        "x": -27.5,
+        "y": 1.625,
+        "z": -99.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_05",
+      "collectiblePosition": {
+        "x": -32.25,
+        "y": 2.679,
+        "z": -101.0
+      }
+    },
+    {
+      "quest": 6,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q3.c2",
+      "chapterTitle": "Pamamahala sa Panahon ng mga Hapones",
+      "dayId": "pcc6.q3.c2.d2",
+      "dayTitle": "Iugnay: Pamamahala sa panahon ng digmaan",
+      "landmark": "Camp O'Donnell, Capas",
+      "trigger": "QUEST_06",
+      "position": {
+        "x": -93.0,
+        "y": 1.921,
+        "z": -163.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_06",
+      "npcPosition": {
+        "x": -90.5,
+        "y": 1.75,
+        "z": -163.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_06",
+      "collectiblePosition": {
+        "x": -95.25,
+        "y": 2.729,
+        "z": -165.0
+      }
+    },
+    {
+      "quest": 7,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q3.c2",
+      "chapterTitle": "Pamamahala sa Panahon ng mga Hapones",
+      "dayId": "pcc6.q3.c2.d3",
+      "dayTitle": "Siyasatin: Pamamahala sa panahon ng digmaan",
+      "landmark": "Occupied town: munisipyo and palengke",
+      "trigger": "QUEST_07",
+      "position": {
+        "x": -11.0,
+        "y": 2.183,
+        "z": -123.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_07",
+      "npcPosition": {
+        "x": -8.5,
+        "y": 2.063,
+        "z": -123.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_07",
+      "collectiblePosition": {
+        "x": -13.25,
+        "y": 2.98,
+        "z": -125.0
+      }
+    },
+    {
+      "quest": 8,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q3.c2",
+      "chapterTitle": "Pamamahala sa Panahon ng mga Hapones",
+      "dayId": "pcc6.q3.c2.d4",
+      "dayTitle": "Ayusin: Pamamahala sa panahon ng digmaan",
+      "landmark": "Hukbalahap hideout, Mt Arayat",
+      "trigger": "QUEST_08",
+      "position": {
+        "x": 27.0,
+        "y": 5.223,
+        "z": -159.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_08",
+      "npcPosition": {
+        "x": 29.5,
+        "y": 6.132,
+        "z": -159.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_08",
+      "collectiblePosition": {
+        "x": 24.75,
+        "y": 4.495,
+        "z": -161.0
+      }
+    },
+    {
+      "quest": 9,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q3.c3",
+      "chapterTitle": "Mga suliranin at Hamon sa Kasarinlan ng Pilipinas",
+      "dayId": "pcc6.q3.c3.d1",
+      "dayTitle": "Kilalanin: Pagbangon ng bansa",
+      "landmark": "Breached wall of Intramuros",
+      "trigger": "QUEST_09",
+      "position": {
+        "x": 132.0,
+        "y": 1.722,
+        "z": 1.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_09",
+      "npcPosition": {
+        "x": 134.5,
+        "y": 1.607,
+        "z": 1.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_09",
+      "collectiblePosition": {
+        "x": 129.75,
+        "y": 2.569,
+        "z": -1.0
+      }
+    },
+    {
+      "quest": 10,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q3.c3",
+      "chapterTitle": "Mga suliranin at Hamon sa Kasarinlan ng Pilipinas",
+      "dayId": "pcc6.q3.c3.d2",
+      "dayTitle": "Iugnay: Pagbangon ng bansa",
+      "landmark": "San Agustin Church, Intramuros",
+      "trigger": "QUEST_10",
+      "position": {
+        "x": 176.0,
+        "y": 2.044,
+        "z": 4.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_10",
+      "npcPosition": {
+        "x": 178.5,
+        "y": 1.843,
+        "z": 4.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_10",
+      "collectiblePosition": {
+        "x": 173.75,
+        "y": 2.892,
+        "z": 2.0
+      }
+    },
+    {
+      "quest": 11,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q3.c3",
+      "chapterTitle": "Mga suliranin at Hamon sa Kasarinlan ng Pilipinas",
+      "dayId": "pcc6.q3.c3.d3",
+      "dayTitle": "Siyasatin: Pagbangon ng bansa",
+      "landmark": "Ruined Legislative Building",
+      "trigger": "QUEST_11",
+      "position": {
+        "x": 186.0,
+        "y": 1.747,
+        "z": 47.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_11",
+      "npcPosition": {
+        "x": 188.5,
+        "y": 1.597,
+        "z": 47.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_11",
+      "collectiblePosition": {
+        "x": 183.75,
+        "y": 2.592,
+        "z": 45.0
+      }
+    },
+    {
+      "quest": 12,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q3.c3",
+      "chapterTitle": "Mga suliranin at Hamon sa Kasarinlan ng Pilipinas",
+      "dayId": "pcc6.q3.c3.d4",
+      "dayTitle": "Ayusin: Pagbangon ng bansa",
+      "landmark": "Barong-barong and the first jeepneys",
+      "trigger": "QUEST_12",
+      "position": {
+        "x": 197.0,
+        "y": 1.978,
+        "z": -12.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_12",
+      "npcPosition": {
+        "x": 199.5,
+        "y": 1.849,
+        "z": -12.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_12",
+      "collectiblePosition": {
+        "x": 194.75,
+        "y": 2.804,
+        "z": -14.0
+      }
+    },
+    {
+      "quest": 13,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q3.c4",
+      "chapterTitle": "Ang Soberaniya at Pagiging Ganap na Estado ng Pilipinas",
+      "dayId": "pcc6.q3.c4.d1",
+      "dayTitle": "Kilalanin: Soberaniya at estado",
+      "landmark": "Independence Grandstand, July 4, 1946",
+      "trigger": "QUEST_13",
+      "position": {
+        "x": 150.0,
+        "y": 2.069,
+        "z": 49.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_13",
+      "npcPosition": {
+        "x": 153.0,
+        "y": 1.959,
+        "z": 49.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_13",
+      "collectiblePosition": {
+        "x": 147.3,
+        "y": 2.907,
+        "z": 47.0
+      }
+    },
+    {
+      "quest": 14,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q3.c4",
+      "chapterTitle": "Ang Soberaniya at Pagiging Ganap na Estado ng Pilipinas",
+      "dayId": "pcc6.q3.c4.d2",
+      "dayTitle": "Iugnay: Soberaniya at estado",
+      "landmark": "Rizal Monument and the flag of July 4, 1946",
+      "trigger": "QUEST_14",
+      "position": {
+        "x": 163.0,
+        "y": 1.767,
+        "z": 44.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_14",
+      "npcPosition": {
+        "x": 165.5,
+        "y": 1.594,
+        "z": 44.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_14",
+      "collectiblePosition": {
+        "x": 160.75,
+        "y": 2.669,
+        "z": 42.0
+      }
+    },
+    {
+      "quest": 15,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q3.c4",
+      "chapterTitle": "Ang Soberaniya at Pagiging Ganap na Estado ng Pilipinas",
+      "dayId": "pcc6.q3.c4.d3",
+      "dayTitle": "Siyasatin: Soberaniya at estado",
+      "landmark": "Kasunduan sa Maynila pavilion and UN flag",
+      "trigger": "QUEST_15",
+      "position": {
+        "x": 170.0,
+        "y": 1.935,
+        "z": 61.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_15",
+      "npcPosition": {
+        "x": 172.5,
+        "y": 1.72,
+        "z": 61.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_15",
+      "collectiblePosition": {
+        "x": 167.75,
+        "y": 2.755,
+        "z": 59.0
+      }
+    },
+    {
+      "quest": 16,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q3.c4",
+      "chapterTitle": "Ang Soberaniya at Pagiging Ganap na Estado ng Pilipinas",
+      "dayId": "pcc6.q3.c4.d4",
+      "dayTitle": "Ayusin: Soberaniya at estado",
+      "landmark": "Manila Bay boulevard (Dewey to Roxas Boulevard)",
+      "trigger": "QUEST_16",
+      "position": {
+        "x": 140.0,
+        "y": 1.972,
+        "z": 88.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_16",
+      "npcPosition": {
+        "x": 142.5,
+        "y": 1.762,
+        "z": 88.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_16",
+      "collectiblePosition": {
+        "x": 137.75,
+        "y": 2.883,
+        "z": 86.0
+      }
+    },
+    {
+      "quest": 17,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q3.c5",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula Pangulong Roxas Hanggang Pangulong Magsaysay)",
+      "dayId": "pcc6.q3.c5.d1",
+      "dayTitle": "Kilalanin: Roxas, Quirino at Magsaysay",
+      "landmark": "Malacañang Palace, opened to the people",
+      "trigger": "QUEST_17",
+      "position": {
+        "x": 213.0,
+        "y": 2.013,
+        "z": -44.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_17",
+      "npcPosition": {
+        "x": 216.0,
+        "y": 1.822,
+        "z": -44.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_17",
+      "collectiblePosition": {
+        "x": 210.3,
+        "y": 2.895,
+        "z": -46.0
+      }
+    },
+    {
+      "quest": 18,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q3.c5",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula Pangulong Roxas Hanggang Pangulong Magsaysay)",
+      "dayId": "pcc6.q3.c5.d2",
+      "dayTitle": "Iugnay: Roxas, Quirino at Magsaysay",
+      "landmark": "Airbase from the 1947 Military Bases Agreement",
+      "trigger": "QUEST_18",
+      "position": {
+        "x": 122.0,
+        "y": 1.991,
+        "z": -178.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_18",
+      "npcPosition": {
+        "x": 124.5,
+        "y": 1.868,
+        "z": -178.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_18",
+      "collectiblePosition": {
+        "x": 119.75,
+        "y": 2.728,
+        "z": -180.0
+      }
+    },
+    {
+      "quest": 19,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q3.c5",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula Pangulong Roxas Hanggang Pangulong Magsaysay)",
+      "dayId": "pcc6.q3.c5.d3",
+      "dayTitle": "Siyasatin: Roxas, Quirino at Magsaysay",
+      "landmark": "EDCOR resettlement farm village",
+      "trigger": "QUEST_19",
+      "position": {
+        "x": 172.0,
+        "y": 1.961,
+        "z": -149.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_19",
+      "npcPosition": {
+        "x": 174.5,
+        "y": 1.881,
+        "z": -149.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_19",
+      "collectiblePosition": {
+        "x": 169.75,
+        "y": 2.78,
+        "z": -151.0
+      }
+    },
+    {
+      "quest": 20,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q3.c5",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula Pangulong Roxas Hanggang Pangulong Magsaysay)",
+      "dayId": "pcc6.q3.c5.d4",
+      "dayTitle": "Ayusin: Roxas, Quirino at Magsaysay",
+      "landmark": "Barrio artesian well (Magsaysay's rural program)",
+      "trigger": "QUEST_20",
+      "position": {
+        "x": 90.0,
+        "y": 2.728,
+        "z": -129.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_20",
+      "npcPosition": {
+        "x": 92.5,
+        "y": 1.813,
+        "z": -129.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_20",
+      "collectiblePosition": {
+        "x": 87.75,
+        "y": 5.188,
+        "z": -131.0
+      }
+    },
+    {
+      "quest": 21,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q3.c6",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula kay Pangulong Garcia Hanggang Pangulong Marcos)",
+      "dayId": "pcc6.q3.c6.d1",
+      "dayTitle": "Kilalanin: Garcia, Macapagal at Marcos",
+      "landmark": "Filipino First: Filipino-owned factory and stores",
+      "trigger": "QUEST_21",
+      "position": {
+        "x": 216.0,
+        "y": 1.986,
+        "z": 38.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_21",
+      "npcPosition": {
+        "x": 218.5,
+        "y": 1.857,
+        "z": 38.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_21",
+      "collectiblePosition": {
+        "x": 213.75,
+        "y": 2.763,
+        "z": 36.0
+      }
+    },
+    {
+      "quest": 22,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q3.c6",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula kay Pangulong Garcia Hanggang Pangulong Marcos)",
+      "dayId": "pcc6.q3.c6.d2",
+      "dayTitle": "Iugnay: Garcia, Macapagal at Marcos",
+      "landmark": "Land reform farm (Agricultural Land Reform Code, 1963)",
+      "trigger": "QUEST_22",
+      "position": {
+        "x": 227.0,
+        "y": 2.191,
+        "z": 76.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_22",
+      "npcPosition": {
+        "x": 229.5,
+        "y": 1.949,
+        "z": 76.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_22",
+      "collectiblePosition": {
+        "x": 224.75,
+        "y": 3.11,
+        "z": 74.0
+      }
+    },
+    {
+      "quest": 23,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q3.c6",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula kay Pangulong Garcia Hanggang Pangulong Marcos)",
+      "dayId": "pcc6.q3.c6.d3",
+      "dayTitle": "Siyasatin: Garcia, Macapagal at Marcos",
+      "landmark": "IRRI Los Baños and IR8 'miracle rice'",
+      "trigger": "QUEST_23",
+      "position": {
+        "x": 216.0,
+        "y": 1.89,
+        "z": 110.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_23",
+      "npcPosition": {
+        "x": 218.5,
+        "y": 1.718,
+        "z": 110.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_23",
+      "collectiblePosition": {
+        "x": 213.75,
+        "y": 2.757,
+        "z": 108.0
+      }
+    },
+    {
+      "quest": 24,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q3.c6",
+      "chapterTitle": "Panahon ng Ikatlong Republika (Mula kay Pangulong Garcia Hanggang Pangulong Marcos)",
+      "dayId": "pcc6.q3.c6.d4",
+      "dayTitle": "Ayusin: Garcia, Macapagal at Marcos",
+      "landmark": "Cultural Center of the Philippines (1969)",
+      "trigger": "QUEST_24",
+      "position": {
+        "x": 139.0,
+        "y": 1.964,
+        "z": 104.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_24",
+      "npcPosition": {
+        "x": 141.5,
+        "y": 1.849,
+        "z": 104.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_24",
+      "collectiblePosition": {
+        "x": 136.75,
+        "y": 2.792,
+        "z": 102.0
+      }
+    },
+    {
+      "quest": 25,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q3.c7",
+      "chapterTitle": "Ang Pagsisiskap ng mga Pilipino na Maitaguyod ang Ikatlong Republika",
+      "dayId": "pcc6.q3.c7.d1",
+      "dayTitle": "Kilalanin: Pagsisikap ng mamamayan",
+      "landmark": "Public school of the barrio",
+      "trigger": "QUEST_25",
+      "position": {
+        "x": -10.0,
+        "y": 1.846,
+        "z": -38.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_25",
+      "npcPosition": {
+        "x": -7.5,
+        "y": 1.725,
+        "z": -38.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_25",
+      "collectiblePosition": {
+        "x": -12.25,
+        "y": 2.692,
+        "z": -40.0
+      }
+    },
+    {
+      "quest": 26,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q3.c7",
+      "chapterTitle": "Ang Pagsisiskap ng mga Pilipino na Maitaguyod ang Ikatlong Republika",
+      "dayId": "pcc6.q3.c7.d2",
+      "dayTitle": "Iugnay: Pagsisikap ng mamamayan",
+      "landmark": "Barrio cooperative and rice mill",
+      "trigger": "QUEST_26",
+      "position": {
+        "x": 20.0,
+        "y": 1.819,
+        "z": -34.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_26",
+      "npcPosition": {
+        "x": 22.5,
+        "y": 1.609,
+        "z": -34.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_26",
+      "collectiblePosition": {
+        "x": 17.75,
+        "y": 2.688,
+        "z": -36.0
+      }
+    },
+    {
+      "quest": 27,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q3.c7",
+      "chapterTitle": "Ang Pagsisiskap ng mga Pilipino na Maitaguyod ang Ikatlong Republika",
+      "dayId": "pcc6.q3.c7.d3",
+      "dayTitle": "Siyasatin: Pagsisikap ng mamamayan",
+      "landmark": "Bayanihan: moving a neighbor's house",
+      "trigger": "QUEST_27",
+      "position": {
+        "x": 24.0,
+        "y": 1.905,
+        "z": -74.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_27",
+      "npcPosition": {
+        "x": 26.5,
+        "y": 1.786,
+        "z": -74.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_27",
+      "collectiblePosition": {
+        "x": 21.75,
+        "y": 2.774,
+        "z": -76.0
+      }
+    },
+    {
+      "quest": 28,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q3.c7",
+      "chapterTitle": "Ang Pagsisiskap ng mga Pilipino na Maitaguyod ang Ikatlong Republika",
+      "dayId": "pcc6.q3.c7.d4",
+      "dayTitle": "Ayusin: Pagsisikap ng mamamayan",
+      "landmark": "Barrio hall and health center",
+      "trigger": "QUEST_28",
+      "position": {
+        "x": -12.0,
+        "y": 1.921,
+        "z": -62.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_28",
+      "npcPosition": {
+        "x": -9.5,
+        "y": 1.739,
+        "z": -62.0
+      },
+      "npcYawDeg": 90.0,
+      "collectible": "COLLECTIBLE_28",
+      "collectiblePosition": {
+        "x": -14.25,
+        "y": 2.818,
+        "z": -64.0
+      }
+    }
+  ],
+  "fridayChallenges": [
+    {
+      "name": "ARENA_C1",
+      "chapterId": "pcc6.q3.c1",
+      "dayId": "pcc6.q3.c1.d5",
+      "dayTitle": "Friday challenge: Alaala ng pananakop",
+      "position": {
+        "x": -148.0,
+        "y": 7.24,
+        "z": 70.0
+      },
+      "radius": 7.0
+    },
+    {
+      "name": "ARENA_C2",
+      "chapterId": "pcc6.q3.c2",
+      "dayId": "pcc6.q3.c2.d5",
+      "dayTitle": "Friday challenge: Pamamahala sa panahon ng digmaan",
+      "position": {
+        "x": -18.0,
+        "y": 2.139,
+        "z": -108.0
+      },
+      "radius": 7.0
+    },
+    {
+      "name": "ARENA_C3",
+      "chapterId": "pcc6.q3.c3",
+      "dayId": "pcc6.q3.c3.d5",
+      "dayTitle": "Friday challenge: Pagbangon ng bansa",
+      "position": {
+        "x": 166.0,
+        "y": 2.392,
+        "z": -10.0
+      },
+      "radius": 7.0
+    },
+    {
+      "name": "ARENA_C4",
+      "chapterId": "pcc6.q3.c4",
+      "dayId": "pcc6.q3.c4.d5",
+      "dayTitle": "Friday challenge: Soberaniya at estado",
+      "position": {
+        "x": 156.0,
+        "y": 2.228,
+        "z": 60.0
+      },
+      "radius": 7.0
+    },
+    {
+      "name": "ARENA_C5",
+      "chapterId": "pcc6.q3.c5",
+      "dayId": "pcc6.q3.c5.d5",
+      "dayTitle": "Friday challenge: Roxas, Quirino at Magsaysay",
+      "position": {
+        "x": 142.0,
+        "y": 2.0,
+        "z": -128.0
+      },
+      "radius": 7.0
+    },
+    {
+      "name": "ARENA_C6",
+      "chapterId": "pcc6.q3.c6",
+      "dayId": "pcc6.q3.c6.d5",
+      "dayTitle": "Friday challenge: Garcia, Macapagal at Marcos",
+      "position": {
+        "x": 203.0,
+        "y": 2.478,
+        "z": 86.0
+      },
+      "radius": 7.0
+    },
+    {
+      "name": "ARENA_C7",
+      "chapterId": "pcc6.q3.c7",
+      "dayId": "pcc6.q3.c7.d5",
+      "dayTitle": "Friday challenge: Pagsisikap ng mamamayan",
+      "position": {
+        "x": 4.0,
+        "y": 2.209,
+        "z": -50.0
+      },
+      "radius": 7.0
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "scene": "MAP_C_LevelPath",
+  "image": "renders/MAP_C_LevelPath_portrait.png",
+  "imageSize": [
+    1080,
+    1620
+  ],
+  "coords": "normalized, origin top-left (same convention as journey_map.dart trailPoints)",
+  "hop": {
+    "fps": 24,
+    "hopFrames": 9,
+    "pauseFrames": 16,
+    "hopHeightMeters": 1.4
+  },
+  "mapPoints": [
+    {
+      "quest": 1,
+      "x": 0.426283,
+      "y": 0.748358,
+      "arriveFrame": 1,
+      "dayId": "pcc6.q2.c1.d1",
+      "dayTitle": "Kilalanin: Muling pagsusuri sa kalayaan",
+      "region": 1
+    },
+    {
+      "quest": 2,
+      "x": 0.411249,
+      "y": 0.645054,
+      "arriveFrame": 75,
+      "dayId": "pcc6.q2.c1.d2",
+      "dayTitle": "Iugnay: Muling pagsusuri sa kalayaan",
+      "region": 1
+    },
+    {
+      "quest": 3,
+      "x": 0.310318,
+      "y": 0.725544,
+      "arriveFrame": 151,
+      "dayId": "pcc6.q2.c1.d3",
+      "dayTitle": "Siyasatin: Muling pagsusuri sa kalayaan",
+      "region": 1
+    },
+    {
+      "quest": 4,
+      "x": 0.281079,
+      "y": 0.642134,
+      "arriveFrame": 227,
+      "dayId": "pcc6.q2.c1.d4",
+      "dayTitle": "Ayusin: Muling pagsusuri sa kalayaan",
+      "region": 1
+    },
+    {
+      "quest": 5,
+      "x": 0.365534,
+      "y": 0.441337,
+      "arriveFrame": 483,
+      "dayId": "pcc6.q2.c2.d1",
+      "dayTitle": "Kilalanin: Mga tinig sa digmaan",
+      "region": 2
+    },
+    {
+      "quest": 6,
+      "x": 0.340065,
+      "y": 0.502264,
+      "arriveFrame": 559,
+      "dayId": "pcc6.q2.c2.d2",
+      "dayTitle": "Iugnay: Mga tinig sa digmaan",
+      "region": 2
+    },
+    {
+      "quest": 7,
+      "x": 0.282086,
+      "y": 0.453277,
+      "arriveFrame": 623,
+      "dayId": "pcc6.q2.c2.d3",
+      "dayTitle": "Siyasatin: Mga tinig sa digmaan",
+      "region": 2
+    },
+    {
+      "quest": 8,
+      "x": 0.236913,
+      "y": 0.504276,
+      "arriveFrame": 687,
+      "dayId": "pcc6.q2.c2.d4",
+      "dayTitle": "Ayusin: Mga tinig sa digmaan",
+      "region": 2
+    },
+    {
+      "quest": 9,
+      "x": 0.448909,
+      "y": 0.369306,
+      "arriveFrame": 895,
+      "dayId": "pcc6.q2.c3.d1",
+      "dayTitle": "Kilalanin: Kultura at paaralan",
+      "region": 3
+    },
+    {
+      "quest": 10,
+      "x": 0.436869,
+      "y": 0.318377,
+      "arriveFrame": 971,
+      "dayId": "pcc6.q2.c3.d2",
+      "dayTitle": "Iugnay: Kultura at paaralan",
+      "region": 3
+    },
+    {
+      "quest": 11,
+      "x": 0.367788,
+      "y": 0.358284,
+      "arriveFrame": 1047,
+      "dayId": "pcc6.q2.c3.d3",
+      "dayTitle": "Siyasatin: Kultura at paaralan",
+      "region": 3
+    },
+    {
+      "quest": 12,
+      "x": 0.344159,
+      "y": 0.316898,
+      "arriveFrame": 1123,
+      "dayId": "pcc6.q2.c3.d4",
+      "dayTitle": "Ayusin: Kultura at paaralan",
+      "region": 3
+    },
+    {
+      "quest": 13,
+      "x": 0.780534,
+      "y": 0.567264,
+      "arriveFrame": 1487,
+      "dayId": "pcc6.q2.c4.d1",
+      "dayTitle": "Kilalanin: Pamahalaan at kabuhayan",
+      "region": 4
+    },
+    {
+      "quest": 14,
+      "x": 0.78278,
+      "y": 0.654618,
+      "arriveFrame": 1563,
+      "dayId": "pcc6.q2.c4.d2",
+      "dayTitle": "Iugnay: Pamahalaan at kabuhayan",
+      "region": 4
+    },
+    {
+      "quest": 15,
+      "x": 0.683194,
+      "y": 0.584164,
+      "arriveFrame": 1639,
+      "dayId": "pcc6.q2.c4.d3",
+      "dayTitle": "Siyasatin: Pamahalaan at kabuhayan",
+      "region": 4
+    },
+    {
+      "quest": 16,
+      "x": 0.653626,
+      "y": 0.657552,
+      "arriveFrame": 1715,
+      "dayId": "pcc6.q2.c4.d4",
+      "dayTitle": "Ayusin: Pamahalaan at kabuhayan",
+      "region": 4
+    },
+    {
+      "quest": 17,
+      "x": 0.74196,
+      "y": 0.430263,
+      "arriveFrame": 1983,
+      "dayId": "pcc6.q2.c5.d1",
+      "dayTitle": "Kilalanin: Buhay sa Komonwelt",
+      "region": 5
+    },
+    {
+      "quest": 18,
+      "x": 0.71128,
+      "y": 0.373481,
+      "arriveFrame": 2059,
+      "dayId": "pcc6.q2.c5.d2",
+      "dayTitle": "Iugnay: Buhay sa Komonwelt",
+      "region": 5
+    },
+    {
+      "quest": 19,
+      "x": 0.653422,
+      "y": 0.41795,
+      "arriveFrame": 2135,
+      "dayId": "pcc6.q2.c5.d3",
+      "dayTitle": "Siyasatin: Buhay sa Komonwelt",
+      "region": 5
+    },
+    {
+      "quest": 20,
+      "x": 0.614269,
+      "y": 0.371836,
+      "arriveFrame": 2211,
+      "dayId": "pcc6.q2.c5.d4",
+      "dayTitle": "Ayusin: Buhay sa Komonwelt",
+      "region": 5
+    }
+  ]
+}

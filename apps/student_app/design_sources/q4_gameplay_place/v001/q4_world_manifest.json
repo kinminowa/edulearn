@@ -1,0 +1,1061 @@
+{
+  "world": "Q4_Gameplay_World",
+  "markahan": "Ika-apat na Markahan",
+  "topic": "Tungo sa Pagkamit ng Tunay na Demokrasya at Kaunlaran (1972-Kasalukuyan)",
+  "units": "meters",
+  "coords": "glTF: x, y up, z = -blenderY",
+  "playerSpawn": {
+    "x": 0.0,
+    "y": 1.55,
+    "z": 98.0
+  },
+  "colliders": "COL_* objects (landmarks, shrine, gates, arch), COL_TreeTrunks, COL_Coastline_WorldEdge",
+  "walkable": "Terrain plus Road_* and ARENA_* objects (walkable=true); Sea is not walkable",
+  "route": "Spawn (timog) → D1 Batas Militar → D2 Mga tinig → D3 1981-1986 → D4 EDSA (gitna) → D5 Kaunlaran → D6 Isyu → D7 Tungkulin → pabalik sa spawn",
+  "districts": {
+    "pcc6.q4.c1": {
+      "center": {
+        "x": -60,
+        "z": 65
+      },
+      "plazaRadius": 20
+    },
+    "pcc6.q4.c2": {
+      "center": {
+        "x": -88,
+        "z": 0
+      },
+      "plazaRadius": 20
+    },
+    "pcc6.q4.c3": {
+      "center": {
+        "x": -60,
+        "z": -66
+      },
+      "plazaRadius": 20
+    },
+    "pcc6.q4.c4": {
+      "center": {
+        "x": 0,
+        "z": -12
+      },
+      "plazaRadius": 20
+    },
+    "pcc6.q4.c5": {
+      "center": {
+        "x": 62,
+        "z": -66
+      },
+      "plazaRadius": 20
+    },
+    "pcc6.q4.c6": {
+      "center": {
+        "x": 88,
+        "z": 0
+      },
+      "plazaRadius": 20
+    },
+    "pcc6.q4.c7": {
+      "center": {
+        "x": 60,
+        "z": 65
+      },
+      "plazaRadius": 20
+    }
+  },
+  "quests": [
+    {
+      "quest": 1,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q4.c1",
+      "chapterTitle": "Ang Pilipinas sa Ilalim ng Batas Militar",
+      "dayId": "pcc6.q4.c1.d1",
+      "dayTitle": "Kilalanin: Batas Militar at karapatan",
+      "landmark": "Curfew clock tower at Proklamasyon Blg. 1081 (1972)",
+      "trigger": "QUEST_01",
+      "position": {
+        "x": -66.16,
+        "y": 1.55,
+        "z": 81.91
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_01",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -63.81,
+        "y": 1.55,
+        "z": 82.77
+      },
+      "npcYawDeg": 77.9,
+      "collectible": "COLLECTIBLE_01",
+      "collectiblePosition": {
+        "x": -68.27,
+        "y": 2.4,
+        "z": 81.14
+      },
+      "landmarkObject": "COL_Q01_Curfew_clock_tower_at_Proklamasyon_Blg._"
+    },
+    {
+      "quest": 2,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q4.c1",
+      "chapterTitle": "Ang Pilipinas sa Ilalim ng Batas Militar",
+      "dayId": "pcc6.q4.c1.d2",
+      "dayTitle": "Iugnay: Batas Militar at karapatan",
+      "landmark": "Isinarang palimbagan ng pahayagan",
+      "trigger": "QUEST_02",
+      "position": {
+        "x": -43.09,
+        "y": 1.55,
+        "z": 58.84
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_02",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -43.94,
+        "y": 1.55,
+        "z": 56.49
+      },
+      "npcYawDeg": -152.1,
+      "collectible": "COLLECTIBLE_02",
+      "collectiblePosition": {
+        "x": -42.32,
+        "y": 2.4,
+        "z": 60.96
+      },
+      "landmarkObject": "COL_Q02_Isinarang_palimbagan_ng_pahayagan"
+    },
+    {
+      "quest": 3,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q4.c1",
+      "chapterTitle": "Ang Pilipinas sa Ilalim ng Batas Militar",
+      "dayId": "pcc6.q4.c1.d3",
+      "dayTitle": "Siyasatin: Batas Militar at karapatan",
+      "landmark": "Checkpoint ng kampo militar",
+      "trigger": "QUEST_03",
+      "position": {
+        "x": -55.34,
+        "y": 1.55,
+        "z": 47.61
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_03",
+      "npcKind": "soldier",
+      "npcPosition": {
+        "x": -57.76,
+        "y": 1.55,
+        "z": 46.97
+      },
+      "npcYawDeg": -97.1,
+      "collectible": "COLLECTIBLE_03",
+      "collectiblePosition": {
+        "x": -53.17,
+        "y": 2.4,
+        "z": 48.2
+      },
+      "landmarkObject": "COL_Q03_Checkpoint_ng_kampo_militar"
+    },
+    {
+      "quest": 4,
+      "chapterNumber": 1,
+      "chapterId": "pcc6.q4.c1",
+      "chapterTitle": "Ang Pilipinas sa Ilalim ng Batas Militar",
+      "dayId": "pcc6.q4.c1.d4",
+      "dayTitle": "Ayusin: Batas Militar at karapatan",
+      "landmark": "Pader ng Alaala, Bantayog ng mga Bayani (RA 10368)",
+      "trigger": "QUEST_04",
+      "position": {
+        "x": -77.73,
+        "y": 1.55,
+        "z": 68.13
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_04",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -77.29,
+        "y": 1.55,
+        "z": 70.59
+      },
+      "npcYawDeg": 17.9,
+      "collectible": "COLLECTIBLE_04",
+      "collectiblePosition": {
+        "x": -78.12,
+        "y": 2.4,
+        "z": 65.91
+      },
+      "landmarkObject": "COL_Q04_Pader_ng_Alaala_Bantayog_ng_mga_Bayani"
+    },
+    {
+      "quest": 5,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q4.c2",
+      "chapterTitle": "Reaksiyon ng mga Pilipino sa Patakaran ng Bagong Republika",
+      "dayId": "pcc6.q4.c2.d1",
+      "dayTitle": "Kilalanin: Mga tinig at patakaran",
+      "landmark": "Munisipyo: opisyal na pahayag",
+      "trigger": "QUEST_05",
+      "position": {
+        "x": -72.41,
+        "y": 1.55,
+        "z": 9.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_05",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -71.16,
+        "y": 1.55,
+        "z": 6.83
+      },
+      "npcYawDeg": 157.9,
+      "collectible": "COLLECTIBLE_05",
+      "collectiblePosition": {
+        "x": -73.54,
+        "y": 2.4,
+        "z": 10.95
+      },
+      "landmarkObject": "COL_Q05_Munisipyo"
+    },
+    {
+      "quest": 6,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q4.c2",
+      "chapterTitle": "Reaksiyon ng mga Pilipino sa Patakaran ng Bagong Republika",
+      "dayId": "pcc6.q4.c2.d2",
+      "dayTitle": "Iugnay: Mga tinig at patakaran",
+      "landmark": "Unibersidad: tinig ng mga estudyante",
+      "trigger": "QUEST_06",
+      "position": {
+        "x": -72.41,
+        "y": 1.55,
+        "z": -9.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_06",
+      "npcKind": "student",
+      "npcPosition": {
+        "x": -73.66,
+        "y": 1.55,
+        "z": -11.17
+      },
+      "npcYawDeg": -142.1,
+      "collectible": "COLLECTIBLE_06",
+      "collectiblePosition": {
+        "x": -71.29,
+        "y": 2.4,
+        "z": -7.05
+      },
+      "landmarkObject": "COL_Q06_Unibersidad"
+    },
+    {
+      "quest": 7,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q4.c2",
+      "chapterTitle": "Reaksiyon ng mga Pilipino sa Patakaran ng Bagong Republika",
+      "dayId": "pcc6.q4.c2.d3",
+      "dayTitle": "Siyasatin: Mga tinig at patakaran",
+      "landmark": "Simbahan: patotoo ng mamamayan",
+      "trigger": "QUEST_07",
+      "position": {
+        "x": -103.59,
+        "y": 1.55,
+        "z": -9.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_07",
+      "npcKind": "nun",
+      "npcPosition": {
+        "x": -104.84,
+        "y": 1.55,
+        "z": -6.83
+      },
+      "npcYawDeg": -22.1,
+      "collectible": "COLLECTIBLE_07",
+      "collectiblePosition": {
+        "x": -102.46,
+        "y": 2.4,
+        "z": -10.95
+      },
+      "landmarkObject": "COL_Q07_Simbahan"
+    },
+    {
+      "quest": 8,
+      "chapterNumber": 2,
+      "chapterId": "pcc6.q4.c2",
+      "chapterTitle": "Reaksiyon ng mga Pilipino sa Patakaran ng Bagong Republika",
+      "dayId": "pcc6.q4.c2.d4",
+      "dayTitle": "Ayusin: Mga tinig at patakaran",
+      "landmark": "Aklatan: paghahambing ng sanggunian",
+      "trigger": "QUEST_08",
+      "position": {
+        "x": -103.59,
+        "y": 1.55,
+        "z": 9.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_08",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -102.34,
+        "y": 1.55,
+        "z": 11.17
+      },
+      "npcYawDeg": 37.9,
+      "collectible": "COLLECTIBLE_08",
+      "collectiblePosition": {
+        "x": -104.71,
+        "y": 2.4,
+        "z": 7.05
+      },
+      "landmarkObject": "COL_Q08_Aklatan"
+    },
+    {
+      "quest": 9,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q4.c3",
+      "chapterTitle": "Ang Pilipinas sa Panahon ng Bagong Republika (1981-1986)",
+      "dayId": "pcc6.q4.c3.d1",
+      "dayTitle": "Kilalanin: Mga pagbabago, 1981–1986",
+      "landmark": "Palasyo: Proklamasyon Blg. 2045 (1981)",
+      "trigger": "QUEST_09",
+      "position": {
+        "x": -42.07,
+        "y": 1.55,
+        "z": -67.57
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_09",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -42.29,
+        "y": 1.55,
+        "z": -70.06
+      },
+      "npcYawDeg": -167.1,
+      "collectible": "COLLECTIBLE_09",
+      "collectiblePosition": {
+        "x": -41.87,
+        "y": 2.4,
+        "z": -65.33
+      },
+      "landmarkObject": "COL_Q09_Palasyo"
+    },
+    {
+      "quest": 10,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q4.c3",
+      "chapterTitle": "Ang Pilipinas sa Panahon ng Bagong Republika (1981-1986)",
+      "dayId": "pcc6.q4.c3.d2",
+      "dayTitle": "Iugnay: Mga pagbabago, 1981–1986",
+      "landmark": "Paliparan: tarmac, Agosto 21, 1983",
+      "trigger": "QUEST_10",
+      "position": {
+        "x": -50.5,
+        "y": 1.55,
+        "z": -82.45
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_10",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -52.67,
+        "y": 1.55,
+        "z": -83.7
+      },
+      "npcYawDeg": -112.5,
+      "collectible": "COLLECTIBLE_10",
+      "collectiblePosition": {
+        "x": -48.55,
+        "y": 2.4,
+        "z": -81.33
+      },
+      "landmarkObject": "COL_Q10_Paliparan"
+    },
+    {
+      "quest": 11,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q4.c3",
+      "chapterTitle": "Ang Pilipinas sa Panahon ng Bagong Republika (1981-1986)",
+      "dayId": "pcc6.q4.c3.d3",
+      "dayTitle": "Siyasatin: Mga pagbabago, 1981–1986",
+      "landmark": "Avenida ng dilaw na confetti (1983-1986)",
+      "trigger": "QUEST_11",
+      "position": {
+        "x": -67.61,
+        "y": 1.55,
+        "z": -82.31
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_11",
+      "npcKind": "vol",
+      "npcPosition": {
+        "x": -69.87,
+        "y": 1.55,
+        "z": -81.26
+      },
+      "npcYawDeg": -57.1,
+      "collectible": "COLLECTIBLE_11",
+      "collectiblePosition": {
+        "x": -65.57,
+        "y": 2.4,
+        "z": -83.26
+      },
+      "landmarkObject": "COL_Q11_Avenida_ng_dilaw_na_confetti"
+    },
+    {
+      "quest": 12,
+      "chapterNumber": 3,
+      "chapterId": "pcc6.q4.c3",
+      "chapterTitle": "Ang Pilipinas sa Panahon ng Bagong Republika (1981-1986)",
+      "dayId": "pcc6.q4.c3.d4",
+      "dayTitle": "Ayusin: Mga pagbabago, 1981–1986",
+      "landmark": "Presinto ng snap election at NAMFREL (Peb 7, 1986)",
+      "trigger": "QUEST_12",
+      "position": {
+        "x": -77.93,
+        "y": 1.55,
+        "z": -67.57
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_12",
+      "npcKind": "namfrel",
+      "npcPosition": {
+        "x": -78.15,
+        "y": 1.55,
+        "z": -65.08
+      },
+      "npcYawDeg": 2.9,
+      "collectible": "COLLECTIBLE_12",
+      "collectiblePosition": {
+        "x": -77.74,
+        "y": 2.4,
+        "z": -69.81
+      },
+      "landmarkObject": "COL_Q12_Presinto_ng_snap_election_at_NAMFREL"
+    },
+    {
+      "quest": 13,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q4.c4",
+      "chapterTitle": "Muling Pagsilang ng Demokrasya sa Pilipinas",
+      "dayId": "pcc6.q4.c4.d1",
+      "dayTitle": "Kilalanin: Pagbabalik ng demokrasya",
+      "landmark": "EDSA: tangke at bulaklak (Peb 22-25, 1986)",
+      "trigger": "QUEST_13",
+      "position": {
+        "x": 0.0,
+        "y": 1.55,
+        "z": 6.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_13",
+      "npcKind": "nun",
+      "npcPosition": {
+        "x": 2.5,
+        "y": 1.55,
+        "z": 6.0
+      },
+      "npcYawDeg": 97.9,
+      "collectible": "COLLECTIBLE_13",
+      "collectiblePosition": {
+        "x": -2.25,
+        "y": 2.4,
+        "z": 6.0
+      },
+      "landmarkObject": "COL_Q13_EDSA"
+    },
+    {
+      "quest": 14,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q4.c4",
+      "chapterTitle": "Muling Pagsilang ng Demokrasya sa Pilipinas",
+      "dayId": "pcc6.q4.c4.d2",
+      "dayTitle": "Iugnay: Pagbabalik ng demokrasya",
+      "landmark": "Radio Veritas",
+      "trigger": "QUEST_14",
+      "position": {
+        "x": 18.0,
+        "y": 1.55,
+        "z": -12.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_14",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 18.0,
+        "y": 1.55,
+        "z": -14.5
+      },
+      "npcYawDeg": -172.1,
+      "collectible": "COLLECTIBLE_14",
+      "collectiblePosition": {
+        "x": 18.0,
+        "y": 2.4,
+        "z": -9.75
+      },
+      "landmarkObject": "COL_Q14_Radio_Veritas"
+    },
+    {
+      "quest": 15,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q4.c4",
+      "chapterTitle": "Muling Pagsilang ng Demokrasya sa Pilipinas",
+      "dayId": "pcc6.q4.c4.d3",
+      "dayTitle": "Siyasatin: Pagbabalik ng demokrasya",
+      "landmark": "Club Filipino: panunumpa (Peb 25, 1986)",
+      "trigger": "QUEST_15",
+      "position": {
+        "x": 0.0,
+        "y": 1.55,
+        "z": -30.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_15",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -2.5,
+        "y": 1.55,
+        "z": -30.0
+      },
+      "npcYawDeg": -82.1,
+      "collectible": "COLLECTIBLE_15",
+      "collectiblePosition": {
+        "x": 2.25,
+        "y": 2.4,
+        "z": -30.0
+      },
+      "landmarkObject": "COL_Q15_Club_Filipino"
+    },
+    {
+      "quest": 16,
+      "chapterNumber": 4,
+      "chapterId": "pcc6.q4.c4",
+      "chapterTitle": "Muling Pagsilang ng Demokrasya sa Pilipinas",
+      "dayId": "pcc6.q4.c4.d4",
+      "dayTitle": "Ayusin: Pagbabalik ng demokrasya",
+      "landmark": "Bulwagan ng 1986 ConCom: Saligang Batas 1987",
+      "trigger": "QUEST_16",
+      "position": {
+        "x": -18.0,
+        "y": 1.55,
+        "z": -12.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_16",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": -18.0,
+        "y": 1.55,
+        "z": -9.5
+      },
+      "npcYawDeg": 7.9,
+      "collectible": "COLLECTIBLE_16",
+      "collectiblePosition": {
+        "x": -18.0,
+        "y": 2.4,
+        "z": -14.25
+      },
+      "landmarkObject": "COL_Q16_Bulwagan_ng_1986_ConCom"
+    },
+    {
+      "quest": 17,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q4.c5",
+      "chapterTitle": "Pagtugon sa Hamon ng Pagkabansa Tungo sa Pagkamit ng Kaunlaran (Mula 1986 Hanggang Kasalukuyan)",
+      "dayId": "pcc6.q4.c5.d1",
+      "dayTitle": "Kilalanin: Pagkabansa at kaunlaran",
+      "landmark": "Tanggapan ng pagpaplano: datos ng pangangailangan",
+      "trigger": "QUEST_17",
+      "position": {
+        "x": 58.87,
+        "y": 1.55,
+        "z": -83.73
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_17",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 56.41,
+        "y": 1.55,
+        "z": -83.29
+      },
+      "npcYawDeg": -72.1,
+      "collectible": "COLLECTIBLE_17",
+      "collectiblePosition": {
+        "x": 61.09,
+        "y": 2.4,
+        "z": -84.12
+      },
+      "landmarkObject": "COL_Q17_Tanggapan_ng_pagpaplano"
+    },
+    {
+      "quest": 18,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q4.c5",
+      "chapterTitle": "Pagtugon sa Hamon ng Pagkabansa Tungo sa Pagkamit ng Kaunlaran (Mula 1986 Hanggang Kasalukuyan)",
+      "dayId": "pcc6.q4.c5.d2",
+      "dayTitle": "Iugnay: Pagkabansa at kaunlaran",
+      "landmark": "Istasyon ng MRT",
+      "trigger": "QUEST_18",
+      "position": {
+        "x": 76.14,
+        "y": 1.55,
+        "z": -82.85
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_18",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 74.23,
+        "y": 1.55,
+        "z": -84.46
+      },
+      "npcYawDeg": -123.5,
+      "collectible": "COLLECTIBLE_18",
+      "collectiblePosition": {
+        "x": 77.86,
+        "y": 2.4,
+        "z": -81.41
+      },
+      "landmarkObject": "COL_Q18_Istasyon_ng_MRT"
+    },
+    {
+      "quest": 19,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q4.c5",
+      "chapterTitle": "Pagtugon sa Hamon ng Pagkabansa Tungo sa Pagkamit ng Kaunlaran (Mula 1986 Hanggang Kasalukuyan)",
+      "dayId": "pcc6.q4.c5.d3",
+      "dayTitle": "Siyasatin: Pagkabansa at kaunlaran",
+      "landmark": "Freeport: daungan pagkatapos ng base militar (1992)",
+      "trigger": "QUEST_19",
+      "position": {
+        "x": 84.0,
+        "y": 1.55,
+        "z": -66.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_19",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 84.0,
+        "y": 1.55,
+        "z": -68.5
+      },
+      "npcYawDeg": -173.5,
+      "collectible": "COLLECTIBLE_19",
+      "collectiblePosition": {
+        "x": 84.0,
+        "y": 2.4,
+        "z": -63.75
+      },
+      "landmarkObject": "COL_Q19_Freeport"
+    },
+    {
+      "quest": 20,
+      "chapterNumber": 5,
+      "chapterId": "pcc6.q4.c5",
+      "chapterTitle": "Pagtugon sa Hamon ng Pagkabansa Tungo sa Pagkamit ng Kaunlaran (Mula 1986 Hanggang Kasalukuyan)",
+      "dayId": "pcc6.q4.c5.d4",
+      "dayTitle": "Ayusin: Pagkabansa at kaunlaran",
+      "landmark": "Lahar dike at bagong pamayanan (Pinatubo 1991)",
+      "trigger": "QUEST_20",
+      "position": {
+        "x": 47.26,
+        "y": 1.55,
+        "z": -76.32
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_20",
+      "npcKind": "vol",
+      "npcPosition": {
+        "x": 45.82,
+        "y": 1.55,
+        "z": -74.28
+      },
+      "npcYawDeg": -27.1,
+      "collectible": "COLLECTIBLE_20",
+      "collectiblePosition": {
+        "x": 48.55,
+        "y": 2.4,
+        "z": -78.17
+      },
+      "landmarkObject": "COL_Q20_Lahar_dike_at_bagong_pamayanan"
+    },
+    {
+      "quest": 21,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q4.c6",
+      "chapterTitle": "Mga Kontemporaneong Isyung Panlipunan",
+      "dayId": "pcc6.q4.c6.d1",
+      "dayTitle": "Kilalanin: Suriin ang isyu",
+      "landmark": "Fact-check kiosk: orihinal na sanggunian at petsa",
+      "trigger": "QUEST_21",
+      "position": {
+        "x": 72.41,
+        "y": 1.55,
+        "z": -9.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_21",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 71.16,
+        "y": 1.55,
+        "z": -6.83
+      },
+      "npcYawDeg": -22.1,
+      "collectible": "COLLECTIBLE_21",
+      "collectiblePosition": {
+        "x": 73.54,
+        "y": 2.4,
+        "z": -10.95
+      },
+      "landmarkObject": "COL_Q21_Fact-check_kiosk"
+    },
+    {
+      "quest": 22,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q4.c6",
+      "chapterTitle": "Mga Kontemporaneong Isyung Panlipunan",
+      "dayId": "pcc6.q4.c6.d2",
+      "dayTitle": "Iugnay: Suriin ang isyu",
+      "landmark": "Evacuation center at baha",
+      "trigger": "QUEST_22",
+      "position": {
+        "x": 101.79,
+        "y": 1.55,
+        "z": 11.57
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_22",
+      "npcKind": "vol",
+      "npcPosition": {
+        "x": 103.4,
+        "y": 1.55,
+        "z": 9.66
+      },
+      "npcYawDeg": 147.9,
+      "collectible": "COLLECTIBLE_22",
+      "collectiblePosition": {
+        "x": 100.34,
+        "y": 2.4,
+        "z": 13.29
+      },
+      "landmarkObject": "COL_Q22_Evacuation_center_at_baha"
+    },
+    {
+      "quest": 23,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q4.c6",
+      "chapterTitle": "Mga Kontemporaneong Isyung Panlipunan",
+      "dayId": "pcc6.q4.c6.d3",
+      "dayTitle": "Siyasatin: Suriin ang isyu",
+      "landmark": "Bakawan: napapanatiling pagkilos",
+      "trigger": "QUEST_23",
+      "position": {
+        "x": 106.13,
+        "y": 1.55,
+        "z": -8.45
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_23",
+      "npcKind": "vol",
+      "npcPosition": {
+        "x": 105.07,
+        "y": 1.55,
+        "z": -10.72
+      },
+      "npcYawDeg": -147.9,
+      "collectible": "COLLECTIBLE_23",
+      "collectiblePosition": {
+        "x": 107.08,
+        "y": 2.4,
+        "z": -6.41
+      },
+      "landmarkObject": "COL_Q23_Bakawan"
+    },
+    {
+      "quest": 24,
+      "chapterNumber": 6,
+      "chapterId": "pcc6.q4.c6",
+      "chapterTitle": "Mga Kontemporaneong Isyung Panlipunan",
+      "dayId": "pcc6.q4.c6.d4",
+      "dayTitle": "Ayusin: Suriin ang isyu",
+      "landmark": "Barangay health center",
+      "trigger": "QUEST_24",
+      "position": {
+        "x": 72.41,
+        "y": 1.55,
+        "z": 9.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_24",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 73.66,
+        "y": 1.55,
+        "z": 11.17
+      },
+      "npcYawDeg": 37.9,
+      "collectible": "COLLECTIBLE_24",
+      "collectiblePosition": {
+        "x": 71.29,
+        "y": 2.4,
+        "z": 7.05
+      },
+      "landmarkObject": "COL_Q24_Barangay_health_center"
+    },
+    {
+      "quest": 25,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q4.c7",
+      "chapterTitle": "Tungkulin ng Mamamayan sa Kaunlaran",
+      "dayId": "pcc6.q4.c7.d1",
+      "dayTitle": "Kilalanin: Proyektong para sa kapuwa",
+      "landmark": "Barangay hall: asembleya at pagpaplano",
+      "trigger": "QUEST_25",
+      "position": {
+        "x": 78.0,
+        "y": 1.55,
+        "z": 65.0
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_25",
+      "npcKind": "civ",
+      "npcPosition": {
+        "x": 78.0,
+        "y": 1.55,
+        "z": 62.5
+      },
+      "npcYawDeg": -172.1,
+      "collectible": "COLLECTIBLE_25",
+      "collectiblePosition": {
+        "x": 78.0,
+        "y": 2.4,
+        "z": 67.25
+      },
+      "landmarkObject": "COL_Q25_Barangay_hall"
+    },
+    {
+      "quest": 26,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q4.c7",
+      "chapterTitle": "Tungkulin ng Mamamayan sa Kaunlaran",
+      "dayId": "pcc6.q4.c7.d2",
+      "dayTitle": "Iugnay: Proyektong para sa kapuwa",
+      "landmark": "Hardin ng pamayanan",
+      "trigger": "QUEST_26",
+      "position": {
+        "x": 69.0,
+        "y": 1.55,
+        "z": 80.59
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_26",
+      "npcKind": "vol",
+      "npcPosition": {
+        "x": 71.17,
+        "y": 1.55,
+        "z": 79.34
+      },
+      "npcYawDeg": 127.9,
+      "collectible": "COLLECTIBLE_26",
+      "collectiblePosition": {
+        "x": 67.05,
+        "y": 2.4,
+        "z": 81.71
+      },
+      "landmarkObject": "COL_Q26_Hardin_ng_pamayanan"
+    },
+    {
+      "quest": 27,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q4.c7",
+      "chapterTitle": "Tungkulin ng Mamamayan sa Kaunlaran",
+      "dayId": "pcc6.q4.c7.d3",
+      "dayTitle": "Siyasatin: Proyektong para sa kapuwa",
+      "landmark": "MRF: paghihiwalay ng basura (RA 9003)",
+      "trigger": "QUEST_27",
+      "position": {
+        "x": 53.84,
+        "y": 1.55,
+        "z": 48.09
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_27",
+      "npcKind": "vol",
+      "npcPosition": {
+        "x": 51.49,
+        "y": 1.55,
+        "z": 48.94
+      },
+      "npcYawDeg": -62.1,
+      "collectible": "COLLECTIBLE_27",
+      "collectiblePosition": {
+        "x": 55.96,
+        "y": 2.4,
+        "z": 47.32
+      },
+      "landmarkObject": "COL_Q27_MRF"
+    },
+    {
+      "quest": 28,
+      "chapterNumber": 7,
+      "chapterId": "pcc6.q4.c7",
+      "chapterTitle": "Tungkulin ng Mamamayan sa Kaunlaran",
+      "dayId": "pcc6.q4.c7.d4",
+      "dayTitle": "Ayusin: Proyektong para sa kapuwa",
+      "landmark": "Presinto at board ng resulta ng proyekto",
+      "trigger": "QUEST_28",
+      "position": {
+        "x": 42.27,
+        "y": 1.55,
+        "z": 61.87
+      },
+      "radius": 3.5,
+      "npcSpot": "NPC_SPOT_28",
+      "npcKind": "namfrel",
+      "npcPosition": {
+        "x": 41.84,
+        "y": 1.55,
+        "z": 64.34
+      },
+      "npcYawDeg": -2.1,
+      "collectible": "COLLECTIBLE_28",
+      "collectiblePosition": {
+        "x": 42.66,
+        "y": 2.4,
+        "z": 59.66
+      },
+      "landmarkObject": "COL_Q28_Presinto_at_board_ng_resulta_ng_proyekto"
+    }
+  ],
+  "fridayChallenges": [
+    {
+      "name": "ARENA_C1",
+      "chapterId": "pcc6.q4.c1",
+      "dayId": "pcc6.q4.c1.d5",
+      "dayTitle": "Friday challenge: Batas Militar at karapatan",
+      "position": {
+        "x": -60.0,
+        "y": 1.88,
+        "z": 65.0
+      },
+      "radius": 7
+    },
+    {
+      "name": "ARENA_C2",
+      "chapterId": "pcc6.q4.c2",
+      "dayId": "pcc6.q4.c2.d5",
+      "dayTitle": "Friday challenge: Mga tinig at patakaran",
+      "position": {
+        "x": -88.0,
+        "y": 1.88,
+        "z": -0.0
+      },
+      "radius": 7
+    },
+    {
+      "name": "ARENA_C3",
+      "chapterId": "pcc6.q4.c3",
+      "dayId": "pcc6.q4.c3.d5",
+      "dayTitle": "Friday challenge: Mga pagbabago, 1981–1986",
+      "position": {
+        "x": -60.0,
+        "y": 1.88,
+        "z": -66.0
+      },
+      "radius": 7
+    },
+    {
+      "name": "ARENA_C4",
+      "chapterId": "pcc6.q4.c4",
+      "dayId": "pcc6.q4.c4.d5",
+      "dayTitle": "Friday challenge: Pagbabalik ng demokrasya",
+      "position": {
+        "x": 0.0,
+        "y": 1.88,
+        "z": -12.0
+      },
+      "radius": 7
+    },
+    {
+      "name": "ARENA_C5",
+      "chapterId": "pcc6.q4.c5",
+      "dayId": "pcc6.q4.c5.d5",
+      "dayTitle": "Friday challenge: Pagkabansa at kaunlaran",
+      "position": {
+        "x": 62.0,
+        "y": 1.88,
+        "z": -66.0
+      },
+      "radius": 7
+    },
+    {
+      "name": "ARENA_C6",
+      "chapterId": "pcc6.q4.c6",
+      "dayId": "pcc6.q4.c6.d5",
+      "dayTitle": "Friday challenge: Suriin ang isyu",
+      "position": {
+        "x": 88.0,
+        "y": 1.88,
+        "z": -0.0
+      },
+      "radius": 7
+    },
+    {
+      "name": "ARENA_C7",
+      "chapterId": "pcc6.q4.c7",
+      "dayId": "pcc6.q4.c7.d5",
+      "dayTitle": "Friday challenge: Proyektong para sa kapuwa",
+      "position": {
+        "x": 60.0,
+        "y": 1.88,
+        "z": 65.0
+      },
+      "radius": 7
+    }
+  ],
+  "researchSources": [
+    {
+      "id": "proc1081",
+      "url": "https://en.wikipedia.org/wiki/Proclamation_No._1081"
+    },
+    {
+      "id": "bantayog",
+      "url": "https://en.wikipedia.org/wiki/Bantayog_ng_mga_Bayani"
+    },
+    {
+      "id": "ninoy",
+      "url": "https://en.wikipedia.org/wiki/Assassination_of_Benigno_Aquino_Jr."
+    },
+    {
+      "id": "edsa",
+      "url": "https://en.wikipedia.org/wiki/People_Power_Revolution"
+    },
+    {
+      "id": "concom",
+      "url": "https://en.wikipedia.org/wiki/Philippine_Constitutional_Commission_of_1986"
+    },
+    {
+      "id": "plebiscite",
+      "url": "https://en.wikipedia.org/wiki/1987_Philippine_constitutional_plebiscite"
+    },
+    {
+      "id": "sbma",
+      "url": "https://en.wikipedia.org/wiki/Subic_Bay_Metropolitan_Authority"
+    },
+    {
+      "id": "ra9003",
+      "url": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+    },
+    {
+      "id": "hrvvmc",
+      "url": "https://en.wikipedia.org/wiki/Human_Rights_Violations_Victims%27_Memorial_Commission"
+    }
+  ],
+  "settingNote": "Simbolikong bayan ng pag-aaral. Ang mga pook ay hango sa tunay na pangyayari (1972-kasalukuyan); ang tala ng aralin ang batayan ng paliwanag."
+}

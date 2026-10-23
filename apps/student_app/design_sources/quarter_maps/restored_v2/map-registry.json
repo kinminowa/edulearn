@@ -1,0 +1,86 @@
+[
+  {
+    "quarter": 2,
+    "blend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q2_QuestMap.blend",
+    "mapImage": "assets/images/quest-q2-restored-v2.png",
+    "mapPoints": [
+      {
+        "x": 0.750935,
+        "y": 0.804373
+      },
+      {
+        "x": 0.267756,
+        "y": 0.704713
+      },
+      {
+        "x": 0.701765,
+        "y": 0.536394
+      },
+      {
+        "x": 0.316559,
+        "y": 0.400806
+      },
+      {
+        "x": 0.667907,
+        "y": 0.354948
+      }
+    ],
+    "sha256": "48d3647248588fd0f830f6fcb0c1377a98739bc894bf7bc4fa8e1a660accbde6"
+  },
+  {
+    "quarter": 3,
+    "blend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q3_QuestMap.blend",
+    "mapImage": "assets/images/quest-q3-restored-v2.png",
+    "mapPoints": [
+      {
+        "x": 0.750935,
+        "y": 0.804373
+      },
+      {
+        "x": 0.267756,
+        "y": 0.704713
+      },
+      {
+        "x": 0.701765,
+        "y": 0.536394
+      },
+      {
+        "x": 0.316559,
+        "y": 0.400806
+      },
+      {
+        "x": 0.667907,
+        "y": 0.354948
+      }
+    ],
+    "sha256": "3d927eb6f2dfc4be727e18e03bdae4de8ca571a33a15948a92c3ef3fee11a894"
+  },
+  {
+    "quarter": 4,
+    "blend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q4_QuestMap.blend",
+    "mapImage": "assets/images/quest-q4-restored-v2.png",
+    "mapPoints": [
+      {
+        "x": 0.750935,
+        "y": 0.804373
+      },
+      {
+        "x": 0.267756,
+        "y": 0.704713
+      },
+      {
+        "x": 0.701765,
+        "y": 0.536394
+      },
+      {
+        "x": 0.316559,
+        "y": 0.400806
+      },
+      {
+        "x": 0.667907,
+        "y": 0.354948
+      }
+    ],
+    "sha256": "d9e485d0947680df742301545906f6ba30a9dba506b0fcb3b58eeaa4eb515338"
+  }
+]

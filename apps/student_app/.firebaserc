@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-edulearn",
+    "live": "edulearn-students-6f82"
+  }
+}

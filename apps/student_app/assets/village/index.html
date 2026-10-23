@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>EduLearn Journey</title><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
+<canvas tabindex="0" id="world" aria-label="Explore the learning world. Drag to look around the character."></canvas>
+<div id="hud"><strong id="level">Venue A</strong><span id="progress"></span><small id="balance"></small></div>
+<div id="loading" class="veil"><div class="card"><h2>Your adventure awaits</h2><p id="loadText">Loading the village…</p><button id="retry" hidden>Try again</button></div></div>
+<div id="hint">Drag the scene to look around • Push the joystick farther to jog</div>
+<button id="interact" hidden>Open discovery</button>
+<button id="gabay" type="button">Gabay · Help</button><button id="journal" hidden>Explorer journal</button><div id="evidenceModal" class="veil" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle"><h2 id="evidenceTitle"></h2><p id="evidenceBody"></p><p id="evidenceStamp" role="status"></p><button id="evidenceClose">Keep exploring</button></section></div>
+<div id="lookHelp">Drag to look around · 360°</div>
+<div id="stick" role="application" aria-label="Movement joystick"><div id="knob"></div><span>MOVE</span></div>
+<div id="toast" role="status" hidden></div><div id="transition" role="status" hidden></div>
+<button id="next" hidden>Level complete · Continue</button>
+<div id="modal" class="veil" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="question"><button id="close" aria-label="Close discovery">×</button><small id="rewardLabel">DISCOVERY</small><h2 id="question"></h2><p id="intro">Answer correctly to unlock this treasure.</p><div id="gabayWords" aria-label="Gabay word help"></div><button id="useHint" type="button">Use a hint</button><small id="hintStatus" role="status"></small><div id="answers"></div><p id="feedback" role="status"></p><button id="askGabay" type="button">Ask Gabay about this lesson</button><button id="continue" hidden>Keep exploring</button></section></div>
+<script type="module" src="game.mjs"></script></body></html>
+

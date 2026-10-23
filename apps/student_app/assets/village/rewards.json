@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": 1,
+      "title": "Village discoveries",
+      "required": 6
+    },
+    {
+      "id": 2,
+      "title": "Village knowledge",
+      "required": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "village_1_glade",
+      "level": 1,
+      "label": "Tree clearing",
+      "position": {
+        "x": 4.8,
+        "z": -11
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Ano ang ibig sabihin ng “dagat”?",
+        "answers": [
+          "Tree",
+          "House",
+          "Sea",
+          "Mountain"
+        ],
+        "correctIndex": 2
+      },
+      "grants": {
+        "xp": 10,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_1_house",
+      "level": 1,
+      "label": "Village house",
+      "position": {
+        "x": -4.8,
+        "z": -20.5
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Sino ang sumulat ng Noli Me Tangere?",
+        "answers": [
+          "Jose Rizal",
+          "Andres Bonifacio",
+          "Gabriela Silang",
+          "Melchora Aquino"
+        ],
+        "correctIndex": 0
+      },
+      "grants": {
+        "xp": 10,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_1_market",
+      "level": 1,
+      "label": "Village gathering place",
+      "position": {
+        "x": 4.8,
+        "z": -30
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Saan karaniwang bumibili at nagtitinda ng mga produkto?",
+        "answers": [
+          "Aklatan",
+          "Pamilihan",
+          "Ospital",
+          "Museo"
+        ],
+        "correctIndex": 1
+      },
+      "grants": {
+        "xp": 10,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_1_bridge",
+      "level": 1,
+      "label": "Old bridge",
+      "position": {
+        "x": -4.2,
+        "z": -40
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Anong anyong tubig ang karaniwang tinatawid ng tulay?",
+        "answers": [
+          "Bundok",
+          "Kapatagan",
+          "Ilog",
+          "Burol"
+        ],
+        "correctIndex": 2
+      },
+      "grants": {
+        "xp": 10,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_1_well",
+      "level": 1,
+      "label": "Village well",
+      "position": {
+        "x": 4.4,
+        "z": -49.5
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Alin ang tumutulong sa atin na makita ang lokasyon ng mga lugar?",
+        "answers": [
+          "Mapa",
+          "Silya",
+          "Sapatos",
+          "Plato"
+        ],
+        "correctIndex": 0
+      },
+      "grants": {
+        "xp": 10,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_1_gazebo",
+      "level": 1,
+      "label": "Gazebo",
+      "position": {
+        "x": 0,
+        "z": -59.5
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Saan maaaring makita at pag-aralan ang mga makasaysayang bagay?",
+        "answers": [
+          "Pamilihan",
+          "Museo",
+          "Ospital",
+          "Paliparan"
+        ],
+        "correctIndex": 1
+      },
+      "grants": {
+        "xp": 10,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_2_glade",
+      "level": 2,
+      "label": "Tree clearing",
+      "position": {
+        "x": 4.8,
+        "z": -11
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Ano ang tawag sa mataas na anyong lupa?",
+        "answers": [
+          "Ilog",
+          "Dagat",
+          "Bundok",
+          "Lawa"
+        ],
+        "correctIndex": 2
+      },
+      "grants": {
+        "xp": 20,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_2_house",
+      "level": 2,
+      "label": "Village house",
+      "position": {
+        "x": -4.8,
+        "z": -20.5
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Alin ang isang primaryang sanggunian sa kasaysayan?",
+        "answers": [
+          "Orihinal na talaarawan",
+          "Bagong buod ng aralin",
+          "Modernong komentaryo",
+          "Pelikulang kathang-isip"
+        ],
+        "correctIndex": 0
+      },
+      "grants": {
+        "xp": 20,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_2_market",
+      "level": 2,
+      "label": "Village gathering place",
+      "position": {
+        "x": 4.8,
+        "z": -30
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Ano ang ibig sabihin ng kalakalan?",
+        "answers": [
+          "Paglalakbay lamang",
+          "Pagpapalitan o pagbili at pagbenta ng produkto",
+          "Pagtulog",
+          "Pag-awit"
+        ],
+        "correctIndex": 1
+      },
+      "grants": {
+        "xp": 20,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_2_bridge",
+      "level": 2,
+      "label": "Old bridge",
+      "position": {
+        "x": -4.2,
+        "z": -40
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Alin ang wastong pangangalaga sa ilog?",
+        "answers": [
+          "Magtapon ng basura",
+          "Itapon ang langis",
+          "Panatilihing malinis ang tubig",
+          "Takpan ng plastik"
+        ],
+        "correctIndex": 2
+      },
+      "grants": {
+        "xp": 20,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_2_well",
+      "level": 2,
+      "label": "Village well",
+      "position": {
+        "x": 4.4,
+        "z": -49.5
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Ano ang ginagamit upang malaman ang direksiyon?",
+        "answers": [
+          "Kompas",
+          "Plato",
+          "Aklat ng kuwento",
+          "Basahan"
+        ],
+        "correctIndex": 0
+      },
+      "grants": {
+        "xp": 20,
+        "coins": 1,
+        "collectibles": 1
+      }
+    },
+    {
+      "id": "village_2_gazebo",
+      "level": 2,
+      "label": "Gazebo",
+      "position": {
+        "x": 0,
+        "z": -59.5
+      },
+      "radius": 1.8,
+      "question": {
+        "prompt": "Bakit mahalaga ang pag-aaral ng kasaysayan?",
+        "answers": [
+          "Upang makalimutan ang nakaraan",
+          "Upang maunawaan ang nakaraan at kasalukuyan",
+          "Upang iwasan ang pagbabasa",
+          "Upang itago ang mga tala"
+        ],
+        "correctIndex": 1
+      },
+      "grants": {
+        "xp": 20,
+        "coins": 1,
+        "collectibles": 1
+      }
+    }
+  ]
+}

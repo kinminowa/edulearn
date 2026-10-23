@@ -1,0 +1,992 @@
+{
+  "schemaVersion": 1,
+  "quarter": 2,
+  "markahan": "Ikalawang Markahan",
+  "source": "assets/village/grade_quests.json track ap6-pcc-2025-v1 + docs/quarter-worlds/sources/AP6-SAS-2025-2026.txt",
+  "blend": "design_sources/q2_two_maps/v001/Q2_TwoMaps.blend",
+  "scenes": [
+    "MAP_A_QuestPreview",
+    "MAP_B_Gameplay",
+    "MAP_C_LevelPath"
+  ],
+  "coordinateNote": "*Gltf positions are glTF/Flutter space: x, y(up), z = -blenderY (same convention as quarter_worlds.json entry/destination)",
+  "regions": [
+    {
+      "region": 1,
+      "name": "Landas Tungo sa Kalayaan",
+      "range": "1–4",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "fridayChallenge": {
+        "object": "GP_Arena_R1",
+        "dayId": "pcc6.q2.c1.d5",
+        "dayTitle": "Friday challenge: Muling pagsusuri sa kalayaan",
+        "gltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        }
+      },
+      "miniGameSpace": "GP_MiniGame_R1",
+      "regionCamera": "CAM_Gameplay_R1"
+    },
+    {
+      "region": 2,
+      "name": "Pakikibaka at Digmaan",
+      "range": "5–8",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "fridayChallenge": {
+        "object": "GP_Arena_R2",
+        "dayId": "pcc6.q2.c2.d5",
+        "dayTitle": "Friday challenge: Mga tinig sa digmaan",
+        "gltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        }
+      },
+      "miniGameSpace": "GP_MiniGame_R2",
+      "regionCamera": "CAM_Gameplay_R2"
+    },
+    {
+      "region": 3,
+      "name": "Kulturang Pilipino at Edukasyon",
+      "range": "9–12",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "fridayChallenge": {
+        "object": "GP_Arena_R3",
+        "dayId": "pcc6.q2.c3.d5",
+        "dayTitle": "Friday challenge: Kultura at paaralan",
+        "gltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        }
+      },
+      "miniGameSpace": "GP_MiniGame_R3",
+      "regionCamera": "CAM_Gameplay_R3"
+    },
+    {
+      "region": 4,
+      "name": "Pamahalaan at Ekonomiya",
+      "range": "13–16",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "fridayChallenge": {
+        "object": "GP_Arena_R4",
+        "dayId": "pcc6.q2.c4.d5",
+        "dayTitle": "Friday challenge: Pamahalaan at kabuhayan",
+        "gltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        }
+      },
+      "miniGameSpace": "GP_MiniGame_R4",
+      "regionCamera": "CAM_Gameplay_R4"
+    },
+    {
+      "region": 5,
+      "name": "Buhay sa Panahon ng Komonwelt",
+      "range": "17–20",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "fridayChallenge": {
+        "object": "GP_Arena_R5",
+        "dayId": "pcc6.q2.c5.d5",
+        "dayTitle": "Friday challenge: Buhay sa Komonwelt",
+        "gltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        }
+      },
+      "miniGameSpace": "GP_MiniGame_R5",
+      "regionCamera": "CAM_Gameplay_R5"
+    }
+  ],
+  "quests": [
+    {
+      "quest": 1,
+      "region": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d1",
+      "dayNumber": 1,
+      "dayTitle": "Kilalanin: Muling pagsusuri sa kalayaan",
+      "preview": {
+        "object": "PREVIEW_Q01",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q01",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.426283,
+          "y": 0.748358
+        },
+        "arriveFrame": 1
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q01",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q01",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q01",
+        "npc": "GP_NPC_Q01",
+        "npcRole": "Andres Bonifacio (Katipunan)",
+        "collectible": "GP_Collectible_Q01",
+        "collectibleItem": "Sulat ng Katipunan"
+      }
+    },
+    {
+      "quest": 2,
+      "region": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d2",
+      "dayNumber": 2,
+      "dayTitle": "Iugnay: Muling pagsusuri sa kalayaan",
+      "preview": {
+        "object": "PREVIEW_Q02",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q02",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.411249,
+          "y": 0.645054
+        },
+        "arriveFrame": 75
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q02",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q02",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q02",
+        "npc": "GP_NPC_Q02",
+        "npcRole": "Melchora Aquino (Tandang Sora)",
+        "collectible": "GP_Collectible_Q02",
+        "collectibleItem": "Basket ng Pagkain"
+      }
+    },
+    {
+      "quest": 3,
+      "region": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d3",
+      "dayNumber": 3,
+      "dayTitle": "Siyasatin: Muling pagsusuri sa kalayaan",
+      "preview": {
+        "object": "PREVIEW_Q03",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q03",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.310318,
+          "y": 0.725544
+        },
+        "arriveFrame": 151
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q03",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q03",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q03",
+        "npc": "GP_NPC_Q03",
+        "npcRole": "Katipunero",
+        "collectible": "GP_Collectible_Q03",
+        "collectibleItem": "Sedula"
+      }
+    },
+    {
+      "quest": 4,
+      "region": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d4",
+      "dayNumber": 4,
+      "dayTitle": "Ayusin: Muling pagsusuri sa kalayaan",
+      "preview": {
+        "object": "PREVIEW_Q04",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q04",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.281079,
+          "y": 0.642134
+        },
+        "arriveFrame": 227
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q04",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q04",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q04",
+        "npc": "GP_NPC_Q04",
+        "npcRole": "Tagapagbalita sa Kawit",
+        "collectible": "GP_Collectible_Q04",
+        "collectibleItem": "Kopya ng Acta de la Proclamación"
+      }
+    },
+    {
+      "quest": 5,
+      "region": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d1",
+      "dayNumber": 1,
+      "dayTitle": "Kilalanin: Mga tinig sa digmaan",
+      "preview": {
+        "object": "PREVIEW_Q05",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q05",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.365534,
+          "y": 0.441337
+        },
+        "arriveFrame": 483
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q05",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q05",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q05",
+        "npc": "GP_NPC_Q05",
+        "npcRole": "Sundalong Pilipino",
+        "collectible": "GP_Collectible_Q05",
+        "collectibleItem": "Medalya ng Katapangan"
+      }
+    },
+    {
+      "quest": 6,
+      "region": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d2",
+      "dayNumber": 2,
+      "dayTitle": "Iugnay: Mga tinig sa digmaan",
+      "preview": {
+        "object": "PREVIEW_Q06",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q06",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.340065,
+          "y": 0.502264
+        },
+        "arriveFrame": 559
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q06",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q06",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q06",
+        "npc": "GP_NPC_Q06",
+        "npcRole": "Manggagamot sa Kampo",
+        "collectible": "GP_Collectible_Q06",
+        "collectibleItem": "Benda at Gamot"
+      }
+    },
+    {
+      "quest": 7,
+      "region": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d3",
+      "dayNumber": 3,
+      "dayTitle": "Siyasatin: Mga tinig sa digmaan",
+      "preview": {
+        "object": "PREVIEW_Q07",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q07",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.282086,
+          "y": 0.453277
+        },
+        "arriveFrame": 623
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q07",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q07",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q07",
+        "npc": "GP_NPC_Q07",
+        "npcRole": "Kawal sa Trinsera",
+        "collectible": "GP_Collectible_Q07",
+        "collectibleItem": "Mapa ng Labanan"
+      }
+    },
+    {
+      "quest": 8,
+      "region": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d4",
+      "dayNumber": 4,
+      "dayTitle": "Ayusin: Mga tinig sa digmaan",
+      "preview": {
+        "object": "PREVIEW_Q08",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q08",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.236913,
+          "y": 0.504276
+        },
+        "arriveFrame": 687
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q08",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q08",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q08",
+        "npc": "GP_NPC_Q08",
+        "npcRole": "Bantay sa Tore",
+        "collectible": "GP_Collectible_Q08",
+        "collectibleItem": "Teleskopyo"
+      }
+    },
+    {
+      "quest": 9,
+      "region": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d1",
+      "dayNumber": 1,
+      "dayTitle": "Kilalanin: Kultura at paaralan",
+      "preview": {
+        "object": "PREVIEW_Q09",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q09",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.448909,
+          "y": 0.369306
+        },
+        "arriveFrame": 895
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q09",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q09",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q09",
+        "npc": "GP_NPC_Q09",
+        "npcRole": "Gurong Thomasite",
+        "collectible": "GP_Collectible_Q09",
+        "collectibleItem": "Aklat na Pambasa"
+      }
+    },
+    {
+      "quest": 10,
+      "region": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d2",
+      "dayNumber": 2,
+      "dayTitle": "Iugnay: Kultura at paaralan",
+      "preview": {
+        "object": "PREVIEW_Q10",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q10",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.436869,
+          "y": 0.318377
+        },
+        "arriveFrame": 971
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q10",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q10",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q10",
+        "npc": "GP_NPC_Q10",
+        "npcRole": "Mag-aaral",
+        "collectible": "GP_Collectible_Q10",
+        "collectibleItem": "Pisara at Tisa"
+      }
+    },
+    {
+      "quest": 11,
+      "region": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d3",
+      "dayNumber": 3,
+      "dayTitle": "Siyasatin: Kultura at paaralan",
+      "preview": {
+        "object": "PREVIEW_Q11",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q11",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.367788,
+          "y": 0.358284
+        },
+        "arriveFrame": 1047
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q11",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q11",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q11",
+        "npc": "GP_NPC_Q11",
+        "npcRole": "Manlilimbag",
+        "collectible": "GP_Collectible_Q11",
+        "collectibleItem": "Pahayagang Limbag"
+      }
+    },
+    {
+      "quest": 12,
+      "region": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d4",
+      "dayNumber": 4,
+      "dayTitle": "Ayusin: Kultura at paaralan",
+      "preview": {
+        "object": "PREVIEW_Q12",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q12",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.344159,
+          "y": 0.316898
+        },
+        "arriveFrame": 1123
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q12",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q12",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q12",
+        "npc": "GP_NPC_Q12",
+        "npcRole": "Musikero ng Banda",
+        "collectible": "GP_Collectible_Q12",
+        "collectibleItem": "Notang Musikal"
+      }
+    },
+    {
+      "quest": 13,
+      "region": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d1",
+      "dayNumber": 1,
+      "dayTitle": "Kilalanin: Pamahalaan at kabuhayan",
+      "preview": {
+        "object": "PREVIEW_Q13",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q13",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.780534,
+          "y": 0.567264
+        },
+        "arriveFrame": 1487
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q13",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q13",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q13",
+        "npc": "GP_NPC_Q13",
+        "npcRole": "Mambabatas",
+        "collectible": "GP_Collectible_Q13",
+        "collectibleItem": "Batas na Nakasulat"
+      }
+    },
+    {
+      "quest": 14,
+      "region": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d2",
+      "dayNumber": 2,
+      "dayTitle": "Iugnay: Pamahalaan at kabuhayan",
+      "preview": {
+        "object": "PREVIEW_Q14",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q14",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.78278,
+          "y": 0.654618
+        },
+        "arriveFrame": 1563
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q14",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q14",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q14",
+        "npc": "GP_NPC_Q14",
+        "npcRole": "Tindera",
+        "collectible": "GP_Collectible_Q14",
+        "collectibleItem": "Barya ng Pamilihan"
+      }
+    },
+    {
+      "quest": 15,
+      "region": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d3",
+      "dayNumber": 3,
+      "dayTitle": "Siyasatin: Pamahalaan at kabuhayan",
+      "preview": {
+        "object": "PREVIEW_Q15",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q15",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.683194,
+          "y": 0.584164
+        },
+        "arriveFrame": 1639
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q15",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q15",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q15",
+        "npc": "GP_NPC_Q15",
+        "npcRole": "Kargador sa Daungan",
+        "collectible": "GP_Collectible_Q15",
+        "collectibleItem": "Talaan ng Kargamento"
+      }
+    },
+    {
+      "quest": 16,
+      "region": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d4",
+      "dayNumber": 4,
+      "dayTitle": "Ayusin: Pamahalaan at kabuhayan",
+      "preview": {
+        "object": "PREVIEW_Q16",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q16",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.653626,
+          "y": 0.657552
+        },
+        "arriveFrame": 1715
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q16",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q16",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q16",
+        "npc": "GP_NPC_Q16",
+        "npcRole": "Magsasaka ng Tubo",
+        "collectible": "GP_Collectible_Q16",
+        "collectibleItem": "Bigkis ng Tubo"
+      }
+    },
+    {
+      "quest": 17,
+      "region": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d1",
+      "dayNumber": 1,
+      "dayTitle": "Kilalanin: Buhay sa Komonwelt",
+      "preview": {
+        "object": "PREVIEW_Q17",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q17",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.74196,
+          "y": 0.430263
+        },
+        "arriveFrame": 1983
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q17",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q17",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q17",
+        "npc": "GP_NPC_Q17",
+        "npcRole": "Pinuno ng Baryo",
+        "collectible": "GP_Collectible_Q17",
+        "collectibleItem": "Sulo ng Baryo"
+      }
+    },
+    {
+      "quest": 18,
+      "region": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d2",
+      "dayNumber": 2,
+      "dayTitle": "Iugnay: Buhay sa Komonwelt",
+      "preview": {
+        "object": "PREVIEW_Q18",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q18",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.71128,
+          "y": 0.373481
+        },
+        "arriveFrame": 2059
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q18",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q18",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q18",
+        "npc": "GP_NPC_Q18",
+        "npcRole": "Tagapagbalita sa Radyo",
+        "collectible": "GP_Collectible_Q18",
+        "collectibleItem": "Mikropono ng Radyo"
+      }
+    },
+    {
+      "quest": 19,
+      "region": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d3",
+      "dayNumber": 3,
+      "dayTitle": "Siyasatin: Buhay sa Komonwelt",
+      "preview": {
+        "object": "PREVIEW_Q19",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q19",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.653422,
+          "y": 0.41795
+        },
+        "arriveFrame": 2135
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q19",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q19",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q19",
+        "npc": "GP_NPC_Q19",
+        "npcRole": "Magsasaka",
+        "collectible": "GP_Collectible_Q19",
+        "collectibleItem": "Supot ng Binhi"
+      }
+    },
+    {
+      "quest": 20,
+      "region": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d4",
+      "dayNumber": 4,
+      "dayTitle": "Ayusin: Buhay sa Komonwelt",
+      "preview": {
+        "object": "PREVIEW_Q20",
+        "scene": "MAP_A_QuestPreview"
+      },
+      "levelPath": {
+        "object": "LEVEL_Q20",
+        "scene": "MAP_C_LevelPath",
+        "mapPoint": {
+          "x": 0.614269,
+          "y": 0.371836
+        },
+        "arriveFrame": 2211
+      },
+      "gameplay": {
+        "scene": "MAP_B_Gameplay",
+        "spawn": "GP_Spawn_Q20",
+        "spawnGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "questZone": "GP_QuestZone_Q20",
+        "questZoneGltf": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "radius": 2.1,
+        "camera": "CAM_Gameplay_Q20",
+        "npc": "GP_NPC_Q20",
+        "npcRole": "Kawani ng Komonwelt",
+        "collectible": "GP_Collectible_Q20",
+        "collectibleItem": "Konstitusyon ng 1935"
+      }
+    }
+  ]
+}

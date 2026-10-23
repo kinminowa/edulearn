@@ -1,0 +1,656 @@
+{
+  "scene": "Q2_Gameplay_Place",
+  "units": "meters",
+  "coords": "glTF: x, y up, z = -blenderY",
+  "playerSpawn": {
+    "x": 0.0,
+    "y": 3.0,
+    "z": 15.0
+  },
+  "colliders": "objects named COL_* (hidden boxes) ; boundary ring COL_Boundary_*",
+  "walkable": "Terrain + objects with walkable=true",
+  "quests": [
+    {
+      "quest": 1,
+      "regionId": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d1",
+      "dayTitle": "Kilalanin: Muling pagsusuri sa kalayaan",
+      "trigger": "QUEST_01",
+      "position": {
+        "x": -83.953,
+        "y": 4.1,
+        "z": -64.973
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_01",
+      "npcSpotPosition": {
+        "x": -81.357,
+        "y": 4.0,
+        "z": -64.837
+      },
+      "npcYawDeg": 177.0,
+      "collectible": "COLLECTIBLE_01",
+      "collectiblePosition": {
+        "x": -87.613,
+        "y": 5.0,
+        "z": -69.863
+      }
+    },
+    {
+      "quest": 2,
+      "regionId": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d2",
+      "dayTitle": "Iugnay: Muling pagsusuri sa kalayaan",
+      "trigger": "QUEST_02",
+      "position": {
+        "x": -104.973,
+        "y": 4.1,
+        "z": -46.047
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_02",
+      "npcSpotPosition": {
+        "x": -104.837,
+        "y": 4.0,
+        "z": -48.643
+      },
+      "npcYawDeg": 267.0,
+      "collectible": "COLLECTIBLE_02",
+      "collectiblePosition": {
+        "x": -109.863,
+        "y": 5.0,
+        "z": -42.387
+      }
+    },
+    {
+      "quest": 3,
+      "regionId": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d3",
+      "dayTitle": "Siyasatin: Muling pagsusuri sa kalayaan",
+      "trigger": "QUEST_03",
+      "position": {
+        "x": -86.047,
+        "y": 4.1,
+        "z": -25.027
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_03",
+      "npcSpotPosition": {
+        "x": -88.643,
+        "y": 4.0,
+        "z": -25.163
+      },
+      "npcYawDeg": 357.0,
+      "collectible": "COLLECTIBLE_03",
+      "collectiblePosition": {
+        "x": -82.387,
+        "y": 5.0,
+        "z": -20.137
+      }
+    },
+    {
+      "quest": 4,
+      "regionId": 1,
+      "regionName": "Landas Tungo sa Kalayaan",
+      "chapterId": "pcc6.q2.c1",
+      "chapterTitle": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+      "dayId": "pcc6.q2.c1.d4",
+      "dayTitle": "Ayusin: Muling pagsusuri sa kalayaan",
+      "trigger": "QUEST_04",
+      "position": {
+        "x": -65.027,
+        "y": 4.1,
+        "z": -43.953
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_04",
+      "npcSpotPosition": {
+        "x": -65.163,
+        "y": 4.0,
+        "z": -41.357
+      },
+      "npcYawDeg": 447.0,
+      "collectible": "COLLECTIBLE_04",
+      "collectiblePosition": {
+        "x": -60.137,
+        "y": 5.0,
+        "z": -47.613
+      }
+    },
+    {
+      "quest": 5,
+      "regionId": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d1",
+      "dayTitle": "Kilalanin: Mga tinig sa digmaan",
+      "trigger": "QUEST_05",
+      "position": {
+        "x": 14.142,
+        "y": 6.1,
+        "z": -92.142
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_05",
+      "npcSpotPosition": {
+        "x": 15.981,
+        "y": 6.0,
+        "z": -90.304
+      },
+      "npcYawDeg": 135.0,
+      "collectible": "COLLECTIBLE_05",
+      "collectiblePosition": {
+        "x": 14.695,
+        "y": 7.0,
+        "z": -98.225
+      }
+    },
+    {
+      "quest": 6,
+      "regionId": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d2",
+      "dayTitle": "Iugnay: Mga tinig sa digmaan",
+      "trigger": "QUEST_06",
+      "position": {
+        "x": -14.142,
+        "y": 6.1,
+        "z": -92.142
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_06",
+      "npcSpotPosition": {
+        "x": -12.304,
+        "y": 6.0,
+        "z": -93.981
+      },
+      "npcYawDeg": 225.0,
+      "collectible": "COLLECTIBLE_06",
+      "collectiblePosition": {
+        "x": -20.225,
+        "y": 7.0,
+        "z": -92.695
+      }
+    },
+    {
+      "quest": 7,
+      "regionId": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d3",
+      "dayTitle": "Siyasatin: Mga tinig sa digmaan",
+      "trigger": "QUEST_07",
+      "position": {
+        "x": -14.142,
+        "y": 6.1,
+        "z": -63.858
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_07",
+      "npcSpotPosition": {
+        "x": -15.981,
+        "y": 6.0,
+        "z": -65.696
+      },
+      "npcYawDeg": 315.0,
+      "collectible": "COLLECTIBLE_07",
+      "collectiblePosition": {
+        "x": -14.695,
+        "y": 7.0,
+        "z": -57.775
+      }
+    },
+    {
+      "quest": 8,
+      "regionId": 2,
+      "regionName": "Pakikibaka at Digmaan",
+      "chapterId": "pcc6.q2.c2",
+      "chapterTitle": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+      "dayId": "pcc6.q2.c2.d4",
+      "dayTitle": "Ayusin: Mga tinig sa digmaan",
+      "trigger": "QUEST_08",
+      "position": {
+        "x": 14.142,
+        "y": 6.1,
+        "z": -63.858
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_08",
+      "npcSpotPosition": {
+        "x": 12.304,
+        "y": 6.0,
+        "z": -62.019
+      },
+      "npcYawDeg": 405.0,
+      "collectible": "COLLECTIBLE_08",
+      "collectiblePosition": {
+        "x": 20.225,
+        "y": 7.0,
+        "z": -63.305
+      }
+    },
+    {
+      "quest": 9,
+      "regionId": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d1",
+      "dayTitle": "Kilalanin: Kultura at paaralan",
+      "trigger": "QUEST_09",
+      "position": {
+        "x": 104.973,
+        "y": 4.1,
+        "z": -46.047
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_09",
+      "npcSpotPosition": {
+        "x": 105.109,
+        "y": 4.0,
+        "z": -43.45
+      },
+      "npcYawDeg": 93.0,
+      "collectible": "COLLECTIBLE_09",
+      "collectiblePosition": {
+        "x": 109.454,
+        "y": 5.0,
+        "z": -50.198
+      }
+    },
+    {
+      "quest": 10,
+      "regionId": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d2",
+      "dayTitle": "Iugnay: Kultura at paaralan",
+      "trigger": "QUEST_10",
+      "position": {
+        "x": 83.953,
+        "y": 4.1,
+        "z": -64.973
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_10",
+      "npcSpotPosition": {
+        "x": 86.55,
+        "y": 4.0,
+        "z": -65.109
+      },
+      "npcYawDeg": 183.0,
+      "collectible": "COLLECTIBLE_10",
+      "collectiblePosition": {
+        "x": 79.802,
+        "y": 5.0,
+        "z": -69.454
+      }
+    },
+    {
+      "quest": 11,
+      "regionId": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d3",
+      "dayTitle": "Siyasatin: Kultura at paaralan",
+      "trigger": "QUEST_11",
+      "position": {
+        "x": 65.027,
+        "y": 4.1,
+        "z": -43.953
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_11",
+      "npcSpotPosition": {
+        "x": 64.891,
+        "y": 4.0,
+        "z": -46.55
+      },
+      "npcYawDeg": 273.0,
+      "collectible": "COLLECTIBLE_11",
+      "collectiblePosition": {
+        "x": 60.546,
+        "y": 5.0,
+        "z": -39.802
+      }
+    },
+    {
+      "quest": 12,
+      "regionId": 3,
+      "regionName": "Kulturang Pilipino at Edukasyon",
+      "chapterId": "pcc6.q2.c3",
+      "chapterTitle": "Mga Pagbabago sa Kulturang Pilipino sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c3.d4",
+      "dayTitle": "Ayusin: Kultura at paaralan",
+      "trigger": "QUEST_12",
+      "position": {
+        "x": 86.047,
+        "y": 4.1,
+        "z": -25.027
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_12",
+      "npcSpotPosition": {
+        "x": 83.45,
+        "y": 4.0,
+        "z": -24.891
+      },
+      "npcYawDeg": 363.0,
+      "collectible": "COLLECTIBLE_12",
+      "collectiblePosition": {
+        "x": 90.198,
+        "y": 5.0,
+        "z": -20.546
+      }
+    },
+    {
+      "quest": 13,
+      "regionId": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d1",
+      "dayTitle": "Kilalanin: Pamahalaan at kabuhayan",
+      "trigger": "QUEST_13",
+      "position": {
+        "x": -89.82,
+        "y": 3.1,
+        "z": 45.92
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_13",
+      "npcSpotPosition": {
+        "x": -88.64,
+        "y": 3.0,
+        "z": 43.604
+      },
+      "npcYawDeg": 243.0,
+      "collectible": "COLLECTIBLE_13",
+      "collectiblePosition": {
+        "x": -95.776,
+        "y": 4.0,
+        "z": 47.275
+      }
+    },
+    {
+      "quest": 14,
+      "regionId": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d2",
+      "dayTitle": "Iugnay: Pamahalaan at kabuhayan",
+      "trigger": "QUEST_14",
+      "position": {
+        "x": -54.18,
+        "y": 3.1,
+        "z": 64.08
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_14",
+      "npcSpotPosition": {
+        "x": -55.36,
+        "y": 3.0,
+        "z": 66.396
+      },
+      "npcYawDeg": 423.0,
+      "collectible": "COLLECTIBLE_14",
+      "collectiblePosition": {
+        "x": -48.224,
+        "y": 4.0,
+        "z": 62.725
+      }
+    },
+    {
+      "quest": 15,
+      "regionId": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d3",
+      "dayTitle": "Siyasatin: Pamahalaan at kabuhayan",
+      "trigger": "QUEST_15",
+      "position": {
+        "x": -81.08,
+        "y": 3.1,
+        "z": 72.82
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_15",
+      "npcSpotPosition": {
+        "x": -83.396,
+        "y": 3.0,
+        "z": 71.64
+      },
+      "npcYawDeg": 333.0,
+      "collectible": "COLLECTIBLE_15",
+      "collectiblePosition": {
+        "x": -79.725,
+        "y": 4.0,
+        "z": 78.776
+      }
+    },
+    {
+      "quest": 16,
+      "regionId": 4,
+      "regionName": "Pamahalaan at Ekonomiya",
+      "chapterId": "pcc6.q2.c4",
+      "chapterTitle": "Mga Pagbabago sa Pamahalaan at Ekonomiya sa Panahon ng mga Amerikano",
+      "dayId": "pcc6.q2.c4.d4",
+      "dayTitle": "Ayusin: Pamahalaan at kabuhayan",
+      "trigger": "QUEST_16",
+      "position": {
+        "x": -62.92,
+        "y": 3.1,
+        "z": 37.18
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_16",
+      "npcSpotPosition": {
+        "x": -60.604,
+        "y": 3.0,
+        "z": 38.36
+      },
+      "npcYawDeg": 153.0,
+      "collectible": "COLLECTIBLE_16",
+      "collectiblePosition": {
+        "x": -64.275,
+        "y": 4.0,
+        "z": 31.224
+      }
+    },
+    {
+      "quest": 17,
+      "regionId": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d1",
+      "dayTitle": "Kilalanin: Buhay sa Komonwelt",
+      "trigger": "QUEST_17",
+      "position": {
+        "x": 62.92,
+        "y": 2.6,
+        "z": 37.18
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_17",
+      "npcSpotPosition": {
+        "x": 65.237,
+        "y": 2.5,
+        "z": 35.999
+      },
+      "npcYawDeg": 207.0,
+      "collectible": "COLLECTIBLE_17",
+      "collectiblePosition": {
+        "x": 57.305,
+        "y": 3.5,
+        "z": 34.775
+      }
+    },
+    {
+      "quest": 18,
+      "regionId": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d2",
+      "dayTitle": "Iugnay: Buhay sa Komonwelt",
+      "trigger": "QUEST_18",
+      "position": {
+        "x": 54.18,
+        "y": 2.6,
+        "z": 64.08
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_18",
+      "npcSpotPosition": {
+        "x": 52.999,
+        "y": 2.5,
+        "z": 61.763
+      },
+      "npcYawDeg": 297.0,
+      "collectible": "COLLECTIBLE_18",
+      "collectiblePosition": {
+        "x": 51.775,
+        "y": 3.5,
+        "z": 69.695
+      }
+    },
+    {
+      "quest": 19,
+      "regionId": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d3",
+      "dayTitle": "Siyasatin: Buhay sa Komonwelt",
+      "trigger": "QUEST_19",
+      "position": {
+        "x": 81.08,
+        "y": 2.6,
+        "z": 72.82
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_19",
+      "npcSpotPosition": {
+        "x": 78.763,
+        "y": 2.5,
+        "z": 74.001
+      },
+      "npcYawDeg": 387.0,
+      "collectible": "COLLECTIBLE_19",
+      "collectiblePosition": {
+        "x": 86.695,
+        "y": 3.5,
+        "z": 75.225
+      }
+    },
+    {
+      "quest": 20,
+      "regionId": 5,
+      "regionName": "Buhay sa Panahon ng Komonwelt",
+      "chapterId": "pcc6.q2.c5",
+      "chapterTitle": "Pamumuhay ng mga Pilipino Noong Panahon ng Komonwelt",
+      "dayId": "pcc6.q2.c5.d4",
+      "dayTitle": "Ayusin: Buhay sa Komonwelt",
+      "trigger": "QUEST_20",
+      "position": {
+        "x": 89.82,
+        "y": 2.6,
+        "z": 45.92
+      },
+      "radius": 3.0,
+      "npcSpot": "NPC_SPOT_20",
+      "npcSpotPosition": {
+        "x": 91.001,
+        "y": 2.5,
+        "z": 48.237
+      },
+      "npcYawDeg": 117.0,
+      "collectible": "COLLECTIBLE_20",
+      "collectiblePosition": {
+        "x": 92.225,
+        "y": 3.5,
+        "z": 40.305
+      }
+    }
+  ],
+  "fridayChallenges": [
+    {
+      "name": "ARENA_R1",
+      "regionId": 1,
+      "dayId": "pcc6.q2.c1.d5",
+      "dayTitle": "Friday challenge: Muling pagsusuri sa kalayaan",
+      "position": {
+        "x": -85.0,
+        "y": 4.45,
+        "z": -45.0
+      },
+      "radius": 6.0
+    },
+    {
+      "name": "ARENA_R2",
+      "regionId": 2,
+      "dayId": "pcc6.q2.c2.d5",
+      "dayTitle": "Friday challenge: Mga tinig sa digmaan",
+      "position": {
+        "x": 0.0,
+        "y": 6.45,
+        "z": -78.0
+      },
+      "radius": 6.0
+    },
+    {
+      "name": "ARENA_R3",
+      "regionId": 3,
+      "dayId": "pcc6.q2.c3.d5",
+      "dayTitle": "Friday challenge: Kultura at paaralan",
+      "position": {
+        "x": 85.0,
+        "y": 4.45,
+        "z": -45.0
+      },
+      "radius": 6.0
+    },
+    {
+      "name": "ARENA_R4",
+      "regionId": 4,
+      "dayId": "pcc6.q2.c4.d5",
+      "dayTitle": "Friday challenge: Pamahalaan at kabuhayan",
+      "position": {
+        "x": -72.0,
+        "y": 3.45,
+        "z": 55.0
+      },
+      "radius": 6.0
+    },
+    {
+      "name": "ARENA_R5",
+      "regionId": 5,
+      "dayId": "pcc6.q2.c5.d5",
+      "dayTitle": "Friday challenge: Buhay sa Komonwelt",
+      "position": {
+        "x": 72.0,
+        "y": 2.95,
+        "z": 55.0
+      },
+      "radius": 6.0
+    }
+  ]
+}

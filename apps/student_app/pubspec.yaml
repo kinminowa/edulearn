@@ -1,0 +1,93 @@
+name: edulearn
+description: Interactive Araling Panlipunan student application.
+publish_to: none
+resolution: workspace
+version: 0.1.0+1
+environment:
+  sdk: ^3.11.0
+dependencies:
+  video_player: 2.10.1
+  audioplayers: 6.6.0
+  url_launcher: ^6.3.2
+  lottie: ^3.6.1
+  cloud_firestore: ^6.10.0
+  firebase_auth: ^6.7.0
+  firebase_core: ^4.15.0
+  flutter:
+    sdk: flutter
+  model_viewer_plus: ^1.10.0
+  web: ^1.1.1
+  webview_flutter: ^4.14.1
+  shared_preferences: ^2.5.3
+  cloud_functions: ^6.5.0
+  firebase_storage: ^13.6.0
+  firebase_app_check: ^0.4.8
+  pdfrx: ^2.4.7
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Variable.ttf
+    - family: Baloo
+      fonts:
+        - asset: assets/fonts/Baloo-Regular.ttf
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat-Variable.ttf
+          weight: 400
+        - asset: assets/fonts/Montserrat-Variable.ttf
+          weight: 600
+        - asset: assets/fonts/Montserrat-Variable.ttf
+          weight: 700
+        - asset: assets/fonts/Montserrat-Variable.ttf
+          weight: 800
+  assets:
+    - assets/videos/dashboard_running.mp4
+    - assets/audio/gabay/
+    - assets/fonts/NotoSansSC-OFL.txt
+    - assets/animations/students-green.json
+    - assets/images/pcc_logo.png
+    - assets/fonts/Baloo-OFL.txt
+    - assets/fonts/Montserrat-OFL.txt
+    - assets/models/rizal_lineup2.glb
+    - assets/models/rizal_illustrated_v1.glb
+    - assets/models/gabriela_illustrated_v1.glb
+    - assets/models/andres_illustrated_v1.glb
+    - assets/models/melchora_illustrated_v1.glb
+    - assets/models/dashboard_lineup.glb
+    - assets/models/dashboard_updated_lineup_v1.glb
+    - assets/models/rizal_updated_v1.glb
+    - assets/models/gabriela_updated_v1.glb
+    - assets/models/andres_updated_v1.glb
+    - assets/models/melchora_updated_v1.glb
+    - assets/models/rizal_updated_home_v1.glb
+    - assets/models/gabriela_updated_home_v1.glb
+    - assets/models/andres_updated_home_v1.glb
+    - assets/models/melchora_updated_home_v1.glb
+    - assets/models/gabriela_lineup2.glb
+    - assets/models/andres_lineup2.glb
+    - assets/models/melchora_lineup2.glb
+    - assets/images/
+
+
+
+    - assets/models/rizal_home_stones.glb
+    - assets/models/gabriela_home_stones.glb
+    - assets/models/andres_home_stones.glb
+    - assets/models/melchora_home_stones.glb
+
+    - assets/village/
+    - assets/village/vendor/
+
+    - assets/village/venues/a/
+    - assets/village/quarters/q2/v002/
+    - assets/village/quarters/q2/place_v001/
+    - assets/village/quarters/q3/v002/
+    - assets/village/quarters/q3/place_v001/
+    - assets/village/quarters/q4/v002/
+    - assets/village/quarters/q4/place_v001/

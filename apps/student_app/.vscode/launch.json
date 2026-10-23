@@ -1,0 +1,11 @@
+{
+  "version":"0.2.0",
+  "configurations":[
+    {"name":"EduLearn · Tester (no login or code)","request":"launch","type":"dart","toolArgs":["--dart-define=TESTER_PREVIEW=true"]},
+    {"name":"EduLearn · Web (Firebase emulators)","request":"launch","type":"dart","deviceId":"chrome","toolArgs":["--dart-define-from-file=firebase/emulator.defines.json","--dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1"]},
+    {"name":"EduLearn · Mobile (Firebase emulators)","request":"launch","type":"dart","toolArgs":["--dart-define-from-file=firebase/emulator.defines.json"]},
+    {"name":"EduLearn · Mobile (live Firebase; activation required)","request":"launch","type":"dart"},
+    {"name":"EduLearn · Device-only demo","request":"launch","type":"dart","toolArgs":["--dart-define=LOCAL_PREVIEW=true"]}
+  ]
+}
+

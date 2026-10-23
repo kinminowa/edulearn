@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "sourceDocument": "https://docs.google.com/document/d/1XlWfTO76evq9JXJloxLffb_wMjkFKpqr/edit",
+  "gradeLevel": 6,
+  "schoolYear": "2025-2026",
+  "revision": 2,
+  "worlds": [
+    {
+      "quarter": 2,
+      "title": "Q2 \u2022 Bayan ng mga Tala",
+      "theme": "Archive town",
+      "blend": "apps\\student_app\\design_sources\\quarter_worlds\\v002\\Q2_QuestWorld.blend",
+      "model": "quarters/q2/v002/world.glb",
+      "navigation": "quarters/q2/v002/navigation.json",
+      "mapImage": "assets/images/quest-q2-restored-v2.png",
+      "mapPoints": [
+        {
+          "x": 0.750935,
+          "y": 0.804373
+        },
+        {
+          "x": 0.267756,
+          "y": 0.704713
+        },
+        {
+          "x": 0.701765,
+          "y": 0.536394
+        },
+        {
+          "x": 0.316559,
+          "y": 0.400806
+        },
+        {
+          "x": 0.667907,
+          "y": 0.354948
+        }
+      ],
+      "stages": [
+        {
+          "number": 1,
+          "entry": {
+            "x": -6,
+            "z": -2
+          },
+          "destination": {
+            "x": -6,
+            "z": -6
+          },
+          "position": {
+            "x": -4.5,
+            "z": -4
+          },
+          "frontierZ": -9
+        },
+        {
+          "number": 2,
+          "entry": {
+            "x": 6,
+            "z": -14
+          },
+          "destination": {
+            "x": 6,
+            "z": -18
+          },
+          "position": {
+            "x": 7.5,
+            "z": -16
+          },
+          "frontierZ": -21
+        },
+        {
+          "number": 3,
+          "entry": {
+            "x": -5,
+            "z": -26
+          },
+          "destination": {
+            "x": -5,
+            "z": -30
+          },
+          "position": {
+            "x": -3.5,
+            "z": -28
+          },
+          "frontierZ": -33
+        },
+        {
+          "number": 4,
+          "entry": {
+            "x": 7,
+            "z": -38
+          },
+          "destination": {
+            "x": 7,
+            "z": -42
+          },
+          "position": {
+            "x": 8.5,
+            "z": -40
+          },
+          "frontierZ": -45
+        },
+        {
+          "number": 5,
+          "entry": {
+            "x": 0,
+            "z": -51
+          },
+          "destination": {
+            "x": 0,
+            "z": -55
+          },
+          "position": {
+            "x": 1.5,
+            "z": -53
+          },
+          "frontierZ": -58
+        }
+      ],
+      "preview": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\AP6-Q2-world-preview.png",
+      "sourceOpenedAgain": true,
+      "walkableCells": 7993,
+      "blendSha256": "a45cb58c27ca22c13e24a1ee00c0eaccd5f707810faa072334e3b4b56256d86a",
+      "glbBytes": 193688,
+      "mapBlend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q2_QuestMap.blend",
+      "mapBlendSha256": "48d3647248588fd0f830f6fcb0c1377a98739bc894bf7bc4fa8e1a660accbde6"
+    },
+    {
+      "quarter": 3,
+      "title": "Q3 \u2022 Lungsod ng Pagbangon",
+      "theme": "Rebuilding civic district",
+      "blend": "apps\\student_app\\design_sources\\quarter_worlds\\v002\\Q3_QuestWorld.blend",
+      "model": "quarters/q3/v002/world.glb",
+      "navigation": "quarters/q3/v002/navigation.json",
+      "mapImage": "assets/images/quest-q3-restored-v2.png",
+      "mapPoints": [
+        {
+          "x": 0.750935,
+          "y": 0.804373
+        },
+        {
+          "x": 0.267756,
+          "y": 0.704713
+        },
+        {
+          "x": 0.701765,
+          "y": 0.536394
+        },
+        {
+          "x": 0.316559,
+          "y": 0.400806
+        },
+        {
+          "x": 0.667907,
+          "y": 0.354948
+        }
+      ],
+      "stages": [
+        {
+          "number": 1,
+          "entry": {
+            "x": -8,
+            "z": -2
+          },
+          "destination": {
+            "x": -8,
+            "z": -6
+          },
+          "position": {
+            "x": -6.5,
+            "z": -4
+          },
+          "frontierZ": -9
+        },
+        {
+          "number": 2,
+          "entry": {
+            "x": 8,
+            "z": -14
+          },
+          "destination": {
+            "x": 8,
+            "z": -18
+          },
+          "position": {
+            "x": 9.5,
+            "z": -16
+          },
+          "frontierZ": -21
+        },
+        {
+          "number": 3,
+          "entry": {
+            "x": -8,
+            "z": -26
+          },
+          "destination": {
+            "x": -8,
+            "z": -30
+          },
+          "position": {
+            "x": -6.5,
+            "z": -28
+          },
+          "frontierZ": -33
+        },
+        {
+          "number": 4,
+          "entry": {
+            "x": 8,
+            "z": -38
+          },
+          "destination": {
+            "x": 8,
+            "z": -42
+          },
+          "position": {
+            "x": 9.5,
+            "z": -40
+          },
+          "frontierZ": -45
+        },
+        {
+          "number": 5,
+          "entry": {
+            "x": 0,
+            "z": -51
+          },
+          "destination": {
+            "x": 0,
+            "z": -55
+          },
+          "position": {
+            "x": 1.5,
+            "z": -53
+          },
+          "frontierZ": -58
+        }
+      ],
+      "preview": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\AP6-Q3-world-preview.png",
+      "sourceOpenedAgain": true,
+      "walkableCells": 34052,
+      "blendSha256": "750541c660bf126a81d9760115d6c9494f00fedc803b57ff427bce3f5ede2832",
+      "glbBytes": 138260,
+      "mapBlend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q3_QuestMap.blend",
+      "mapBlendSha256": "3d927eb6f2dfc4be727e18e03bdae4de8ca571a33a15948a92c3ef3fee11a894"
+    },
+    {
+      "quarter": 4,
+      "title": "Q4 \u2022 Hardin ng Demokrasya",
+      "theme": "Democracy and community garden",
+      "blend": "apps\\student_app\\design_sources\\quarter_worlds\\v002\\Q4_QuestWorld.blend",
+      "model": "quarters/q4/v002/world.glb",
+      "navigation": "quarters/q4/v002/navigation.json",
+      "mapImage": "assets/images/quest-q4-restored-v2.png",
+      "mapPoints": [
+        {
+          "x": 0.750935,
+          "y": 0.804373
+        },
+        {
+          "x": 0.267756,
+          "y": 0.704713
+        },
+        {
+          "x": 0.701765,
+          "y": 0.536394
+        },
+        {
+          "x": 0.316559,
+          "y": 0.400806
+        },
+        {
+          "x": 0.667907,
+          "y": 0.354948
+        }
+      ],
+      "stages": [
+        {
+          "number": 1,
+          "entry": {
+            "x": 0,
+            "z": -2
+          },
+          "destination": {
+            "x": 0,
+            "z": -6
+          },
+          "position": {
+            "x": 1.5,
+            "z": -4
+          },
+          "frontierZ": -9
+        },
+        {
+          "number": 2,
+          "entry": {
+            "x": -7,
+            "z": -14
+          },
+          "destination": {
+            "x": -7,
+            "z": -18
+          },
+          "position": {
+            "x": -5.5,
+            "z": -16
+          },
+          "frontierZ": -21
+        },
+        {
+          "number": 3,
+          "entry": {
+            "x": 7,
+            "z": -26
+          },
+          "destination": {
+            "x": 7,
+            "z": -30
+          },
+          "position": {
+            "x": 8.5,
+            "z": -28
+          },
+          "frontierZ": -33
+        },
+        {
+          "number": 4,
+          "entry": {
+            "x": -6,
+            "z": -38
+          },
+          "destination": {
+            "x": -6,
+            "z": -42
+          },
+          "position": {
+            "x": -4.5,
+            "z": -40
+          },
+          "frontierZ": -45
+        },
+        {
+          "number": 5,
+          "entry": {
+            "x": 0,
+            "z": -51
+          },
+          "destination": {
+            "x": 0,
+            "z": -55
+          },
+          "position": {
+            "x": 1.5,
+            "z": -53
+          },
+          "frontierZ": -58
+        }
+      ],
+      "preview": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\AP6-Q4-world-preview.png",
+      "sourceOpenedAgain": true,
+      "walkableCells": 7155,
+      "blendSha256": "978477fa0de9858988efd2c9f8588137445a8ee05c270fa8e7cffc0562aed5e8",
+      "glbBytes": 155416,
+      "mapBlend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\restored_v2\\Q4_QuestMap.blend",
+      "mapBlendSha256": "d9e485d0947680df742301545906f6ba30a9dba506b0fcb3b58eeaa4eb515338"
+    }
+  ]
+}

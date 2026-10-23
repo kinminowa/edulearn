@@ -1,0 +1,1584 @@
+diff --git a/.vscode/launch.json b/.vscode/launch.json
+index 5edb655..63ed506 100644
+--- a/.vscode/launch.json
++++ b/.vscode/launch.json
+@@ -8,6 +8,7 @@
+       "cwd": "apps/teacher_web",
+       "program": "lib/main.dart",
+       "deviceId": "chrome"
++      ,"toolArgs": ["--dart-define=STUDENT_APP_CONNECTED=true"]
+     },
+     {
+       "name": "Admin website",
+@@ -27,4 +28,4 @@
+       ]
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/STUDENT_APP_INTEGRATION.md b/STUDENT_APP_INTEGRATION.md
+new file mode 100644
+index 0000000..1801e5d
+--- /dev/null
++++ b/STUDENT_APP_INTEGRATION.md
+@@ -0,0 +1,66 @@
++# Student mobile app connection
++
++This repository stays separate from the student app. Both use the same Firebase
++project, Auth users, class IDs and approved-teacher records. Source base:
++`84898914a78f8a24f1a670125bf21a457088bec1`.
++
++## Local connected pilot
++
++1. Here run `flutter pub get`, then `npm ci --prefix firebase/functions` and
++   `npm run build --prefix firebase/functions`.
++2. In the student repo run `tools/start-shared-backend.ps1 -TeacherRepo PATH_TO_THIS_REPO`.
++   It starts both Cloud Function codebases with the authoritative combined rules
++   in the student repository, using only the `demo-edulearn` emulators.
++3. In the student repo run `node firebase/functions/scripts/seed-emulator.js`.
++   This creates synthetic local accounts and prints the teacher login and student
++   number/join code. No production accounts or admin UI are required.
++4. Here, in `apps/teacher_web`, run
++   `flutter run -d chrome --dart-define=STUDENT_APP_CONNECTED=true`.
++   The VS Code Teacher website launch includes this flag.
++5. In the student repo run
++   `flutter run --dart-define-from-file=firebase/emulator.defines.json`.
++   For web also add `--dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1`.
++   Do not use `TESTER_PREVIEW=true` for monitoring: that mode saves locally.
++
++Open **Student App** in the teacher sidebar. Select a class, import its existing
++roster or add a student, and issue a personal code. The student's number and code
++enroll that installation in this class. Reissuing preserves game progress through
++the existing account recovery flow. The portal's class-wide code is not a student
++credential in this pilot.
++
++The teacher sees live current level, completed days, XP, coins, collectibles and
++last game activity. These remain separate from assignment grades and the existing
++`questProgress` submission ratio.
++
++## Manuscripts
++
++Use **Upload PDF / TXT** or **Write lesson** in Student App. Students read published
++lessons under Classroom → Teacher manuscripts. PDF / UTF-8 text is limited to
++10 MB. Existing Classwork **lesson/material** publishing also syncs when the
++connected flag is enabled. **Sync Classwork lessons** retries failed syncs and
++cleans up metadata for deleted source items. Scheduled items need this manual
++sync after the teacher scheduler publishes them.
++
++Individually assigned material is not copied to the whole class. Other formats
++and larger files remain in the original Classwork module but are not sent to the
++student reader; skipped content is reported. Files are copied from validated
++owner Storage paths to private class storage; arbitrary client URLs are never
++fetched. Student downloads recheck enrollment and source publication even when
++metadata sync is late.
++
++## One authoritative backend
++
++The student repo owns the combined rules, game validation, enrollment and
++manuscript contract. This repo's rules are generated mirrors for review; do not
++deploy an older independent ruleset over them. `createLearningClass` is the
++approved-teacher pilot endpoint; the existing admin `createClass` retains its name
++and permissions, avoiding collisions between codebases. Admin UI is out of scope.
++
++Before production: activate the real Firebase services, register the teacher web
++client and App Check, supply public `FIREBASE_*` dart defines for the same project,
++and deploy both function codebases plus the authoritative rules/indexes. Live
++calls require App Check. The owner can approve an existing verified Auth user
++with the student's `firebase/functions/scripts/approve-teacher.js PROJECT_ID AUTH_UID`
++using trusted owner credentials; no browser can approve itself.
++
++These repository changes are local until reviewed and pushed to GitHub.
+diff --git a/apps/teacher_web/lib/app/router.dart b/apps/teacher_web/lib/app/router.dart
+index 0289bf3..5f2d25b 100644
+--- a/apps/teacher_web/lib/app/router.dart
++++ b/apps/teacher_web/lib/app/router.dart
+@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
+ 
+ import '../core/navigation.dart';
+ import '../features/auth/login_screen.dart';
++import '../features/student_app/student_app_page.dart';
+ import '../features/calendar/calendar_page.dart';
+ import '../features/classes/class_detail_page.dart';
+ import '../features/classes/classes_page.dart';
+@@ -55,19 +56,27 @@ final routerProvider = Provider<GoRouter>((ref) {
+         final from = state.uri.toString();
+         return from == Routes.dashboard
+             ? Routes.login
+-            : Uri(path: Routes.login, queryParameters: {'from': from}).toString();
++            : Uri(
++                path: Routes.login,
++                queryParameters: {'from': from},
++              ).toString();
+       }
+       if (atLogin) return state.uri.queryParameters['from'] ?? Routes.dashboard;
+       return null;
+     },
+     routes: [
+-      GoRoute(path: Routes.login, builder: (context, state) => const LoginScreen()),
++      GoRoute(
++        path: Routes.login,
++        builder: (context, state) => const LoginScreen(),
++      ),
+       ShellRoute(
+-        builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
++        builder: (context, state, child) =>
++            AppShell(location: state.uri.path, child: child),
+         routes: [
+           GoRoute(
+             path: Routes.dashboard,
+-            pageBuilder: (context, state) => _page(state, const DashboardPage()),
++            pageBuilder: (context, state) =>
++                _page(state, const DashboardPage()),
+           ),
+           GoRoute(
+             path: Routes.classes,
+@@ -97,8 +106,12 @@ final routerProvider = Provider<GoRouter>((ref) {
+             routes: [
+               GoRoute(
+                 path: 'settings',
+-                pageBuilder: (context, state) =>
+-                    _page(state, ClassSettingsPage(classId: state.uri.queryParameters['classId'])),
++                pageBuilder: (context, state) => _page(
++                  state,
++                  ClassSettingsPage(
++                    classId: state.uri.queryParameters['classId'],
++                  ),
++                ),
+               ),
+             ],
+           ),
+@@ -118,7 +131,9 @@ final routerProvider = Provider<GoRouter>((ref) {
+                 pageBuilder: (context, state) => _page(
+                   state,
+                   ClassworkEditorPage(
+-                    type: ClassworkType.parse(state.uri.queryParameters['type']),
++                    type: ClassworkType.parse(
++                      state.uri.queryParameters['type'],
++                    ),
+                     classId: state.uri.queryParameters['classId'],
+                     studentId: state.uri.queryParameters['studentId'],
+                   ),
+@@ -126,15 +141,19 @@ final routerProvider = Provider<GoRouter>((ref) {
+               ),
+               GoRoute(
+                 path: 'edit/:id',
+-                pageBuilder: (context, state) =>
+-                    _page(state, ClassworkEditorPage(itemId: state.pathParameters['id'])),
++                pageBuilder: (context, state) => _page(
++                  state,
++                  ClassworkEditorPage(itemId: state.pathParameters['id']),
++                ),
+               ),
+             ],
+           ),
+           GoRoute(
+             path: NavSection.gradebook.path,
+-            pageBuilder: (context, state) =>
+-                _page(state, GradebookPage(classId: state.uri.queryParameters['classId'])),
++            pageBuilder: (context, state) => _page(
++              state,
++              GradebookPage(classId: state.uri.queryParameters['classId']),
++            ),
+           ),
+           GoRoute(
+             path: NavSection.calendar.path,
+@@ -188,9 +207,19 @@ final routerProvider = Provider<GoRouter>((ref) {
+               path: section.path,
+               pageBuilder: (context, state) => _page(
+                 state,
+-                PlaceholderPage(section: section, classId: state.uri.queryParameters['classId']),
++                PlaceholderPage(
++                  section: section,
++                  classId: state.uri.queryParameters['classId'],
++                ),
+               ),
+             ),
++          GoRoute(
++            path: NavSection.studentApp.path,
++            pageBuilder: (context, state) => _page(
++              state,
++              StudentAppPage(classId: state.uri.queryParameters['classId']),
++            ),
++          ),
+         ],
+       ),
+     ],
+diff --git a/apps/teacher_web/lib/app/routes.dart b/apps/teacher_web/lib/app/routes.dart
+index 0c15ebe..55af234 100644
+--- a/apps/teacher_web/lib/app/routes.dart
++++ b/apps/teacher_web/lib/app/routes.dart
+@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
+ enum NavSection {
+   dashboard('Dashboard', Icons.home_outlined, '/'),
+   classes('Classes', Icons.menu_book_outlined, '/classes'),
++  studentApp('Student App', Icons.sports_esports_outlined, '/student-app'),
+   stream('Stream', Icons.dynamic_feed_outlined, '/stream'),
+   classwork('Classwork', Icons.description_outlined, '/classwork'),
+   calendar('Calendar', Icons.calendar_month_outlined, '/calendar'),
+@@ -25,16 +26,17 @@ enum NavSection {
+ 
+   /// Sections that have a real page so far. The rest show a placeholder.
+   bool get isBuilt => const {
+-        NavSection.dashboard,
+-        NavSection.classes,
+-        NavSection.stream,
+-        NavSection.classwork,
+-        NavSection.submissions,
+-        NavSection.calendar,
+-        NavSection.gradebook,
+-        NavSection.students,
+-        NavSection.reports,
+-      }.contains(this);
++    NavSection.dashboard,
++    NavSection.classes,
++    NavSection.studentApp,
++    NavSection.stream,
++    NavSection.classwork,
++    NavSection.submissions,
++    NavSection.calendar,
++    NavSection.gradebook,
++    NavSection.students,
++    NavSection.reports,
++  }.contains(this);
+ 
+   static NavSection fromPath(String path) {
+     for (final s in values) {
+@@ -58,8 +60,10 @@ enum ClassTab {
+   final String label;
+   final IconData icon;
+ 
+-  static ClassTab parse(String? v) =>
+-      ClassTab.values.firstWhere((t) => t.name == v, orElse: () => ClassTab.overview);
++  static ClassTab parse(String? v) => ClassTab.values.firstWhere(
++    (t) => t.name == v,
++    orElse: () => ClassTab.overview,
++  );
+ }
+ 
+ /// Every URL in the app is built here, so links between pages stay in sync.
+@@ -68,8 +72,12 @@ abstract final class Routes {
+   static const dashboard = '/';
+   static const classes = '/classes';
+ 
+-  static String classDetail(String classId, [ClassTab tab = ClassTab.overview]) =>
+-      _withQuery('/classes/$classId', {'tab': tab == ClassTab.overview ? null : tab.name});
++  static String classDetail(
++    String classId, [
++    ClassTab tab = ClassTab.overview,
++  ]) => _withQuery('/classes/$classId', {
++    'tab': tab == ClassTab.overview ? null : tab.name,
++  });
+ 
+   /// [post]: a PostRef.encode() value — opens that post's class comments.
+   static String stream({String? classId, String? post}) =>
+@@ -77,11 +85,22 @@ abstract final class Routes {
+ 
+   /// [item] opens that item's preview; [topic] shows only that topic.
+   static String classwork({String? classId, String? item, String? topic}) =>
+-      _withQuery('/classwork', {'classId': classId, 'item': item, 'topic': topic});
++      _withQuery('/classwork', {
++        'classId': classId,
++        'item': item,
++        'topic': topic,
++      });
+ 
+   /// Full-page "Create quest" etc. [studentId] pre-assigns a remedial item.
+-  static String classworkNew(ClassworkType type, {String? classId, String? studentId}) =>
+-      _withQuery('/classwork/new', {'type': type.name, 'classId': classId, 'studentId': studentId});
++  static String classworkNew(
++    ClassworkType type, {
++    String? classId,
++    String? studentId,
++  }) => _withQuery('/classwork/new', {
++    'type': type.name,
++    'classId': classId,
++    'studentId': studentId,
++  });
+ 
+   static String classworkEdit(String itemId) => '/classwork/edit/$itemId';
+ 
+@@ -93,9 +112,11 @@ abstract final class Routes {
+   static String reviewSubmission(String itemId, String studentId) =>
+       _withQuery('/submissions/review', {'item': itemId, 'student': studentId});
+ 
+-  static String gradebook({String? classId}) => _withQuery('/gradebook', {'classId': classId});
++  static String gradebook({String? classId}) =>
++      _withQuery('/gradebook', {'classId': classId});
+ 
+-  static String classSettings(String classId) => _withQuery('/stream/settings', {'classId': classId});
++  static String classSettings(String classId) =>
++      _withQuery('/stream/settings', {'classId': classId});
+ 
+   static String students({String? classId, String? studentId}) =>
+       _withQuery('/students', {'classId': classId, 'student': studentId});
+@@ -103,7 +124,11 @@ abstract final class Routes {
+   /// [panel]: completion | score | attendance | missing — opens that
+   /// detail panel on arrival.
+   static String reports({String? classId, String? period, String? panel}) =>
+-      _withQuery('/reports', {'classId': classId, 'period': period, 'panel': panel});
++      _withQuery('/reports', {
++        'classId': classId,
++        'period': period,
++        'panel': panel,
++      });
+ 
+   static String section(NavSection s, {String? classId}) =>
+       _withQuery(s.path, {'classId': classId});
+diff --git a/apps/teacher_web/lib/data/classwork_repository.dart b/apps/teacher_web/lib/data/classwork_repository.dart
+index 34930b0..3dd821e 100644
+--- a/apps/teacher_web/lib/data/classwork_repository.dart
++++ b/apps/teacher_web/lib/data/classwork_repository.dart
+@@ -1,4 +1,5 @@
+ import 'package:cloud_firestore/cloud_firestore.dart';
++import 'package:cloud_functions/cloud_functions.dart';
+ import 'package:edulearn_core/edulearn_core.dart';
+ import 'package:firebase_storage/firebase_storage.dart';
+ 
+@@ -9,6 +10,28 @@ class ClassworkRepository {
+   final FirebaseFirestore _db;
+   final FirebaseStorage _storage;
+   final String uid;
++  Future<void> _syncStudentLesson(ClassworkItem item, String itemId) async {
++    if (!const bool.fromEnvironment('STUDENT_APP_CONNECTED') ||
++        ![ClassworkType.lesson, ClassworkType.material].contains(item.type)) {
++      return;
++    }
++    try {
++      final result =
++          await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
++              .httpsCallable('syncTeacherLesson')
++              .call({'classId': item.classId, 'classworkId': itemId});
++      final data = Map<String, dynamic>.from(result.data as Map);
++      if ((data['skipped'] as List).isNotEmpty || data['restricted'] == true) {
++        throw StateError(
++          'Classwork saved. Some content was not shared with the student app. Open Student App → Sync Classwork lessons for details. PDF / UTF-8 TXT up to 10 MB and whole-class lessons are supported.',
++        );
++      }
++    } on FirebaseFunctionsException catch (e) {
++      throw StateError(
++        'Classwork saved, but student-app sync failed: ${e.message}. Retry from Student App → Sync Classwork lessons.',
++      );
++    }
++  }
+ 
+   CollectionReference<Json> get _items => _db.collection('classwork');
+ 
+@@ -24,8 +47,14 @@ class ClassworkRepository {
+       .snapshots()
+       .map((s) => s.docs.map(ClassTopic.fromDoc).toList());
+ 
+-  Future<String> createTopic(String classId, String name, double position) async {
+-    final doc = await _topics(classId).add(ClassTopic(name: name, position: position).toMap());
++  Future<String> createTopic(
++    String classId,
++    String name,
++    double position,
++  ) async {
++    final doc = await _topics(
++      classId,
++    ).add(ClassTopic(name: name, position: position).toMap());
+     return doc.id;
+   }
+ 
+@@ -56,12 +85,17 @@ class ClassworkRepository {
+   }
+ 
+   // ---------------------------------------------------------------- items
+-  Stream<ClassworkItem?> watchItem(String id) =>
+-      _items.doc(id).snapshots().map((d) => d.exists ? ClassworkItem.fromDoc(d) : null);
++  Stream<ClassworkItem?> watchItem(String id) => _items
++      .doc(id)
++      .snapshots()
++      .map((d) => d.exists ? ClassworkItem.fromDoc(d) : null);
+ 
+   /// Creates or updates an item; with [questions] (quiz / boss) the answer
+   /// key is saved in the same batch. Returns the item id.
+-  Future<String> save(ClassworkItem item, {List<QuizQuestion>? questions}) async {
++  Future<String> save(
++    ClassworkItem item, {
++    List<QuizQuestion>? questions,
++  }) async {
+     final ref = item.id.isEmpty ? _items.doc() : _items.doc(item.id);
+     final data = <String, dynamic>{
+       ...item.toMap(),
+@@ -77,9 +111,12 @@ class ClassworkRepository {
+       batch.update(ref, data);
+     }
+     if (questions != null) {
+-      batch.set(_answerKey(ref.id), {'questions': [for (final q in questions) q.toMap()]});
++      batch.set(_answerKey(ref.id), {
++        'questions': [for (final q in questions) q.toMap()],
++      });
+     }
+     await batch.commit();
++    await _syncStudentLesson(item, ref.id);
+     return ref.id;
+   }
+ 
+@@ -90,36 +127,54 @@ class ClassworkRepository {
+     return raw is List ? raw.map(QuizQuestion.fromMap).toList() : const [];
+   }
+ 
+-  Future<void> setStatus(ClassworkItem item, ClassworkStatus status) => _items.doc(item.id).update({
+-        'status': status.name,
+-        if (status != ClassworkStatus.scheduled) 'publishAt': null,
+-        'updatedAt': FieldValue.serverTimestamp(),
+-      });
++  Future<void> setStatus(ClassworkItem item, ClassworkStatus status) async {
++    await _items.doc(item.id).update({
++      'status': status.name,
++      if (status != ClassworkStatus.scheduled) 'publishAt': null,
++      'updatedAt': FieldValue.serverTimestamp(),
++    });
++    await _syncStudentLesson(item, item.id);
++  }
+ 
+-  Future<void> moveToTopic(ClassworkItem item, String? topicId, {double? position}) =>
+-      _items.doc(item.id).update({
+-        'topicId': topicId,
+-        'position': position ?? DateTime.now().millisecondsSinceEpoch / 1000,
+-      });
++  Future<void> moveToTopic(
++    ClassworkItem item,
++    String? topicId, {
++    double? position,
++  }) => _items.doc(item.id).update({
++    'topicId': topicId,
++    'position': position ?? DateTime.now().millisecondsSinceEpoch / 1000,
++  });
+ 
+   /// Saves a new order after a drag (positions 1, 2, 3…).
+   Future<void> reorder(List<ClassworkItem> ordered) async {
+     final batch = _db.batch();
+     for (var i = 0; i < ordered.length; i++) {
+-      if (ordered[i].position != i + 1) batch.update(_items.doc(ordered[i].id), {'position': i + 1});
++      if (ordered[i].position != i + 1) {
++        batch.update(_items.doc(ordered[i].id), {'position': i + 1});
++      }
+     }
+     await batch.commit();
+   }
+ 
+   /// Deletes the item. The onClassworkWritten function then removes its
+   /// submissions, missing-work rows, comments and answer key.
+-  Future<void> delete(ClassworkItem item) => _items.doc(item.id).delete();
++  Future<void> delete(ClassworkItem item) async {
++    await _items.doc(item.id).delete();
++    await _syncStudentLesson(item, item.id);
++  }
+ 
+   /// "Duplicate": a draft copy in the same class and topic.
+   Future<String> duplicate(ClassworkItem item) async {
+-    final questions = item.type.hasQuestions ? await loadQuestions(item.id) : null;
++    final questions = item.type.hasQuestions
++        ? await loadQuestions(item.id)
++        : null;
+     return save(
+-      item.copyWith(id: '', title: 'Copy of ${item.title}', status: ClassworkStatus.draft, clearPublishAt: true),
++      item.copyWith(
++        id: '',
++        title: 'Copy of ${item.title}',
++        status: ClassworkStatus.draft,
++        clearPublishAt: true,
++      ),
+       questions: questions,
+     );
+   }
+@@ -137,7 +192,9 @@ class ClassworkRepository {
+       final attachments = copyFiles
+           ? [for (final a in item.attachments) await _copyFile(a)]
+           : item.attachments;
+-      final questions = item.type.hasQuestions ? await loadQuestions(item.id) : null;
++      final questions = item.type.hasQuestions
++          ? await loadQuestions(item.id)
++          : null;
+       await save(
+         item.copyWith(
+           id: '',
+@@ -161,7 +218,8 @@ class ClassworkRepository {
+     if (path == null) return a; // links, videos, demo files
+     final bytes = await _storage.ref(path).getData(30 * 1024 * 1024);
+     if (bytes == null) return a;
+-    final copyPath = 'stream/$uid/${DateTime.now().millisecondsSinceEpoch}_${path.split('/').last}';
++    final copyPath =
++        'stream/$uid/${DateTime.now().millisecondsSinceEpoch}_${path.split('/').last}';
+     final ref = _storage.ref(copyPath);
+     await ref.putData(bytes);
+     return PostAttachment(
+diff --git a/apps/teacher_web/lib/data/student_app_repository.dart b/apps/teacher_web/lib/data/student_app_repository.dart
+new file mode 100644
+index 0000000..666d8d0
+--- /dev/null
++++ b/apps/teacher_web/lib/data/student_app_repository.dart
+@@ -0,0 +1,100 @@
++import 'dart:convert';
++import 'dart:typed_data';
++import 'package:cloud_firestore/cloud_firestore.dart';
++import 'package:cloud_functions/cloud_functions.dart';
++
++String gameStageLabel(Object? value) {
++  final match = RegExp(
++    r'\.([a-e])\.d([1-5])$',
++  ).firstMatch(value?.toString() ?? '');
++  if (match == null) return 'Not started';
++  final level =
++      (match[1]!.codeUnitAt(0) - 'a'.codeUnitAt(0)) * 5 + int.parse(match[2]!);
++  return 'Level $level';
++}
++
++class StudentAppRepository {
++  StudentAppRepository(this.db, this.functions, this.uid);
++  final FirebaseFirestore db;
++  final FirebaseFunctions functions;
++  final String uid;
++  Future<Map<String, dynamic>> call(
++    String name,
++    Map<String, dynamic> data,
++  ) async => Map<String, dynamic>.from(
++    (await functions.httpsCallable(name).call(data)).data as Map,
++  );
++  Stream<QuerySnapshot<Map<String, dynamic>>> classes() =>
++      db.collection('classes').where('teacherId', isEqualTo: uid).snapshots();
++  Stream<QuerySnapshot<Map<String, dynamic>>> students(String classId) =>
++      db.collection('classes/$classId/students').snapshots();
++  Stream<QuerySnapshot<Map<String, dynamic>>> lessons(String classId) =>
++      db.collection('classes/$classId/lessons').snapshots();
++  Future<Map<String, dynamic>> issueCode(
++    String classId,
++    String number,
++    String name,
++  ) => call('issueStudentCode', {
++    'classId': classId,
++    'studentNumber': number,
++    'name': name,
++  });
++  Future<void> upload(
++    String classId,
++    String title,
++    String type,
++    Uint8List bytes,
++  ) async {
++    if (bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
++      throw ArgumentError('Choose a PDF or UTF-8 TXT file up to 10 MB.');
++    }
++    final draft = await call('beginLessonUpload', {
++      'classId': classId,
++      'title': title,
++      'contentType': type,
++    });
++    await call('uploadLessonFile', {
++      'classId': classId,
++      'lessonId': draft['lessonId'],
++      'base64': base64Encode(bytes),
++    });
++    await call('publishLesson', {
++      'classId': classId,
++      'lessonId': draft['lessonId'],
++    });
++  }
++
++  Future<String> syncLessons(String classId) async {
++    final source = await db
++        .collection('classwork')
++        .where('teacherId', isEqualTo: uid)
++        .where('classId', isEqualTo: classId)
++        .get();
++    var published = 0;
++    final skipped = <String>[];
++    final previous = await db.collection('classes/$classId/lessons').get();
++    final sourceIds = {
++      for (final doc in source.docs.where(
++        (d) => ['lesson', 'material'].contains(d.data()['type']),
++      ))
++        doc.id,
++      for (final doc in previous.docs)
++        if (doc.data()['sourceClassworkId'] is String)
++          doc.data()['sourceClassworkId'] as String,
++    };
++    for (final sourceId in sourceIds) {
++      final result = await call('syncTeacherLesson', {
++        'classId': classId,
++        'classworkId': sourceId,
++      });
++      published += (result['published'] as num).toInt();
++      skipped.addAll(List<String>.from(result['skipped'] as List));
++      if (result['restricted'] == true) {
++        skipped.add(
++          'An individually assigned lesson was not shared with the whole class',
++        );
++      }
++    }
++    return '$published manuscripts synced.${skipped.isEmpty ? '' : ' Not copied: ${skipped.join(', ')}. PDF and TXT up to 10 MB are supported.'}';
++  }
++}
+diff --git a/apps/teacher_web/lib/features/student_app/student_app_page.dart b/apps/teacher_web/lib/features/student_app/student_app_page.dart
+new file mode 100644
+index 0000000..76e4ac5
+--- /dev/null
++++ b/apps/teacher_web/lib/features/student_app/student_app_page.dart
+@@ -0,0 +1,496 @@
++import 'package:cloud_firestore/cloud_firestore.dart';
++import 'package:file_picker/file_picker.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import '../../data/student_app_repository.dart';
++import '../../providers/core_providers.dart';
++
++final studentAppRepositoryProvider = Provider.autoDispose<StudentAppRepository>(
++  (ref) => StudentAppRepository(
++    ref.watch(firestoreProvider),
++    ref.watch(functionsProvider),
++    ref.watch(uidProvider),
++  ),
++);
++
++class StudentAppPage extends ConsumerStatefulWidget {
++  const StudentAppPage({super.key, this.classId});
++  final String? classId;
++  @override
++  ConsumerState<StudentAppPage> createState() => _StudentAppPageState();
++}
++
++class _StudentAppPageState extends ConsumerState<StudentAppPage> {
++  late String? selected = widget.classId;
++  bool busy = false;
++  String? message;
++  Future<void> run(Future<void> Function() action) async {
++    setState(() {
++      busy = true;
++      message = null;
++    });
++    try {
++      await action();
++    } catch (e) {
++      if (mounted) {
++        setState(() => message = 'Could not complete this action: $e');
++      }
++    } finally {
++      if (mounted) setState(() => busy = false);
++    }
++  }
++
++  Future<List<String>?> ask(String title, List<String> labels) async {
++    final controllers = labels.map((_) => TextEditingController()).toList();
++    final form = GlobalKey<FormState>();
++    final result = await showDialog<List<String>>(
++      context: context,
++      builder: (dialog) => AlertDialog(
++        title: Text(title),
++        content: SizedBox(
++          width: 420,
++          child: Form(
++            key: form,
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              children: [
++                for (var i = 0; i < labels.length; i++)
++                  Padding(
++                    padding: const EdgeInsets.only(bottom: 12),
++                    child: TextFormField(
++                      controller: controllers[i],
++                      maxLines: labels[i] == 'Lesson text' ? 5 : 1,
++                      decoration: InputDecoration(labelText: labels[i]),
++                      validator: (v) =>
++                          v == null || v.trim().isEmpty ? 'Required' : null,
++                    ),
++                  ),
++              ],
++            ),
++          ),
++        ),
++        actions: [
++          TextButton(
++            onPressed: () => Navigator.pop(dialog),
++            child: const Text('Cancel'),
++          ),
++          FilledButton(
++            onPressed: () {
++              if (form.currentState!.validate()) {
++                Navigator.pop(
++                  dialog,
++                  controllers.map((c) => c.text.trim()).toList(),
++                );
++              }
++            },
++            child: const Text('Continue'),
++          ),
++        ],
++      ),
++    );
++    // Wait for the dialog's reverse transition before releasing its fields.
++    await Future<void>.delayed(const Duration(milliseconds: 350));
++    for (final controller in controllers) {
++      controller.dispose();
++    }
++    return result;
++  }
++
++  Future<void> code(
++    StudentAppRepository repo,
++    String classId,
++    String number,
++    String name,
++  ) async {
++    final result = await repo.issueCode(classId, number, name);
++    if (!mounted) return;
++    await showDialog<void>(
++      context: context,
++      builder: (dialog) => AlertDialog(
++        title: const Text('Student join code'),
++        content: Column(
++          mainAxisSize: MainAxisSize.min,
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Text('Student number: ${result['studentNumber']}'),
++            const SizedBox(height: 12),
++            SelectableText(
++              result['code'] as String,
++              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
++            ),
++            const SizedBox(height: 12),
++            const Text(
++              'Valid for 7 days. Give this personal code only to this student. Reissuing a code invalidates their previous code.',
++            ),
++          ],
++        ),
++        actions: [
++          TextButton(
++            onPressed: () => Navigator.pop(dialog),
++            child: const Text('Done'),
++          ),
++        ],
++      ),
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final repo = ref.watch(studentAppRepositoryProvider);
++    return ListView(
++      padding: const EdgeInsets.all(24),
++      children: [
++        Text('Student App', style: Theme.of(context).textTheme.headlineMedium),
++        const SizedBox(height: 8),
++        const Text(
++          'Manage enrollment, publish manuscripts and monitor game progress. Assignment grades remain separate.',
++        ),
++        const SizedBox(height: 16),
++        if (busy) const LinearProgressIndicator(),
++        if (message != null)
++          Padding(
++            padding: const EdgeInsets.symmetric(vertical: 12),
++            child: SelectableText(message!),
++          ),
++        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
++          stream: repo.classes(),
++          builder: (context, snapshot) {
++            if (snapshot.hasError) {
++              return const Text(
++                'Teacher access is not ready. Ask the project owner to approve this account and connect the shared backend.',
++              );
++            }
++            if (!snapshot.hasData) {
++              return const Center(child: CircularProgressIndicator());
++            }
++            final classes = snapshot.data!.docs
++                .where(
++                  (d) =>
++                      d.data()['active'] != false &&
++                      d.data()['status'] != 'archived',
++                )
++                .toList();
++            final classId = classes.any((d) => d.id == selected)
++                ? selected
++                : classes.isEmpty
++                ? null
++                : classes.first.id;
++            return Column(
++              crossAxisAlignment: CrossAxisAlignment.stretch,
++              children: [
++                Wrap(
++                  spacing: 16,
++                  runSpacing: 12,
++                  crossAxisAlignment: WrapCrossAlignment.center,
++                  children: [
++                    if (classes.isNotEmpty)
++                      SizedBox(
++                        width: 320,
++                        child: DropdownButtonFormField<String>(
++                          initialValue: classId,
++                          key: ValueKey(classId),
++                          decoration: const InputDecoration(labelText: 'Class'),
++                          items: [
++                            for (final c in classes)
++                              DropdownMenuItem(
++                                value: c.id,
++                                child: Text(
++                                  (c.data()['name'] ??
++                                          'Grade ${c.data()['gradeLevel']} – ${c.data()['section']}')
++                                      .toString(),
++                                ),
++                              ),
++                          ],
++                          onChanged: busy
++                              ? null
++                              : (v) => setState(() => selected = v),
++                        ),
++                      ),
++                    OutlinedButton.icon(
++                      onPressed: busy
++                          ? null
++                          : () => run(() async {
++                              final values = await ask(
++                                'Create learning class',
++                                ['Class name', 'Grade (4, 5 or 6)'],
++                              );
++                              if (values == null) return;
++                              final result = await repo
++                                  .call('createLearningClass', {
++                                    'name': values[0],
++                                    'gradeLevel': int.tryParse(values[1]),
++                                  });
++                              if (mounted) {
++                                setState(
++                                  () => selected = result['classId'] as String,
++                                );
++                              }
++                            }),
++                      icon: const Icon(Icons.add),
++                      label: const Text('Create class'),
++                    ),
++                  ],
++                ),
++                if (classId == null)
++                  const Padding(
++                    padding: EdgeInsets.all(24),
++                    child: Text(
++                      'Create a class to begin. The admin dashboard is not required for this pilot.',
++                    ),
++                  ),
++                if (classId != null) ...[
++                  const SizedBox(height: 20),
++                  Wrap(
++                    spacing: 12,
++                    runSpacing: 12,
++                    children: [
++                      FilledButton.icon(
++                        onPressed: busy
++                            ? null
++                            : () => run(() async {
++                                final values = await ask('Add student', [
++                                  'Student name',
++                                  'Student number',
++                                ]);
++                                if (values != null) {
++                                  await code(
++                                    repo,
++                                    classId,
++                                    values[1],
++                                    values[0],
++                                  );
++                                }
++                              }),
++                        icon: const Icon(Icons.person_add_outlined),
++                        label: const Text('Add student & issue code'),
++                      ),
++                      OutlinedButton(
++                        onPressed: busy
++                            ? null
++                            : () => run(() async {
++                                final result = await repo.call(
++                                  'importClassRoster',
++                                  {'classId': classId},
++                                );
++                                if (mounted) {
++                                  setState(
++                                    () => message =
++                                        '${result['imported']} roster entries linked. Existing game progress was preserved.',
++                                  );
++                                }
++                              }),
++                        child: const Text('Import existing roster'),
++                      ),
++                      OutlinedButton(
++                        onPressed: busy
++                            ? null
++                            : () => run(() async {
++                                final files = await FilePicker.platform
++                                    .pickFiles(
++                                      type: FileType.custom,
++                                      allowedExtensions: ['pdf', 'txt'],
++                                      withData: true,
++                                    );
++                                if (files == null) return;
++                                final file = files.files.single;
++                                final values = await ask('Publish manuscript', [
++                                  'Lesson title',
++                                ]);
++                                if (values == null) return;
++                                if (file.bytes == null) {
++                                  throw StateError('Could not read file.');
++                                }
++                                await repo.upload(
++                                  classId,
++                                  values[0],
++                                  file.extension?.toLowerCase() == 'pdf'
++                                      ? 'application/pdf'
++                                      : 'text/plain',
++                                  file.bytes!,
++                                );
++                                if (mounted) {
++                                  setState(
++                                    () => message =
++                                        'Manuscript published to this class.',
++                                  );
++                                }
++                              }),
++                        child: const Text('Upload PDF / TXT'),
++                      ),
++                      OutlinedButton(
++                        onPressed: busy
++                            ? null
++                            : () => run(() async {
++                                final values = await ask(
++                                  'Publish text lesson',
++                                  ['Lesson title', 'Lesson text'],
++                                );
++                                if (values == null) return;
++                                await repo.call('publishTextLesson', {
++                                  'classId': classId,
++                                  'title': values[0],
++                                  'body': values[1],
++                                });
++                                if (mounted) {
++                                  setState(
++                                    () => message =
++                                        'Text lesson published to this class.',
++                                  );
++                                }
++                              }),
++                        child: const Text('Write lesson'),
++                      ),
++                      OutlinedButton(
++                        onPressed: busy
++                            ? null
++                            : () => run(() async {
++                                final result = await repo.syncLessons(classId);
++                                if (mounted) setState(() => message = result);
++                              }),
++                        child: const Text('Sync Classwork lessons'),
++                      ),
++                    ],
++                  ),
++                  const SizedBox(height: 24),
++                  Text(
++                    'Live game progress',
++                    style: Theme.of(context).textTheme.titleLarge,
++                  ),
++                  const Text(
++                    'Only connected students appear here. Device-only tester progress is not uploaded.',
++                  ),
++                  StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
++                    stream: repo.students(classId),
++                    builder: (context, students) {
++                      if (students.hasError) {
++                        return const Text('Could not load this class roster.');
++                      }
++                      if (!students.hasData) {
++                        return const LinearProgressIndicator();
++                      }
++                      if (students.data!.docs.isEmpty) {
++                        return const Padding(
++                          padding: EdgeInsets.all(20),
++                          child: Text(
++                            'No students yet. Import the class roster or add a student.',
++                          ),
++                        );
++                      }
++                      return SingleChildScrollView(
++                        scrollDirection: Axis.horizontal,
++                        child: DataTable(
++                          columns: [
++                            for (final label in [
++                              'Student',
++                              'Number',
++                              'Stage',
++                              'Completed',
++                              'XP',
++                              'Coins',
++                              'Collectibles',
++                              'Last game activity',
++                              'Enrollment',
++                            ])
++                              DataColumn(label: Text(label)),
++                          ],
++                          rows: [
++                            for (final doc in students.data!.docs)
++                              _studentRow(repo, classId, doc.data()),
++                          ],
++                        ),
++                      );
++                    },
++                  ),
++                  const SizedBox(height: 24),
++                  Text(
++                    'Student manuscripts',
++                    style: Theme.of(context).textTheme.titleLarge,
++                  ),
++                  const Text(
++                    'Published PDF and UTF-8 TXT files up to 10 MB are readable in the student Classroom. Individually assigned Classwork stays private and is not copied to the whole class.',
++                  ),
++                  StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
++                    stream: repo.lessons(classId),
++                    builder: (context, lessons) {
++                      if (lessons.hasError) {
++                        return const Text('Could not load manuscripts.');
++                      }
++                      if (!lessons.hasData) {
++                        return const LinearProgressIndicator();
++                      }
++                      final published = lessons.data!.docs
++                          .where((d) => d.data()['status'] == 'published')
++                          .toList();
++                      if (published.isEmpty) {
++                        return const Padding(
++                          padding: EdgeInsets.all(16),
++                          child: Text('No published manuscripts yet.'),
++                        );
++                      }
++                      return Column(
++                        children: [
++                          for (final lesson in published)
++                            ListTile(
++                              leading: const Icon(Icons.menu_book_outlined),
++                              title: Text(lesson.data()['title'].toString()),
++                              subtitle: Text(
++                                lesson.data()['sourceClassworkId'] != null
++                                    ? 'From Classwork'
++                                    : 'Published to student app',
++                              ),
++                            ),
++                        ],
++                      );
++                    },
++                  ),
++                ],
++              ],
++            );
++          },
++        ),
++      ],
++    );
++  }
++
++  DataRow _studentRow(
++    StudentAppRepository repo,
++    String classId,
++    Map<String, dynamic> data,
++  ) {
++    final summary = Map<String, dynamic>.from(data['summary'] as Map? ?? {});
++    final joined = data['uid'] != null;
++    final time = data['lastActiveAt'];
++    final values = [
++      data['displayName'] ?? 'Student',
++      data['studentNumber'] ?? '',
++      joined ? gameStageLabel(summary['currentDayId']) : 'Not joined',
++      '${summary['completedDays'] ?? 0}/${summary['totalDays'] ?? 25}',
++      summary['xp'] ?? 0,
++      summary['coins'] ?? 0,
++      summary['collectibles'] ?? 0,
++      time is Timestamp
++          ? time.toDate().toLocal().toString().split('.').first
++          : '—',
++    ];
++    return DataRow(
++      cells: [
++        for (final value in values) DataCell(Text(value.toString())),
++        DataCell(
++          TextButton(
++            onPressed: busy
++                ? null
++                : () => run(
++                    () => code(
++                      repo,
++                      classId,
++                      data['studentNumber'] as String,
++                      (data['displayName'] as String?) ?? 'Student',
++                    ),
++                  ),
++            child: const Text('Issue new code'),
++          ),
++        ),
++      ],
++    );
++  }
++}
+diff --git a/apps/teacher_web/lib/firebase_options.dart b/apps/teacher_web/lib/firebase_options.dart
+index e09d425..7b0cf27 100644
+--- a/apps/teacher_web/lib/firebase_options.dart
++++ b/apps/teacher_web/lib/firebase_options.dart
+@@ -13,11 +13,29 @@ import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+ 
+ class DefaultFirebaseOptions {
+   static const FirebaseOptions currentPlatform = FirebaseOptions(
+-    apiKey: 'demo-api-key',
+-    appId: '1:000000000000:web:0000000000000000000000',
+-    messagingSenderId: '000000000000',
+-    projectId: 'demo-edulearn',
+-    authDomain: 'demo-edulearn.firebaseapp.com',
+-    storageBucket: 'demo-edulearn.appspot.com',
++    apiKey: String.fromEnvironment(
++      'FIREBASE_API_KEY',
++      defaultValue: 'demo-api-key',
++    ),
++    appId: String.fromEnvironment(
++      'FIREBASE_APP_ID',
++      defaultValue: '1:000000000000:web:0000000000000000000000',
++    ),
++    messagingSenderId: String.fromEnvironment(
++      'FIREBASE_MESSAGING_SENDER_ID',
++      defaultValue: '000000000000',
++    ),
++    projectId: String.fromEnvironment(
++      'FIREBASE_PROJECT_ID',
++      defaultValue: 'demo-edulearn',
++    ),
++    authDomain: String.fromEnvironment(
++      'FIREBASE_AUTH_DOMAIN',
++      defaultValue: 'demo-edulearn.firebaseapp.com',
++    ),
++    storageBucket: String.fromEnvironment(
++      'FIREBASE_STORAGE_BUCKET',
++      defaultValue: 'demo-edulearn.appspot.com',
++    ),
+   );
+ }
+diff --git a/apps/teacher_web/lib/main.dart b/apps/teacher_web/lib/main.dart
+index d51f8c6..d44c49a 100644
+--- a/apps/teacher_web/lib/main.dart
++++ b/apps/teacher_web/lib/main.dart
+@@ -3,6 +3,7 @@ import 'package:cloud_functions/cloud_functions.dart';
+ import 'package:firebase_auth/firebase_auth.dart';
+ import 'package:firebase_core/firebase_core.dart';
+ import 'package:firebase_storage/firebase_storage.dart';
++import 'package:firebase_app_check/firebase_app_check.dart';
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+@@ -24,17 +25,39 @@ Future<void> main() async {
+   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+ 
+   final useEmulators =
+-      _forceEmulators || DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-');
++      _forceEmulators ||
++      DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-');
+   if (useEmulators) {
+     // Android emulators reach the host machine through 10.0.2.2.
+     // 127.0.0.1 (not "localhost"): the emulators listen on IPv4, and on
+     // Windows "localhost" can resolve to IPv6 first. Android emulators reach
+     // the computer through 10.0.2.2.
+-    final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? '10.0.2.2' : '127.0.0.1';
++    final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
++        ? '10.0.2.2'
++        : '127.0.0.1';
+     await FirebaseAuth.instance.useAuthEmulator(host, 9099);
+     FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
++    if (kIsWeb) {
++      FirebaseFirestore.instance.settings = FirebaseFirestore.instance.settings
++          .copyWith(webExperimentalForceLongPolling: true);
++    }
+     await FirebaseStorage.instance.useStorageEmulator(host, 9199);
+-    FirebaseFunctions.instanceFor(region: functionsRegion).useFunctionsEmulator(host, 5001);
++    FirebaseFunctions.instanceFor(
++      region: functionsRegion,
++    ).useFunctionsEmulator(host, 5001);
++  } else {
++    const siteKey = String.fromEnvironment('FIREBASE_RECAPTCHA_SITE_KEY');
++    if (DefaultFirebaseOptions.currentPlatform.apiKey.startsWith('demo-') ||
++        (kIsWeb && siteKey.isEmpty)) {
++      throw StateError(
++        'Supply the real Firebase client configuration and App Check site key before a live teacher build.',
++      );
++    }
++    await FirebaseAppCheck.instance.activate(
++      providerAndroid: const AndroidPlayIntegrityProvider(),
++      providerApple: const AppleAppAttestWithDeviceCheckFallbackProvider(),
++      providerWeb: kIsWeb ? ReCaptchaV3Provider(siteKey) : null,
++    );
+   }
+ 
+   // Wait for Firebase to restore a saved session so deep links like
+diff --git a/apps/teacher_web/pubspec.yaml b/apps/teacher_web/pubspec.yaml
+index 96289f6..84dc11b 100644
+--- a/apps/teacher_web/pubspec.yaml
++++ b/apps/teacher_web/pubspec.yaml
+@@ -27,6 +27,7 @@ dependencies:
+   cloud_firestore: ^6.5.0
+   cloud_functions: ^6.0.2
+   firebase_storage: ^13.2.0
++  firebase_app_check: ^0.4.8
+ 
+   # State, navigation, utilities
+   flutter_riverpod: ^2.6.1
+diff --git a/apps/teacher_web/test/student_app_test.dart b/apps/teacher_web/test/student_app_test.dart
+new file mode 100644
+index 0000000..9fcbbcc
+--- /dev/null
++++ b/apps/teacher_web/test/student_app_test.dart
+@@ -0,0 +1,115 @@
++import 'package:cloud_firestore/cloud_firestore.dart';
++import 'package:cloud_functions/cloud_functions.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:teacher_web/data/student_app_repository.dart';
++import 'package:teacher_web/features/student_app/student_app_page.dart';
++
++class _Db extends Fake implements FirebaseFirestore {}
++
++class _Functions extends Fake implements FirebaseFunctions {}
++
++class _Doc extends Fake implements QueryDocumentSnapshot<Map<String, dynamic>> {
++  _Doc(this.id, this.value);
++  @override
++  final String id;
++  final Map<String, dynamic> value;
++  @override
++  Map<String, dynamic> data() => value;
++}
++
++class _Snapshot extends Fake implements QuerySnapshot<Map<String, dynamic>> {
++  _Snapshot(this.docs);
++  @override
++  final List<QueryDocumentSnapshot<Map<String, dynamic>>> docs;
++}
++
++class _Repository extends StudentAppRepository {
++  _Repository() : super(_Db(), _Functions(), 'teacher');
++  final requests = <Map<String, dynamic>>[];
++  @override
++  Stream<QuerySnapshot<Map<String, dynamic>>> classes() => Stream.value(
++    _Snapshot([
++      _Doc('class-1', {'name': 'Rizal', 'active': true}),
++    ]),
++  );
++  @override
++  Stream<QuerySnapshot<Map<String, dynamic>>> students(String classId) =>
++      Stream.value(
++        _Snapshot([
++          _Doc('student-1', {
++            'uid': 'student-auth',
++            'studentNumber': 'S-001',
++            'displayName': 'Ana',
++            'summary': {
++              'currentDayId': 'm1.a.d2',
++              'completedDays': 1,
++              'totalDays': 25,
++              'xp': 30,
++              'coins': 2,
++              'collectibles': 1,
++            },
++          }),
++        ]),
++      );
++  @override
++  Stream<QuerySnapshot<Map<String, dynamic>>> lessons(String classId) =>
++      Stream.value(
++        _Snapshot([
++          _Doc('lesson-1', {'title': 'Teacher PDF', 'status': 'published'}),
++        ]),
++      );
++  @override
++  Future<Map<String, dynamic>> call(
++    String name,
++    Map<String, dynamic> data,
++  ) async {
++    requests.add({'name': name, ...data});
++    return {'lessonId': 'new-lesson'};
++  }
++}
++
++void main() {
++  test('game stage labels are distinct from assignment completion', () {
++    expect(gameStageLabel('m1.a.d2'), 'Level 2');
++    expect(gameStageLabel('m1.b.d1'), 'Level 6');
++    expect(gameStageLabel(null), 'Not started');
++  });
++  testWidgets(
++    'teacher sees connected roster, game totals and published manuscripts',
++    (tester) async {
++      final repo = _Repository();
++      await tester.pumpWidget(
++        ProviderScope(
++          overrides: [studentAppRepositoryProvider.overrideWithValue(repo)],
++          child: const MaterialApp(home: Scaffold(body: StudentAppPage())),
++        ),
++      );
++      await tester.pumpAndSettle();
++      expect(find.text('Rizal'), findsOneWidget);
++      expect(find.text('Ana'), findsOneWidget);
++      expect(find.text('Level 2'), findsOneWidget);
++      expect(find.text('1/25'), findsOneWidget);
++      expect(find.text('Teacher PDF'), findsOneWidget);
++      await tester.ensureVisible(find.text('Write lesson'));
++      await tester.tap(find.text('Write lesson'));
++      await tester.pump(const Duration(milliseconds:400));
++      await tester.enterText(find.byType(TextFormField).at(0), 'AP lesson');
++      await tester.enterText(
++        find.byType(TextFormField).at(1),
++        'Published class lesson.',
++      );
++      await tester.tap(find.text('Continue'));
++      await tester.pump(const Duration(milliseconds: 400));
++      await tester.pumpAndSettle();
++      expect(repo.requests.single, {
++        'name': 'publishTextLesson',
++        'classId': 'class-1',
++        'title': 'AP lesson',
++        'body': 'Published class lesson.',
++      });
++      expect(tester.takeException(), isNull);
++    },
++  );
++}
+diff --git a/apps/teacher_web/test/widget_test.dart b/apps/teacher_web/test/widget_test.dart
+index 3721374..b498f73 100644
+--- a/apps/teacher_web/test/widget_test.dart
++++ b/apps/teacher_web/test/widget_test.dart
+@@ -39,7 +39,7 @@ void main() {
+     await tester.pumpAndSettle();
+ 
+     expect(find.text('Archive Grade 4 – Rizal?'), findsOneWidget);
+-    final archive = find.widgetWithText(FilledButton, 'Archive Class');
++    final archive = find.widgetWithText(FilledButton, 'Archive class');
+     expect(tester.widget<FilledButton>(archive).onPressed, isNull);
+ 
+     await tester.tap(find.byType(Checkbox));
+diff --git a/firebase/firestore.rules b/firebase/firestore.rules
+index 2bb45be..14c863d 100644
+--- a/firebase/firestore.rules
++++ b/firebase/firestore.rules
+@@ -1,6 +1,7 @@
++// GENERATED: tools/prepare_teacher_contract.py. Deploy only from the student backend repository.
+ rules_version = '2';
+ 
+-// EduLearn — teacher website + admin website (student app rules come later).
++// EduLearn â€” teacher website + admin website (student app rules come later).
+ // Teachers only ever see documents stamped with their own uid (teacherId).
+ // Admins (Auth custom claim role == 'admin', set only by Cloud Functions)
+ // can read school-wide and manage class assignments, rosters and settings.
+@@ -12,13 +13,14 @@ service cloud.firestore {
+     function signedIn() { return request.auth != null; }
+     function isAdmin() { return signedIn() && request.auth.token.role == 'admin'; }
+     function uid() { return request.auth.uid; }
+-    function isMine(data) { return signedIn() && data.teacherId == uid(); }
++    function approvedTeacher() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true; }
++    function isMine(data) { return approvedTeacher() && data.teacherId == uid(); }
+     function ownsClass(classId) {
+-      return classId is string &&
++      return approvedTeacher() && classId is string &&
+         get(/databases/$(database)/documents/classes/$(classId)).data.teacherId == uid();
+     }
+     function ownsStudent(studentId) {
+-      return studentId is string &&
++      return approvedTeacher() && studentId is string &&
+         get(/databases/$(database)/documents/students/$(studentId)).data.teacherId == uid();
+     }
+     // A teacher's class comment (students' comments come from the student app).
+@@ -37,8 +39,7 @@ service cloud.firestore {
+     // ---------------------------------------------------------------- teachers
+     match /teachers/{teacherId} {
+       allow read: if (signedIn() && uid() == teacherId) || isAdmin();
+-      allow create: if signedIn() && uid() == teacherId
+-        && request.resource.data.role == 'teacher';
++      allow create: if false; // approved profiles are provisioned by trusted server tools
+       allow update: if signedIn() && uid() == teacherId
+         && onlyChanges(['displayName', 'photoUrl', 'fcmTokens', 'updatedAt']);
+ 
+@@ -84,7 +85,7 @@ service cloud.firestore {
+         && request.resource.data.section.size() <= 60
+         && request.resource.data.status in ['active', 'archived'];
+       // Teacher: archive / restore, Edit class details and Class settings.
+-      // (Grade, section and the class code are official — admin only.)
++      // (Grade, section and the class code are official â€” admin only.)
+       allow update: if isMine(resource.data)
+         && onlyChanges(['status', 'archivedAt', 'subject', 'coverImageUrl', 'room', 'description',
+                         'streamPermission', 'classworkNotifications', 'totalPoints', 'showOverallGrade'])
+@@ -172,7 +173,7 @@ service cloud.firestore {
+             .hasAny(['teacherId', 'submittedCount', 'scoreSum', 'scoredCount', 'commentCount']);
+       allow delete: if isMine(resource.data);
+ 
+-      // Quiz / Friday Boss questions WITH the answer key — teacher only.
++      // Quiz / Friday Boss questions WITH the answer key â€” teacher only.
+       // getAfter() so the item and its questions can be saved in one batch.
+       match /private/{docId} {
+         allow read: if isMine(get(/databases/$(database)/documents/classwork/$(id)).data) || isAdmin();
+@@ -182,7 +183,7 @@ service cloud.firestore {
+         allow delete: if isMine(get(/databases/$(database)/documents/classwork/$(id)).data);
+       }
+ 
+-      // Class comments on classwork (Stream → comments panel).
++      // Class comments on classwork (Stream â†’ comments panel).
+       match /comments/{commentId} {
+         function post() { return get(/databases/$(database)/documents/classwork/$(id)).data; }
+         allow read: if isMine(post()) || isAdmin();
+@@ -224,7 +225,7 @@ service cloud.firestore {
+     }
+ 
+     // ----------------------------------------------------------- announcements
+-    // Calendar → Add event ("Faculty Meeting", field trips, reminders).
++    // Calendar â†’ Add event ("Faculty Meeting", field trips, reminders).
+     match /calendarEvents/{id} {
+       function validEvent(d) {
+         return d.teacherId == uid()
+@@ -322,5 +323,56 @@ service cloud.firestore {
+         && request.resource.data.section.size() <= 60;
+       allow update, delete: if false;
+     }
++
++
++    function activeTeacher(classId) {
++      let c = get(/databases/$(database)/documents/classes/$(classId)).data;
++      let t = get(/databases/$(database)/documents/users/$(c.teacherId)).data;
++      return c.get('active', c.get('status', '') == 'active') == true && c.get('status', 'active') != 'archived' && t.active == true && t.role == 'teacher';
++    }
++    function teacher(classId) {
++      return signedIn() && activeTeacher(classId)
++        && get(/databases/$(database)/documents/classes/$(classId)).data.teacherId == request.auth.uid;
++    }
++    function student(classId) {
++      let e = get(/databases/$(database)/documents/enrollments/$(request.auth.uid)).data;
++      let s = get(/databases/$(database)/documents/classes/$(classId)/students/$(e.studentId)).data;
++      return signedIn() && e.active == true && e.classId == classId && s.active == true
++        && s.uid == request.auth.uid && activeTeacher(classId)
++        && e.teacherId == get(/databases/$(database)/documents/classes/$(classId)).data.teacherId
++        && rosterMatches(s, classId);
++    }
++    function rosterMatches(s, classId) {
++      let rosterId = s.get('legacyStudentId', null);
++      return rosterId == null || (
++        get(/databases/$(database)/documents/students/$(rosterId)).data.classId == classId
++        && get(/databases/$(database)/documents/students/$(rosterId)).data.teacherId == s.teacherId
++      );
++    }
++    function studentOwner(classId, studentId) {
++      return student(classId)
++        && get(/databases/$(database)/documents/enrollments/$(request.auth.uid)).data.studentId == studentId;
++    }
++    match /users/{uid} { allow get: if signedIn() && request.auth.uid == uid; }
++    match /enrollments/{uid} { allow get: if signedIn() && request.auth.uid == uid; }
++    match /classes/{classId} {
++      allow get: if teacher(classId) || student(classId);
++      allow list: if signedIn() && resource.data.teacherId == request.auth.uid
++        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher'
++        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
++      match /students/{studentId} {
++        allow get: if teacher(classId) || studentOwner(classId, studentId);
++        allow list: if teacher(classId);
++        match /{section}/{document} {
++          allow read: if section in ['progress', 'activity', 'lessonReads']
++            && (teacher(classId) || studentOwner(classId, studentId));
++        }
++      }
++      match /lessons/{lessonId} {
++        allow read: if teacher(classId) || (student(classId) && resource.data.status == 'published');
++      }
++    }
++    match /{document=**} { allow read, write: if false; }
++
+   }
+ }
+diff --git a/firebase/storage.rules b/firebase/storage.rules
+index a159f4b..c6b9032 100644
+--- a/firebase/storage.rules
++++ b/firebase/storage.rules
+@@ -2,23 +2,23 @@ rules_version = '2';
+ 
+ service firebase.storage {
+   match /b/{bucket}/o {
+-    function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
++    function isOwner(uid) { return request.auth != null && request.auth.uid == uid && firestore.get(/databases/(default)/documents/users/$(uid)).data.role == 'teacher' && firestore.get(/databases/(default)/documents/users/$(uid)).data.active == true; }
+ 
+     // Lesson manuscripts / learning materials (25 MB, matches StorageRepository.maxBytes).
+     match /lessons/{uid}/{file} {
+-      allow read: if request.auth != null;
++      allow read: if isOwner(uid);
+       allow write: if isOwner(uid) && request.resource.size < 25 * 1024 * 1024;
+     }
+ 
+     // Stream post and class comment attachments (25 MB).
+     match /stream/{uid}/{file} {
+-      allow read: if request.auth != null;
++      allow read: if isOwner(uid);
+       allow write: if isOwner(uid) && request.resource.size < 25 * 1024 * 1024;
+     }
+ 
+     // Class cover images (Edit class details).
+     match /class-covers/{uid}/{file} {
+-      allow read: if request.auth != null;
++      allow read: if isOwner(uid);
+       allow write: if isOwner(uid)
+         && request.resource.size < 5 * 1024 * 1024
+         && request.resource.contentType.matches('image/.*');
+diff --git a/pubspec.lock b/pubspec.lock
+index 838a129..b84dc64 100644
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -193,6 +193,30 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "10.3.10"
++  firebase_app_check:
++    dependency: transitive
++    description:
++      name: firebase_app_check
++      sha256: cb69814b369e421e249bd0095705c843c7607502b3f2a41ac99b9addc8b04ffc
++      url: "https://pub.dev"
++    source: hosted
++    version: "0.4.8"
++  firebase_app_check_platform_interface:
++    dependency: transitive
++    description:
++      name: firebase_app_check_platform_interface
++      sha256: "87909de3a8952e69ab0d8b65b89311f3aebf3adb89acbfb0e65c00e57f78eb7e"
++      url: "https://pub.dev"
++    source: hosted
++    version: "0.4.2+1"
++  firebase_app_check_web:
++    dependency: transitive
++    description:
++      name: firebase_app_check_web
++      sha256: e1072f46b66c1530820ec617909576924a685e2cf7b78e62acd6af82b50609c4
++      url: "https://pub.dev"
++    source: hosted
++    version: "0.2.6+1"
+   firebase_auth:
+     dependency: transitive
+     description:
+@@ -436,10 +460,10 @@ packages:
+     dependency: transitive
+     description:
+       name: matcher
+-      sha256: "12956d0ad8390bbcc63ca2e1469c0619946ccb52809807067a7020d57e647aa6"
++      sha256: dc0b7dc7651697ea4ff3e69ef44b0407ea32c487a39fff6a4004fa585e901861
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.12.18"
++    version: "0.12.19"
+   material_color_utilities:
+     dependency: transitive
+     description:
+@@ -673,10 +697,10 @@ packages:
+     dependency: transitive
+     description:
+       name: test_api
+-      sha256: "93167629bfc610f71560ab9312acdda4959de4df6fac7492c89ff0d3886f6636"
++      sha256: "8161c84903fd860b26bfdefb7963b3f0b68fee7adea0f59ef805ecca346f0c7a"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.7.9"
++    version: "0.7.10"
+   typed_data:
+     dependency: transitive
+     description:

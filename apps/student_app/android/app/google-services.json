@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "732525390121",
+    "project_id": "edulearn-students-6f82",
+    "storage_bucket": "edulearn-students-6f82.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:732525390121:android:e29aab2f1a66eb14322f38",
+        "android_client_info": {
+          "package_name": "ph.edulearn.edulearn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCh4k5C8QFIOniMXO9UJDnJ41dI7qdPJBY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

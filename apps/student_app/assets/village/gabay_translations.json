@@ -1,0 +1,2726 @@
+{
+  "version": "gabay-bilingual-v1",
+  "description": "Authored Mandarin learning explanations, not certified full manuscript translations. Source-bound; teacher review pending.",
+  "lessons": {
+    "g4.q1.a.d1": {
+      "sourceReading": "Ang pamayanan ay nasa pagitan ng lupa at dagat. Maraming bangka at lambat sa pampang.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "海岸社区",
+        "explanation": "这个社区位于陆地与海洋之间，岸边有船和渔网。观察这些线索，说明居民的生活怎样与海岸位置有关。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "海岸社區",
+        "explanation": "這個社區位於陸地與海洋之間，岸邊有船和漁網。觀察這些線索，說明居民的生活怎樣與海岸位置有關。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.a.d2": {
+      "sourceReading": "Sa legend ng ating halimbawang mapa, ang asul ay tubig at ang berde ay lupa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "阅读地图",
+        "explanation": "在这幅示例地图的图例中，蓝色表示水域，绿色表示陆地。先查看图例，再解释颜色，不能假定每张地图的颜色含义都相同。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "閱讀地圖",
+        "explanation": "在這幅示例地圖的圖例中，藍色表示水域，綠色表示陸地。先查看圖例，再解釋顏色，不能假定每張地圖的顏色含義都相同。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.a.d3": {
+      "sourceReading": "Ang Pilipinas ay binubuo ng maraming pulo. Dinaraanan ng mga bangka ang katubigan upang maghatid ng produkto.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "相互联系的岛屿",
+        "explanation": "菲律宾由许多岛屿组成。船只经过水道运输产品，让不同社区建立联系。结合资料思考水道的作用。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "相互聯繫的島嶼",
+        "explanation": "菲律賓由許多島嶼組成。船只經過水道運輸產品，讓不同社區建立聯繫。結合資料思考水道的作用。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.a.d4": {
+      "sourceReading": "Nasa hilaga ng paaralan ang palengke sa ating halimbawang mapa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "旅行方向",
+        "explanation": "在示例地图上，市场位于学校北面。辨认方向时，要确定参照地点，再查看地图上的方向标记。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "旅行方向",
+        "explanation": "在示例地圖上，市場位於學校北面。辨認方向時，要確定參照地點，再查看地圖上的方向標記。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.a.d5": {
+      "sourceReading": "May mga bahay sa mababang baybayin. Nagbabala ang barangay na maaaring tumaas ang tubig dahil sa bagyo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "社区安全计划",
+        "explanation": "低洼海岸有房屋，社区警告台风可能导致水位上升。规划行动应依据官方安全指引，并考虑居民面临的风险。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "社區安全計劃",
+        "explanation": "低窪海岸有房屋，社區警告颱風可能導致水位上升。規劃行動應依據官方安全指引，並考慮居民面臨的風險。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.a.d1": {
+      "sourceReading": "Nanggagaling sa dagat ang isdang ibinebenta sa palengke. Kailangang mapangalagaan ang tirahan ng isda.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "水域资源",
+        "explanation": "市场出售的鱼来自海洋。保护鱼类栖息地有助于维持资源与生计，不能只考虑眼前的捕捞数量。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "水域資源",
+        "explanation": "市場出售的魚來自海洋。保護魚類棲息地有助於維持資源與生計，不能只考慮眼前的捕撈數量。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.a.d2": {
+      "sourceReading": "Nagtanim ang magsasaka ng palay, giniling ito at naging bigas na iniluto sa tahanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "从农田到餐桌",
+        "explanation": "农民种植稻谷，经过加工成为大米，再在家中煮食。按资料梳理生产、加工与消费的过程。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "從農田到餐桌",
+        "explanation": "農民種植稻穀，經過加工成爲大米，再在家中煮食。按資料梳理生產、加工與消費的過程。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.a.d3": {
+      "sourceReading": "Inihatid ng drayber ang ani ng magsasaka sa pamilihan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "职业的联系",
+        "explanation": "司机把农民的收成送到市场。不同职业互相配合，让产品到达消费者。说明运输在这个例子中的作用。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "職業的聯繫",
+        "explanation": "司機把農民的收成送到市場。不同職業互相配合，讓產品到達消費者。說明運輸在這個例子中的作用。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.a.d4": {
+      "sourceReading": "Iminumungkahi ng samahan na iwasan ang mapanirang pangingisda.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "保护自然资源",
+        "explanation": "社区组织建议避免破坏性捕鱼。评价做法时，应考虑鱼类栖息地、长期资源和居民生计。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "保護自然資源",
+        "explanation": "社區組織建議避免破壞性捕魚。評價做法時，應考慮魚類棲息地、長期資源和居民生計。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.a.d5": {
+      "sourceReading": "May pondong pambili ng kagamitan para sa kabuhayan. Kailangan ding iwasan ang polusyon sa ilog.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "明智的生计项目",
+        "explanation": "购买生产工具可以支持生计，但也需要防止河流污染。比较项目时，同时考虑收入与环境影响。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "明智的生計項目",
+        "explanation": "購買生產工具可以支持生計，但也需要防止河流污染。比較項目時，同時考慮收入與環境影響。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.a.d1": {
+      "sourceReading": "May pampublikong paaralan at health center sa pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "为人民提供服务",
+        "explanation": "社区有公立学校与健康中心。观察这些设施怎样回应教育与健康需要，理解公共服务与生活的联系。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "爲人民提供服務",
+        "explanation": "社區有公立學校與健康中心。觀察這些設施怎樣回應教育與健康需要，理解公共服務與生活的聯繫。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.a.d2": {
+      "sourceReading": "May magkakaibang tungkulin ang lehislatura, ehekutibo at hudikatura.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "政府的三个部门",
+        "explanation": "立法、行政和司法部门有不同职责。区分制定法律、执行法律与处理法律争议，不要把所有职能混为一谈。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "政府的三個部門",
+        "explanation": "立法、行政和司法部門有不同職責。區分制定法律、執行法律與處理法律爭議，不要把所有職能混爲一談。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.a.d3": {
+      "sourceReading": "Ang buwis ay nakatutulong sa pagpopondo ng mga pampublikong serbisyo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公共资金的使用",
+        "explanation": "税收帮助支付公共服务。研究资金使用时，应说明资金来自哪里，以及它支持哪些服务。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公共資金的使用",
+        "explanation": "稅收幫助支付公共服務。研究資金使用時，應說明資金來自哪裏，以及它支持哪些服務。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.a.d4": {
+      "sourceReading": "May pagpupulong tungkol sa sirang tulay. Inaanyayahan ang mamamayan na magbigay ng maayos na mungkahi.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "倾听社区意见",
+        "explanation": "社区开会讨论损坏的桥梁，并邀请居民提出建议。清楚说明问题，以尊重的方式表达可行方案。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "傾聽社區意見",
+        "explanation": "社區開會討論損壞的橋樑，並邀請居民提出建議。清楚說明問題，以尊重的方式表達可行方案。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.a.d5": {
+      "sourceReading": "May nakalaang pondong panglinis ng ilog. Humihingi ang mamamayan ng malinaw na ulat ng paggasta.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公共问责",
+        "explanation": "清理河流已有专项资金，居民要求清楚的支出报告。查看记录有助于了解资金是否用于计划中的工作。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公共問責",
+        "explanation": "清理河流已有專項資金，居民要求清楚的支出報告。查看記錄有助於瞭解資金是否用於計劃中的工作。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.a.d1": {
+      "sourceReading": "Ang watawat ay isa sa mga pambansang sagisag ng Pilipinas.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "国家象征",
+        "explanation": "国旗是菲律宾的国家象征之一。理解它的公共意义，并以尊重的方式认识不同国家象征。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "國家象徵",
+        "explanation": "國旗是菲律賓的國家象徵之一。理解它的公共意義，並以尊重的方式認識不同國家象徵。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.a.d2": {
+      "sourceReading": "Lahat ng bata ay dapat magkaroon ng pagkakataong matuto sa ligtas na kapaligiran.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "儿童的权利",
+        "explanation": "每个儿童都应有机会在安全环境中学习。讨论教育权时，要考虑安全、平等机会与实际支持。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "兒童的權利",
+        "explanation": "每個兒童都應有機會在安全環境中學習。討論教育權時，要考慮安全、平等機會與實際支持。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.a.d3": {
+      "sourceReading": "May bagong kaklaseng nagsasalita ng ibang wika sa bahay.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "尊重同学",
+        "explanation": "新同学在家使用另一种语言。语言差异不应成为排斥的理由，可以通过倾听与帮助建立友好关系。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "尊重同學",
+        "explanation": "新同學在家使用另一種語言。語言差異不應成爲排斥的理由，可以通過傾聽與幫助建立友好關係。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.a.d4": {
+      "sourceReading": "Iba-iba ang pagkain, wika at kaugalian ng mga rehiyon sa bansa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "差异中的团结",
+        "explanation": "菲律宾各地区的食物、语言与习俗各有特色。团结不要求所有人完全相同，而是尊重差异并共同生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "差異中的團結",
+        "explanation": "菲律賓各地區的食物、語言與習俗各有特色。團結不要求所有人完全相同，而是尊重差異並共同生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.a.d5": {
+      "sourceReading": "Naglulunsad ang klase ng kampanya upang pangalagaan ang pampublikong parke.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "小公民的行动",
+        "explanation": "班级开展保护公共公园的活动。选择适龄、安全的工作，说明公共空间为什么需要共同照顾。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "小公民的行動",
+        "explanation": "班級開展保護公共公園的活動。選擇適齡、安全的工作，說明公共空間爲什麼需要共同照顧。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.a.d1": {
+      "sourceReading": "May natagpuang lumang palayok at kasangkapan sa isang pook. Itinatala ng arkeologo ang lugar at lalim na pinagmulan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "调查历史痕迹",
+        "explanation": "考古学家记录旧陶器和工具出土的位置与深度。发现地点与地层有助于理解文物背景，不能只看物品外表。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "調查歷史痕跡",
+        "explanation": "考古學家記錄舊陶器和工具出土的位置與深度。發現地點與地層有助於理解文物背景，不能只看物品外表。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.a.d2": {
+      "sourceReading": "May alamat tungkol sa pinagmulan ng pulo at may pag-aaral tungkol sa paggalaw ng lupa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "传说与证据",
+        "explanation": "岛屿起源传说与研究地壳运动的科学资料，属于不同类型的叙述。分别理解文化意义与可检验的证据。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "傳說與證據",
+        "explanation": "島嶼起源傳說與研究地殼運動的科學資料，屬於不同類型的敘述。分別理解文化意義與可檢驗的證據。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.a.d3": {
+      "sourceReading": "Ang isang sinaunang pamayanan ay malapit sa dagat at may mga bangkang pangkalakalan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "古代海岸社区",
+        "explanation": "一个古代社区靠近海洋，并有贸易船只。结合这些线索，思考地理位置怎样影响交通、交换与生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "古代海岸社區",
+        "explanation": "一個古代社區靠近海洋，並有貿易船隻。結合這些線索，思考地理位置怎樣影響交通、交換與生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.a.d4": {
+      "sourceReading": "Sa maraming sinaunang barangay, ang datu ay may tungkuling mamuno sa pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "过去的领导",
+        "explanation": "许多古代村社由达图承担领导职责。研究时要结合地区与时代，不假定所有社区都有完全相同的制度。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "過去的領導",
+        "explanation": "許多古代村社由達圖承擔領導職責。研究時要結合地區與時代，不假定所有社區都有完全相同的制度。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.a.d5": {
+      "sourceReading": "Inilalarawan ng mga sanggunian ang kababaihang namumuno sa ritwal, nakikipagkalakalan at may iba pang tungkulin.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "历史中的女性",
+        "explanation": "资料记录女性主持仪式、参与贸易及承担其他职责。认识多样角色，避免用单一形象概括女性的历史经历。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "歷史中的女性",
+        "explanation": "資料記錄女性主持儀式、參與貿易及承擔其他職責。認識多樣角色，避免用單一形象概括女性的歷史經歷。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.a.d1": {
+      "sourceReading": "Makikita sa ilang makasaysayang tala ang paggamit ng baybayin.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "书写的遗产",
+        "explanation": "一些历史资料记录了贝拜因文字的使用。研究文字时，要查看来源与背景，并尊重文化遗产。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "書寫的遺產",
+        "explanation": "一些歷史資料記錄了貝拜因文字的使用。研究文字時，要查看來源與背景，並尊重文化遺產。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.a.d2": {
+      "sourceReading": "May mga kagamitang mula sa ibang lugar na natagpuan sa pook pangkalakalan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "航海与交换",
+        "explanation": "贸易地点发现来自其他地方的器物，可以作为交流的线索。还需结合来源与背景，不能只凭一件物品推断完整航线。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "航海與交換",
+        "explanation": "貿易地點發現來自其他地方的器物，可以作爲交流的線索。還需結合來源與背景，不能只憑一件物品推斷完整航線。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.a.d3": {
+      "sourceReading": "Iba-iba ang paniniwala at ritwal ng mga sinaunang pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "尊重不同信仰",
+        "explanation": "古代社区有不同信仰与仪式。研究时先理解资料与背景，避免嘲笑或把一种做法代表所有社区。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "尊重不同信仰",
+        "explanation": "古代社區有不同信仰與儀式。研究時先理解資料與背景，避免嘲笑或把一種做法代表所有社區。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.a.d4": {
+      "sourceReading": "May pamayanang nagpapatuloy sa paghahabi at itinuturo ito sa kabataan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "活的文化传统",
+        "explanation": "社区继续织布，并把技艺教给年轻人。文化遗产不仅是旧物，也包括持续传承的知识和实践。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "活的文化傳統",
+        "explanation": "社區繼續織布，並把技藝教給年輕人。文化遺產不僅是舊物，也包括持續傳承的知識和實踐。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.a.d5": {
+      "sourceReading": "Sa pakikipagkalakalan, naipapasa rin ang ideya at mga kasanayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "贸易与文化交流",
+        "explanation": "贸易不仅交换货物，也可能传播思想和技能。用具体例子说明交流，避免认为文化只是单向流动。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "貿易與文化交流",
+        "explanation": "貿易不僅交換貨物，也可能傳播思想和技能。用具體例子說明交流，避免認爲文化只是單向流動。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.a.d1": {
+      "sourceReading": "Sa ilang lugar, pinagsama ang mga pamayanan sa ilalim ng patakarang reduccion.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "社区的变化",
+        "explanation": "西班牙殖民时期，一些社区在集中迁居政策下重新组织。研究时要考察政策、地点与居民生活的变化。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "社區的變化",
+        "explanation": "西班牙殖民時期，一些社區在集中遷居政策下重新組織。研究時要考察政策、地點與居民生活的變化。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.a.d2": {
+      "sourceReading": "May tala tungkol sa sapilitang paggawa sa panahon ng kolonyalismong Espanyol.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "殖民政策下的生活",
+        "explanation": "资料记载西班牙殖民时期的强制劳动。区分政策规定与人的实际经历，并关注劳动对家庭和社区的影响。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "殖民政策下的生活",
+        "explanation": "資料記載西班牙殖民時期的強制勞動。區分政策規定與人的實際經歷，並關注勞動對家庭和社區的影響。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.a.d3": {
+      "sourceReading": "May mga pamayanang tumutol sa pang-aabuso sa buwis at paggawa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "反对不公的声音",
+        "explanation": "一些社区反对税收和劳动中的滥用。先找出具体不满，再说明反应方式，不把不同地方的抵抗视为完全相同。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "反對不公的聲音",
+        "explanation": "一些社區反對稅收和勞動中的濫用。先找出具體不滿，再說明反應方式，不把不同地方的抵抗視爲完全相同。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.a.d4": {
+      "sourceReading": "Magkaiba ang karanasan ng mga pamayanan sa Luzon, Visayas at Mindanao sa pananakop.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "不同地区的经历",
+        "explanation": "吕宋、米沙鄢与棉兰老的殖民经历有差异。结合地方资料比较，避免用一个社区的经历代表全部菲律宾。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "不同地區的經歷",
+        "explanation": "呂宋、米沙鄢與棉蘭老的殖民經歷有差異。結合地方資料比較，避免用一個社區的經歷代表全部菲律賓。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.a.d5": {
+      "sourceReading": "Ipinakikita ng isang tala na ang mabigat na singil ay nagbawas sa kita ng pamilya at nagdulot ng pagtutol.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "原因与结果",
+        "explanation": "资料说明沉重收费减少家庭收入，并引起反对。用证据解释联系，同时区分原因、影响与回应。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "原因與結果",
+        "explanation": "資料說明沉重收費減少家庭收入，並引起反對。用證據解釋聯繫，同時區分原因、影響與回應。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.a.d1": {
+      "sourceReading": "Lumawak ang kalakalan at paglalakbay noong ika-19 na siglo. Naipapasa ang mga bagong ideya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "思想的传播",
+        "explanation": "十九世纪贸易与旅行扩大，新思想也随交流传播。研究这些变化时，要说明传播渠道与社会背景。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "思想的傳播",
+        "explanation": "十九世紀貿易與旅行擴大，新思想也隨交流傳播。研究這些變化時，要說明傳播渠道與社會背景。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.a.d2": {
+      "sourceReading": "Gumamit ng pahayagan at sanaysay ang mga propagandista upang ilahad ang mga suliranin at mungkahing reporma.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "写作与改革",
+        "explanation": "宣传运动人士通过报纸和文章提出社会问题及改革建议。阅读时，分清问题、主张和支持理由。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "寫作與改革",
+        "explanation": "宣傳運動人士通過報紙和文章提出社會問題及改革建議。閱讀時，分清問題、主張和支持理由。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.a.d3": {
+      "sourceReading": "Inilantad ng mga nobela ni Jose Rizal ang mga suliranin at pang-aabuso sa lipunan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "阅读黎刹",
+        "explanation": "何塞·黎刹的小说揭示社会问题与滥用。把文学内容放入写作背景，分析作品怎样表达批评。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "閱讀黎剎",
+        "explanation": "何塞·黎剎的小說揭示社會問題與濫用。把文學內容放入寫作背景，分析作品怎樣表達批評。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.a.d4": {
+      "sourceReading": "May liham at artikulong parehong humihiling ng pagbabago ngunit magkaiba ang may-akda at mambabasa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "连接不同证据",
+        "explanation": "信件与文章都可能要求改变，但作者和读者不同。比较主张、写作目的与证据，不把相似主题当成完全相同的观点。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "連接不同證據",
+        "explanation": "信件與文章都可能要求改變，但作者和讀者不同。比較主張、寫作目的與證據，不把相似主題當成完全相同的觀點。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.a.d5": {
+      "sourceReading": "Gagawa ang klase ng poster tungkol sa pagmamahal sa bayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "民族意识的传承",
+        "explanation": "班级制作关于爱国的海报。选择准确资料与清楚信息，说明爱国怎样联系尊重人民和负责任的行动。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "民族意識的傳承",
+        "explanation": "班級製作關於愛國的海報。選擇準確資料與清楚信息，說明愛國怎樣聯繫尊重人民和負責任的行動。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c1.d1": {
+      "sourceReading": "May pamagat, direksiyon, legend at iskala ang mapa. Ipinapaliwanag ng legend ang mga simbolo, samantalang iniuugnay ng iskala ang sukat sa mapa sa tunay na layo. Sa paghahanap ng daungan, basahin ang kaukulang simbolo bago pumili ng ruta.\n\nKaragdagang tala sa pook: Tingnan ang lupang tinatayuan mo at ang dagat sa silangan ng pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "地图与符号",
+        "explanation": "阅读地图时，先查看图例，了解符号的含义，再用比例尺判断距离。不要只凭颜色或图画猜测。把地图中的线索作为解释位置的依据。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "地圖與符號",
+        "explanation": "閱讀地圖時，先查看圖例，瞭解符號的含義，再用比例尺判斷距離。不要只憑顏色或圖畫猜測。把地圖中的線索作爲解釋位置的依據。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c1.d2": {
+      "sourceReading": "Binubuo ang kapuluan ng mga pulo at mga katubigang nag-uugnay sa pamayanan. Mahalaga ang mga rutang pandagat sa paglalakbay at kalakalan. Hindi lamang hadlang ang tubig: maaari rin itong maging daan ng pagtutulungan.\n\nTalasalitaan: pulo: bahagi ng lupa na napaliligiran ng tubig. dagat: malawak na katubigang maalat. daungan: lugar ng pagdaong ng sasakyang pandagat.\n\nKaragdagang tala sa pook: Pagmasdan kung paano magkakahiwalay ngunit magkakalapit ang mga pulo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "群岛与海上联系",
+        "explanation": "菲律宾由许多岛屿组成。海洋与水道不只是边界，也连接社区，让人们运输货物和交流。结合地图，思考航线怎样影响岛民的生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "羣島與海上聯繫",
+        "explanation": "菲律賓由許多島嶼組成。海洋與水道不只是邊界，也連接社區，讓人們運輸貨物和交流。結合地圖，思考航線怎樣影響島民的生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c1.d3": {
+      "sourceReading": "Inilalarawan ng Artikulo I ng 1987 Konstitusyon ang pambansang teritoryo. Kailangang pag-ibahin ang nakasaad na probisyon at sariling hula sa hugis ng mapa. Sa usaping teritoryal, pangalanan at basahin ang dokumentong pinagbabatayan.\n\nKaragdagang tala sa pook: Ang dagat ay daanan at tirahan ng mga yamang-dagat na mahalaga sa mga pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "国家领土的法律依据",
+        "explanation": "研究菲律宾领土时，可以参考宪法第一条。地图帮助我们认识位置，法律文件说明领土的宪法表述。区分地图上的观察与文件中的规定。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "國家領土的法律依據",
+        "explanation": "研究菲律賓領土時，可以參考憲法第一條。地圖幫助我們認識位置，法律文件說明領土的憲法表述。區分地圖上的觀察與文件中的規定。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c1.d4": {
+      "sourceReading": "Nakaaapekto ang lokasyon sa hanapbuhay ng pamayanan. Maaaring umasa sa pangingisda ang baybaying barangay at mangailangan ng pangangalaga sa katubigan. Suriin muna ang lugar, tukuyin ang pangangailangan at saka magmungkahi ng angkop na pangangalaga.\n\nBatayang pagkakasunod: Suriin ang lugar → Tukuyin ang pangangailangan → Magmungkahi ng pangangalaga.\n\nKaragdagang tala sa pook: Ang pisikal na mapa ay representasyon na nakatutulong upang makita ang ayos at lokasyon ng mga lugar.\n\nKaragdagang tala sa pook: Iugnay ang nakita sa bantayan at monumentong mapa sa konsepto ng teritoryo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "海岸位置与环境保护",
+        "explanation": "海岸居民依靠海洋获得食物与收入。保护鱼类栖息地、保持海岸清洁和遵守安全指引，有助于维持生计。说明位置、生活与环境之间的联系。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "海岸位置與環境保護",
+        "explanation": "海岸居民依靠海洋獲得食物與收入。保護魚類棲息地、保持海岸清潔和遵守安全指引，有助於維持生計。說明位置、生活與環境之間的聯繫。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c1.d5": {
+      "sourceReading": "Maaaring ipakita sa mapa ang paaralan, ilog, daan at lugar ng pagtitipon. Sa pagsasanay, sundin ang ligtas na rutang itinakda ng guro o lokal na awtoridad. Hindi palaging ang pinakamaikling linya sa larawan ang angkop na ruta.\n\nKaragdagang tala sa pook: Balikan ang mga natuklasan: pamayanan, kapuluan, katubigan, mapa, at daungan.\n\nKaragdagang tala sa pook: Nakarating ka na sa pavilion. Gamitin ang kabuuan ng iyong mga natuklasan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "安全社区地图",
+        "explanation": "有用的社区地图应标明危险地点、集合点和经过核实的安全路线。路线不能只看远近，还要考虑风险。以当地主管机关的指引为依据。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "安全社區地圖",
+        "explanation": "有用的社區地圖應標明危險地點、集合點和經過覈實的安全路線。路線不能只看遠近，還要考慮風險。以當地主管機關的指引爲依據。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c2.d1": {
+      "sourceReading": "Lumalaki ang kamalayang makabansa kapag nauunawaan ng tao ang kaniyang ugnayan sa bayan at ang hindi makatarungang pagtrato. Hindi damdamin lamang ang batayan: mahalaga ang tiyak na karanasan at patunay. Sa lumang tala ng singil, ihambing kung sino ang pinagbabayad at bakit.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "认识不平等的制度",
+        "explanation": "民族意识的形成与人们对不公平待遇的认识有关。阅读历史资料时，找出谁受到影响、发生了什么，以及支持判断的证据，避免笼统地概括所有人的经历。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "認識不平等的制度",
+        "explanation": "民族意識的形成與人們對不公平待遇的認識有關。閱讀歷史資料時，找出誰受到影響、發生了什麼，以及支持判斷的證據，避免籠統地概括所有人的經歷。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c2.d2": {
+      "sourceReading": "Magkaugnay ngunit magkaiba ang bayan, reporma at pagkakapantay-pantay. Maaaring magmungkahi ng pagbabago upang mabawasan ang hindi makatarungang pagtrato. Linawin kung anong kalagayan ang nais baguhin at sino ang maaapektuhan.\n\nTalasalitaan: bayan: pamayanang pinag-uugnay ng pagkakakilanlan at pananagutan. reporma: pagbabago sa umiiral na patakaran. pagkakapantay-pantay: makatarungang pagtrato nang walang di-makatuwirang pagtatangi.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "共同体、改革与平等",
+        "explanation": "共同体强调人们的联系，改革是改变制度或做法，平等则要求公平地对待人。比较这些概念，说明改革的诉求怎样回应具体的不公平现象。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "共同體、改革與平等",
+        "explanation": "共同體強調人們的聯繫，改革是改變制度或做法，平等則要求公平地對待人。比較這些概念，說明改革的訴求怎樣回應具體的不公平現象。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c2.d3": {
+      "sourceReading": "Nakatulong ang akda at pahayagan sa pagpapalitan ng kaisipan tungkol sa bansa. Maaaring maglahad ang sulatin ng hinaing at mungkahi. Sa pagbasa, paghiwalayin ang suliranin, paninindigan ng may-akda at patunay na ibinibigay.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "出版与思想交流",
+        "explanation": "报刊与文章让改革思想传播给更多读者。阅读时要分清作者的主张与支持它的证据，也要考虑作者、读者和写作目的。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "出版與思想交流",
+        "explanation": "報刊與文章讓改革思想傳播給更多讀者。閱讀時要分清作者的主張與支持它的證據，也要考慮作者、讀者和寫作目的。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c2.d4": {
+      "sourceReading": "Mas malinaw ang mungkahing makabayan kung nakabatay sa tiyak na suliranin. Sa gawaing ito, babasahin ang halimbawang hinaing sa paaralan, susuriin ang patunay at bubuo ng mungkahi. Ang maayos na hakbang ay nakaiiwas sa padalus-dalos na pasiya.\n\nBatayang pagkakasunod: Basahin ang hinaing → Suriin ang patunay → Bumuo ng makatarungang mungkahi.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "从诉求到改革建议",
+        "explanation": "改革建议需要回应明确的问题。先说明谁受到影响，再提出可行的改变，并解释它怎样改善情况。用资料支持建议，而不是只写口号。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "從訴求到改革建議",
+        "explanation": "改革建議需要回應明確的問題。先說明誰受到影響，再提出可行的改變，並解釋它怎樣改善情況。用資料支持建議，而不是隻寫口號。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c2.d5": {
+      "sourceReading": "Maaaring ipakita ang pagmamahal sa bayan sa maingat na pag-aaral ng kasaysayan. Kung sinasabi ng eksibit na pareho ang karanasan ng lahat, siyasatin kung may tinig na naiwan. Mahalaga ang mga karaniwang mamamayan, hindi lamang mga tanyag na pinuno.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "爱国与批判思考的展览",
+        "explanation": "历史展览可以呈现不同群体的声音。选择资料时，比较来源、目的与可靠性，再写清楚标签。爱国精神也包括认真查证和尊重不同经历。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "愛國與批判思考的展覽",
+        "explanation": "歷史展覽可以呈現不同羣體的聲音。選擇資料時，比較來源、目的與可靠性，再寫清楚標籤。愛國精神也包括認真查證和尊重不同經歷。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c3.d1": {
+      "sourceReading": "Binitay sina Mariano Gomes, Jose Burgos at Jacinto Zamora noong Pebrero 17, 1872. Naging mahalagang alaala sa kamalayang makabansa ang kanilang sinapit. Igalang ang mga tao at suriin ang konteksto sa halip na gawing palabas ang karahasan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "戈武尔萨与一八七二年",
+        "explanation": "戈麦斯、布尔戈斯和萨莫拉三位神父的遇难，是研究民族意识的重要事件。纪念一八七二年时，要尊重当事人，并分清事件、解释与后来的纪念方式。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "戈武爾薩與一八七二年",
+        "explanation": "戈麥斯、布爾戈斯和薩莫拉三位神父的遇難，是研究民族意識的重要事件。紀念一八七二年時，要尊重當事人，並分清事件、解釋與後來的紀念方式。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c3.d2": {
+      "sourceReading": "Gumamit ng sulatin ang Kilusang Propaganda upang maglahad ng kahilingang reporma. Nagsimulang lumabas ang La Solidaridad noong 1889. Kabilang sa mga kaugnay na manunulat sina Rizal, del Pilar at Lopez Jaena; iba ang publikasyon sa samahang Katipunan.\n\nTalasalitaan: La Solidaridad: pahayagang nagsimulang lumabas noong 1889. reporma: pagbabagong hinihiling sa umiiral na kaayusan. propagandista: taong nagpapahayag ng kahilingang pagbabago sa mga sulatin.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "宣传运动与改革诉求",
+        "explanation": "宣传运动通过写作、报刊和讨论提出改革要求。这里的宣传运动是一个历史运动名称。分析它要求改变什么、希望影响谁，以及采用了什么方式。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "宣傳運動與改革訴求",
+        "explanation": "宣傳運動通過寫作、報刊和討論提出改革要求。這裏的宣傳運動是一個歷史運動名稱。分析它要求改變什麼、希望影響誰，以及採用了什麼方式。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c3.d3": {
+      "sourceReading": "Itinatag ang Katipunan noong 1892 para sa paglaya mula sa kolonyal na paghahari. Iba ang samahan at paraan nito sa pahayagang La Solidaridad. Ihambing ang layunin, kasapi at paraan sa halip na ipagpalagay na pareho ang lahat ng kilusan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "卡蒂普南与秘密行动",
+        "explanation": "卡蒂普南是争取独立的革命组织，与主要通过文章提出改革的出版活动不同。比较组织目标、成员联系和行动方式，避免把所有运动混为一谈。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "卡蒂普南與祕密行動",
+        "explanation": "卡蒂普南是爭取獨立的革命組織，與主要通過文章提出改革的出版活動不同。比較組織目標、成員聯繫和行動方式，避免把所有運動混爲一談。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c3.d4": {
+      "sourceReading": "Magkakaibang pangyayari ang pagbitay sa Gomburza noong 1872, paglalathala ng La Solidaridad noong 1889 at pagtatatag ng Katipunan noong 1892. Nakatutulong ang timeline sa pag-unawa sa pagitan ng mga ito. Hindi nito sinasabing iisa lamang ang sanhi ng lahat.\n\nBatayang pagkakasunod: 1872: Gomburza → 1889: La Solidaridad → 1892: Katipunan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "民族意识发展的时间线",
+        "explanation": "把一八七二年的事件、改革思想传播和革命组织的发展放入时间线。先后次序能帮助理解变化，但时间接近并不自动证明因果关系。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "民族意識發展的時間線",
+        "explanation": "把一八七二年的事件、改革思想傳播和革命組織的發展放入時間線。先後次序能幫助理解變化，但時間接近並不自動證明因果關係。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c3.d5": {
+      "sourceReading": "Kailangan sa eksibit ang pangalan, panahon at layunin ng bawat pangyayari o samahan. Kung iisa ang label ng Gomburza, Propaganda at Katipunan, nawawala ang pagkakaiba. Maaaring magkaugnay ang mga ito nang hindi nagiging iisang samahan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "准确标注历史运动",
+        "explanation": "为不同运动写展览标签时，应分别说明名称、目标、方法与时代。改革出版物和革命组织各有特点。保留这些差异，才能准确呈现历史。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "準確標註歷史運動",
+        "explanation": "爲不同運動寫展覽標籤時，應分別說明名稱、目標、方法與時代。改革出版物和革命組織各有特點。保留這些差異，才能準確呈現歷史。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c4.d1": {
+      "sourceReading": "Sumiklab ang Himagsikan laban sa Espanya noong 1896. Magkakaiba ang dahilan ng paglahok, kabilang ang pagtutol sa pang-aabuso at paghahangad ng kalayaan. Ang isang salaysay ay mahalagang patunay ngunit hindi awtomatikong kumakatawan sa lahat.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "参加革命的不同原因",
+        "explanation": "参加一八九六年革命的人可能有不同的经历与动机。结合资料，考察政治诉求、不公平待遇和个人处境，不要假定所有人都因同一个理由参加。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "參加革命的不同原因",
+        "explanation": "參加一八九六年革命的人可能有不同的經歷與動機。結合資料，考察政治訴求、不公平待遇和個人處境，不要假定所有人都因同一個理由參加。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c4.d2": {
+      "sourceReading": "Hindi pakikipaglaban lamang ang gawain sa himagsikan. May pagdadala ng mensahe, pag-aalaga sa nasugatan at paglalaan ng pagkain. Iwasang ipagpalagay na iisang uri lamang ng tao ang nakapag-ambag sa sama-samang pagkilos.\n\nTalasalitaan: tagapaghatid: nagdadala ng mensahe. tagapag-alaga: nangangalaga sa nasugatan. tagapagtustos: naglalaan ng pagkain at kagamitan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "共同斗争中的不同角色",
+        "explanation": "集体行动需要通信、照料伤者、运送物资等不同贡献。历史不只有战斗人员。找出资料中具体的工作与承担者，并尊重各种参与方式。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "共同鬥爭中的不同角色",
+        "explanation": "集體行動需要通信、照料傷者、運送物資等不同貢獻。歷史不只有戰鬥人員。找出資料中具體的工作與承擔者，並尊重各種參與方式。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c4.d3": {
+      "sourceReading": "Ipinahayag ang kalayaan sa Kawit noong Hunyo 12, 1898. Mahalagang pampolitikang pagpapahayag ito. Gayunman, nagpatuloy ang pagbuo ng institusyon, tunggalian at paghahanap ng pagkilala; hindi nagtapos ang kasaysayan sa isang araw.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "卡维特的独立宣言",
+        "explanation": "一八九八年六月十二日，菲律宾在卡维特省卡维特镇宣布独立。独立宣言是重要事件，但它并不表示后来的战争和争取国际承认已经结束。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "卡維特的獨立宣言",
+        "explanation": "一八九八年六月十二日，菲律賓在卡維特省卡維特鎮宣佈獨立。獨立宣言是重要事件，但它並不表示後來的戰爭和爭取國際承認已經結束。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c4.d4": {
+      "sourceReading": "Magkaiba ang Himagsikan noong 1896, deklarasyon noong 1898 at pagpapasinaya ng Unang Republika sa Malolos noong Enero 23, 1899. Ang pagbuo ng pamahalaan ay ibang gawain kaysa pagpapahayag lamang ng layunin. Ilagay ang mga ito sa wastong panahon.\n\nBatayang pagkakasunod: 1896: Himagsikan → 1898: deklarasyon sa Kawit → 1899: Unang Republika sa Malolos.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "从革命到第一共和国",
+        "explanation": "一八九六年的革命、一八九八年的独立宣言和一八九九年第一共和国成立，是不同的历史阶段。排列次序，再说明它们之间的联系。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "從革命到第一共和國",
+        "explanation": "一八九六年的革命、一八九八年的獨立宣言和一八九九年第一共和國成立，是不同的歷史階段。排列次序，再說明它們之間的聯繫。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c4.d5": {
+      "sourceReading": "May kard na nagsasabing magkapareho ang lugar at petsa ng deklarasyon at pagpapasinaya ng republika. Iwasto ito gamit ang dokumento: Kawit noong 1898 at Malolos noong 1899. Dapat malinaw at may batayan ang rebisyon, hindi paghamak sa gumawa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "纠正博物馆标签",
+        "explanation": "卡维特的独立宣言与马洛洛斯的第一共和国成立，不是同一天、同一个地点的事件。修改标签时，要核对事件、日期与地点，而不只是替换一个词。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "糾正博物館標籤",
+        "explanation": "卡維特的獨立宣言與馬洛洛斯的第一共和國成立，不是同一天、同一個地點的事件。修改標籤時，要覈對事件、日期與地點，而不只是替換一個詞。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c5.d1": {
+      "sourceReading": "Nagsimula ang digmaang Pilipino-Amerikano noong Pebrero 4, 1899. Magkasalungat ang hangaring pagsasarili ng Pilipino at kolonyal na kapangyarihang Amerikano. Sa sanhi ng digmaan, suriin ang mga layunin at dokumento sa halip na gawing paligsahan ang pagdurusa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一八九九年的政治目标冲突",
+        "explanation": "美菲战争开始时，菲律宾争取独立的目标与美国扩张统治的目标发生冲突。比较双方声明的作者与目的，理解政治分歧，而不把战争视为没有背景的事件。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一八九九年的政治目標衝突",
+        "explanation": "美菲戰爭開始時，菲律賓爭取獨立的目標與美國擴張統治的目標發生衝突。比較雙方聲明的作者與目的，理解政治分歧，而不把戰爭視爲沒有背景的事件。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c5.d2": {
+      "sourceReading": "May ulat-militar, liham-pampamilya at pahayagan bilang sanggunian sa digmaan. Iba-iba ang posisyon at layunin ng gumawa. Alamin ang may-akda, panahon at mambabasa bago paghambingin ang nilalaman ng mga dokumento.\n\nTalasalitaan: ulat-militar: tala tungkol sa kilos at kalagayan ng puwersang militar. liham-pampamilya: salaysay sa ugnayan at pangangailangan ng pamilya. pahayagan: babasahing may balita at pananaw para sa mambabasa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "军人、家庭与报刊",
+        "explanation": "军方报告、家书和报纸记录战争的角度不同。比较作者、读者和可观察到的事情，用多种来源相互核实，不把单一记录当成完整事实。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "軍人、家庭與報刊",
+        "explanation": "軍方報告、家書和報紙記錄戰爭的角度不同。比較作者、讀者和可觀察到的事情，用多種來源相互覈實，不把單一記錄當成完整事實。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c5.d3": {
+      "sourceReading": "Naaapektuhan ng digmaan ang pagkain, pag-aaral at tirahan ng sibilyan. Bahagi ito ng kasaysayan, hindi dagdag lamang sa mga labanan. Gumamit ng magalang na pananalita at huwag piliting magbahagi ng masakit na karanasan ang sinuman.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "平民与日常需要",
+        "explanation": "战争影响平民的食物、住所、健康与安全。研究战争时，除了战役，也要查看家庭与社区的经历。以尊重人的方式讨论困难和损失。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "平民與日常需要",
+        "explanation": "戰爭影響平民的食物、住所、健康與安全。研究戰爭時，除了戰役，也要查看家庭與社區的經歷。以尊重人的方式討論困難和損失。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c5.d4": {
+      "sourceReading": "Nauna ang digmaan noong 1899 sa pagkabihag kay Aguinaldo noong 1901 at pahayag ng amnestiya ng Estados Unidos noong 1902. Ang opisyal na pahayag ay hindi nangangahulugang sabay-sabay na natapos ang lahat ng paglaban at paghihirap sa bawat lugar.\n\nBatayang pagkakasunod: 1899: pagsiklab ng digmaan → 1901: pagkabihag kay Aguinaldo → 1902: pahayag ng amnestiya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "战争日期与结束的界限",
+        "explanation": "重要战争日期有助于建立时间线，但官方宣布结束并不代表每个地区同时停止冲突。说明资料所指的范围，避免把某个时间点套用于所有社区。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "戰爭日期與結束的界限",
+        "explanation": "重要戰爭日期有助於建立時間線，但官方宣佈結束並不代表每個地區同時停止衝突。說明資料所指的範圍，避免把某個時間點套用於所有社區。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q1.c5.d5": {
+      "sourceReading": "Bumuo ng label para sa pamayanang naapektuhan ng digmaan. Isama ang konteksto, pinagmulan ng impormasyon at paggalang sa sibilyan. Hindi makatarungang ituring na pareho ang pananagutan ng lahat ng tao dahil lamang sa kanilang nasyonalidad.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "尊重生命的纪念文字",
+        "explanation": "纪念标签应以证据说明事件，并尊重军人与平民的尊严。避免夸张、嘲笑或把苦难当成娱乐。清楚区分已知事实与仍需查证的内容。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "尊重生命的紀念文字",
+        "explanation": "紀念標籤應以證據說明事件，並尊重軍人與平民的尊嚴。避免誇張、嘲笑或把苦難當成娛樂。清楚區分已知事實與仍需查證的內容。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c1.d1": {
+      "sourceReading": "Sariling pagpapahayag ng bayan ang deklarasyon ng kalayaan. Ibang usaping diplomatiko ang pagkilala ng ibang estado. Maaaring may deklarasyon habang nagpapatuloy ang paghahanap ng pagkilala at epektibong pamamahala; tingnan ang dokumento sa bawat hakbang.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "宣告独立与国际承认",
+        "explanation": "一个国家宣告独立，与其他国家承认其独立，是不同的政治行动。分析声明与外交文件时，先确认是谁作出决定，以及它对谁产生影响。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "宣告獨立與國際承認",
+        "explanation": "一個國家宣告獨立，與其他國家承認其獨立，是不同的政治行動。分析聲明與外交文件時，先確認是誰作出決定，以及它對誰產生影響。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c1.d2": {
+      "sourceReading": "Kailangan ng republika ang institusyon at tuntunin, hindi sagisag lamang. Nagtatakda ng kaayusan ang konstitusyon at lumilikha ng batas ang kongreso. Sa demokratikong pag-unawa, mamamayan ang pinagmumulan ng lehitimong kapangyarihan.\n\nTalasalitaan: konstitusyon: dokumentong nagtatakda ng kaayusan ng pamahalaan. kongreso: institusyong lumilikha ng batas. mamamayan: batayan ng lehitimong kapangyarihan sa demokratikong pananaw.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "共和国的制度",
+        "explanation": "共和国需要政府机关和规则来组织公共事务。研究制度时，要说明各机关的职责及彼此关系，而不只记住领袖姓名。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "共和國的制度",
+        "explanation": "共和國需要政府機關和規則來組織公共事務。研究制度時，要說明各機關的職責及彼此關係，而不只記住領袖姓名。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c1.d3": {
+      "sourceReading": "Nilagdaan ng Espanya at Estados Unidos ang Kasunduan sa Paris noong Disyembre 10, 1898. Hindi kabilang ang kinatawang Pilipino sa paglagda. Mahalaga ito sa usapin ng kapangyarihan sa kapuluan sa kabila ng deklarasyon ng Pilipino.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "巴黎条约与代表权",
+        "explanation": "一八九八年的巴黎条约由西班牙和美国签订。研究它时，要问菲律宾人是否获得代表机会，以及缺少代表怎样影响条约中的政治安排。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "巴黎條約與代表權",
+        "explanation": "一八九八年的巴黎條約由西班牙和美國簽訂。研究它時，要問菲律賓人是否獲得代表機會，以及缺少代表怎樣影響條約中的政治安排。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c1.d4": {
+      "sourceReading": "Magkakaiba ang gumawa at layunin ng deklarasyon sa Kawit, Kasunduan sa Paris at Saligang Batas ng Malolos. Ihanay ang panahon bago ihambing ang sinasabi tungkol sa kapangyarihan. Hindi sapat na magkapareho ang pagbanggit sa Pilipinas upang maging iisa ang dokumento.\n\nBatayang pagkakasunod: Hunyo 1898: deklarasyon sa Kawit → Disyembre 1898: Kasunduan sa Paris → Enero 1899: Saligang Batas ng Malolos.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "三份自主文件的比较",
+        "explanation": "不同文件可能由不同作者撰写，服务于不同的政治目标。比较它们的时间、作者、对象与主张，不要因为都涉及独立就认为意义完全相同。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "三份自主文件的比較",
+        "explanation": "不同文件可能由不同作者撰寫，服務於不同的政治目標。比較它們的時間、作者、對象與主張，不要因爲都涉及獨立就認爲意義完全相同。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c1.d5": {
+      "sourceReading": "May kard tungkol sa pagpapahayag ng kalayaan at isa tungkol sa kasunduang ginawa ng dayuhang kapangyarihan. Huwag burahin ang isa upang gawing payak ang kuwento. Ipaliwanag ang magkakasalungat na pag-aangkin at hindi pantay na pagkakataong makilahok.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "谨慎作出外交结论",
+        "explanation": "外交资料可能提出彼此冲突的主张。先列出各方说了什么，再用其他资料核实。结论应说明证据与限制，不把一方的说法直接视为事实。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "謹慎作出外交結論",
+        "explanation": "外交資料可能提出彼此衝突的主張。先列出各方說了什麼，再用其他資料覈實。結論應說明證據與限制，不把一方的說法直接視爲事實。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c2.d1": {
+      "sourceReading": "May posisyon at layuning pampamahalaan ang ulat ng kolonyal na opisyal. Mahalaga itong impormasyon ngunit hindi awtomatikong buong kuwento. Siyasatin ang paglalarawan nito sa Pilipino at ihambing sa sangguniang mula sa kanilang karanasan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "殖民官方报告的视角",
+        "explanation": "殖民报告往往反映统治机关的立场。阅读时，找出作者的职责、写作对象和可能遗漏的声音。官方身份本身不能保证记录完整或没有偏见。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "殖民官方報告的視角",
+        "explanation": "殖民報告往往反映統治機關的立場。閱讀時，找出作者的職責、寫作對象和可能遺漏的聲音。官方身份本身不能保證記錄完整或沒有偏見。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c2.d2": {
+      "sourceReading": "Maaaring maglahad ng pahayag ang tala at magbigay ng dokumento bilang patunay. Ang pagpapatunay ay paghahambing sa ibang sanggunian. Hindi nasusukat ang katotohanan sa dami lamang ng nagbahagi ng isang pahayag.\n\nTalasalitaan: pahayag: sinasabing ideya na kailangang suriin. patunay: impormasyong ginagamit na batayan. pagpapatunay: paghahambing upang subukin ang pahayag.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "主张、证据与相互核实",
+        "explanation": "主张是需要检验的说法，证据是用来支持或质疑它的资料，相互核实则是比较独立来源。三者相关，但不能互相替代。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "主張、證據與相互覈實",
+        "explanation": "主張是需要檢驗的說法，證據是用來支持或質疑它的資料，相互覈實則是比較獨立來源。三者相關，但不能互相替代。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c2.d3": {
+      "sourceReading": "Hindi iisang lugar at karanasan ang bumubuo sa digmaang Pilipino-Amerikano. Magkakaiba ang paraan ng paglaban at epekto sa pamayanan. Ihambing ang pambansang buod sa lokal na tala bago magpasiya tungkol sa isang tiyak na pook.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "各地区的抵抗经历",
+        "explanation": "不同地区参与战争和抵抗的方式并不完全一致。结合地方来源与全国背景，考察时间、地理和社区处境，避免用单一故事代表所有地区。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "各地區的抵抗經歷",
+        "explanation": "不同地區參與戰爭和抵抗的方式並不完全一致。結合地方來源與全國背景，考察時間、地理和社區處境，避免用單一故事代表所有地區。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c2.d4": {
+      "sourceReading": "May piniling anggulo at sandali ang larawan ng digmaan. Hindi nito ipinapakita ang lahat. Alamin ang pinagmulan at petsa, ilarawan ang talagang nakikita at ihambing sa ibang patunay bago magbigay ng paliwanag.\n\nBatayang pagkakasunod: Alamin ang pinagmulan at petsa → Ilarawan ang talagang nakikita → Ihambing sa ibang patunay.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "照片是被选择的瞬间",
+        "explanation": "历史照片记录的是特定瞬间。先查看来源、日期和拍摄背景，再描述画面实际显示的内容。照片之外发生的事，需要其他证据支持。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "照片是被選擇的瞬間",
+        "explanation": "歷史照片記錄的是特定瞬間。先查看來源、日期和拍攝背景，再描述畫面實際顯示的內容。照片之外發生的事，需要其他證據支持。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c2.d5": {
+      "sourceReading": "Ulat-militar lamang ang ginamit sa halimbawang aklat ng klase. Maaaring idagdag ang liham, lokal na tala at salaysay ng sibilyan upang palawakin ang paliwanag. Suriin pa rin ang pagiging mapagkakatiwalaan ng bawat dagdag na sanggunian.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "修订单一声音的叙述",
+        "explanation": "如果叙述只引用一方，就需要补充经过核实的其他来源。修订时应说明差异与限制，而不是简单地把另一方的说法全部替换进去。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "修訂單一聲音的敘述",
+        "explanation": "如果敘述只引用一方，就需要補充經過覈實的其他來源。修訂時應說明差異與限制，而不是簡單地把另一方的說法全部替換進去。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c3.d1": {
+      "sourceReading": "Pinalawak ang pampublikong edukasyon at paggamit ng Ingles sa panahong Amerikano. Kaugnay rito ang pagdating ng Thomasites noong 1901. Suriin ang pagkakataong matuto kasama ang layuning kolonyal at hindi pantay na pag-abot ng serbisyo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公共学校与殖民目标",
+        "explanation": "美国殖民时期的教育发生变化。研究学校时，既要考虑学习机会，也要考察语言政策、入学条件和殖民统治目标。不同学生的经历可能不同。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公共學校與殖民目標",
+        "explanation": "美國殖民時期的教育發生變化。研究學校時，既要考慮學習機會，也要考察語言政策、入學條件和殖民統治目標。不同學生的經歷可能不同。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c3.d2": {
+      "sourceReading": "Maaaring magbago ang wika sa paaralan nang hindi nawawala ang wika sa tahanan. Magkakaugnay ngunit magkaiba ang wika, kurikulum at karanasan ng mag-aaral. Sa paghahambing ng klase, huwag ipagpalagay na iisa ang karanasan ng lahat.\n\nTalasalitaan: wika: paraan ng pagpapahayag at pakikipag-unawaan. kurikulum: nilalamang itinatalaga sa pag-aaral. karanasan ng mag-aaral: aktuwal na pagdanas ng batang nag-aaral.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "语言、课程与学生经验",
+        "explanation": "教学语言、课程内容和学生实际经历，是三个不同层面。比较资料时，分别说明学校教什么、用什么语言，以及学生怎样受到影响。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "語言、課程與學生經驗",
+        "explanation": "教學語言、課程內容和學生實際經歷，是三個不同層面。比較資料時，分別說明學校教什麼、用什麼語言，以及學生怎樣受到影響。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c3.d3": {
+      "sourceReading": "Nagbago ang mga babasahin at anyo ng libangan sa panahong Amerikano. Hindi nito ibig sabihing nawala ang lahat ng dati. Maaaring may paghahalo, pagtanggap at pagtutol; suriin ang tiyak na halimbawa sa halip na manghula tungkol sa buong bansa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "新娱乐与延续的习俗",
+        "explanation": "新运动、娱乐和生活方式传入后，本地传统并未必消失。文化可能保留、改变或融合。根据具体证据描述变化，避免把文化理解成单向替代。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "新娛樂與延續的習俗",
+        "explanation": "新運動、娛樂和生活方式傳入後，本地傳統並未必消失。文化可能保留、改變或融合。根據具體證據描述變化，避免把文化理解成單向替代。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c3.d4": {
+      "sourceReading": "Sa dalawang larawan ng paaralan, magsimula sa detalyeng nakikita. Itala ang pagbabago at pagpapatuloy, saka iugnay sa konteksto. Hindi makatuwirang sukatin ang talino ng bata batay sa damit sa larawan.\n\nBatayang pagkakasunod: Itala ang nakikitang detalye → Tukuyin ang pagbabago at pagpapatuloy → Ipaliwanag sa konteksto ng panahon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "比较两幅文化图像",
+        "explanation": "比较图片时，先描述可见的服饰、活动与场所，再查看日期和背景。不要只凭外表推断所有人的生活，更不要把不同年代的图片当成同一情境。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "比較兩幅文化圖像",
+        "explanation": "比較圖片時，先描述可見的服飾、活動與場所，再查看日期和背景。不要只憑外表推斷所有人的生活，更不要把不同年代的圖片當成同一情境。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c3.d5": {
+      "sourceReading": "May pahayag na lahat ng kulturang Pilipino ay basta naging Amerikano. Hindi nito nakikita ang pagpili at pag-angkop ng pamayanan. Mas maingat na tukuyin ang gawaing nagbago, nagpatuloy at patunay ng paliwanag.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公平描述文化变化",
+        "explanation": "文化变化可能给不同群体带来不同影响。写作时同时考虑新做法与延续的传统，并说明资料范围。避免用全盘进步或全盘消失的简单结论。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公平描述文化變化",
+        "explanation": "文化變化可能給不同羣體帶來不同影響。寫作時同時考慮新做法與延續的傳統，並說明資料範圍。避免用全盤進步或全盤消失的簡單結論。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c4.d1": {
+      "sourceReading": "Magkaiba ang anyo ng pamahalaang militar at sibil. Sa paglipat sa sibil na pamahalaan sa panahong Amerikano, nanatili ang kolonyal na balangkas. Hindi awtomatikong ganap na kasarinlan ang pagbabago ng institusyon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "军事统治与民政统治",
+        "explanation": "从军事管理转为民政管理，是殖民行政制度的变化，并不等于菲律宾已经完全独立。辨别管理方式与国家主权，才能准确理解转变。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "軍事統治與民政統治",
+        "explanation": "從軍事管理轉爲民政管理，是殖民行政制度的變化，並不等於菲律賓已經完全獨立。辨別管理方式與國家主權，才能準確理解轉變。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c4.d2": {
+      "sourceReading": "Gumagawa ng batas ang lehislatura, nagpapatupad ang ehekutibo at nagpapasya sa kaso ang hudikatura. Sa kasaysayan, nagbabago ang komposisyon at limitasyon ng institusyon. Kailangan ang dokumento ng panahon upang ilarawan ang aktuwal na kapangyarihan.\n\nTalasalitaan: lehislatura: gumagawa ng batas. ehekutibo: nagpapatupad ng batas. hudikatura: nagpapasya sa mga kasong inihaharap.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "政府职责的历史背景",
+        "explanation": "政府机关承担制定规则、管理公共事务等职责。研究殖民时期的政府，要同时说明职能、权力来源和历史限制，不把今天的制度直接套入过去。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "政府職責的歷史背景",
+        "explanation": "政府機關承擔制定規則、管理公共事務等職責。研究殖民時期的政府，要同時說明職能、權力來源和歷史限制，不把今天的制度直接套入過去。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c4.d3": {
+      "sourceReading": "Maaaring makinabang ang nagluluwas habang nahihirapan ang ibang manggagawa o prodyuser sa isang patakaran. Hindi sapat ang dami ng produkto upang malaman ang epekto sa lahat. Suriin ang kita, trabaho at dagdag na gastusin ng bawat pangkat.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "贸易的不同影响",
+        "explanation": "贸易政策可能增加某些人的收入，也可能让另一些群体承担代价。比较生产者、消费者和劳动者的经历，用具体资料说明利益与影响。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "貿易的不同影響",
+        "explanation": "貿易政策可能增加某些人的收入，也可能讓另一些羣體承擔代價。比較生產者、消費者和勞動者的經歷，用具體資料說明利益與影響。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c4.d4": {
+      "sourceReading": "Magkakaibang yugto ang Philippine Organic Act ng 1902, Jones Law ng 1916 at Komonwelt ng 1935. Nagbago ang institusyon at pangakong pampolitika sa pagitan nila. Basahin ang tiyak na nilalaman ng bawat batas at kaayusan.\n\nBatayang pagkakasunod: 1902: Philippine Organic Act → 1916: Jones Law → 1935: Komonwelt.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "过渡时期的法律",
+        "explanation": "把美国统治时期的重要制度与法律放入时间线。说明每项安排怎样改变政治参与或自治条件，并区分法律通过与实际施行。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "過渡時期的法律",
+        "explanation": "把美國統治時期的重要制度與法律放入時間線。說明每項安排怎樣改變政治參與或自治條件，並區分法律通過與實際施行。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c4.d5": {
+      "sourceReading": "Sa halimbawang ulat, dumami ang iniluluwas ngunit wala ang kalagayan ng manggagawa. Hindi pa sapat upang sabihing gumanda ang buhay ng lahat. Idagdag ang datos sa sahod, presyo at pag-abot ng serbisyo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "衡量家庭生活",
+        "explanation": "出口总额增加不一定表示每个家庭都生活得更好。收入、物价、就业、教育与健康服务，都有助于评价民生。选择与问题有关的指标。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "衡量家庭生活",
+        "explanation": "出口總額增加不一定表示每個家庭都生活得更好。收入、物價、就業、教育與健康服務，都有助於評價民生。選擇與問題有關的指標。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c5.d1": {
+      "sourceReading": "Pinasinayaan ang Komonwelt noong 1935 sa ilalim ng Saligang Batas ng 1935. Si Manuel L. Quezon ang unang pangulo nito. Layunin ang paghahanda sa kasarinlan, ngunit nanatili ang mahahalagang ugnayan at limitasyon sa ilalim ng Estados Unidos.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "自治邦的过渡角色",
+        "explanation": "一九三五年成立的菲律宾自治邦，是走向独立的过渡政府。研究它时，要区分已经获得的自治权与仍然受到限制的权力。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "自治邦的過渡角色",
+        "explanation": "一九三五年成立的菲律賓自治邦，是走向獨立的過渡政府。研究它時，要區分已經獲得的自治權與仍然受到限制的權力。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c5.d2": {
+      "sourceReading": "Idinaos noong 1937 ang plebisito tungkol sa pagboto ng kababaihan. Bahagi ito ng paglawak ng pakikilahok pampolitika. Ang suffrage ay karapatang bumoto; ang plebisito ay tuwirang pagboto sa usapin; ang botante ang kalahok sa pagpapasiya.\n\nTalasalitaan: suffrage: karapatang bumoto. plebisito: tuwirang pagboto sa isang usapin. botante: mamamayang kalahok sa pagboto.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九三七年女性选举权",
+        "explanation": "一九三七年的公民投票与女性选举权有关。区分选举权、公民投票与选民，理解女性争取政治参与的意义，而不只背诵日期。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九三七年女性選舉權",
+        "explanation": "一九三七年的公民投票與女性選舉權有關。區分選舉權、公民投票與選民，理解女性爭取政治參與的意義，而不只背誦日期。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c5.d3": {
+      "sourceReading": "Pinagtibay noong 1937 sa Executive Order No. 134 ang Tagalog bilang batayan ng wikang pambansa. Hindi nito sinasabing walang halaga ang ibang wika. Kilalanin ang patakarang pambansa kasama ang paggalang sa pagkakaiba-iba ng mamamayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "国语与多种语言",
+        "explanation": "一九三七年的国语政策，是菲律宾语言史的重要部分。研究国语的选择与发展时，也要尊重各地语言，不能把建立国语理解为其他语言没有价值。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "國語與多種語言",
+        "explanation": "一九三七年的國語政策，是菲律賓語言史的重要部分。研究國語的選擇與發展時，也要尊重各地語言，不能把建立國語理解爲其他語言沒有價值。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c5.d4": {
+      "sourceReading": "Nagsimula ang Komonwelt noong 1935. Dumating ang digmaan sa Pilipinas noong 1941 at nabago ang buhay at pamamahala. Kinilala ng Estados Unidos ang kasarinlan noong 1946; hindi dapat pag-isahin ang mga yugtong ito sa iisang petsa.\n\nBatayang pagkakasunod: 1935: Komonwelt → 1941: pagdating ng digmaan → 1946: pagkilala sa kasarinlan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "战争中断独立准备",
+        "explanation": "自治邦原本处于独立过渡阶段，但战争改变了政府与人民的处境。用时间线区分过渡安排、战争爆发和后来的政治变化。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "戰爭中斷獨立準備",
+        "explanation": "自治邦原本處於獨立過渡階段，但戰爭改變了政府與人民的處境。用時間線區分過渡安排、戰爭爆發和後來的政治變化。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q2.c5.d5": {
+      "sourceReading": "May halimbawang pahayag ng layunin ng pamahalaan at liham tungkol sa kakulangan ng serbisyo. Parehong mahalaga ang dokumento. Ihiwalay ang pangakong patakaran sa aktuwal na karanasan at siyasatin ang patunay na nagpapaliwanag sa pagitan nila.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "自治邦的承诺与生活经验",
+        "explanation": "政策承诺与人民实际获得的服务可能存在差距。评价自治邦时期时，比较政策文本与生活记录，说明哪些目标实现了、哪些仍面临困难。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "自治邦的承諾與生活經驗",
+        "explanation": "政策承諾與人民實際獲得的服務可能存在差距。評價自治邦時期時，比較政策文本與生活記錄，說明哪些目標實現了、哪些仍面臨困難。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c1.d1": {
+      "sourceReading": "Dumating sa Pilipinas ang digmaan sa Pasipiko noong Disyembre 1941. Iba ito sa mga labanan at pagbagsak ng tanggulan noong 1942. Mahalaga ang timeline upang maunawaan kung paano nagbago ang kalagayan ng sibilyan at pamahalaan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九四一年战争来临",
+        "explanation": "一九四一年战争进入菲律宾，与一九四二年的后续军事事件属于不同时间点。核对年月与地点，建立清楚的战争时间线。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九四一年戰爭來臨",
+        "explanation": "一九四一年戰爭進入菲律賓，與一九四二年的後續軍事事件屬於不同時間點。覈對年月與地點，建立清楚的戰爭時間線。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c1.d2": {
+      "sourceReading": "Magkakaibang pook at karanasan ang Bataan, Corregidor at pamayanang sibilyan. Ang pag-alala ay dapat may konteksto at paggalang. Hindi kailangan ang marahas na larawan upang maunawaan ang halaga ng kaligtasan at dignidad.\n\nTalasalitaan: Bataan: tangway na mahalagang pook ng labanan noong 1942. Corregidor: pulong tanggulan sa bukana ng Look ng Maynila. sibilyan: taong hindi kabilang sa puwersang nakikipaglaban.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "巴丹、科雷希多与平民",
+        "explanation": "巴丹和科雷希多是研究战争的重要地点。结合适合年龄的资料，了解军人与平民的经历。讨论战争时，要维护人的尊严，避免渲染暴力。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "巴丹、科雷希多與平民",
+        "explanation": "巴丹和科雷希多是研究戰爭的重要地點。結合適合年齡的資料，瞭解軍人與平民的經歷。討論戰爭時，要維護人的尊嚴，避免渲染暴力。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c1.d3": {
+      "sourceReading": "Naging hamon sa pananakop ang pagkain, tirahan at kaligtasan. Magkakaiba ang paraan ng pag-angkop at pagtutulungan ng pamilya. Huwag ipagpalagay na pareho ang lahat ng karanasan o sisihin ang bata sa kalagayang hindi niya kontrolado.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "占领时期的食物与住所",
+        "explanation": "日本占领时期，许多家庭面临食物、住所和安全问题。研究日常生活能帮助理解战争影响。不要把当事人的困难简化为游戏中的输赢。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "佔領時期的食物與住所",
+        "explanation": "日本佔領時期，許多家庭面臨食物、住所和安全問題。研究日常生活能幫助理解戰爭影響。不要把當事人的困難簡化爲遊戲中的輸贏。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c1.d4": {
+      "sourceReading": "Magkaiba ang pagsalakay noong 1941, malawak na pananakop noong 1942 at pagtatapos ng pananakop noong 1945. Nagbago sa mga yugtong ito ang pamamahala at kalagayan ng tao. Tukuyin ang yugto bago magbigay ng interpretasyon.\n\nBatayang pagkakasunod: 1941: pagsalakay → 1942: malawak na pananakop → 1945: pagtatapos ng pananakop.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "入侵、占领与解放",
+        "explanation": "入侵、占领和解放是不同阶段。按照资料排列事件，说明每个阶段的政治与生活变化，避免把一九四一年至一九四五年看成完全相同的处境。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "入侵、佔領與解放",
+        "explanation": "入侵、佔領和解放是不同階段。按照資料排列事件，說明每個階段的政治與生活變化，避免把一九四一年至一九四五年看成完全相同的處境。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c1.d5": {
+      "sourceReading": "Salaysay ng nakaranas o nakasaksi ang patotoo. Alamin ang panahon, lugar at hangganan ng nalalaman ng saksi. Maaaring gumamit ng dokumentadong salaysay sa klase sa halip na piliting maglahad ng masakit na alaala ang isang kamag-anak.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "尊重战争见证",
+        "explanation": "口述见证提供个人经历，但记忆有其范围和限制。引用时要尊重讲述者，并用其他来源核实日期与背景，不强迫他人公开痛苦经历。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "尊重戰爭見證",
+        "explanation": "口述見證提供個人經歷，但記憶有其範圍和限制。引用時要尊重講述者，並用其他來源覈實日期與背景，不強迫他人公開痛苦經歷。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c2.d1": {
+      "sourceReading": "Suriin ang pamahalaan sa okupasyon ayon sa dayuhang kapangyarihang nakapaligid dito. Hindi sapat ang opisina at sagisag upang patunayang malaya ang pagpapasiya. Mahalaga ang konteksto ng pananakop sa pagbasa ng dokumento ng 1943.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "占领条件下的政府",
+        "explanation": "研究日本占领时期的政府，必须考虑外来军事控制与行动限制。政府名称或形式，并不能单独证明它拥有完全独立的决定权。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "佔領條件下的政府",
+        "explanation": "研究日本佔領時期的政府，必須考慮外來軍事控制與行動限制。政府名稱或形式，並不能單獨證明它擁有完全獨立的決定權。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c2.d2": {
+      "sourceReading": "Itinatag noong 1943 ang Ikalawang Republika sa konteksto ng pananakop ng Hapon. Kaugnay nito ang Saligang Batas ng 1943 at pamumuno ni Jose P. Laurel. Iba ang pagkilala sa dokumento sa pag-aakalang walang limitasyon ang gumagamit nito.\n\nTalasalitaan: Ikalawang Republika: pamahalaang itinatag noong 1943 sa konteksto ng okupasyon. Saligang Batas ng 1943: saligang batas na ginamit sa kaayusang 1943. Jose P. Laurel: pangulo ng Ikalawang Republika.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "第二共和国的制度",
+        "explanation": "第二共和国、其宪法与总统，应放在日本占领的历史背景中理解。分别说明制度名称、职责和实际限制，不与其他时期的共和国混淆。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "第二共和國的制度",
+        "explanation": "第二共和國、其憲法與總統，應放在日本佔領的歷史背景中理解。分別說明制度名稱、職責和實際限制，不與其他時期的共和國混淆。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c2.d3": {
+      "sourceReading": "Maaaring gumamit ng poster o balita ang namamahala upang hikayatin ang pagsunod. Hindi awtomatikong totoo ang nakalimbag na mensahe. Alamin ang gumawa, nais nitong ipaniwala at impormasyong hindi ipinapakita.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "战争宣传的作者与目的",
+        "explanation": "战争时期的宣传可能试图影响人民对统治和战争的看法。先确认作者、对象与目的，再比较独立来源，不能只凭口号判断真实情况。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "戰爭宣傳的作者與目的",
+        "explanation": "戰爭時期的宣傳可能試圖影響人民對統治和戰爭的看法。先確認作者、對象與目的，再比較獨立來源，不能只憑口號判斷真實情況。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c2.d4": {
+      "sourceReading": "Ihiwalay ang pananakop noong 1942, pagtatatag ng Ikalawang Republika noong 1943 at pagbabalik ng pamahalaang Komonwelt noong 1945. Ang pagkakasunod ay gabay sa pag-unawa. Hindi ito katumbas ng paghusga sa bawat taong nabuhay noon.\n\nBatayang pagkakasunod: 1942: pananakop → 1943: Ikalawang Republika → 1945: pagbabalik ng Komonwelt.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九四二年至一九四五年的统治",
+        "explanation": "占领时期的行政安排随时间发生变化。把重要制度和事件按时间排列，区分不同阶段，不把所有政府安排视为同时存在。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九四二年至一九四五年的統治",
+        "explanation": "佔領時期的行政安排隨時間發生變化。把重要制度和事件按時間排列，區分不同階段，不把所有政府安排視爲同時存在。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c2.d5": {
+      "sourceReading": "Limitado ang pagpili ng taong nasa okupasyon. Suriin ang gawain, kapangyarihan at konteksto bago humatol. Ang pag-unawa sa pamimilit ay hindi pagbubura ng pananagutan; nangangailangan ito ng mas maingat na patunay.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "强迫条件下的选择",
+        "explanation": "人在威胁和强迫下作出的决定，需要结合处境分析。既要重视证据，也要避免轻率归罪。考虑当事人拥有的选择、风险和受到的限制。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "強迫條件下的選擇",
+        "explanation": "人在威脅和強迫下作出的決定，需要結合處境分析。既要重視證據，也要避免輕率歸罪。考慮當事人擁有的選擇、風險和受到的限制。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c3.d1": {
+      "sourceReading": "Humaharap sa sirang tirahan, daan at serbisyo ang maraming pamayanang mula sa digmaan. Alamin ang lawak ng pangangailangan bago pumili ng proyekto. Hindi pagbilang ng gusali lamang ang pagtataya; kasama ang kalagayan ng mga tao.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "战后损失与人民需求",
+        "explanation": "战争破坏房屋、道路、学校和生计。评估恢复需要时，应关注人的基本需求与基础设施，说明哪些损失最紧急以及理由。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "戰後損失與人民需求",
+        "explanation": "戰爭破壞房屋、道路、學校和生計。評估恢復需要時，應關注人的基本需求與基礎設施，說明哪些損失最緊急以及理由。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c3.d2": {
+      "sourceReading": "May pangangailangan sa tirahan, kabuhayan at serbisyo sa pagbangon. Maaaring kabilang ang pagpapagawa ng tahanan, pagpapanumbalik ng trabaho at malinis na tubig. Magkaiba ang layunin ng mga ito kahit nagtutulungan sa rehabilitasyon.\n\nTalasalitaan: tirahan: lugar na matutuluyan ng pamilya. kabuhayan: paraan ng pagtustos sa pangangailangan. serbisyong publiko: paglilingkod para sa pangangailangan ng mamamayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "重建与公共服务",
+        "explanation": "战后重建包括住房、工作、教育与健康服务。把具体需要与对应服务联系起来，说明重建不仅是修复建筑，也关系到日常生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "重建與公共服務",
+        "explanation": "戰後重建包括住房、工作、教育與健康服務。把具體需要與對應服務聯繫起來，說明重建不僅是修復建築，也關係到日常生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c3.d3": {
+      "sourceReading": "Sa halimbawang pamayanan, limitado ang pondo. Isaalang-alang ang agarang pangangailangan, dami ng maaabot at patas na pag-abot sa mahihinang pangkat. Hindi sapat ang personal na kagustuhan ng namumuno.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "有限资金的优先次序",
+        "explanation": "资金有限时，重建项目需要公开的选择标准。比较紧急程度、受影响人数和公平性，用证据解释先做什么，而不是凭个人喜好决定。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "有限資金的優先次序",
+        "explanation": "資金有限時，重建項目需要公開的選擇標準。比較緊急程度、受影響人數和公平性，用證據解釋先做什麼，而不是憑個人喜好決定。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c3.d4": {
+      "sourceReading": "Unahin ang pagtataya bago pagpapatupad ng proyekto. Pagkatapos, suriin kung gumanda ang kalagayan. Hindi pa patunay ng tagumpay ang paggastos; tingnan ang naging bunga sa mamamayan at kung may hindi naabot.\n\nBatayang pagkakasunod: Tayahin ang pangangailangan → Ipatupad ang napiling tugon → Sukatin ang naging bunga.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "规划与衡量复原",
+        "explanation": "重建计划可以分为评估需求、采取行动和检查结果。先确定目标，再选择指标，最后查看服务是否真正到达需要的人。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "規劃與衡量復原",
+        "explanation": "重建計劃可以分爲評估需求、採取行動和檢查結果。先確定目標，再選擇指標，最後查看服務是否真正到達需要的人。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c3.d5": {
+      "sourceReading": "Sinasabi ng halimbawang ulat na tapos ang pagbangon dahil nagastos ang badyet. Wala itong datos kung nagagamit ang serbisyo. Humingi ng malinaw na palatandaan, tulad ng pag-abot ng tubig o pagbabalik sa ligtas na silid-aralan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "支出报告与实际结果",
+        "explanation": "花了多少钱与改善了什么，是不同的问题。核对支出记录后，还要观察服务质量、使用情况和受益者，才能评价重建成果。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "支出報告與實際結果",
+        "explanation": "花了多少錢與改善了什麼，是不同的問題。覈對支出記錄後，還要觀察服務質量、使用情況和受益者，才能評價重建成果。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c4.d1": {
+      "sourceReading": "Mahalaga sa estado ang mamamayan, teritoryo, pamahalaan at soberaniya. Hindi lamang gusali o pinuno ang estado. Nakatutulong ang apat na sangkap sa pag-unawa sa pamayanang pampolitika at kapangyarihan nitong magpasiya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "国家的基本要素",
+        "explanation": "认识国家时，可以从人民、领土、政府与主权四个方面思考。它们相互联系，但含义不同。用资料说明每个要素的作用。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "國家的基本要素",
+        "explanation": "認識國家時，可以從人民、領土、政府與主權四個方面思考。它們相互聯繫，但含義不同。用資料說明每個要素的作用。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c4.d2": {
+      "sourceReading": "Ang panloob na soberaniya ay kapangyarihan sa loob ng estado. Ang panlabas ay pagsasarili sa ugnayan sa ibang estado. Suriin ang kasunduan ayon sa kusang pagpapasiya at pananagutan sa mamamayan.\n\nTalasalitaan: panloob na soberaniya: kapangyarihan sa loob ng estado. panlabas na soberaniya: pagsasarili sa ugnayan sa ibang estado. kasunduang pandaigdig: napagkasunduang tuntunin sa pagitan ng mga estado.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "内部与外部主权",
+        "explanation": "内部主权涉及国家在境内的权威，外部主权涉及对外独立。比较两者，说明自主作决定与处理国际关系之间的联系。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "內部與外部主權",
+        "explanation": "內部主權涉及國家在境內的權威，外部主權涉及對外獨立。比較兩者，說明自主作決定與處理國際關係之間的聯繫。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c4.d3": {
+      "sourceReading": "Kinilala ng Estados Unidos ang kasarinlan ng Pilipinas noong Hulyo 4, 1946 at nagsimula ang Ikatlong Republika. Iba ito sa deklarasyon ng Hunyo 12, 1898. Pag-aralan ang konteksto ng dalawang petsa nang hindi binubura ang isa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九四六年的独立与第三共和国",
+        "explanation": "一八九八年的独立宣言与一九四六年的独立承认，是不同历史事件。比较日期、文件和政治背景，理解第三共和国的成立。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九四六年的獨立與第三共和國",
+        "explanation": "一八九八年的獨立宣言與一九四六年的獨立承認，是不同歷史事件。比較日期、文件和政治背景，理解第三共和國的成立。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c4.d4": {
+      "sourceReading": "Sa halimbawang kasunduan, basahin ang nilalaman bago sabihing nakatutulong sa pagsasarili. Suriin ang epekto sa kapangyarihang magpasiya at karapatan. Pagkatapos lamang bumuo ng paliwanag na may sapat na batayan.\n\nBatayang pagkakasunod: Basahin ang nilalaman → Suriin ang kapangyarihan at karapatan → Bumuo ng paliwanag na may batayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "分析国家协议",
+        "explanation": "评价国际协议时，要阅读具体条文，并考察实际后果。不能只凭协议名称判断它是否有利于国家，应说明谁受益、谁承担责任。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "分析國家協議",
+        "explanation": "評價國際協議時，要閱讀具體條文，並考察實際後果。不能只憑協議名稱判斷它是否有利於國家，應說明誰受益、誰承擔責任。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c4.d5": {
+      "sourceReading": "Hindi sapat ang salitang soberaniya upang ipawalang-bahala ang tao. Mahalaga rin ang karapatan at pananagutan ng namamahala. Sa halimbawang debate, ipaliwanag kung paano nakaaapekto ang pasiya sa kapakanan ng mamamayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "主权与人民福祉",
+        "explanation": "国家独立也包含对人民负责。研究主权时，可联系公共服务、权利与社会责任，思考国家决定怎样影响公民的日常生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "主權與人民福祉",
+        "explanation": "國家獨立也包含對人民負責。研究主權時，可聯繫公共服務、權利與社會責任，思考國家決定怎樣影響公民的日常生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c5.d1": {
+      "sourceReading": "Si Manuel Roxas ang unang pangulo ng Ikatlong Republika, 1946–1948. Bahagi ng kaniyang panahon ang pagbangon matapos ang digmaan. Kailangan ang layunin, pagpapatupad at epekto ng tiyak na patakaran upang maipaliwanag ang pamamahala.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "罗哈斯与共和国初期",
+        "explanation": "研究一九四六年至一九四八年的罗哈斯政府，应考虑战后重建、经济困难和政策选择。把领导人的行动放在当时的条件中评价。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "羅哈斯與共和國初期",
+        "explanation": "研究一九四六年至一九四八年的羅哈斯政府，應考慮戰後重建、經濟困難和政策選擇。把領導人的行動放在當時的條件中評價。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c5.d2": {
+      "sourceReading": "Sumunod si Elpidio Quirino kay Roxas at si Ramon Magsaysay kay Quirino. May sari-sariling panahon at suliranin ang administrasyon. Ihiwalay ang tao, petsa at patakaran upang hindi mapaghalo ang magkakaibang pamamahala.\n\nTalasalitaan: Manuel Roxas: pangulo noong 1946–1948. Elpidio Quirino: pangulo noong 1948–1953. Ramon Magsaysay: pangulo noong 1953–1957.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "罗哈斯、基里诺与麦格赛赛",
+        "explanation": "罗哈斯、基里诺与麦格赛赛属于第三共和国早期的不同任期。先分清先后次序，再比较各自面对的问题与采取的措施。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "羅哈斯、基裏諾與麥格賽賽",
+        "explanation": "羅哈斯、基裏諾與麥格賽賽屬於第三共和國早期的不同任期。先分清先後次序，再比較各自面對的問題與採取的措施。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c5.d3": {
+      "sourceReading": "Mahalaga ang pag-abot ng hinaing sa mga institusyon. Sa halimbawang liham ng magsasaka, suriin ang suliranin, tugon at patunay ng pagbabago. Hindi sapat ang pangakong may makikinig kung walang angkop na aksiyon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "倾听人民诉求",
+        "explanation": "评价政府是否回应人民，不能只看讲话。需要查看接收诉求的方式、采取的行动和实际结果，也要考虑哪些声音可能没有被听见。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "傾聽人民訴求",
+        "explanation": "評價政府是否回應人民，不能只看講話。需要查看接收訴求的方式、採取的行動和實際結果，也要考慮哪些聲音可能沒有被聽見。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c5.d4": {
+      "sourceReading": "Sina Roxas, Quirino at Magsaysay ang unang tatlong pangulo ng Ikatlong Republika. Gabay ang kanilang panahon sa paglalagay ng dokumento sa konteksto. Hindi nito pinatutunayang pareho ang kanilang patakaran at resulta.\n\nBatayang pagkakasunod: 1946–1948: Roxas → 1948–1953: Quirino → 1953–1957: Magsaysay.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "早期三届政府的顺序",
+        "explanation": "按时间排列第三共和国最初三届政府，有助于理解政策变化与延续。先核对任期，再把事件放入相应的政府时期。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "早期三屆政府的順序",
+        "explanation": "按時間排列第三共和國最初三屆政府，有助於理解政策變化與延續。先覈對任期，再把事件放入相應的政府時期。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c5.d5": {
+      "sourceReading": "Bilang ng proyekto ang panukat sa isang administrasyon at bilang ng natulungan sa isa sa halimbawang tsart. Hindi pa patas ang paghahambing. Gumamit ng malinaw na magkatulad na pamantayan at isaalang-alang ang kondisyon ng panahon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公平比较政府表现",
+        "explanation": "比较不同政府时，要使用一致的标准，同时考虑时代条件。不能用一项成就代表全部表现，也不能忽略人民实际经历。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公平比較政府表現",
+        "explanation": "比較不同政府時，要使用一致的標準，同時考慮時代條件。不能用一項成就代表全部表現，也不能忽略人民實際經歷。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c6.d1": {
+      "sourceReading": "Kaugnay ni Carlos P. Garcia ang patakarang Filipino First. Suriin ang layunin nitong palakasin ang pakikilahok ng Pilipino at ang aktuwal na epekto. Hindi sapat ang islogan upang masabing nagtagumpay ang patakarang pang-ekonomiya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "加西亚与菲律宾人优先政策",
+        "explanation": "研究菲律宾人优先政策时，要区分政策目标、执行措施与实际效果。结合不同群体的资料，评价经济政策如何影响机会与生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "加西亞與菲律賓人優先政策",
+        "explanation": "研究菲律賓人優先政策時，要區分政策目標、執行措施與實際效果。結合不同羣體的資料，評價經濟政策如何影響機會與生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c6.d2": {
+      "sourceReading": "Magkakaibang administrasyon ang kina Garcia, Diosdado Macapagal at Ferdinand Marcos. Kaugnay ni Macapagal ang Kodigo sa Reporma sa Lupang Pansakahan ng 1963. Tukuyin ang dokumento at panahon sa halip na iugnay ang lahat sa isang pinuno.\n\nTalasalitaan: Carlos P. Garcia: pangulo noong 1957–1961. Diosdado Macapagal: pangulo noong 1961–1965. Ferdinand Marcos: nagsimulang manungkulan bilang pangulo noong 1965.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九七二年前的三位总统",
+        "explanation": "加西亚、马卡帕加尔与马科斯的一九七二年前任期，是不同阶段。比较时要明确年代，避免把戒严时期的事件放入更早的政府。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九七二年前的三位總統",
+        "explanation": "加西亞、馬卡帕加爾與馬科斯的一九七二年前任期，是不同階段。比較時要明確年代，避免把戒嚴時期的事件放入更早的政府。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c6.d3": {
+      "sourceReading": "May kinalaman sa lupa, kabuhayan at karapatan ang reporma sa lupa. Pakinggan ang magsasaka at ibang apektadong pangkat at suriin ang batas. Ang pagpasa ng batas ay iba sa matagumpay na pagpapatupad nito.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "土地改革与实施",
+        "explanation": "通过土地改革法律，不代表所有措施已经落实。研究时应分别查看法律规定、执行过程和农民的实际经历，说明承诺与结果之间的差距。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "土地改革與實施",
+        "explanation": "通過土地改革法律，不代表所有措施已經落實。研究時應分別查看法律規定、執行過程和農民的實際經歷，說明承諾與結果之間的差距。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c6.d4": {
+      "sourceReading": "Nauna ang pamumuno ni Garcia noong 1957–1961 sa kay Macapagal noong 1961–1965 at pagsisimula ni Marcos noong 1965. Nakatuon dito sa pagkakasunod bago Batas Militar. Hindi iisa ang buong kasaysayan ng mga administrasyong ito.\n\nBatayang pagkakasunod: 1957: Garcia → 1961: Macapagal → 1965: Marcos.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "戒严前的政府更替",
+        "explanation": "按顺序梳理一九七二年以前的政府更替，有助于理解后来发生的政治变化。核对事件所属任期，不把不同阶段混为一谈。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "戒嚴前的政府更替",
+        "explanation": "按順序梳理一九七二年以前的政府更替，有助於理解後來發生的政治變化。覈對事件所屬任期，不把不同階段混爲一談。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c6.d5": {
+      "sourceReading": "Maaaring magkaiba ang ipinapakita ng bagong imprastraktura, utang at kalagayan ng pamilya. Tingnan ang mga panukat nang magkakasama sa tamang panahon. Hindi sapat ang larawan ng gusali upang sabihing gumanda ang buhay ng lahat.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "增长、债务与生活",
+        "explanation": "经济增长、债务和家庭生活应分别衡量。比较数据时，核对日期、单位与范围，不能用单一数字证明所有人的生活都得到改善。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "增長、債務與生活",
+        "explanation": "經濟增長、債務和家庭生活應分別衡量。比較數據時，覈對日期、單位與範圍，不能用單一數字證明所有人的生活都得到改善。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c7.d1": {
+      "sourceReading": "Nag-aambag ang magsasaka sa pagkain at kabuhayan. Kabilang sa hamon ang pag-abot sa lupa, pamilihan at serbisyo. Pakinggan ang karanasan ng mga gumagawa sa pag-aaral ng pag-unlad, hindi ulat ng pinuno lamang.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "农民与社区建设",
+        "explanation": "农民不仅生产粮食，也参与社区和国家发展。结合具体劳动与组织活动，认识他们的贡献，并考察资源、机会和面临的困难。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "農民與社區建設",
+        "explanation": "農民不僅生產糧食，也參與社區和國家發展。結合具體勞動與組織活動，認識他們的貢獻，並考察資源、機會和麪臨的困難。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c7.d2": {
+      "sourceReading": "Lumilikha ng produkto at serbisyo ang manggagawa. Ang kooperatiba ay sama-samang organisasyong pangkabuhayan at ang paaralan ay pook ng pagkatuto. Magkakaiba ang ambag; hindi dapat sukatin ang lahat sa kita lamang.\n\nTalasalitaan: manggagawa: lumilikha ng produkto o serbisyo sa pamamagitan ng paggawa. kooperatiba: sama-samang organisasyong pangkabuhayan. paaralan: pook at institusyon ng pagkatuto.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "劳动者、合作社与学校",
+        "explanation": "劳动者、合作社与学校以不同方式支持社会。分别说明生产劳动、共同组织和教育的作用，理解国家建设需要多方参与。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "勞動者、合作社與學校",
+        "explanation": "勞動者、合作社與學校以不同方式支持社會。分別說明生產勞動、共同組織和教育的作用，理解國家建設需要多方參與。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c7.d3": {
+      "sourceReading": "Makikita ang bayanihan sa sama-samang pagtugon sa pangangailangan. Dapat kusang-loob, ligtas at may paggalang ang paglahok. Hindi makatarungang ipagawa sa bata ang mapanganib na gawain o gawing kondisyon sa karapatan ang pagboluntaryo.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "互助与自愿参与",
+        "explanation": "社区互助应尊重安全、自愿和个人能力。不能因为强调团结就强迫别人承担风险。根据实际需要，选择适合年龄与能力的参与方式。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "互助與自願參與",
+        "explanation": "社區互助應尊重安全、自願和個人能力。不能因爲強調團結就強迫別人承擔風險。根據實際需要，選擇適合年齡與能力的參與方式。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c7.d4": {
+      "sourceReading": "Unahin ang pakikinig sa pangangailangan bago hatiin ang gawain. Pagkatapos, balikan kung nakatulong at kung may naiwan. Nagpapatuloy ang pananagutan kahit tapos ang aktibidad; dapat maipaliwanag ang naging resulta.\n\nBatayang pagkakasunod: Pakinggan ang pangangailangan → Isagawa ang ligtas na gawain → Balikan ang pakinabang at pagkukulang.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "共同项目的规划",
+        "explanation": "共同项目需要明确需要、安排安全分工，并检查结果。讨论谁负责什么、需要哪些资源，以及怎样知道项目有帮助。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "共同項目的規劃",
+        "explanation": "共同項目需要明確需要、安排安全分工，並檢查結果。討論誰負責什麼、需要哪些資源，以及怎樣知道項目有幫助。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q3.c7.d5": {
+      "sourceReading": "Hindi pangulo lamang ang nagtataguyod ng republika. May ambag ang guro, magsasaka, manggagawa, magulang at iba pa. Palawakin ang larawan at patunay ng eksibit upang makita ang sama-samang pagsisikap nang hindi binubura ang tungkulin ng pamahalaan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "共和国的多方建设者",
+        "explanation": "国家建设来自不同群体的努力。农民、劳动者、教师和其他公民承担不同责任。呈现多种贡献，避免把发展归功于单一人物。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "共和國的多方建設者",
+        "explanation": "國家建設來自不同羣體的努力。農民、勞動者、教師和其他公民承擔不同責任。呈現多種貢獻，避免把發展歸功於單一人物。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c1.d1": {
+      "sourceReading": "May petsang Setyembre 21, 1972 ang Proklamasyon Blg. 1081; ipinahayag sa publiko ang Batas Militar noong Setyembre 23. Magkaiba ang petsa ng dokumento at anunsiyo. Ihiwalay din ang paliwanag ng pamahalaan sa patunay tungkol sa naging epekto.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九七二年的公告与公开宣布",
+        "explanation": "第一〇八一号公告的文件日期与向公众宣布戒严的日期不同。研究时要分别核对一九七二年九月二十一日和九月二十三日，说明各自代表的事件。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九七二年的公告與公開宣佈",
+        "explanation": "第一〇八一號公告的文件日期與向公衆宣佈戒嚴的日期不同。研究時要分別覈對一九七二年九月二十一日和九月二十三日，說明各自代表的事件。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c1.d2": {
+      "sourceReading": "Pag-ibahin ang kapangyarihan ng pamahalaan, karapatan ng tao at pananagutan sa paglabag. Kinikilala ng Republic Act No. 10368 ang mga biktima ng paglabag sa karapatang pantao sa rehimeng Marcos. Dapat magalang at angkop sa edad ang pagtalakay.\n\nTalasalitaan: karapatan: mga proteksiyong dapat igalang para sa dignidad ng tao. kapangyarihan: kakayahang magpasya at magpatupad. pananagutan: obligasyong magpaliwanag at managot sa kilos.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "权利、权力与问责",
+        "explanation": "公共权力需要受到规则约束，并对人民负责。学习戒严历史时，应结合权利与实际后果，尊重受害者，避免把强大权力等同于正当治理。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "權利、權力與問責",
+        "explanation": "公共權力需要受到規則約束，並對人民負責。學習戒嚴歷史時，應結合權利與實際後果，尊重受害者，避免把強大權力等同於正當治理。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c1.d3": {
+      "sourceReading": "Maaaring pigilan o higpitan ang paglalathala sa sensura. Mahalaga ang malayang pamamahayag upang masuri ang may kapangyarihan. Sa paghahambing ng balita sa panahong may paghihigpit, tanungin kung sino ang makapagsasalita at anong tinig ang nawawala.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "审查与新闻自由",
+        "explanation": "审查会影响哪些信息能够发表。分析资料时，不仅要看出现的声音，也要问哪些声音可能被阻止，并比较不同来源。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "審查與新聞自由",
+        "explanation": "審查會影響哪些信息能夠發表。分析資料時，不僅要看出現的聲音，也要問哪些聲音可能被阻止，並比較不同來源。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c1.d4": {
+      "sourceReading": "Basahin ang salaysay sa paglabag sa karapatan nang may konteksto at paggalang. Kilalanin ang pinagmulan, ihambing ang kaugnay na patunay at bumuo ng makataong paliwanag. Hindi kailangan ang marahas na detalye upang kilalanin ang dignidad ng biktima.\n\nBatayang pagkakasunod: Kilalanin ang pinagmulan → Ihambing ang kaugnay na patunay → Bumuo ng makataong paliwanag.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "尊重侵权见证",
+        "explanation": "研究侵权见证时，要认真核实来源与背景，同时尊重当事人尊严。以适合年龄的方式讨论，不渲染伤害，也不把个人痛苦当成表演。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "尊重侵權見證",
+        "explanation": "研究侵權見證時，要認真核實來源與背景，同時尊重當事人尊嚴。以適合年齡的方式討論，不渲染傷害，也不把個人痛苦當成表演。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c1.d5": {
+      "sourceReading": "May pahayag na kaayusan lamang ang batayan sa pagtataya sa Batas Militar. Kulang ito kung hindi susuriin ang karapatan, kalayaan at dokumentadong paglabag. Ihambing ang opisyal na pangangatwiran at patunay ng mamamayan nang may paggalang.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "怎样衡量秩序",
+        "explanation": "评价关于秩序的说法，除了表面安静，也要考察权利、安全与政策后果。用多个指标和来源判断，不能把没有公开反对直接视为满意。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "怎樣衡量秩序",
+        "explanation": "評價關於秩序的說法，除了表面安靜，也要考察權利、安全與政策後果。用多個指標和來源判斷，不能把沒有公開反對直接視爲滿意。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c2.d1": {
+      "sourceReading": "Hindi iisa ang reaksiyon sa mga patakaran sa panahon ni Marcos. May pagsuporta, pag-aangkop, pagpuna at pagtutol sa iba't ibang konteksto. Tukuyin ang patakaran at patunay sa halip na ipalagay na iisa ang tinig ng bansa.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "对政策的不同反应",
+        "explanation": "同一政策可能引起支持、反对或其他反应。先说明具体政策，再分析不同人的处境和理由，不假定所有菲律宾人有相同意见。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "對政策的不同反應",
+        "explanation": "同一政策可能引起支持、反對或其他反應。先說明具體政策，再分析不同人的處境和理由，不假定所有菲律賓人有相同意見。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c2.d2": {
+      "sourceReading": "Maaaring maglahad ng saloobin sa liham, sining at mapayapang pagtitipon. Magkakaiba ang anyo at mambabasa. Tingnan ang nilalaman at kondisyon ng pagpapahayag, lalo na kung may panganib o paghihigpit sa pumupuna.\n\nTalasalitaan: liham-petisyon: nakasulat na kahilingang inihaharap sa may tungkulin. sining-panlipunan: malikhaing pagpapahayag tungkol sa lipunan. mapayapang pagtitipon: sama-samang pagpapahayag na walang karahasan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公民表达的方式",
+        "explanation": "公民可以通过文章、讨论、组织活动和其他方式表达意见。比较这些形式时，要考虑历史条件、权利与安全，尊重不同参与方式。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公民表達的方式",
+        "explanation": "公民可以通過文章、討論、組織活動和其他方式表達意見。比較這些形式時，要考慮歷史條件、權利與安全，尊重不同參與方式。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c2.d3": {
+      "sourceReading": "Hindi awtomatikong patunay ng pagsang-ayon ang kawalan ng pampublikong pagtutol. Maaaring may takot o paghihigpit sa pagsasalita. Kailangan ang mas malawak na patunay bago magbigay ng paliwanag sa saloobin ng isang pangkat.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "恐惧与沉默",
+        "explanation": "在压力或恐惧下，沉默不能自动证明赞同。分析历史反应时，需要更多资料了解处境，避免只从是否公开发声来判断一个人的立场。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "恐懼與沉默",
+        "explanation": "在壓力或恐懼下，沉默不能自動證明贊同。分析歷史反應時，需要更多資料瞭解處境，避免只從是否公開發聲來判斷一個人的立場。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c2.d4": {
+      "sourceReading": "May opisyal na anunsiyo, liham-petisyon at ulat sa tugon sa halimbawang gawain. Basahin ang patakaran, tukuyin ang hinaing at siyasatin ang tugon. Hindi sapat ang bilang ng pumirma upang maipaliwanag ang buong pangyayari.\n\nBatayang pagkakasunod: Basahin ang patakaran → Tukuyin ang hinaing → Siyasatin ang tugon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "政策、诉求与回应",
+        "explanation": "把政策内容、人民诉求和政府回应放在一起比较。说明问题如何产生、谁提出诉求，以及采取了什么行动，再评价实际结果。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "政策、訴求與回應",
+        "explanation": "把政策內容、人民訴求和政府回應放在一起比較。說明問題如何產生、誰提出訴求，以及採取了什麼行動，再評價實際結果。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c2.d5": {
+      "sourceReading": "Maaaring magkaiba ang interpretasyon sa klase. Humingi ng patunay at linawin ang tanong nang hindi nang-iinsulto o nagbubunyag ng pribadong kuwento ng pamilya. Ang paggalang ay hindi pag-iwas sa mahihirap na katotohanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "有证据且尊重的讨论",
+        "explanation": "讨论有争议的历史时，先核对资料，再说明理由。可以质疑主张，但应尊重他人和受害者。不同意见仍需要接受证据检验。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "有證據且尊重的討論",
+        "explanation": "討論有爭議的歷史時，先覈對資料，再說明理由。可以質疑主張，但應尊重他人和受害者。不同意見仍需要接受證據檢驗。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c3.d1": {
+      "sourceReading": "Pormal na inalis ang Batas Militar sa Proklamasyon Blg. 2045 noong Enero 17, 1981. Hindi nito awtomatikong pinatutunayang nawala ang lahat ng limitasyon sa kalayaan. Kailangan ang dokumento at patunay ng aktuwal na kalagayan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "正式解除戒严",
+        "explanation": "一九八一年一月十七日正式解除戒严，是一个法律与政治事件。评价之后的情况，还需要研究实际制度与人民经历，不能认为所有限制立即消失。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "正式解除戒嚴",
+        "explanation": "一九八一年一月十七日正式解除戒嚴，是一個法律與政治事件。評價之後的情況，還需要研究實際制度與人民經歷，不能認爲所有限制立即消失。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c3.d2": {
+      "sourceReading": "Maaaring magkaiba ang dokumento, pagpapatupad at karanasan ng mamamayan. Sa pag-aaral sa 1981–1986, tingnan ang mga ito nang magkakasama. Hindi sapat ang pangalan ng kaayusan upang mailarawan ang antas ng kalayaan.\n\nTalasalitaan: teksto ng batas: mga tuntuning nakasulat sa dokumento. pagpapatupad: aktuwal na pagsasagawa ng nakasaad. karanasan ng mamamayan: epekto ng kaayusan sa tunay na buhay ng tao.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "法律、执行与实际经验",
+        "explanation": "法律文字、执行方式与人的生活经验可能存在差距。分别查看三类资料，说明规则怎样在现实中运作，而不是只引用制度名称。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "法律、執行與實際經驗",
+        "explanation": "法律文字、執行方式與人的生活經驗可能存在差距。分別查看三類資料，說明規則怎樣在現實中運作，而不是隻引用制度名稱。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c3.d3": {
+      "sourceReading": "Pinaslang si Benigno Aquino Jr. noong Agosto 21, 1983 sa pagbabalik niya sa Pilipinas. Mahalaga ito sa paglawak ng pampublikong pagkilos. Gamitin ang dokumentadong petsa at kabuluhan nang walang marahas na larawang hindi kailangan sa aralin.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九八三年阿基诺遇刺",
+        "explanation": "一九八三年贝尼尼奥·阿基诺遇刺，是理解当时政治局势的重要事件。学习时应核对可靠来源，以适合年龄、尊重生命的方式讨论影响。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九八三年阿基諾遇刺",
+        "explanation": "一九八三年貝尼尼奧·阿基諾遇刺，是理解當時政治局勢的重要事件。學習時應覈對可靠來源，以適合年齡、尊重生命的方式討論影響。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c3.d4": {
+      "sourceReading": "Nauna ang pormal na pag-alis ng Batas Militar noong 1981 sa pagpaslang kay Aquino noong 1983 at snap election ng Pebrero 1986. Magkaugnay ang mga ito sa krisis pampolitika ngunit may magkakaibang dahilan at epekto.\n\nBatayang pagkakasunod: 1981: pormal na pag-alis ng Batas Militar → 1983: pagpaslang kay Aquino → Pebrero 1986: snap election.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九八一年至一九八六年的危机",
+        "explanation": "把解除戒严、阿基诺遇刺和一九八六年的重要政治事件放入时间线。说明事件之间的联系，同时避免把先后次序直接当成唯一原因。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九八一年至一九八六年的危機",
+        "explanation": "把解除戒嚴、阿基諾遇刺和一九八六年的重要政治事件放入時間線。說明事件之間的聯繫，同時避免把先後次序直接當成唯一原因。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c3.d5": {
+      "sourceReading": "Mahalaga sa halalan ang mapagkakatiwalaang pagbilang at pag-uulat. Siyasatin ang magkasalungat na pahayag ayon sa pinagmulan, pamamaraan at kaugnay na dokumento. Hindi sapat na piliin ang ulat ng mas sikat na tao.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "分析选举报告",
+        "explanation": "选举报告需要查看统计方法、原始记录与来源。不同数字可能使用不同范围。先核对资料，再评价是否存在问题，不只凭口号作判断。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "分析選舉報告",
+        "explanation": "選舉報告需要查看統計方法、原始記錄與來源。不同數字可能使用不同範圍。先覈對資料，再評價是否存在問題，不只憑口號作判斷。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c4.d1": {
+      "sourceReading": "Naganap ang EDSA People Power noong Pebrero 22–25, 1986. May magkakaibang papel ang sibilyan, lider-relihiyoso at mga kasapi ng militar. Hindi sapat ang paliwanag na iisang tao lamang ang gumawa ng pagbabagong pampolitika.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "人民力量运动的参与者",
+        "explanation": "一九八六年人民力量运动有来自不同群体的参与者。研究他们的角色、行动与背景，避免把事件简化成单一人物的故事。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "人民力量運動的參與者",
+        "explanation": "一九八六年人民力量運動有來自不同羣體的參與者。研究他們的角色、行動與背景，避免把事件簡化成單一人物的故事。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c4.d2": {
+      "sourceReading": "Mahalaga ang halalan, malayang pamamahayag at pananagutan ng opisyal. Hindi sapat ang pagboto kung walang impormasyon at paraan ng pagsuri sa pagganap. Magkakaugnay ang mga institusyong ito sa makabuluhang pakikilahok.\n\nTalasalitaan: halalan: paraan ng pagpili ng pinuno sa pamamagitan ng boto. malayang pamamahayag: malayang pagkuha at paglalathala ng impormasyon. pananagutan: pagpapaliwanag at pag-ako sa kinalabasan ng gawain.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "民主的制度",
+        "explanation": "选举、新闻自由与问责相互配合。只有投票并不足以解释民主的全部。观察公民怎样获得信息、监督权力和参与公共事务。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "民主的制度",
+        "explanation": "選舉、新聞自由與問責相互配合。只有投票並不足以解釋民主的全部。觀察公民怎樣獲得信息、監督權力和參與公共事務。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c4.d3": {
+      "sourceReading": "Pinagtibay sa plebisito noong Pebrero 2, 1987 ang bagong Konstitusyon. Nakatala rito ang karapatan at kaayusan ng pamahalaan. Basahin ang tiyak na probisyon at tungkulin ng institusyon sa halip na umasa sa pinaikling islogan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九八七年宪法",
+        "explanation": "宪法规定权利与政府制度。学习时应引用相关条文，说明规则如何限制权力、保障人民，并区分法律规定与实际执行。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九八七年憲法",
+        "explanation": "憲法規定權利與政府制度。學習時應引用相關條文，說明規則如何限制權力、保障人民，並區分法律規定與實際執行。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c4.d4": {
+      "sourceReading": "Matapos ang EDSA noong Pebrero 1986, nagkaroon ng Freedom Constitution noong Marso 1986. Pinagtibay ang bagong Konstitusyon noong Pebrero 1987. Magkakaibang hakbang ang pagbabagong pampolitika at pagbuo ng kaayusang konstitusyonal.\n\nBatayang pagkakasunod: Pebrero 1986: EDSA → Marso 1986: Freedom Constitution → Pebrero 1987: ratipikasyon ng bagong Konstitusyon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "一九八六至一九八七年的宪政过渡",
+        "explanation": "人民力量运动之后，菲律宾经历政治与宪法过渡。把重要安排按时间梳理，理解一九八七年宪法在其中的位置。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "一九八六至一九八七年的憲政過渡",
+        "explanation": "人民力量運動之後，菲律賓經歷政治與憲法過渡。把重要安排按時間梳理，理解一九八七年憲法在其中的位置。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c4.d5": {
+      "sourceReading": "Hindi natatapos sa isang pangyayari ang demokrasya. Kailangan ang pakikilahok, pagsusuri ng impormasyon at paghingi ng pananagutan. Sa konseho ng klase, maisasabuhay ang pakikinig at malinaw na pagpapaliwanag ng pasiya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "民主需要持续参与",
+        "explanation": "民主生活不在选举结束时停止。公民仍可查看公共信息、提出问题和监督承诺。参与应建立在证据、尊重与责任之上。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "民主需要持續參與",
+        "explanation": "民主生活不在選舉結束時停止。公民仍可查看公共信息、提出問題和監督承諾。參與應建立在證據、尊重與責任之上。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c5.d1": {
+      "sourceReading": "Sa pag-aaral mula 1986 hanggang kasalukuyan, suriin ang kita, edukasyon, kalusugan at patas na pagkakataon. Hindi patunay ang mataas na kabuuang bilang na pareho ang pakinabang ng lahat. Kailangan ang saklaw at petsa ng datos.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "发展的多种指标",
+        "explanation": "发展不仅是经济总量增长，也涉及健康、教育、工作与公平机会。比较不同群体的受益情况，避免用单一平均数代表所有人。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "發展的多種指標",
+        "explanation": "發展不僅是經濟總量增長，也涉及健康、教育、工作與公平機會。比較不同羣體的受益情況，避免用單一平均數代表所有人。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c5.d2": {
+      "sourceReading": "Mahalaga ang lokal na pamahalaan sa serbisyo. May tungkulin at paraan ng pakikilahok sa Local Government Code na dapat basahin sa tiyak na probisyon. Magkakaibang bahagi ang serbisyo, badyet at ulat na kailangang pag-ugnayin.\n\nTalasalitaan: serbisyo: pangangailangang dapat maihatid sa mamamayan. badyet: pondong inilaan sa gawain. ulat ng resulta: dokumentong nagpapakita ng kinalabasan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "地方服务、预算与结果",
+        "explanation": "地方政府预算说明资金安排，服务结果说明人民实际获得什么。把两者联系起来，检查项目是否按计划完成、是否公平可及。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "地方服務、預算與結果",
+        "explanation": "地方政府預算說明資金安排，服務結果說明人民實際獲得什麼。把兩者聯繫起來，檢查項目是否按計劃完成、是否公平可及。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c5.d3": {
+      "sourceReading": "Maaaring lumipat o magtrabaho sa malayo ang miyembro ng pamilya. May pakinabang at hamon sa kita, pag-aalaga at ugnayan. Huwag husgahan ang pamilya batay sa pag-alis lamang; igalang ang magkakaibang kalagayan at pribasiya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "异地工作与家庭",
+        "explanation": "异地或海外工作可能影响收入、照顾安排和家庭联系。研究这些经验时，要尊重个人隐私，避免把所有家庭的经历概括为同一种情况。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "異地工作與家庭",
+        "explanation": "異地或海外工作可能影響收入、照顧安排和家庭聯繫。研究這些經驗時，要尊重個人隱私，避免把所有家庭的經歷概括爲同一種情況。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c5.d4": {
+      "sourceReading": "Bago paghambingin ang dalawang bilang ng kaunlaran, tiyaking pareho ang kahulugan at saklaw at malinaw ang petsa. Saka ipaliwanag ang pagbabago. Huwag tawaging pinakabago ang lumang ulat o ipagpalit ang kabuuan at bahagdan.\n\nBatayang pagkakasunod: Suriin ang petsa at pinagmulan → Itugma ang kahulugan at saklaw → Ipaliwanag ang pagbabago at limitasyon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "数据的日期与范围",
+        "explanation": "比较数据前，要确认年份、地区、单位与定义是否一致。过时或范围不同的数字，不能直接用来证明今天的变化。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "數據的日期與範圍",
+        "explanation": "比較數據前，要確認年份、地區、單位與定義是否一致。過時或範圍不同的數字，不能直接用來證明今天的變化。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c5.d5": {
+      "sourceReading": "Sa pagpili ng proyekto sa halimbawang barangay, isaalang-alang ang pangangailangan, dami ng maaabot at napag-iiwanan. Dapat malinaw ang dahilan at panukat ng resulta. Hindi sapat ang pangako o magandang tarpaulin.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公平受益的项目",
+        "explanation": "选择公共项目时，应说明实际需要、预期效果和谁能使用。兼顾证据与公平，考虑容易被忽略的群体，而不是只看项目是否显眼。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公平受益的項目",
+        "explanation": "選擇公共項目時，應說明實際需要、預期效果和誰能使用。兼顧證據與公平，考慮容易被忽略的羣體，而不是隻看項目是否顯眼。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c6.d1": {
+      "sourceReading": "Usaping mahalaga sa lipunang pinag-aaralan ngayon ang kontemporaneong isyu. Tukuyin ang petsa, lugar at saklaw bago tawaging bagong pangyayari. Halimbawang sitwasyon ang pagsasanay dito; muling beripikahin ang pinakahuling tunay na balita.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "什么是当代议题",
+        "explanation": "称一条信息为当前新闻之前，先核对日期与来源。旧文章或旧照片可能被重新传播。明确资料时间，才能准确讨论当代问题。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "什麼是當代議題",
+        "explanation": "稱一條信息爲當前新聞之前，先覈對日期與來源。舊文章或舊照片可能被重新傳播。明確資料時間，才能準確討論當代問題。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c6.d2": {
+      "sourceReading": "Masusuri sa ebidensiya ang pahayag ng katotohanan; pananaw o pagtataya ang opinyon. Maaaring may patunay ang opinyon ngunit ihiwalay ang paglalarawan sa paghuhusga. Hindi nagiging totoo ang pahayag dahil paulit-ulit itong ibinahagi.\n\nTalasalitaan: pahayag ng katotohanan: pahayag na masusubok sa ebidensiya. opinyon: pananaw o pagtataya ng isang tao. patunay: impormasyong sumusuporta o sumasalungat sa pahayag.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "事实、意见与证据",
+        "explanation": "可核实的事实主张、个人意见与支持材料各有作用。判断时要问说法能否检验、依据是什么，以及资料是否可靠。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "事實、意見與證據",
+        "explanation": "可覈實的事實主張、個人意見與支持材料各有作用。判斷時要問說法能否檢驗、依據是什麼，以及資料是否可靠。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c6.d3": {
+      "sourceReading": "Mahalaga sa pag-aaral ng sakuna ang paghahanda, wastong impormasyon at makataong pag-abot ng tulong. Sa paaralan, sundin ang kasalukuyang gabay ng guro at lokal na awtoridad. Huwag magbahagi ng di-beripikadong babala o sisihin ang naapektuhan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "灾害与可靠准备",
+        "explanation": "灾害学习应采用经过核实的指引，并尊重受影响的人。儿童参与需安全、适龄，不应自行进入危险区域或模仿冒险行动。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "災害與可靠準備",
+        "explanation": "災害學習應採用經過覈實的指引，並尊重受影響的人。兒童參與需安全、適齡，不應自行進入危險區域或模仿冒險行動。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c6.d4": {
+      "sourceReading": "May larawang ibinahagi nang walang petsa. Hindi sapat ang hitsura upang matiyak ang lugar at panahon. Hanapin ang orihinal, ihambing sa mapagkakatiwalaang ulat at saka magbigay ng paliwanag na may malinaw na limitasyon.\n\nBatayang pagkakasunod: Hanapin ang orihinal na pinagmulan → Ihambing sa mapagkakatiwalaang ulat → Ipahayag ang beripikadong paliwanag at limitasyon.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "核实洪水照片",
+        "explanation": "分享洪水照片之前，核对原始来源、拍摄日期与地点，并与其他可靠报道比较。图片真实，并不表示它属于当前事件。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "覈實洪水照片",
+        "explanation": "分享洪水照片之前，覈對原始來源、拍攝日期與地點，並與其他可靠報道比較。圖片真實，並不表示它屬於當前事件。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c6.d5": {
+      "sourceReading": "Bahagi ng pangangalaga sa kapaligiran ang wastong pamamahala ng basura. Kailangan ang paghihiwalay ayon sa patakaran, maayos na pangongolekta at pagsusuri sa resulta. Hindi solusyon ang paglipat ng basura sa ibang pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "垃圾与环境责任",
+        "explanation": "环境行动需要减量、分类、适当收集与处理等配合。评价项目时，看是否建立负责的制度并产生实际效果，而不只拍摄一次清洁活动。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "垃圾與環境責任",
+        "explanation": "環境行動需要減量、分類、適當收集與處理等配合。評價項目時，看是否建立負責的制度併產生實際效果，而不只拍攝一次清潔活動。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c7.d1": {
+      "sourceReading": "Maaaring igiit ang sariling karapatan habang iginagalang ang karapatan ng iba. Hindi gantimpala lamang sa pagsunod ang dignidad ng tao. May pananagutan din ang institusyon sa paggalang sa karapatan habang tinatalakay ang tungkulin.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "公民权利与责任",
+        "explanation": "履行公民责任时，也应尊重每个人的权利。责任不能成为歧视或剥夺权利的理由。说明日常行动怎样帮助公共生活。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "公民權利與責任",
+        "explanation": "履行公民責任時，也應尊重每個人的權利。責任不能成爲歧視或剝奪權利的理由。說明日常行動怎樣幫助公共生活。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c7.d2": {
+      "sourceReading": "Maaaring makilahok sa pakikinig sa asembleya, pagbibigay ng mungkahi at paghingi ng paliwanag. May angkop na paraan para sa bata, tulad ng gawaing may gabay ng guro. Magkakaiba ang papel ng bawat paraan sa sama-samang pasiya.\n\nTalasalitaan: pakikinig: pagbibigay-pansin sa ulat at tinig ng iba. pagmumungkahi: paglalahad ng angkop na ideya o tugon. paghingi ng paliwanag: pagtatanong tungkol sa batayan at resulta ng pasiya.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "参与社区生活",
+        "explanation": "儿童可以用适合年龄的方式参与社区，例如提出建议、照顾公共空间和核实信息。参与应自愿、安全，并得到适当指导。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "參與社區生活",
+        "explanation": "兒童可以用適合年齡的方式參與社區，例如提出建議、照顧公共空間和核實信息。參與應自願、安全，並得到適當指導。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c7.d3": {
+      "sourceReading": "May pananagutan sa ibinabahaging impormasyon. Bago magpasa ng paratang, suriin ang patunay at igalang ang pribasiya. Sa reklamo, humingi ng tulong sa angkop na nakatatanda sa halip na ilantad ang personal na detalye.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "信息责任与隐私",
+        "explanation": "传播信息前先核实，不公开他人的敏感资料。照片、住址和个人经历都可能涉及隐私。尊重当事人同意，并只分享必要内容。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "信息責任與隱私",
+        "explanation": "傳播信息前先覈實，不公開他人的敏感資料。照片、住址和個人經歷都可能涉及隱私。尊重當事人同意，並只分享必要內容。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c7.d4": {
+      "sourceReading": "Pumili ng tunay na pangangailangang kayang tugunan nang ligtas. Magtakda ng malinaw na gawain at pagtataya, saka mag-ulat ng resulta at natutuhan. Hindi kailangang malaki o magastos upang maging makabuluhan ang proyekto.\n\nBatayang pagkakasunod: Pumili ng pangangailangang kayang tugunan → Isagawa ang ligtas at malinaw na plano → Iulat ang resulta at natutuhan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "安全且可问责的项目",
+        "explanation": "一个可行的公民项目应有明确目标、安全分工、资源记录与结果检查。完成后说明做了什么、有什么效果，以及还需改善什么。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "安全且可問責的項目",
+        "explanation": "一個可行的公民項目應有明確目標、安全分工、資源記錄與結果檢查。完成後說明做了什麼、有什麼效果，以及還需改善什麼。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    },
+    "pcc6.q4.c7.d5": {
+      "sourceReading": "Iugnay sa pagtatapos ang teritoryo, kasaysayan, karapatan at pakikilahok. Ang paglalagom ay may patunay at pagkilala sa limitasyon ng nalalaman. Nagpapatuloy ang pagkatuto sa pagtatanong, paggalang at ligtas na pagtulong sa pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "kind": "lesson-explanation",
+      "zh-Hans": {
+        "title": "四个季度的学习回顾",
+        "explanation": "把领土、民族意识、殖民经历、独立与民主的发展联系起来。以证据解释历史，再思考怎样成为尊重权利、负责任的公民。",
+        "hint": "回到本课资料，找出与问题有关的细节。先比较证据，再作判断；不要只凭猜测。",
+        "reflection": "本课哪一项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "四個季度的學習回顧",
+        "explanation": "把領土、民族意識、殖民經歷、獨立與民主的發展聯繫起來。以證據解釋歷史，再思考怎樣成爲尊重權利、負責任的公民。",
+        "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
+        "reflection": "本課哪一項資料支持你的解釋？"
+      }
+    }
+  }
+}

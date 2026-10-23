@@ -1,0 +1,78 @@
+{
+  "quarter": 3,
+  "markahan": "Ikatlong Markahan",
+  "topic": "Pagtugon sa mga Suliranin, Isyu, at Hamon sa Kasarinlan ng Bansa (1946-1972)",
+  "blend": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\design_sources\\quarter_maps\\q3_theme_park\\v001\\Q3_QuestMap_ThemePark.blend",
+  "mapImage": "renders/Q3_QuestMap_ThemePark.png",
+  "camera": "MAP_CAMERA (default view)",
+  "scroll": {
+    "bottomY": 3.0,
+    "topY": 25.5
+  },
+  "levels": [
+    {
+      "level": 1,
+      "chapterId": "pcc6.q3.c1",
+      "title": "Pananakop ng mga Hapones sa Pilipinas",
+      "state": "done",
+      "x": 0.758409,
+      "y": 0.704692,
+      "inFrame": true
+    },
+    {
+      "level": 2,
+      "chapterId": "pcc6.q3.c2",
+      "title": "Pamamahala sa Panahon ng mga Hapones",
+      "state": "done",
+      "x": 0.256209,
+      "y": 0.572729,
+      "inFrame": true
+    },
+    {
+      "level": 3,
+      "chapterId": "pcc6.q3.c3",
+      "title": "Mga suliranin at Hamon sa Kasarinlan ng Pilipinas",
+      "state": "current",
+      "x": 0.704241,
+      "y": 0.471115,
+      "inFrame": true
+    },
+    {
+      "level": 4,
+      "chapterId": "pcc6.q3.c4",
+      "title": "Ang Soberaniya at Pagiging Ganap na Estado ng Pilipinas",
+      "state": "locked",
+      "x": 0.322065,
+      "y": 0.390867,
+      "inFrame": true
+    },
+    {
+      "level": 5,
+      "chapterId": "pcc6.q3.c5",
+      "title": "Panahon ng Ikatlong Republika (Mula Pangulong Roxas Hanggang Pangulong Magsaysay)",
+      "state": "locked",
+      "x": 0.656584,
+      "y": 0.325703,
+      "inFrame": true
+    },
+    {
+      "level": 6,
+      "chapterId": "pcc6.q3.c6",
+      "title": "Panahon ng Ikatlong Republika (Mula kay Pangulong Garcia Hanggang Pangulong Marcos)",
+      "state": "locked",
+      "x": 0.348216,
+      "y": 0.269568,
+      "inFrame": true
+    },
+    {
+      "level": 7,
+      "chapterId": "pcc6.q3.c7",
+      "title": "Ang Pagsisiskap ng mga Pilipino na Maitaguyod ang Ikatlong Republika",
+      "state": "locked",
+      "x": 0.600475,
+      "y": 0.22041,
+      "inFrame": true
+    }
+  ],
+  "note": "Same rig as QuestMap_Teritoryo: LEVEL_xx props (level,title,state,tap_radius), CHARACTER_SPOT at current level, node tops A_NodeTop_done/current/locked"
+}

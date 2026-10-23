@@ -1,0 +1,150 @@
+{
+  "map": "Q4_QuestMap_ThemePark",
+  "quarter": "IKA-APAT NA MARKAHAN",
+  "quarter_title": "Tungo sa Pagkamit ng Tunay na Demokrasya at Kaunlaran (1972-Kasalukuyan)",
+  "track": "ap6-pcc-2025-v1",
+  "image": "renders/Q4_QuestMap_ThemePark.png",
+  "image_size": [
+    1080,
+    1920
+  ],
+  "mapPoint_origin": "top-left, normalized to overview render",
+  "character_spot": [
+    -3.4,
+    10.7,
+    0.383
+  ],
+  "camera": {
+    "name": "MAP_CAMERA",
+    "lens": 34,
+    "rot_x": 0.859,
+    "z": 19,
+    "scroll_y": [
+      -12.5,
+      12.5
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "chapter_id": "pcc6.q4.c1",
+      "title": "Ang Pilipinas sa Ilalim ng Batas Militar",
+      "state": "done",
+      "world": [
+        -3.2,
+        2.0,
+        -0.013
+      ],
+      "mapPoint": [
+        0.3707,
+        0.7152
+      ],
+      "tap_radius": 1.1
+    },
+    {
+      "level": 2,
+      "chapter_id": "pcc6.q4.c2",
+      "title": "Reaksiyon ng mga Pilipino sa Patakaran ng Bagong Republika",
+      "state": "done",
+      "world": [
+        3.0,
+        6.5,
+        0.019
+      ],
+      "mapPoint": [
+        0.6212,
+        0.6261
+      ],
+      "tap_radius": 1.1
+    },
+    {
+      "level": 3,
+      "chapter_id": "pcc6.q4.c3",
+      "title": "Ang Pilipinas sa Panahon ng Bagong Republika (1981-1986)",
+      "state": "current",
+      "world": [
+        -3.4,
+        11.0,
+        -0.017
+      ],
+      "mapPoint": [
+        0.3626,
+        0.5377
+      ],
+      "tap_radius": 1.1
+    },
+    {
+      "level": 4,
+      "chapter_id": "pcc6.q4.c4",
+      "title": "Muling Pagsilang ng Demokrasya sa Pilipinas",
+      "state": "locked",
+      "world": [
+        0.2,
+        15.5,
+        0.003
+      ],
+      "mapPoint": [
+        0.5081,
+        0.4487
+      ],
+      "tap_radius": 1.1
+    },
+    {
+      "level": 5,
+      "chapter_id": "pcc6.q4.c5",
+      "title": "Pagtugon sa Hamon ng Pagkabansa Tungo sa Pagkamit ng Kaunlaran (Mula 1986 Hanggang Kasalukuyan)",
+      "state": "locked",
+      "world": [
+        -3.4,
+        20.0,
+        0.027
+      ],
+      "mapPoint": [
+        0.3626,
+        0.3597
+      ],
+      "tap_radius": 1.1
+    },
+    {
+      "level": 6,
+      "chapter_id": "pcc6.q4.c6",
+      "title": "Mga Kontemporaneong Isyung Panlipunan",
+      "state": "locked",
+      "world": [
+        3.2,
+        24.5,
+        0.007
+      ],
+      "mapPoint": [
+        0.6293,
+        0.2712
+      ],
+      "tap_radius": 1.1
+    },
+    {
+      "level": 7,
+      "chapter_id": "pcc6.q4.c7",
+      "title": "Tungkulin ng Mamamayan sa Kaunlaran",
+      "state": "locked",
+      "world": [
+        0.0,
+        29.0,
+        0.025
+      ],
+      "mapPoint": [
+        0.5,
+        0.1822
+      ],
+      "tap_radius": 1.1
+    }
+  ],
+  "zones": {
+    "1": "Batas Militar 1972: curfew clock, isinarang pahayagan, kampo",
+    "2": "Reaksiyon: rally sa unibersidad, simbahan, lihim na imprenta, noise barrage",
+    "3": "1981-1986: tarmac 1983, yellow ribbons, presinto ng snap election",
+    "4": "EDSA 1986: tangke na may bulaklak, madre, Radio Veritas, Camp Aguinaldo at Crame, EDSA Shrine",
+    "5": "1986-kasalukuyan: skyline, MRT, Mt Pinatubo 1991, wind turbines",
+    "6": "Isyu: baha, evacuation center, bakawan, coast guard, health center",
+    "7": "Tungkulin: barangay hall, presinto, MRF (RA 9003), pagtatanim, tiangge"
+  }
+}
