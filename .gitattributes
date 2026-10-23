@@ -1,0 +1,28 @@
+# Keep source files consistent across Windows, macOS and Linux. This overrides
+# a machine's core.autocrlf setting without changing anyone's global Git config.
+* text=auto eol=lf
+
+# Native Windows command scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Assets are binary and must never receive line-ending conversion.
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.gif -text
+*.ico -text
+*.pdf -text
+*.glb -text
+*.blend -text
+*.mp4 -text
+*.mp3 -text
+*.wav -text
+*.ttf -text
+*.otf -text
+*.woff -text
+*.woff2 -text
+*.zip -text
+*.apk -text
+*.aab -text
