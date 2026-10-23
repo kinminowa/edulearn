@@ -15,10 +15,10 @@ student API. The reviewed teacher-rule source and student source are retained in
 `tools/prepare_teacher_contract.py` regenerates the combined policy and its mirror
 in the teacher clone. Do not deploy independent, older portal rules on top.
 
-The teacher's existing `createClass` remains an admin callable. The student pilot
-uses `createLearningClass` for approved teachers, avoiding a name collision between
-the two Function codebases. The local shared backend runs both sets of functions;
-scheduled functions are not run by this emulator setup.
+Classes are official: only the admin callables `createClass` and
+`approveClassRequest` create them, each with a reserved class code. Teachers ask
+for a class with **Request New Class**. The local shared backend runs both sets of
+functions; scheduled functions are not run by this emulator setup.
 
 ## Shared records
 
@@ -38,7 +38,7 @@ scheduled functions are not run by this emulator setup.
 
 ## Teacher features
 
-The **Student App** sidebar page supports class selection/creation, existing roster
+The **Student App** sidebar page supports class selection, class requests, existing roster
 import, personal enrollment-code issue/reissue, live game stage/completion/XP/coin/
 collectible/activity display, PDF/TXT upload, text publishing, and Classwork sync.
 
@@ -70,9 +70,8 @@ Scheduled lessons require manual sync after publication in this initial version.
    for web add `--dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1`.
    Device-only tester mode remains available but cannot be monitored by teachers.
 
-Project owners can approve an existing enabled, verified teacher Auth user with
-`node firebase/functions/scripts/approve-teacher.js PROJECT_ID AUTH_UID` using
-trusted credentials. No admin dashboard is necessary for that controlled pilot.
+Teacher accounts are added by an administrator on the admin website
+(**Teachers → Add Teacher**, the `createTeacherAccount` callable).
 
 Integration tests: `node --test firebase/functions/integration/*.test.js` while
 the shared emulators run. Teacher UI tests are in

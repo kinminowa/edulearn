@@ -46,6 +46,10 @@ portal = swap(portal,
     'allow create, update: if isAdmin() && validStudent(request.resource.data);',
     'allow create: if false; // trusted roster provisioning only\n      allow update: if isAdmin() && validStudent(request.resource.data) && request.resource.data.studentNumber == resource.data.studentNumber && request.resource.data.classId == resource.data.classId && request.resource.data.teacherId == resource.data.teacherId;',
     'roster entries are provisioned by the server only')
+portal = swap(portal,
+    "allow create: if signedIn()\n        && request.resource.data.teacherId == uid()\n        && request.resource.data.status == 'pending'",
+    "allow create: if approvedTeacher()\n        && request.resource.data.teacherId == uid()\n        && request.resource.data.status == 'pending'",
+    'class requests come from approved teachers only')
 
 opening = 'match /databases/{database}/documents {'
 if student.count(opening) != 1 or '  }' not in student:

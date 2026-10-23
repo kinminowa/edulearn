@@ -111,39 +111,8 @@ async function checkLessonSource(tx, lesson, classId) {
   const source = (await tx.get(db.doc(`classwork/${lesson.sourceClassworkId}`))).data();
   if (!source || source.status !== 'published' || source.classId !== classId || source.teacherId !== lesson.teacherId || (source.assignedStudentIds?.length > 0)) throw new HttpsError('not-found', 'This lesson is no longer published to the class.');
 }
-exports.issueTeacherCode = onCall(options, async r => {
-  const uid = uidOf(r); await role(uid, 'admin');
-  const email = text(r.data.email, 'Teacher email', 254).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpsError('invalid-argument', 'Invalid teacher email.');
-  const code = token();
-  await db.doc(`teacherInvites/${hash(code)}`).create({ email, adminId: uid, expiresAt: expires(), consumedBy: null });
-  return { code, expiresInDays: 7 };
-});
-exports.acceptTeacherCode = onCall(options, async r => {
-  const uid = uidOf(r);
-  if (!r.auth.token.email_verified || !r.auth.token.email) throw new HttpsError('permission-denied', 'A verified teacher email is required.');
-  await limit(uid, 'teacherCode', 5);
-  const ref = db.doc(`teacherInvites/${hash(text(r.data.code, 'Code', 128).toUpperCase())}`);
-  await db.runTransaction(async tx => {
-    const invite = (await tx.get(ref)).data();
-    const existing = (await tx.get(db.doc(`users/${uid}`))).data();
-    if (!invite || invite.email !== r.auth.token.email.toLowerCase() || invite.expiresAt.toMillis() <= Date.now() || (invite.consumedBy && invite.consumedBy !== uid)) throw new HttpsError('permission-denied', 'Invalid or expired teacher code.');
-    if (existing && existing.role !== 'teacher') throw new HttpsError('failed-precondition', 'This account already has another role.');
-    tx.set(db.doc(`users/${uid}`), { role: 'teacher', active: true, email: invite.email, approvedBy: invite.adminId, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
-    tx.update(ref, { consumedBy: uid, consumedAt: FieldValue.serverTimestamp() });
-    tx.set(db.doc(`teachers/${uid}`), { email:invite.email, role:'teacher', status:'active' }, { merge:true });
-  });
-  return { role: 'teacher' };
-});
-exports.createLearningClass = onCall(options, async r => {
-  const uid = uidOf(r); await role(uid, 'teacher');
-  const ref = db.collection('classes').doc();
-  const name = text(r.data.name, 'Class name');
-  const gradeLevel = r.data.gradeLevel ?? 4;
-  if (![4,5,6].includes(gradeLevel)) throw new HttpsError('invalid-argument', 'Choose Grade 4, 5 or 6.');
-  await ref.create({ name, section: name, gradeLevel, subject: 'Araling Panlipunan', status: 'active', studentCount: 0, teacherId: uid, active: true, createdAt: FieldValue.serverTimestamp() });
-  return { classId: ref.id };
-});
+// Teacher accounts and classes are created only by the teacher-portal codebase
+// (createTeacherAccount, createClass, approveClassRequest); see docs/adr/001-backend-ownership.md.
 exports.issueStudentCode = onCall(options, async r => {
   const uid = uidOf(r), classId = id(r.data.classId);
   const actor = await rosterActor(uid, classId, r.data.teacherId), { cls, teacherId } = actor;

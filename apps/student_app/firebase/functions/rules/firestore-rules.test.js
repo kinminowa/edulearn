@@ -81,6 +81,9 @@ test('unknown collections are closed',async()=>{
  await assertFails(getDoc(doc(as('admin',{role:'admin'}),'anything/else')));
  await assertFails(setDoc(doc(teacherA(),'anything/else'),{x:1}));
 });
-test('only approved teachers can file class requests',{todo:'classRequests create checks only signedIn() + own teacherId; a student account can add requests to the admin queue (approval later fails, so this is spam, not escalation)'},async()=>{
- await assertFails(setDoc(doc(studentA(),'classRequests/r1'),{teacherId:'s1',status:'pending',gradeLevel:4,section:'Z'}));
+test('only approved teachers can file class requests',async()=>{
+ const request=teacherId=>({teacherId,status:'pending',gradeLevel:4,section:'Z'});
+ await assertSucceeds(setDoc(doc(teacherA(),'classRequests/fromTeacher'),request('tA')));
+ await assertFails(setDoc(doc(studentA(),'classRequests/fromStudent'),request('s1')));
+ await assertFails(setDoc(doc(as('tOff',{role:'teacher'}),'classRequests/fromDisabled'),request('tOff')));
 });

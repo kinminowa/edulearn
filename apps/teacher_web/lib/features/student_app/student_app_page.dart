@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/student_app_repository.dart';
 import '../../providers/core_providers.dart';
+import '../classes/widgets/class_dialogs.dart' show showRequestClassDialog;
 import 'quest_plan_panel.dart';
 import 'guardian_reports.dart';
 import 'package:go_router/go_router.dart';
@@ -210,28 +211,14 @@ class _StudentAppPageState extends ConsumerState<StudentAppPage> {
                               : (v) => setState(() => selected = v),
                         ),
                       ),
+                    // Classes are official: an administrator approves the
+                    // request and issues the class code.
                     OutlinedButton.icon(
                       onPressed: busy
                           ? null
-                          : () => run(() async {
-                              final values = await ask(
-                                'Create learning class',
-                                ['Class name', 'Grade (4, 5 or 6)'],
-                              );
-                              if (values == null) return;
-                              final result = await repo
-                                  .call('createLearningClass', {
-                                    'name': values[0],
-                                    'gradeLevel': int.tryParse(values[1]),
-                                  });
-                              if (mounted) {
-                                setState(
-                                  () => selected = result['classId'] as String,
-                                );
-                              }
-                            }),
+                          : () => showRequestClassDialog(context),
                       icon: const Icon(Icons.add),
-                      label: const Text('Create class'),
+                      label: const Text('Request New Class'),
                     ),
                   ],
                 ),
@@ -239,7 +226,7 @@ class _StudentAppPageState extends ConsumerState<StudentAppPage> {
                   const Padding(
                     padding: EdgeInsets.all(24),
                     child: Text(
-                      'Create a class to begin. The admin dashboard is not required for this pilot.',
+                      'Request a class to begin. It appears here once an administrator approves it.',
                     ),
                   ),
                 if (classId != null) ...[

@@ -1,9 +1,10 @@
 # Firebase student backend
 
 Teacher integration is now implemented locally; see `teacher-integration.md` for
-the shared emulator setup, combined rules and new teacher Student App page. The
-teacher pilot class endpoint is now `createLearningClass` to avoid colliding with
-the separate teacher repository's existing admin-only `createClass` endpoint.
+the shared emulator setup, combined rules and new teacher Student App page. Teacher
+accounts and classes are created only by the teacher-portal codebase
+(`createTeacherAccount`, `createClass`, `approveClassRequest`); see
+`docs/adr/001-backend-ownership.md` at the workspace root.
 
 ## Provisioned project and deployment state
 
@@ -20,7 +21,7 @@ Finish live setup in this order:
 2. The owner must approve and complete any Blaze billing upgrade. Provision the default Cloud Storage bucket in the same region. The registered bucket name is `edulearn-students-6f82.firebasestorage.app`; registration alone does not create the bucket.
 3. Register Android App Check with Play Integrity and the actual signing certificate. For web preview, register reCAPTCHA v3 and supply `FIREBASE_RECAPTCHA_SITE_KEY` in `firebase/web.defines.json`. Do not disable enforcement as a workaround.
 4. From the project root: `firebase deploy --only functions,firestore,storage --project edulearn-students-6f82`. Backend functions enforce App Check outside the emulator. `firebase/functions/scripts/configure-project.js` can enable APIs/configure providers after the console initialization; it does not attach billing.
-5. Create the first admin's Firebase Auth account, then run `node firebase/functions/scripts/bootstrap-admin.js edulearn-students-6f82 AUTH_UID` using the project owner's Application Default Credentials. The script validates the Auth UID before setting a server-only admin role. Never grant roles from student code.
+5. Create the first admin's Firebase Auth account, then run `node tools/admin/make_admin.mjs --project edulearn-students-6f82 --email ADMIN_EMAIL` from the workspace root using the project owner's Application Default Credentials. It sets the server-only admin claim and the `users/{uid}` record. Never grant roles from student code.
 6. Build/run the Android app normally; it uses its registered project by default. Register iOS separately before using it; no iOS app registration is invented here.
 
 ## Local connected development
@@ -59,9 +60,8 @@ All functions run in `asia-southeast1`. Use Firebase callable SDKs so Auth and A
 
 | Callable | Authorized caller | Input/result |
 | --- | --- | --- |
-| `issueTeacherCode` | Active admin | `{email}` → code, seven-day expiry |
-| `acceptTeacherCode` | Auth user with matching verified email | `{code}` → approved teacher role |
-| `createClass` | Active teacher | `{name}` → `classId` |
+| `createTeacherAccount` (teacher-portal) | Active admin | `{displayName, email}` → teacher `uid`, password link |
+| `createClass` (teacher-portal) | Active admin | `{teacherId, gradeLevel, section, subject}` → `classId`, official `classCode` |
 | `issueStudentCode` | Owning active teacher | `{classId, studentNumber}` → individual code |
 | `joinStudent` | Authenticated student installation | `{name, studentNumber, code}` → enrollment |
 | `studentAction` | Active enrolled student | `{actionId, action, payload}` → authoritative state/result |
@@ -77,7 +77,6 @@ Concurrent joins consume the code transactionally. A repeated request from the s
 
 ```text
 users/{uid}                              server-managed role and active flag
-teacherInvites/{sha256(code)}             private admin-issued approval
 studentInvites/{sha256(code)}             private roster-bound enrollment code
 enrollments/{studentAuthUid}              server-managed access binding
 classes/{classId}                         teacherId, name, active
@@ -91,7 +90,7 @@ rateLimits/{uid_operation}               private request counters
 
 Teachers can subscribe to their class roster to view `summary` values (XP, coins, collectibles, discoveries, current day, completed days, selected character). Detailed game state, reward claims, transitions and activity history are under that roster entry. Teacher access is restricted to owned classes. Students cannot list classmates or read invites. Role/enrollment/progress documents reject direct client writes.
 
-The future dashboard can use `lib/core/teacher_gateway.dart` as a reference adapter, or call the same endpoints from a JavaScript Firebase SDK. No teacher/admin dashboard UI was added to the student app.
+Teachers use these endpoints from the teacher website's **Student App** page (`apps/teacher_web/lib/data/student_app_repository.dart`). No teacher/admin UI lives in the student app.
 
 ## Manuscript upload and reading
 

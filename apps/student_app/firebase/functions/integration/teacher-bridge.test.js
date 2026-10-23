@@ -45,7 +45,7 @@ test('teacher portal roster, manuscript PDF, student level transition and live m
  await db.doc(`students/${rootId}`).set({name:'Ana',studentNumber:'S-001',teacherId:uid,classId,gradeLevel:4,averageScore:.9,questProgress:.25});
  assert.equal((await teacher.call('importClassRoster',{classId})).imported,1);
  await assert.rejects(otherTeacher.call('importClassRoster',{classId}));
- await assert.rejects(unapproved.call('createLearningClass',{name:'Self-approved'}));
+ await assert.rejects(unapproved.call('issueStudentCode',{classId,studentNumber:'S-999'}));
  const classes=await getDocs(query(collection(teacher.db,'classes'),where('teacherId','==',uid)));assert.ok(classes.docs.some(d=>d.id===classId));
  const join=await teacher.call('issueStudentCode',{classId,studentNumber:'s-001'});
  const enrollment=await student.call('joinStudent',{name:'Ana',studentNumber:'S-001',code:join.code});

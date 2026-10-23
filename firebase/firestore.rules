@@ -422,7 +422,7 @@ service cloud.firestore {
     // Approve / decline happen in functions (they also notify the teacher).
     match /classRequests/{id} {
       allow read: if isMine(resource.data) || isAdmin();
-      allow create: if signedIn()
+      allow create: if approvedTeacher()
         && request.resource.data.teacherId == uid()
         && request.resource.data.status == 'pending'
         && request.resource.data.gradeLevel is int

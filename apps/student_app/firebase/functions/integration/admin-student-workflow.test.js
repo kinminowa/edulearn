@@ -48,7 +48,7 @@ test('admin provisions roster entry + passcode; student joins with the official 
  const suffix=randomUUID().slice(0,8).toUpperCase(),number=`T-${suffix}`;
 
  // Unapproved self-registered teachers stay denied everywhere.
- await rejectsWith(selfRegistered.call('createLearningClass',{name:'Self approved'}),'permission-denied');
+ await rejectsWith(selfRegistered.call('createClass',{teacherId:selfRegistered.uid,gradeLevel:5,section:'Self approved',subject:'Araling Panlipunan'}),'permission-denied');
  await rejectsWith(selfRegistered.call('issueStudentCode',{classId,studentNumber:'X-1'}),'permission-denied');
  await rejectsWith(selfRegistered.call('provisionStudentAccount',{classId,studentNumber:'X-1',name:'Nobody'}),'permission-denied');
  // Provisioning is admin-only, even for the class's own teacher.

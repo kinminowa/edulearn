@@ -63,7 +63,7 @@ test('actual admin account creation, teacher quiz publication, student grading, 
  await assert.rejects(s.call('studentAction',{actionId:randomUUID(),action:'chooseCharacter',payload:{id:'rizal'}}));
  await a.call('setTeacherStatus',{uid:created.uid,disabled:true});
  assert.equal((await db.doc(`users/${created.uid}`).get()).data().active,false);
- await assert.rejects(t.call('createLearningClass',{name:'Disabled teacher'}));
+ await assert.rejects(t.call('issueStudentCode',{classId,studentNumber:`OFF-${suffix}`}));
  await db.doc(`users/${owner.uid}`).update({admin:false});
  await assert.rejects(a.call('createClass',{teacherId:created.uid,gradeLevel:4,section:'Revoked admin',subject:'Araling Panlipunan'}));
 });

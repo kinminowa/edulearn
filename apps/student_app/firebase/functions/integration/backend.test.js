@@ -25,15 +25,17 @@ async function client(label){
  return {auth,db:firestore,storage,call:async(name,data)=>(await httpsCallable(functions,name)(data)).data};
 }
 test('enrollment, authoritative rewards, tenant isolation, teacher lessons and recovery', {timeout:180000},async()=>{
- const owner=await client('admin');
- await db.doc(`users/${owner.auth.currentUser.uid}`).set({role:'admin',active:true});
- const teacher=await client('teacher');
- const teacherEmail=`teacher-${randomUUID()}@example.test`,password='Emulator-only-Password-4821';
- await adminAuth(admin).createUser({email:teacherEmail,password,emailVerified:true});
- await signInWithEmailAndPassword(teacher.auth,teacherEmail,password);
- const invitation=await owner.call('issueTeacherCode',{email:teacherEmail});
- await teacher.call('acceptTeacherCode',{code:invitation.code});
- const {classId}=await teacher.call('createLearningClass',{name:'Araling Panlipunan 1'});
+ // Staff accounts and the class come from the admin callables, as on the admin website.
+ const suffix=randomUUID().slice(0,8),password='Emulator-only-Password-4821';
+ const ownerUser=await adminAuth(admin).createUser({email:`admin-${suffix}@example.test`,password,emailVerified:true});
+ await adminAuth(admin).setCustomUserClaims(ownerUser.uid,{role:'admin'});
+ await db.doc(`users/${ownerUser.uid}`).set({role:'admin',active:true});
+ const owner=await client('admin');await signInWithEmailAndPassword(owner.auth,ownerUser.email,password);
+ const teacherEmail=`teacher-${suffix}@example.test`;
+ const created=await owner.call('createTeacherAccount',{displayName:'Backend Teacher',email:teacherEmail});
+ await adminAuth(admin).updateUser(created.uid,{password,emailVerified:true});
+ const teacher=await client('teacher');await signInWithEmailAndPassword(teacher.auth,teacherEmail,password);
+ const {classId}=await owner.call('createClass',{teacherId:created.uid,gradeLevel:4,section:`Backend ${suffix}`,subject:'Araling Panlipunan'});
  const join=await teacher.call('issueStudentCode',{classId,studentNumber:'S-001'});
  const student=await client('student'),outsider=await client('outsider');
  await assert.rejects(outsider.call('joinStudent',{name:'Wrong',studentNumber:'S-002',code:join.code}));

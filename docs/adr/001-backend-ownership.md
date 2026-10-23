@@ -1,6 +1,6 @@
 # ADR 001 — One owner per backend responsibility
 
-- **Status:** Proposed. Needs team agreement on the three open decisions in §4 before any callable is removed.
+- **Status:** Accepted 2026-10-23 (D1 = a, D2 = keep the claim, D3 = yes; see §4). Implemented; see §5.
 - **Date:** 2026-10-23
 - **Context source:** `AI_REVIEW.md` §2.2, plus a code read of `firebase/functions/src/admin/callables.ts`, `apps/student_app/firebase/functions/src/index.js` and `teacher_bridge.js`, and of every `httpsCallable(...)` call in the three apps.
 
@@ -62,7 +62,9 @@ The rules tests in `apps/student_app/firebase/functions/rules/` (`npm run test:r
 - Teachers lose the ability to create classes on their own *unless* D1 keeps it.
 - Merging the two codebases into one TypeScript codebase (AI_REVIEW item 8) becomes a mechanical move once ownership is clear. It is **not** part of this ADR.
 
-## 4. Open decisions for the team
+## 4. Decisions
+
+Decided 2026-10-23: **D1 → (a) No**, **D2 → keep the claim (recommendation accepted)**, **D3 → yes**. The options as they were proposed:
 
 - **D1 — Can teachers create classes themselves?**
   - *(a) No (recommended for production):* remove `createLearningClass`, and make the teacher **Create class** button open the existing "Request New Class" flow, which the admin approves.
@@ -70,10 +72,11 @@ The rules tests in `apps/student_app/firebase/functions/rules/` (`npm run test:r
 - **D2 — Should teachers keep a `role:'teacher'` claim?** Teachers created by `createTeacherAccount` have one; teachers created by the (to-be-retired) invite path did not. Nothing in the rules requires the teacher claim today. Recommendation: keep setting it for consistency, but rely on `users/{uid}` for authorization.
 - **D3 — Class requests from non-teachers.** `classRequests` create only checks `signedIn()` and an own `teacherId`, so a student account can add requests to the admin queue (pinned as a `todo` in the rules tests). Recommendation: require `approvedTeacher()` in the rule (via `merge-rules.py`).
 
-## 5. Follow-up work once agreed
+## 5. Implementation
 
-1. Fix `regenerateClassCode` (no team decision needed; safe on its own).
-2. Apply D1, D2 and D3.
-3. Delete the retired callables and scripts, and the unused `apps/student_app/lib/core/teacher_gateway.dart`.
-4. Add callable integration tests for invariants 1 and 2.
-5. Update the README function table and data model to match.
+1. ✅ `regenerateClassCode` checks the active admin record (regression test in `integration/admin-revocation.test.js`).
+2. ✅ D1: `createLearningClass` removed. The teacher **Student App** page's button opens **Request New Class**. Tests and `scripts/seed-emulator.js` create classes through `createClass`.
+3. ✅ D2: the only teacher-creation path left is `createTeacherAccount`, which sets the claim. The emulator seed now sets it too.
+4. ✅ D3: `merge-rules.py` makes `classRequests` create require `approvedTeacher()`. The rules test now passes.
+5. ✅ Retired: `issueTeacherCode`, `acceptTeacherCode`, `scripts/approve-teacher.js`, `scripts/bootstrap-admin.js`, `lib/core/teacher_gateway.dart`. Student backend docs updated.
+6. Open: integration tests asserting invariants 1 and 2 directly, and the root README function table (Phase 2 docs rewrite).
