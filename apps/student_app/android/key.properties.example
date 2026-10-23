@@ -1,0 +1,9 @@
+# Copy to key.properties (same folder) on the build machine only. Never commit
+# key.properties or the keystore; both are in .gitignore.
+# Create the school's upload key once (keep the file and passwords in the
+# school's password manager; losing it means you can't update the Play app):
+#   keytool -genkey -v -keystore edulearn-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload
+storeFile=C:/path/outside/the/repo/edulearn-upload.jks

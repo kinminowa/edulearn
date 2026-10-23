@@ -29,6 +29,7 @@ work/
 **/key.properties
 
 # Build outputs and editor backups
+.kotlin/
 *.apk
 *.aab
 *.blend1
