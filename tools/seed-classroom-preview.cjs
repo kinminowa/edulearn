@@ -20,7 +20,7 @@ async function main(){
    assignedStudentIds:[],topicId,allowLate:true};
  const batch=writeBatch(db);
  batch.set(doc(db,'classwork/demo-islands-quiz'),{...common,title:'Practice quiz - Ang Pilipinas',description:'Check what you learned from the sample manuscript.',
-   content:'Choose the best answer for each question. This is a practice quiz.',type:'quiz',points:10,autoGrade:true,showScoreImmediately:true,questionCount:2});
+   content:'Choose the best answer for each question. This is a practice quiz.',type:'quiz',points:10,autoGrade:true,showScoreImmediately:true,questionCount:2,attempts:3});
  batch.set(doc(db,'classwork/demo-islands-quiz/private/questions'),{questions:[
    {id:'q1',type:'multipleChoice',text:'Ano ang tatlong pangunahing pangkat ng mga pulo sa Pilipinas?',choices:['Luzon, Visayas, at Mindanao','Manila, Cebu, at Davao','Asya, Europa, at Aprika'],correctIndex:0,points:5},
    {id:'q2',type:'multipleChoice',text:'Saang rehiyon ng Asya matatagpuan ang Pilipinas?',choices:['Hilagang Asya','Timog-Silangang Asya','Gitnang Asya'],correctIndex:1,points:5},
