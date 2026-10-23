@@ -5,14 +5,18 @@ import { FieldValue, Transaction } from 'firebase-admin/firestore';
 import { logger } from 'firebase-functions/v2';
 import { CallableRequest, HttpsError, onCall } from 'firebase-functions/v2/https';
 
-import { db } from '../shared';
+import { db, soft } from '../shared';
 import { candidateCodes, colorIndexFor } from './codes';
 
 // ------------------------------------------------------------------ guards
-function requireAdmin(req: CallableRequest<unknown>): string {
+async function requireAdmin(req: CallableRequest<unknown>): Promise<string> {
   if (!req.auth) throw new HttpsError('unauthenticated', 'Please sign in.');
   if (req.auth.token.role !== 'admin') {
     throw new HttpsError('permission-denied', 'Only administrators can do this.');
+  }
+  const account = await db.collection('users').doc(req.auth.uid).get();
+  if (account.get('active') !== true || !(account.get('role') === 'admin' || account.get('admin') === true)) {
+    throw new HttpsError('permission-denied', 'Administrator access is inactive.');
   }
   return req.auth.uid;
 }
@@ -31,8 +35,8 @@ function text(v: unknown, field: string, max = 80): string {
 }
 
 function grade(v: unknown): number {
-  if (typeof v !== 'number' || !Number.isInteger(v) || v < 1 || v > 12) {
-    throw new HttpsError('invalid-argument', 'Grade must be 1 to 12.');
+  if (typeof v !== 'number' || !Number.isInteger(v) || ![4, 5, 6].includes(v)) {
+    throw new HttpsError('invalid-argument', 'Grade must be 4, 5 or 6.');
   }
   return v;
 }
@@ -105,7 +109,7 @@ async function createClassInTx(tx: Transaction, c: NewClass, adminUid: string) {
 
 /** Admin → Classes → "Create Class". */
 export const createClass = onCall(async (req) => {
-  const adminUid = requireAdmin(req);
+  const adminUid = await requireAdmin(req);
   const d = input(req);
   const c: NewClass = {
     gradeLevel: grade(d.gradeLevel),
@@ -120,7 +124,7 @@ export const createClass = onCall(async (req) => {
 
 /** Approves a teacher's "Request New Class" (optionally adjusted). */
 export const approveClassRequest = onCall(async (req) => {
-  const adminUid = requireAdmin(req);
+  const adminUid = await requireAdmin(req);
   const d = input(req);
   const requestRef = db.collection('classRequests').doc(text(d.requestId, 'Request', 128));
 
@@ -151,7 +155,7 @@ export const approveClassRequest = onCall(async (req) => {
 });
 
 export const declineClassRequest = onCall(async (req) => {
-  const adminUid = requireAdmin(req);
+  const adminUid = await requireAdmin(req);
   const d = input(req);
   const requestRef = db.collection('classRequests').doc(text(d.requestId, 'Request', 128));
   const note = typeof d.note === 'string' ? d.note.trim().slice(0, 500) : '';
@@ -217,7 +221,7 @@ export const regenerateClassCode = onCall(async (req) => {
  * a one-time link the teacher uses to set their own password.
  */
 export const createTeacherAccount = onCall(async (req) => {
-  const adminUid = requireAdmin(req);
+  const adminUid = await requireAdmin(req);
   const d = input(req);
   const displayName = text(d.displayName, 'Name');
   const email = text(d.email, 'Email', 254).toLowerCase();
@@ -240,16 +244,33 @@ export const createTeacherAccount = onCall(async (req) => {
     }
     throw e;
   }
-  await auth.setCustomUserClaims(uid, { role: 'teacher' });
-  await db.collection('teachers').doc(uid).set({
-    displayName,
-    email,
-    photoUrl: null,
-    role: 'teacher',
-    status: 'active',
-    createdAt: FieldValue.serverTimestamp(),
-    createdBy: adminUid,
-  });
+  // The teacher profile and the users/{uid} approval record (read by the
+  // student backend and the security rules) are written in one batch; if
+  // either step fails the new sign-in account is removed again.
+  try {
+    await auth.setCustomUserClaims(uid, { role: 'teacher' });
+    const batch = db.batch();
+    batch.create(db.collection('teachers').doc(uid), {
+      displayName,
+      email,
+      photoUrl: null,
+      role: 'teacher',
+      status: 'active',
+      createdAt: FieldValue.serverTimestamp(),
+      createdBy: adminUid,
+    });
+    batch.create(db.collection('users').doc(uid), {
+      role: 'teacher',
+      active: true,
+      email,
+      approvedBy: adminUid,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    await batch.commit();
+  } catch (e) {
+    await auth.deleteUser(uid).catch(soft(`auth/${uid}`));
+    throw e;
+  }
   const resetLink = await auth.generatePasswordResetLink(email);
   logger.info('Teacher account created', { uid, by: adminUid });
   return { uid, resetLink };
@@ -257,7 +278,7 @@ export const createTeacherAccount = onCall(async (req) => {
 
 /** New "set your password" link for a teacher. */
 export const teacherPasswordLink = onCall(async (req) => {
-  requireAdmin(req);
+  await requireAdmin(req);
   const user = await getAuth().getUser(text(input(req).uid, 'Teacher', 128));
   if (!user.email) throw new HttpsError('failed-precondition', 'This account has no email.');
   return { resetLink: await getAuth().generatePasswordResetLink(user.email) };
@@ -265,20 +286,38 @@ export const teacherPasswordLink = onCall(async (req) => {
 
 /** Disable (can't sign in, signed out everywhere) or re-enable a teacher. */
 export const setTeacherStatus = onCall(async (req) => {
-  requireAdmin(req);
+  await requireAdmin(req);
   const d = input(req);
   const uid = text(d.uid, 'Teacher', 128);
   const disabled = d.disabled === true;
+  const teacherRef = db.collection('teachers').doc(uid);
+  const userRef = db.collection('users').doc(uid);
+
+  // Firestore first: users/{uid}.active is what the rules and the student
+  // backend check, so access is withdrawn even if the Auth update fails.
+  // Only server-provisioned (approved) teachers have a teachers/{uid}
+  // profile, so this never approves a self-registered account.
+  await db.runTransaction(async (tx) => {
+    const [teacher, user] = await Promise.all([tx.get(teacherRef), tx.get(userRef)]);
+    if (!teacher.exists) throw new HttpsError('not-found', 'That teacher does not exist.');
+    const role = user.get('role') as string | undefined;
+    if (role === 'student') throw new HttpsError('failed-precondition', 'This account is a student account.');
+    tx.update(teacherRef, { status: disabled ? 'disabled' : 'active' });
+    tx.set(userRef, {
+      role: role ?? 'teacher',
+      active: !disabled,
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+  });
   const auth = getAuth();
   await auth.updateUser(uid, { disabled });
   if (disabled) await auth.revokeRefreshTokens(uid);
-  await db.collection('teachers').doc(uid).set({ status: disabled ? 'disabled' : 'active' }, { merge: true });
   return { ok: true };
 });
 
 /** Admin → Settings → Administrators: grant or remove the admin role. */
 export const setAdminRole = onCall(async (req) => {
-  const adminUid = requireAdmin(req);
+  const adminUid = await requireAdmin(req);
   const d = input(req);
   const makeAdmin = d.admin === true;
   const auth = getAuth();
@@ -293,18 +332,46 @@ export const setAdminRole = onCall(async (req) => {
     throw new HttpsError('failed-precondition', "You can't remove your own admin role.");
   }
 
-  const isTeacher = (await db.collection('teachers').doc(user.uid).get()).exists;
-  await auth.setCustomUserClaims(user.uid, makeAdmin ? { role: 'admin' } : isTeacher ? { role: 'teacher' } : {});
+  const userRef = db.collection('users').doc(user.uid);
+  const [teacherSnap, userSnap] = await Promise.all([db.collection('teachers').doc(user.uid).get(), userRef.get()]);
+  const isTeacher = teacherSnap.exists;
+  const teacherActive = isTeacher && teacherSnap.get('status') === 'active';
+  if (userSnap.get('role') === 'student') {
+    throw new HttpsError('failed-precondition', 'Student accounts cannot be administrators.');
+  }
+  if (makeAdmin && isTeacher && !teacherActive) {
+    throw new HttpsError('failed-precondition', 'Re-enable this teacher before making them an administrator.');
+  }
+
+  // users/{uid} mirrors the role for the rules and the student backend.
+  // Teachers keep role 'teacher' (their classes stay valid) plus admin: true;
+  // removing the role never activates an account that was not an active teacher.
+  const batch = db.batch();
   const adminDoc = db.collection('admins').doc(user.uid);
   if (makeAdmin) {
-    await adminDoc.set({
+    batch.set(adminDoc, {
       displayName: user.displayName ?? user.email ?? 'Administrator',
       email: user.email ?? '',
       addedBy: adminUid,
       addedAt: FieldValue.serverTimestamp(),
     });
+    batch.set(userRef, {
+      role: isTeacher ? 'teacher' : 'admin',
+      admin: true,
+      active: true,
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
   } else {
-    await adminDoc.delete();
+    batch.delete(adminDoc);
+    batch.set(userRef, {
+      role: isTeacher ? 'teacher' : FieldValue.delete(),
+      admin: FieldValue.delete(),
+      active: teacherActive,
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
   }
+  await batch.commit();
+  await auth.setCustomUserClaims(user.uid, makeAdmin ? { role: 'admin' } : isTeacher ? { role: 'teacher' } : {});
   return { uid: user.uid };
 });
+

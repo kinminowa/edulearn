@@ -2,34 +2,26 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function isOwner(uid) { return request.auth != null && request.auth.uid == uid && firestore.get(/databases/(default)/documents/users/$(uid)).data.role == 'teacher' && firestore.get(/databases/(default)/documents/users/$(uid)).data.active == true; }
 
     // Lesson manuscripts / learning materials (25 MB, matches StorageRepository.maxBytes).
     match /lessons/{uid}/{file} {
-      allow read: if request.auth != null;
+      allow read: if isOwner(uid);
       allow write: if isOwner(uid) && request.resource.size < 25 * 1024 * 1024;
     }
 
     // Stream post and class comment attachments (25 MB).
     match /stream/{uid}/{file} {
-      allow read: if request.auth != null;
+      allow read: if isOwner(uid);
       allow write: if isOwner(uid) && request.resource.size < 25 * 1024 * 1024;
     }
 
     // Class cover images (Edit class details).
     match /class-covers/{uid}/{file} {
-      allow read: if request.auth != null;
+      allow read: if isOwner(uid);
       allow write: if isOwner(uid)
         && request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
-    }
-
-    // Settings › Profile photo (JPG/PNG, 2 MB).
-    match /profile-photos/{uid}/{file} {
-      allow read: if request.auth != null;
-      allow write: if isOwner(uid)
-        && request.resource.size < 2 * 1024 * 1024
-        && request.resource.contentType.matches('image/(png|jpeg)');
     }
 
     // Generated PDF / CSV reports. Only the teacher can list or write them;

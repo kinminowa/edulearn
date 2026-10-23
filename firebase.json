@@ -9,7 +9,7 @@
   "functions": [
     {
       "source": "firebase/functions",
-      "codebase": "default",
+      "codebase": "teacher-portal",
       "ignore": [
         "node_modules",
         ".git",
@@ -18,6 +18,13 @@
       ],
       "predeploy": [
         "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    },
+    {
+      "source": "apps/student_app/firebase/functions",
+      "codebase": "edulearn",
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run sync:content"
       ]
     }
   ],
