@@ -33,3 +33,11 @@ work/
 *.apk
 *.aab
 *.blend1
+
+# Supabase local credentials, linked-project metadata and generated client config
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/.env.*
+supabase/client.local.json
+supabase/functions/_shared/engine.mjs

@@ -1,0 +1,15 @@
+{
+  "name": "edulearn-supabase-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "node scripts/build-engine.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "build:engine": "node scripts/build-engine.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "esbuild": "^0.28.2",
+    "supabase": "^2.122.0"
+  }
+}
