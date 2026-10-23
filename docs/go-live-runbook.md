@@ -36,7 +36,7 @@ Update the **Status** column as you go.
 | B2 | Hosting sites: `firebase hosting:sites:create edulearn-admin` (or another free ID), then `firebase target:apply hosting teacher edulearn-students-6f82` and `firebase target:apply hosting admin edulearn-admin`. Commit `.firebaserc`. | |
 | B3 | `./tools/verify.ps1 -Integration` (must pass; the deploy script checks it). | |
 | B4 | `$env:FIREBASE_RECAPTCHA_SITE_KEY = '<A5 site key>'`, then `./tools/deploy-live.ps1` (dry run): every preflight line must be `ok`. | |
-| B5 | `./tools/deploy-live.ps1 -Only rules -Execute` | |
+| B5 | `./tools/deploy-live.ps1 -Only rules -Execute`, then `-Only storage -Execute` once the bucket exists (A4) | |
 | B6 | `./tools/deploy-live.ps1 -Only functions -Execute` (both codebases; first deploy takes several minutes) | |
 | B7 | `./tools/deploy-live.ps1 -Only hosting -Execute`. Teacher site at `https://edulearn-students-6f82.web.app`, admin site at `https://<admin-site>.web.app`. | |
 | B8 | Add both hosting domains to Auth → Authorized domains (A2). | |

@@ -4,14 +4,14 @@
 #   ./tools/deploy-live.ps1 -Only rules -Execute deploy one part
 #   ./tools/deploy-live.ps1 -Execute             deploy everything
 param(
-  [ValidateSet('all', 'rules', 'functions', 'hosting')][string]$Only = 'all',
+  [ValidateSet('all', 'rules', 'storage', 'functions', 'hosting')][string]$Only = 'all',
   [switch]$Execute
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $project = 'edulearn-students-6f82'
 $cli = Join-Path $root 'apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js'
-$parts = if ($Only -eq 'all') { 'rules', 'functions', 'hosting' } else { @($Only) }
+$parts = if ($Only -eq 'all') { 'rules', 'storage', 'functions', 'hosting' } else { @($Only) }
 Set-Location -LiteralPath $root
 
 $problems = @()
@@ -42,7 +42,8 @@ if ($parts -contains 'hosting') {
 }
 
 $plan = @()
-if ($parts -contains 'rules') { $plan += , @('Firestore rules + indexes, Storage rules', @('deploy', '--only', 'firestore:rules,firestore:indexes,storage')) }
+if ($parts -contains 'rules') { $plan += , @('Firestore rules + indexes', @('deploy', '--only', 'firestore:rules,firestore:indexes')) }
+if ($parts -contains 'storage') { $plan += , @('Storage rules (needs the default bucket)', @('deploy', '--only', 'storage')) }
 if ($parts -contains 'functions') { $plan += , @('Cloud Functions (teacher-portal + edulearn; needs Blaze)', @('deploy', '--only', 'functions')) }
 if ($parts -contains 'hosting') { $plan += , @('Teacher + admin websites (release builds)', @('deploy', '--only', 'hosting')) }
 Write-Host "`nPlan (project $project):" -ForegroundColor Cyan
@@ -66,7 +67,8 @@ if ($parts -contains 'hosting') {
 }
 foreach ($step in $plan) {
   Write-Host "`n== $($step[0])" -ForegroundColor Cyan
-  & node $cli @($step[1]) --project $project
+  # --non-interactive: never stall on a prompt; Firebase then keeps (does not delete) resources missing from the repo.
+  & node $cli @($step[1]) --project $project --non-interactive
   if ($LASTEXITCODE -ne 0) { throw "Deploy failed at: $($step[0])" }
 }
 Write-Host "`nDeployed: $($parts -join ', ')." -ForegroundColor Green
