@@ -12,11 +12,15 @@ import '../common/admin_widgets.dart';
 import 'roster_csv.dart';
 
 /// Add a student, or edit / move an existing one ([existing]).
-Future<void> showStudentForm(BuildContext context, {Student? existing, String? classId}) =>
-    showDialog<void>(
-      context: context,
-      builder: (_) => _StudentForm(existing: existing, classId: existing?.classId ?? classId),
-    );
+Future<void> showStudentForm(
+  BuildContext context, {
+  Student? existing,
+  String? classId,
+}) => showDialog<void>(
+  context: context,
+  builder: (_) =>
+      _StudentForm(existing: existing, classId: existing?.classId ?? classId),
+);
 
 class _StudentForm extends ConsumerStatefulWidget {
   const _StudentForm({this.existing, this.classId});
@@ -31,7 +35,9 @@ class _StudentForm extends ConsumerStatefulWidget {
 class _StudentFormState extends ConsumerState<_StudentForm> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.existing?.name ?? '');
-  late final _number = TextEditingController(text: widget.existing?.studentNumber ?? '');
+  late final _number = TextEditingController(
+    text: widget.existing?.studentNumber ?? '',
+  );
   late String? _classId = widget.classId;
   bool _saving = false;
 
@@ -52,7 +58,8 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
 
   void _suggestNumber() {
     if (widget.existing != null || _classId == null) return;
-    final inClass = ref.read(studentsByClassProvider)[_classId] ?? const <Student>[];
+    final inClass =
+        ref.read(studentsByClassProvider)[_classId] ?? const <Student>[];
     _number.text = nextStudentNumber(inClass);
   }
 
@@ -63,18 +70,50 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
     setState(() => _saving = true);
     final repo = ref.read(adminRepositoryProvider);
     final existing = widget.existing;
+    String? issuedCode;
     final ok = await attempt(
-      () => existing == null
-          ? repo.addStudent(cls, name: _name.text, number: _number.text)
-          : repo.updateStudent(existing, cls, name: _name.text, number: _number.text),
+      () async {
+        if (existing == null) {
+          issuedCode = await repo.addStudent(
+            cls,
+            name: _name.text,
+            number: _number.text,
+          );
+        } else {
+          await repo.updateStudent(
+            existing,
+            cls,
+            name: _name.text,
+            number: _number.text,
+          );
+        }
+      },
       success: existing == null
           ? '${_name.text.trim()} added to ${cls.name}'
           : existing.classId != cls.id
-              ? '${_name.text.trim()} moved to ${cls.name}'
-              : 'Student updated',
+          ? '${_name.text.trim()} moved to ${cls.name}'
+          : 'Student updated',
     );
     if (!mounted) return;
     if (ok) {
+      if (issuedCode != null) {
+        await showDialog<void>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+            title: const Text('Student passcode'),
+            content: SelectableText(
+              'Student number: ${_number.text.trim()}\nPasscode: $issuedCode\n\nGive this only to the student. Valid for 7 days. A replacement code can be issued from the teacher Student App page.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog),
+                child: const Text('Done'),
+              ),
+            ],
+          ),
+        );
+        if (!mounted) return;
+      }
       Navigator.pop(context);
     } else {
       setState(() => _saving = false);
@@ -83,9 +122,13 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
 
   @override
   Widget build(BuildContext context) {
-    final classes = ref.watch(activeClassesProvider).valueOrNull ?? const <ClassRoom>[];
-    ref.watch(studentsByClassProvider); // keep rosters loaded for number suggestions
-    final moving = widget.existing != null && _classId != widget.existing!.classId;
+    final classes =
+        ref.watch(activeClassesProvider).valueOrNull ?? const <ClassRoom>[];
+    ref.watch(
+      studentsByClassProvider,
+    ); // keep rosters loaded for number suggestions
+    final moving =
+        widget.existing != null && _classId != widget.existing!.classId;
     return AppDialog(
       maxWidth: 480,
       child: Form(
@@ -95,16 +138,25 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             PanelHeader(
-              title: widget.existing == null ? 'Add Student' : 'Edit ${widget.existing!.name}',
-              subtitle: 'Students appear on their teacher’s dashboard right away',
-              leading: const ToneIcon(Icons.person_add_alt_1_outlined, tone: Tone.green, size: 46),
+              title: widget.existing == null
+                  ? 'Add Student'
+                  : 'Edit ${widget.existing!.name}',
+              subtitle:
+                  'Students appear on their teacher’s dashboard right away',
+              leading: const ToneIcon(
+                Icons.person_add_alt_1_outlined,
+                tone: Tone.green,
+                size: 46,
+              ),
             ),
             const SizedBox(height: 18),
             const FieldLabel('Full name'),
             TextFormField(
               controller: _name,
               decoration: const InputDecoration(hintText: 'e.g. Maria Santos'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter the student’s name.' : null,
+              validator: (v) => (v == null || v.trim().isEmpty)
+                  ? 'Enter the student’s name.'
+                  : null,
             ),
             const SizedBox(height: 14),
             const FieldLabel('Class'),
@@ -121,7 +173,10 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
             TextFormField(
               controller: _number,
               decoration: const InputDecoration(prefixText: '#'),
-              validator: (v) => (v == null || v.trim().isEmpty || v.trim().length > 20) ? 'Enter a number.' : null,
+              validator: (v) =>
+                  (v == null || v.trim().isEmpty || v.trim().length > 20)
+                  ? 'Enter a number.'
+                  : null,
             ),
             if (moving) ...[
               const SizedBox(height: 12),
@@ -133,12 +188,19 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
             const SizedBox(height: 20),
             Row(
               children: [
-                Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel'))),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Cancel'),
+                  ),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton(
                     onPressed: _saving || _classId == null ? null : _save,
-                    child: Text(widget.existing == null ? 'Add student' : 'Save changes'),
+                    child: Text(
+                      widget.existing == null ? 'Add student' : 'Save changes',
+                    ),
                   ),
                 ),
               ],
@@ -152,7 +214,10 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
 
 /// "Import CSV": pick a class and a file, preview, then add everyone.
 Future<void> showImportDialog(BuildContext context, {String? classId}) =>
-    showDialog<void>(context: context, builder: (_) => _ImportDialog(classId: classId));
+    showDialog<void>(
+      context: context,
+      builder: (_) => _ImportDialog(classId: classId),
+    );
 
 class _ImportDialog extends ConsumerStatefulWidget {
   const _ImportDialog({this.classId});
@@ -172,9 +237,14 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
   RosterParse? _parse() {
     final text = _text;
     if (text == null || _classId == null) return null;
-    final inClass = ref.read(studentsByClassProvider)[_classId] ?? const <Student>[];
+    final inClass =
+        ref.read(studentsByClassProvider)[_classId] ?? const <Student>[];
     final taken = {for (final s in inClass) s.studentNumber};
-    return parseRosterCsv(text, firstNumber: int.parse(nextStudentNumber(inClass)), takenNumbers: taken);
+    return parseRosterCsv(
+      text,
+      firstNumber: int.parse(nextStudentNumber(inClass)),
+      takenNumbers: taken,
+    );
   }
 
   Future<void> _pick() async {
@@ -196,12 +266,30 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
     final cls = ref.read(classByIdProvider)[_classId];
     if (cls == null || parse.rows.isEmpty) return;
     setState(() => _saving = true);
-    final ok = await attempt(
-      () => ref.read(adminRepositoryProvider).importStudents(cls, parse.rows),
-      success: '${parse.rows.length} students added to ${cls.name}',
-    );
+    List<String> codes = [];
+    final ok = await attempt(() async {
+      codes = await ref
+          .read(adminRepositoryProvider)
+          .importStudents(cls, parse.rows);
+    }, success: '${parse.rows.length} students added to ${cls.name}');
     if (!mounted) return;
     if (ok) {
+      await showDialog<void>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: const Text('Student passcodes · keep private'),
+          content: SingleChildScrollView(
+            child: SelectableText(codes.join('\n')),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: const Text('Done'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted) return;
       Navigator.pop(context);
     } else {
       setState(() => _saving = false);
@@ -210,7 +298,8 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final classes = ref.watch(activeClassesProvider).valueOrNull ?? const <ClassRoom>[];
+    final classes =
+        ref.watch(activeClassesProvider).valueOrNull ?? const <ClassRoom>[];
     ref.watch(studentsByClassProvider);
     final parse = _parse();
     return AppDialog(
@@ -222,11 +311,19 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
           const PanelHeader(
             title: 'Import students',
             subtitle: 'CSV with a name column (and optionally studentNumber)',
-            leading: ToneIcon(Icons.upload_file_outlined, tone: Tone.blue, size: 46),
+            leading: ToneIcon(
+              Icons.upload_file_outlined,
+              tone: Tone.blue,
+              size: 46,
+            ),
           ),
           const SizedBox(height: 16),
           const FieldLabel('Class'),
-          ClassPicker(classes: classes, value: _classId, onChanged: (v) => setState(() => _classId = v)),
+          ClassPicker(
+            classes: classes,
+            value: _classId,
+            onChanged: (v) => setState(() => _classId = v),
+          ),
           const SizedBox(height: 14),
           OutlinedButton.icon(
             onPressed: _saving ? null : _pick,
@@ -234,8 +331,10 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
             label: Text(_fileName ?? 'Choose CSV file'),
           ),
           const SizedBox(height: 8),
-          Text('Example:  name,studentNumber   ·   "Dela Cruz, Juan",0002',
-              style: AppText.meta.copyWith(fontSize: 12)),
+          Text(
+            'Example:  name,studentNumber   ·   "Dela Cruz, Juan",0002',
+            style: AppText.meta.copyWith(fontSize: 12),
+          ),
           if (parse != null) ...[
             const SizedBox(height: 14),
             Container(
@@ -248,15 +347,27 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
                 shrinkWrap: true,
                 padding: const EdgeInsets.all(12),
                 children: [
-                  Text('${parse.rows.length} students ready to import',
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(
+                    '${parse.rows.length} students ready to import',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 6),
                   for (final r in parse.rows.take(8))
-                    Text('#${r.number}  ${r.name}', style: AppText.meta.copyWith(color: AppColors.ink)),
-                  if (parse.rows.length > 8) Text('…and ${parse.rows.length - 8} more', style: AppText.meta),
+                    Text(
+                      '#${r.number}  ${r.name}',
+                      style: AppText.meta.copyWith(color: AppColors.ink),
+                    ),
+                  if (parse.rows.length > 8)
+                    Text(
+                      '…and ${parse.rows.length - 8} more',
+                      style: AppText.meta,
+                    ),
                   for (final e in parse.errors) ...[
                     const SizedBox(height: 4),
-                    Text(e, style: AppText.meta.copyWith(color: AppColors.amber)),
+                    Text(
+                      e,
+                      style: AppText.meta.copyWith(color: AppColors.amber),
+                    ),
                   ],
                 ],
               ),
@@ -265,12 +376,23 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
           const SizedBox(height: 20),
           Row(
             children: [
-              Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel'))),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cancel'),
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
-                  onPressed: _saving || parse == null || parse.rows.isEmpty ? null : () => _import(parse),
-                  child: Text(parse == null || parse.rows.isEmpty ? 'Import' : 'Import ${parse.rows.length}'),
+                  onPressed: _saving || parse == null || parse.rows.isEmpty
+                      ? null
+                      : () => _import(parse),
+                  child: Text(
+                    parse == null || parse.rows.isEmpty
+                        ? 'Import'
+                        : 'Import ${parse.rows.length}',
+                  ),
                 ),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:edulearn_core/edulearn_core.dart' show prepareLocalAuthEmulator;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -20,18 +21,31 @@ const _forceEmulators = bool.fromEnvironment('USE_EMULATORS');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
+  if (_forceEmulators ||
+      DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-')) {
+    prepareLocalAuthEmulator();
+  }
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   final useEmulators =
-      _forceEmulators || DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-');
+      _forceEmulators ||
+      DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-');
   if (useEmulators) {
     // 127.0.0.1 (not "localhost"): the emulators listen on IPv4, and on
     // Windows "localhost" can resolve to IPv6 first. Android emulators reach
     // the computer through 10.0.2.2.
-    final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? '10.0.2.2' : '127.0.0.1';
+    final host = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? '10.0.2.2'
+        : '127.0.0.1';
     await FirebaseAuth.instance.useAuthEmulator(host, 9099);
     FirebaseFirestore.instance.useFirestoreEmulator(host, 8080);
-    FirebaseFunctions.instanceFor(region: functionsRegion).useFunctionsEmulator(host, 5001);
+    if (kIsWeb) {
+      FirebaseFirestore.instance.settings = FirebaseFirestore.instance.settings
+          .copyWith(webExperimentalForceLongPolling: true);
+    }
+    FirebaseFunctions.instanceFor(
+      region: functionsRegion,
+    ).useFunctionsEmulator(host, 5001);
   }
 
   // Resolve "signed in? and an admin?" before the first frame, so deep links
@@ -39,8 +53,10 @@ Future<void> main() async {
   final session = AdminSession(FirebaseAuth.instance);
   await session.ready;
 
-  runApp(ProviderScope(
-    overrides: [adminSessionProvider.overrideWithValue(session)],
-    child: const AdminApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [adminSessionProvider.overrideWithValue(session)],
+      child: const AdminApp(),
+    ),
+  );
 }

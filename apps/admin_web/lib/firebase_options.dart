@@ -13,7 +13,8 @@ import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 
 class DefaultFirebaseOptions {
   static const FirebaseOptions currentPlatform = FirebaseOptions(
-    apiKey: 'demo-api-key',
+    // Syntax-valid dummy key for emulator use; this is not a live credential.
+    apiKey: 'AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
     appId: '1:000000000000:web:0000000000000000000000',
     messagingSenderId: '000000000000',
     projectId: 'demo-edulearn',
