@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+const site='https://edulearn-students-6f82.web.app';
+const checks=[];
+for(const app of ['', '/teacher/','/admin/']){
+  const response=await fetch(site+app,{signal:AbortSignal.timeout(60000)});
+  assert.equal(response.status,200,`Page unavailable: ${app||'/'}`);
+  const html=await response.text();
+  if(app){assert.ok(html.includes(`<base href="${app}">`));
+    const js=await fetch(site+app+'main.dart.js',{signal:AbortSignal.timeout(60000)});
+    assert.equal(js.status,200);const code=await js.text();
+    assert.ok(code.includes('lxehcxtccgjlhzovsuzz.supabase.co'),'Build points to a different backend');
+    // The client's key validator contains the literal prefix as a rejection rule.
+    assert.ok(!/sb_secret_[A-Za-z0-9_-]{20,}/.test(code),'Build contains a secret key');
+    for(const match of code.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g)){
+      let payload;try{payload=JSON.parse(Buffer.from(match[0].split('.')[1],'base64url').toString());}catch{continue;}
+      assert.notEqual(payload.role,'service_role','Build contains an administrative JWT');
+    }
+  }else{assert.ok(html.includes('Download Android app'));}
+  checks.push({page:app||'/',http:response.status});
+}
+const manifestResponse=await fetch(site+'/release.json');assert.equal(manifestResponse.status,200);
+const manifest=await manifestResponse.json();assert.equal(manifest.version,'0.1.0+2');
+const releaseResponse=await fetch('https://api.github.com/repos/kinminowa/edulearn-downloads/releases/tags/classroom-pilot-v0.1.0-2',{headers:{Accept:'application/vnd.github+json'}});
+assert.equal(releaseResponse.status,200);const release=await releaseResponse.json();assert.equal(release.draft,false);
+for(const artifact of manifest.artifacts){
+  const asset=release.assets.find(asset=>asset.name===artifact.file);assert.ok(asset);
+  assert.equal(asset.size,artifact.bytes);assert.equal(asset.digest,`sha256:${artifact.sha256}`);
+  const redirect=await fetch(site+`/downloads/${artifact.file}`,{method:'HEAD',redirect:'manual'});
+  assert.equal(redirect.status,302);assert.equal(redirect.headers.get('location'),asset.browser_download_url);
+  const download=await fetch(asset.browser_download_url,{method:'HEAD',signal:AbortSignal.timeout(60000)});
+  assert.equal(download.status,200);assert.equal(Number(download.headers.get('content-length')),artifact.bytes);
+  checks.push({download:artifact.file,http:200,checksumVerified:true});
+}
+const report={checkedAt:new Date().toISOString(),checks};
+await writeFile(new URL('../work/connected-release-verification.json',import.meta.url),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));

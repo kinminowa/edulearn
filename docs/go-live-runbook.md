@@ -1,6 +1,8 @@
 # Go-live runbook — live Firebase project `edulearn-students-6f82`
 
-Ordered steps to take EduLearn from local emulators to the school's live project. **Owner** steps happen in the Firebase/Google Cloud console with the project owner's account and may cost money. **Dev** steps run from this repository; `tools/deploy-live.ps1` checks the prerequisites and does nothing without `-Execute`.
+**Current zero-upgrade classroom pilot:** use [connected-pilot-release.md](connected-pilot-release.md). It uses Supabase and existing Firebase static Hosting; no Blaze upgrade is required. The paid Firebase backend instructions below are retained only as a legacy alternative.
+
+Ordered steps for the legacy Firebase backend follow. **Owner** steps happen in the Firebase/Google Cloud console and may cost money. `tools/deploy-live.ps1` belongs to that legacy backend, not the Supabase pilot.
 
 Update the **Status** column as you go.
 

@@ -1,5 +1,7 @@
 # EduLearn architecture
 
+**Current connected pilot:** Android, teacher web, and admin web use the shared `edulearn_backend` package for Supabase Auth and RPC access. Transactional Postgres functions enforce class membership and grading; authenticated Edge Functions serve game actions, private lesson files, and staff administration. RLS-protected classroom revision events trigger refreshes. Firebase Hosting serves static portals; a separate public binary-only GitHub repository distributes APKs. See [pilot release](connected-pilot-release.md) for scope and remaining features. The architecture below documents the preserved Firebase baseline.
+
 How the three apps, the two Cloud Functions codebases and the shared Firestore data fit together. Decisions about **who owns what** are in [adr/001-backend-ownership.md](adr/001-backend-ownership.md). Page-by-page descriptions of the websites are in [legacy/portal-readme.md](legacy/portal-readme.md).
 
 ## 1. Overview

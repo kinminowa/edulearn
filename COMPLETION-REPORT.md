@@ -1,5 +1,7 @@
 # EduLearn implementation and verification
 
+**24 October update:** A connected classroom pilot is published at https://edulearn-students-6f82.web.app/ with teacher/admin portals and signed Android APK downloads. It uses Supabase and static Firebase Hosting with no billing upgrade. See [release scope, validation, and remaining acceptance](docs/connected-pilot-release.md). The report below describes the earlier Firebase emulator baseline.
+
 Date: 22 October 2026, Asia/Manila. **The system is ready for local emulator testing, not a completed production deployment.** The user requested free testing after the live project was found to have billing disabled. No billing account was enabled and no real student data was used.
 
 ## Components and source preservation

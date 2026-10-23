@@ -1,6 +1,8 @@
 # START HERE — EduLearn
 
-Run the student app, the teacher website and the admin website on your own computer. Everything runs against **local Firebase emulators** (project `demo-edulearn`): no Firebase account, billing or internet project is needed, and nothing touches real data. Use synthetic students only.
+**Live pilot:** Open https://edulearn-students-6f82.web.app/ for the teacher/admin portals and Android download. Read [the connected release guide](docs/connected-pilot-release.md) for scope, private demo credentials location, signing backup, and deployment commands.
+
+The instructions below run the legacy Firebase version locally. Use synthetic students only.
 
 ---
 

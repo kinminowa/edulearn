@@ -1,8 +1,10 @@
 # EduLearn
 
+**Live classroom pilot:** [Open EduLearn](https://edulearn-students-6f82.web.app/) for the teacher/admin portals and Android download. This release shares one Supabase backend; Firebase serves static hosting only. See [release scope and deployment](docs/connected-pilot-release.md). The legacy Firebase development instructions below remain for reference.
+
 **EduLearn: A Mobile Interactive Learning Application on Araling Panlipunan for Grade 4, 5, and 6 in Philippine Cultural College**
 
-A role-based learning platform for Grade 4–6 students at Philippine Cultural College. It has a student app (gamified quests in 3D quarter worlds, with the Gabay bilingual helper), a teacher website and an admin website. All three share one Firebase backend.
+A role-based learning platform for Grade 4–6 students at Philippine Cultural College. It has a student app (gamified quests in 3D quarter worlds, with the Gabay bilingual helper), a teacher website and an admin website. The live classroom pilot connects all three through Supabase.
 
 **Team:** Compas, Mark Lester J. · Gañola, Shierrellane Mae M. · Magallanes, Jean L. · Rey, Quinjoa D. · Siguen, Jeremie Brandon R.
 

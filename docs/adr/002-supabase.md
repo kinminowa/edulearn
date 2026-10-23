@@ -1,6 +1,6 @@
 # ADR 002 - Supabase migration
 
-Status: In progress; no production cutover authorized by passing tests yet.
+Status: Classroom pilot published on 24 October 2026 under the user's deployment request. Full migration acceptance remains in progress. See [pilot scope and evidence](../connected-pilot-release.md).
 
 ## Scope and environments
 
