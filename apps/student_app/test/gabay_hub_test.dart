@@ -29,7 +29,7 @@ class TestSpeech extends GabaySpeech {
     bool slow = false,
     String? language,
   }) async {
-    this.text = value;
+    text = value;
     locale = language;
     this.english = english;
     playing.value = true;

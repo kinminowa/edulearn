@@ -19,7 +19,8 @@ class GabaySpeech {
   bool get supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   GabaySpeech({GabayAudio? audio, Future<List<dynamic>> Function()? clipLoader})
-      : _audio = audio ?? GabayAudio(), _clipLoader = clipLoader {
+    : _audio = audio ?? GabayAudio(),
+      _clipLoader = clipLoader {
     _audio.playing.addListener(_recordingState);
     if (supported && !_attached) {
       _attached = true;
@@ -35,8 +36,9 @@ class GabaySpeech {
     }
   }
   void _recordingState() {
-    if (!_disposed && source.value == 'recording')
+    if (!_disposed && source.value == 'recording') {
       playing.value = _audio.playing.value;
+    }
   }
 
   Future<void> read(
@@ -57,7 +59,16 @@ class GabaySpeech {
       clips = await _clipLoader();
     } else {
       final bytes = await rootBundle.load('assets/audio/gabay/narrations.json');
-      clips = jsonDecode(utf8.decode(bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes)))['clips'] as List;
+      clips =
+          jsonDecode(
+                utf8.decode(
+                  bytes.buffer.asUint8List(
+                    bytes.offsetInBytes,
+                    bytes.lengthInBytes,
+                  ),
+                ),
+              )['clips']
+              as List;
     }
     final matches = clips.where(
       (c) => c['text'] == text && c['locale'] == locale,
@@ -68,8 +79,9 @@ class GabaySpeech {
       source.value = 'recording';
       try {
         await _audio.play(matches.first['asset'] as String, slow: slow);
-        if (token != _generation || _disposed || request != _sequence)
+        if (token != _generation || _disposed || request != _sequence) {
           await _audio.stop();
+        }
         return;
       } catch (_) {
         await _audio.stop(); // Fall back to an installed voice if a clip fails.
@@ -77,8 +89,9 @@ class GabaySpeech {
     }
     if (token != _generation || _disposed || request != _sequence) return;
     source.value = 'device';
-    if (!supported)
+    if (!supported) {
       throw StateError('Read aloud is available in the Android app.');
+    }
     await channel.invokeMethod('read', {
       'text': text,
       'language': locale,

@@ -168,7 +168,7 @@ class _CommentsPanelState extends ConsumerState<_CommentsPanel> {
                 controller: _scroll,
                 padding: const EdgeInsets.fromLTRB(24, 8, 12, 8),
                 itemCount: list.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (_, _) => const Divider(height: 1),
                 itemBuilder: (_, i) => _CommentTile(
                   comment: list[i],
                   onReply: () => _reply(list[i]),

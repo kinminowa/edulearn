@@ -57,11 +57,12 @@ class _GabayHubScreenState extends State<GabayHubScreen>
       final value = await GabayTranslations.load();
       if (mounted) setState(() => translations = value);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => error =
               'Chinese lesson support could not load. Filipino evidence remains available.',
         );
+      }
     }
   }
 
@@ -79,13 +80,14 @@ class _GabayHubScreenState extends State<GabayHubScreen>
 
   Future<void> loadPreference() async {
     final prefs = await SharedPreferences.getInstance();
-    if (mounted)
+    if (mounted) {
       setState(() {
         selectedLanguage = GabayLanguage.fromCode(
           prefs.getString('gabay_language'),
         );
         english = !chinese && (prefs.getBool('gabay_english_support') ?? false);
       });
+    }
   }
 
   Future<void> language(bool value) async {
@@ -143,7 +145,7 @@ class _GabayHubScreenState extends State<GabayHubScreen>
         language: chinese ? selectedLanguage.locale : null,
       );
     } on PlatformException catch (e) {
-      if (mounted && e.code != 'cancelled')
+      if (mounted && e.code != 'cancelled') {
         setState(
           () => error = chinese
               ? tr(
@@ -153,12 +155,14 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                 )
               : e.message ?? 'The device voice could not start.',
         );
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => error =
               'Read aloud needs an installed offline voice in the Android app. You can continue reading here.',
         );
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -179,7 +183,7 @@ class _GabayHubScreenState extends State<GabayHubScreen>
         language: selectedLanguage.locale,
       );
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => error = tr(
             'A matching recording or installed offline voice is needed to hear Gabay.',
@@ -187,6 +191,7 @@ class _GabayHubScreenState extends State<GabayHubScreen>
             '需要相符的錄音或已安裝的離線普通話語音。',
           ),
         );
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -194,14 +199,18 @@ class _GabayHubScreenState extends State<GabayHubScreen>
 
   String chineseNextStep(GabayContext guide) {
     final j = widget.store.journey!;
-    if (j.completed.contains(guide.day.id))
+    if (j.completed.contains(guide.day.id)) {
       return tr('', '你已完成本课。可以复习资料和已保存的发现。', '你已完成本課。可以複習資料和已儲存的發現。');
-    if (guide.day.id != j.currentDayId)
+    }
+    if (guide.day.id != j.currentDayId) {
       return tr('', '你正在复习。本页不会改变已保存的当前关卡。', '你正在複習。本頁不會改變已儲存的目前關卡。');
-    if (j.pending != null)
+    }
+    if (j.pending != null) {
       return tr('', '本关结束记录已保存。返回游戏，继续前往下一关。', '本關結束紀錄已儲存。返回遊戲，繼續前往下一關。');
-    if (guide.day.interactions.every((i) => j.claims.contains(i.id)))
+    }
+    if (guide.day.interactions.every((i) => j.claims.contains(i.id))) {
       return tr('', '本关探索已完成。前往终点标记，保存关卡进度。', '本關探索已完成。前往終點標記，儲存關卡進度。');
+    }
     return tr(
       '',
       '前往尚未完成的任务标记，靠近后按 Interact 阅读线索并作答。点击下方路线按钮，可在游戏中显示路径。',
@@ -549,11 +558,12 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                             );
                             if (!opened) throw StateError('Cannot open');
                           } catch (_) {
-                            if (mounted)
+                            if (mounted) {
                               setState(
                                 () => error =
                                     'The source could not open. Your lesson is still available here.',
                               );
+                            }
                           }
                         }
                       },

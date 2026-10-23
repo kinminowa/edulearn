@@ -55,21 +55,23 @@ class _VillageScreenState extends State<VillageScreen>
       busy = true;
       try {
         await widget.store.useHint(activeInteraction!);
-        if (mounted)
+        if (mounted) {
           bridge.send({
             'type': 'hintResult',
             'eliminated': widget.store.eliminatedAnswers(activeInteraction!),
             'revealed': widget.store.revealedHints(activeInteraction!),
             'state': progress,
           });
+        }
       } catch (_) {
-        if (mounted)
+        if (mounted) {
           bridge.send({
             'type': 'error',
             'operation': 'hint',
             'message':
                 'The hint could not be confirmed. Reopen the lesson to refresh your saved allowance.',
           });
+        }
       } finally {
         busy = false;
       }
@@ -181,12 +183,13 @@ class _VillageScreenState extends State<VillageScreen>
         await widget.store.collectEvidence(id);
         final clue = (j.currentDay.data['adventure']['clues'] as List)
             .firstWhere((c) => c['id'] == id);
-        if (mounted)
+        if (mounted) {
           bridge.send({
             'type': 'evidenceResult',
             'clue': clue,
             'state': progress,
           });
+        }
       } else if (type == 'interact') {
         final i = widget.store.curriculum!.interaction(data['id'] as String);
         if (j.pending != null ||
@@ -255,13 +258,14 @@ class _VillageScreenState extends State<VillageScreen>
         }
         await widget.store.completeDay();
         activeInteraction = null;
-        if (mounted)
+        if (mounted) {
           bridge.send({
             'type': 'dayComplete',
             'state': progress,
             'recap':
                 'Gabay: Natapos mo ang ${day.title}. Balikan ang ebidensiya at ipaliwanag ang natutuhan mo.',
           });
+        }
       } else if (type == 'arrive') {
         final day = widget.store.curriculum!.day(data['dayId'] as String);
         if (!nearby(data, Map<String, dynamic>.from(day.data['entry']), 1)) {

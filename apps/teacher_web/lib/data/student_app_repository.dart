@@ -7,13 +7,15 @@ String gameStageLabel(Object? value) {
   final school = RegExp(
     r'^pcc6\.q([1-4])\.c([1-9][0-9]*)\.d([1-5])$',
   ).firstMatch(value?.toString() ?? '');
-  if (school != null)
+  if (school != null) {
     return 'Grade 6 · Q${school[1]} · Chapter ${school[2]} · Day ${school[3]}';
+  }
   final quarter = RegExp(
     r'^g([456])\.q([1-4])\.a\.d([1-5])$',
   ).firstMatch(value?.toString() ?? '');
-  if (quarter != null)
+  if (quarter != null) {
     return 'Grade ${quarter[1]} · Quarter ${quarter[2]} · Mission ${quarter[3]}';
+  }
   final match = RegExp(
     r'\.([a-e])\.d([1-5])$',
   ).firstMatch(value?.toString() ?? '');

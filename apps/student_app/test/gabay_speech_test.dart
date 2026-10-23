@@ -15,6 +15,7 @@ void main() {
       final calls = <MethodCall>[];
       messenger.setMockMethodCallHandler(GabaySpeech.channel, (call) async {
         calls.add(call);
+        return null;
       });
       final parent = GabaySpeech(), child = GabaySpeech();
       try {

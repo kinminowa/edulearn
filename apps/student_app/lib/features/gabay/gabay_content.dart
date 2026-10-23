@@ -220,8 +220,9 @@ const gabayLessons = <GabayLesson>[
 ];
 GabayLesson? gabayLesson(String id) {
   final territory = RegExp(r'^pcc6\.q1\.c1\.d([1-5])$').firstMatch(id);
-  if (territory != null)
+  if (territory != null) {
     return gabayLessons[int.parse(territory.group(1)!) - 1];
+  }
   final school = RegExp(r'^pcc6\.q([1-4])\.c([1-7])\.d[1-5]$').firstMatch(id);
   if (school != null) {
     final index =

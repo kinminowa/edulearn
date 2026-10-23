@@ -15,10 +15,11 @@ class ChapterGates extends StatelessWidget {
   Widget build(BuildContext context) => StreamBuilder(
     stream: repo.chapterGates(classId),
     builder: (context, snapshot) {
-      if (snapshot.hasError)
+      if (snapshot.hasError) {
         return const Text(
           'Chapter locks could not load. Retry by reopening this class.',
         );
+      }
       if (!snapshot.hasData) return const LinearProgressIndicator();
       final gates = {
         for (final doc in snapshot.data!.docs)
@@ -62,7 +63,7 @@ class ChapterGates extends StatelessWidget {
                         'locked': locked,
                       });
                     } catch (_) {
-                      if (context.mounted)
+                      if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text(
@@ -70,6 +71,7 @@ class ChapterGates extends StatelessWidget {
                             ),
                           ),
                         );
+                      }
                     }
                   },
                 ),

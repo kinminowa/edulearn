@@ -43,7 +43,7 @@ class ReportPanelFrame extends StatelessWidget {
               Row(
                 children: [
                   Expanded(child: Text(title, style: AppText.dialogTitle.copyWith(fontSize: 21))),
-                  if (headerTrailing != null) headerTrailing!,
+                  ?headerTrailing,
                   IconButton(
                     tooltip: 'Close',
                     onPressed: () => Navigator.of(context).maybePop(),
@@ -113,7 +113,7 @@ class PanelSectionTitle extends StatelessWidget {
         child: Row(
           children: [
             Expanded(child: Text(text, style: AppText.sectionTitle.copyWith(fontSize: 15.5))),
-            if (trailing != null) trailing!,
+            ?trailing,
           ],
         ),
       );

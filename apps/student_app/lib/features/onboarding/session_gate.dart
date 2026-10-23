@@ -109,8 +109,9 @@ class _SessionGateState extends State<SessionGate> {
             },
             onError: (Object error) {
               if (error is PostgrestException &&
-                  ['42501', 'PGRST301'].contains(error.code))
+                  ['42501', 'PGRST301'].contains(error.code)) {
                 revoke();
+              }
             },
           );
       return;

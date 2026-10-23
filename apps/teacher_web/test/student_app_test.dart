@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,73 +10,60 @@ import 'package:teacher_web/data/student_app_repository.dart';
 import 'package:teacher_web/features/student_app/student_app_page.dart';
 import 'package:teacher_web/features/student_app/quest_plan_panel.dart';
 
-class _Db extends Fake implements FirebaseFirestore {}
-
 class _Functions extends Fake implements FirebaseFunctions {}
 
-class _Doc extends Fake implements QueryDocumentSnapshot<Map<String, dynamic>> {
-  _Doc(this.id, this.value);
-  @override
-  final String id;
-  final Map<String, dynamic> value;
-  @override
-  Map<String, dynamic> data() => value;
-}
-
-class _Snapshot extends Fake implements QuerySnapshot<Map<String, dynamic>> {
-  _Snapshot(this.docs);
-  @override
-  final List<QueryDocumentSnapshot<Map<String, dynamic>>> docs;
-}
-
 class _Repository extends StudentAppRepository {
-  _Repository() : super(_Db(), _Functions(), 'teacher');
+  _Repository() : super(FakeFirebaseFirestore(), _Functions(), 'teacher');
   final requests = <Map<String, dynamic>>[];
+  late final Future<void> _ready = _seed();
+
+  Future<void> _seed() async {
+    await db.doc('classes/class-1').set({'name': 'Rizal', 'active': true});
+    await db.doc('classes/class-1/students/student-1').set({
+      'uid': 'student-auth',
+      'studentNumber': 'S-001',
+      'displayName': 'Ana',
+      'summary': {
+        'currentDayId': 'm1.a.d2',
+        'completedDays': 1,
+        'totalDays': 25,
+        'xp': 30,
+        'coins': 2,
+        'collectibles': 1,
+      },
+    });
+    await db.doc('classes/class-1/lessons/lesson-1').set({
+      'title': 'Teacher PDF',
+      'status': 'published',
+    });
+  }
+
+  Stream<QuerySnapshot<Map<String, dynamic>>> _snapshot(String path) async* {
+    await _ready;
+    yield await db.collection(path).get();
+  }
+
   @override
   Stream<QuerySnapshot<Map<String, dynamic>>> chapterGates(String classId) =>
-      Stream.value(_Snapshot([]));
+      _snapshot('classes/$classId/chapterGates');
   @override
   Stream<QuerySnapshot<Map<String, dynamic>>> guardianReports() =>
-      Stream.value(_Snapshot([]));
+      _snapshot('guardianReports');
   @override
-  Stream<QuerySnapshot<Map<String, dynamic>>> classes() => Stream.value(
-    _Snapshot([
-      _Doc('class-1', {'name': 'Rizal', 'active': true}),
-    ]),
-  );
+  Stream<QuerySnapshot<Map<String, dynamic>>> classes() => _snapshot('classes');
   @override
   Stream<QuerySnapshot<Map<String, dynamic>>> students(String classId) =>
-      Stream.value(
-        _Snapshot([
-          _Doc('student-1', {
-            'uid': 'student-auth',
-            'studentNumber': 'S-001',
-            'displayName': 'Ana',
-            'summary': {
-              'currentDayId': 'm1.a.d2',
-              'completedDays': 1,
-              'totalDays': 25,
-              'xp': 30,
-              'coins': 2,
-              'collectibles': 1,
-            },
-          }),
-        ]),
-      );
+      _snapshot('classes/$classId/students');
   @override
   Stream<QuerySnapshot<Map<String, dynamic>>> lessons(String classId) =>
-      Stream.value(
-        _Snapshot([
-          _Doc('lesson-1', {'title': 'Teacher PDF', 'status': 'published'}),
-        ]),
-      );
+      _snapshot('classes/$classId/lessons');
   @override
   Future<Map<String, dynamic>> call(
     String name,
     Map<String, dynamic> data,
   ) async {
     requests.add({'name': name, ...data});
-    if (name == 'getClassQuestPlan')
+    if (name == 'getClassQuestPlan') {
       return {
         'catalog': jsonDecode(
           File(
@@ -84,6 +72,7 @@ class _Repository extends StudentAppRepository {
         )['tracks'][0],
         'revision': 0,
       };
+    }
     return {'lessonId': 'new-lesson'};
   }
 }

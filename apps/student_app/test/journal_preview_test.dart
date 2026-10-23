@@ -14,7 +14,9 @@ void main(){testWidgets('capture actual journal with illustrative collected clue
  addTearDown(tester.view.resetPhysicalSize);addTearDown(tester.view.resetDevicePixelRatio);
  final c=Curriculum.fromJson((jsonDecode(File('assets/village/grade_quests.json').readAsStringSync())['tracks'] as List).firstWhere((t)=>t['gradeLevel']==6));
  final store=StudentStore(MemoryRepository(),curriculum:c);
- for(final clue in c.days.first.data['adventure']['clues'])await store.collectEvidence(clue['id']);
+ for(final clue in c.days.first.data['adventure']['clues']) {
+   await store.collectEvidence(clue['id']);
+ }
  final boundary=GlobalKey();
     await tester.runAsync(() async {
       await ui.loadFontFromList(File('C:/flutter/bin/cache/artifacts/material_fonts/roboto-regular.ttf').readAsBytesSync(),fontFamily:'Roboto');

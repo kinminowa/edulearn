@@ -233,10 +233,11 @@ class AdminRepository {
     ClassRoom c,
     List<({String name, String number})> rows,
   ) async {
-    if (rows.length > 25)
+    if (rows.length > 25) {
       throw StateError(
         'Import at most 25 students per minute. Split larger files to keep account provisioning rate limited.',
       );
+    }
     final codes = <String>[];
     for (final row in rows) {
       final code = await addStudent(c, name: row.name, number: row.number);

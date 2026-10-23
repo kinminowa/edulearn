@@ -36,17 +36,21 @@ class GabayContext {
       : 'Balikan ang tala ng iyong guro. Hanapin ang detalyeng kaugnay ng tanong bago magpasiya.';
   String get nextStep {
     final j = store.journey!;
-    if (j.completed.contains(day.id))
+    if (j.completed.contains(day.id)) {
       return 'Natapos mo na ang araling ito. Maaari mong balikan ang tala at mga natuklasan.';
-    if (day.id != j.currentDayId)
+    }
+    if (day.id != j.currentDayId) {
       return 'Araling binabalikan: hindi nito binabago ang kasalukuyan mong misiyon.';
-    if (j.pending != null)
+    }
+    if (j.pending != null) {
       return 'Nasagip na ang pagtatapos mo. Ituloy ang paglalakbay patungo sa susunod na antas.';
+    }
     final remaining = day.interactions
         .where((i) => !j.claims.contains(i.id))
         .toList();
-    if (remaining.isEmpty)
+    if (remaining.isEmpty) {
       return 'Kumpleto na ang pagtuklas. Pumunta sa palatandaan ng pagtatapos upang mai-save ang antas.';
+    }
     return 'Susunod: ${remaining.first.data['label']}. Lumapit sa palatandaan at gamitin ang Interact upang buksan ang gawain.';
   }
 

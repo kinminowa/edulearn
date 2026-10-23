@@ -62,13 +62,14 @@ class GuardianReports extends StatelessWidget {
               onPressed: !consent
                   ? null
                   : () {
-                      if (form.currentState!.validate())
+                      if (form.currentState!.validate()) {
                         Navigator.pop(dialog, {
                           'classId': classId,
                           'studentNumber': number.text.trim(),
                           'email': email.text.trim(),
                           'consent': true,
                         });
+                      }
                     },
               child: const Text('Save'),
             ),
@@ -89,7 +90,7 @@ class GuardianReports extends StatelessWidget {
     try {
       await action();
     } catch (_) {
-      if (context.mounted)
+      if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
@@ -97,6 +98,7 @@ class GuardianReports extends StatelessWidget {
             ),
           ),
         );
+      }
     }
   }
 
@@ -134,16 +136,18 @@ class GuardianReports extends StatelessWidget {
           StreamBuilder(
             stream: repo.guardianReports(),
             builder: (context, snapshot) {
-              if (snapshot.hasError)
+              if (snapshot.hasError) {
                 return const Text('Report previews could not load.');
+              }
               if (!snapshot.hasData) return const LinearProgressIndicator();
               final docs = snapshot.data!.docs
                   .where((d) => d.data()['classId'] == classId)
                   .toList();
-              if (docs.isEmpty)
+              if (docs.isEmpty) {
                 return const Text(
                   'No report previews yet. Add a guardian contact, then generate a preview.',
                 );
+              }
               return Column(
                 children: [
                   for (final doc in docs)

@@ -78,11 +78,12 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
               (widget.offline
                   ? Future.value(localClassroom())
                   : FirebaseBackend.call('getStudentClassroom', {})));
-      if (mounted)
+      if (mounted) {
         setState(() {
           data = next;
           error = null;
         });
+      }
     } catch (e) {
       if (mounted) setState(() => error = backendMessage(e));
     } finally {

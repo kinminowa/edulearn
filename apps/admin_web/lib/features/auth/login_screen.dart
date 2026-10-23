@@ -56,15 +56,17 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
         },
       );
     } on AuthException catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => _error = 'Sign-in failed. Check your email and password.',
         );
+      }
     } on BackendFailure catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() => _error = 'Could not connect. Please try again.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -83,10 +85,11 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? e.code);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => _error = 'Could not send a reset link. Please try again.',
         );
+      }
     }
   }
 

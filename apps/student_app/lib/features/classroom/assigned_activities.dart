@@ -242,7 +242,7 @@ class _AssignedActivitiesState extends State<AssignedActivities> {
     body: FutureBuilder(
       future: items,
       builder: (context, snapshot) {
-        if (snapshot.hasError)
+        if (snapshot.hasError) {
           return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -255,14 +255,16 @@ class _AssignedActivitiesState extends State<AssignedActivities> {
               ],
             ),
           );
-        if (!snapshot.hasData)
+        }
+        if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
+        }
         final list = List<Map<String, dynamic>>.from(
           (snapshot.data!['items'] as List).map(
             (v) => Map<String, dynamic>.from(v as Map),
           ),
         );
-        if (list.isEmpty)
+        if (list.isEmpty) {
           return const Center(
             child: Padding(
               padding: EdgeInsets.all(24),
@@ -271,6 +273,7 @@ class _AssignedActivitiesState extends State<AssignedActivities> {
               ),
             ),
           );
+        }
         return ListView(
           children: [
             for (final item in list)
@@ -328,10 +331,11 @@ class _ActivityState extends State<StudentActivityScreen> {
       clock.reset();
       clock.start();
       countdown?.cancel();
-      if (remainingAtOpen != null)
+      if (remainingAtOpen != null) {
         countdown = Timer.periodic(const Duration(seconds: 1), (_) {
           if (mounted) setState(() {});
         });
+      }
       final saved = (await SharedPreferences.getInstance()).getString(draftKey);
       if (saved != null && mounted) {
         try {
@@ -380,11 +384,12 @@ class _ActivityState extends State<StudentActivityScreen> {
           encoded,
         );
       } catch (_) {
-        if (mounted)
+        if (mounted) {
           setState(
             () => message =
                 'The draft could not be saved on this device. Keep this screen open until you turn in.',
           );
+        }
       }
     });
   }
@@ -466,10 +471,11 @@ class _ActivityState extends State<StudentActivityScreen> {
       }
       if (mounted) setState(() => result = response);
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => message = '${backendMessage(e)} Your answers are still here.',
         );
+      }
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -519,7 +525,7 @@ class _ActivityState extends State<StudentActivityScreen> {
         : FutureBuilder(
             future: activity,
             builder: (context, snapshot) {
-              if (snapshot.hasError)
+              if (snapshot.hasError) {
                 return Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -534,8 +540,10 @@ class _ActivityState extends State<StudentActivityScreen> {
                     ],
                   ),
                 );
-              if (!snapshot.hasData)
+              }
+              if (!snapshot.hasData) {
                 return const Center(child: CircularProgressIndicator());
+              }
               final work = snapshot.data!;
               if (work['submitted'] == true) return submitted(work);
               attemptStartedAt = (work['startedAt'] as num?)?.toInt();
@@ -607,22 +615,32 @@ class _ActivityState extends State<StudentActivityScreen> {
                                 },
                               )
                             else
-                              for (
-                                var n = 0;
-                                n < (questions[i]['choices'] as List).length;
-                                n++
-                              )
-                                RadioListTile<int>(
-                                  value: n,
-                                  groupValue: answers[i] as int?,
-                                  title: Text('${questions[i]['choices'][n]}'),
-                                  onChanged: saving
-                                      ? null
-                                      : (v) {
-                                          setState(() => answers[i] = v!);
-                                          saveDraft();
-                                        },
+                              RadioGroup<int>(
+                                groupValue: answers[i] as int?,
+                                onChanged: (value) {
+                                  if (saving || value == null) return;
+                                  setState(() => answers[i] = value);
+                                  saveDraft();
+                                },
+                                child: Column(
+                                  children: [
+                                    for (
+                                      var n = 0;
+                                      n <
+                                          (questions[i]['choices'] as List)
+                                              .length;
+                                      n++
+                                    )
+                                      RadioListTile<int>(
+                                        value: n,
+                                        enabled: !saving,
+                                        title: Text(
+                                          '${questions[i]['choices'][n]}',
+                                        ),
+                                      ),
+                                  ],
                                 ),
+                              ),
                           ],
                         ),
                       ),

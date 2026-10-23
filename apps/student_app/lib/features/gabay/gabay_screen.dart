@@ -71,11 +71,12 @@ class _GabayScreenState extends State<GabayScreen> with WidgetsBindingObserver {
         language: chinese ? (traditional ? "zh-TW" : "zh-CN") : "fil-PH",
       );
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(
           () => error =
               "An installed offline voice is needed for this language. The word and meaning remain available.",
         );
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }

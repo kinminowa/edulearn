@@ -271,8 +271,9 @@ class EnrollmentService {
     required String code,
   }) async {
     if (EdulearnBackend.enabled) {
-      if (EdulearnBackend.account == null)
+      if (EdulearnBackend.account == null) {
         await EdulearnBackend.client.auth.signInAnonymously();
+      }
       return StudentEnrollment.fromMap(
         await EdulearnBackend.rpc('join_student', {
           'student_number': studentNumber.trim(),
@@ -294,8 +295,9 @@ class EnrollmentService {
 
 String backendMessage(Object error) {
   if (error is BackendFailure) return error.message;
-  if (error is AuthException)
+  if (error is AuthException) {
     return 'Your sign-in could not be completed. Please check your connection and try again.';
+  }
   if (error is FirebaseFunctionsException) {
     // Server checks send child-friendly messages; internal failures carry
     // platform exception text (e.g. "java.util.concurrent.ExecutionException")

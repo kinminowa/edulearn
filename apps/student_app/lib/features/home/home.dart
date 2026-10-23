@@ -57,12 +57,14 @@ class _HomeScreenState extends State<HomeScreen> {
         curriculum: curriculum,
       );
       await next.restore();
-      if (next.name.isEmpty)
+      if (next.name.isEmpty) {
         await next.enter(
           widget.store.name.isEmpty ? 'Tester' : widget.store.name,
         );
-      if (next.characterId == null)
+      }
+      if (next.characterId == null) {
         await next.chooseCharacter(widget.store.character.id);
+      }
       if (!mounted) {
         next.dispose();
         return;
@@ -74,12 +76,13 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     } catch (_) {
       next?.dispose();
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Could not load that grade. Please try again.'),
           ),
         );
+      }
     }
   }
 

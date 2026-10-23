@@ -65,8 +65,9 @@ class StudentStore extends ChangeNotifier {
   Map<String, dynamic> _hints = {};
   int get hintsRemaining {
     final refill = _hints['refillAt'] as num?;
-    if (refill != null && DateTime.now().millisecondsSinceEpoch >= refill)
+    if (refill != null && DateTime.now().millisecondsSinceEpoch >= refill) {
       return 3;
+    }
     return (_hints['remaining'] as num?)?.toInt() ?? 3;
   }
 
@@ -93,18 +94,20 @@ class StudentStore extends ChangeNotifier {
         journey!.claims.contains(id)) {
       throw StateError('Hint unavailable for this activity.');
     }
-    if (hintsRemaining == 0)
+    if (hintsRemaining == 0) {
       throw StateError('Hints replenish twelve hours after first use.');
+    }
     if (interaction.structured) {
       final reveals = revealedHints(id);
       final slot = List.generate(
         interaction.answers.length,
         (n) => n,
       ).where((n) => !reveals.any((r) => r['slot'] == n));
-      if (slot.isEmpty)
+      if (slot.isEmpty) {
         throw StateError(
           'All available hints for this activity are already shown',
         );
+      }
       final reveal = {
         'slot': slot.first,
         'answerIndex': interaction.correctOrder[slot.first],
@@ -133,8 +136,9 @@ class StudentStore extends ChangeNotifier {
       interaction.answers.length,
       (i) => i,
     ).where((i) => i != interaction.correctIndex && !used.contains(i));
-    if (wrong.isEmpty)
+    if (wrong.isEmpty) {
       throw StateError('All hints for this question are already shown.');
+    }
     final index = wrong.first;
     final next = <String, dynamic>{
       ..._hints,

@@ -35,15 +35,17 @@ class LearningInteraction {
           response.toSet().length != response.length) {
         throw ArgumentError('Choose every item exactly once');
       }
-      if (correctOrder.length != answers.length)
+      if (correctOrder.length != answers.length) {
         throw StateError('The answer must be checked by the server');
+      }
       return List.generate(
         response.length,
         (n) => response[n] == correctOrder[n],
       ).every((v) => v);
     }
-    if (response is! int || response < 0 || response >= answers.length)
+    if (response is! int || response < 0 || response >= answers.length) {
       throw ArgumentError('Invalid answer');
+    }
     return response == correctIndex;
   }
 

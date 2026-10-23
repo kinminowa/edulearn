@@ -31,7 +31,10 @@ class AdminFunctions {
         };
         return EdulearnBackend.rpc(rpcName, params);
       }
-      throw const BackendFailure('migration_pending', 'Staff account management is not available in this pilot yet.');
+      throw const BackendFailure(
+        'migration_pending',
+        'Staff account management is not available in this pilot yet.',
+      );
     }
     try {
       final result = await _functions.httpsCallable(name).call<Object?>(data);
@@ -71,10 +74,10 @@ class AdminFunctions {
   }) async {
     final r = await _call('approveClassRequest', {
       'requestId': requestId,
-      if (gradeLevel != null) 'gradeLevel': gradeLevel,
+      'gradeLevel': ?gradeLevel,
       if (section != null) 'section': section.trim(),
       if (subject != null) 'subject': subject.trim(),
-      if (teacherId != null) 'teacherId': teacherId,
+      'teacherId': ?teacherId,
     });
     return '${r['classCode'] ?? ''}';
   }

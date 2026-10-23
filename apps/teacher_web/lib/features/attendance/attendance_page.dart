@@ -159,7 +159,7 @@ class _BoardState extends ConsumerState<_Board> {
     };
     final times = <String, DateTime>{
       for (final s in roster)
-        if (_timeOf(s.id, saved) case final t?) s.id: t,
+        s.id: ?_timeOf(s.id, saved),
     };
     try {
       await ref.read(attendanceRepositoryProvider).saveDay(

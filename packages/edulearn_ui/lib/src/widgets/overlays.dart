@@ -156,7 +156,7 @@ class PanelHeader extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) trailing!,
+        ?trailing,
         IconButton(
           tooltip: 'Close',
           onPressed: () => Navigator.of(context).maybePop(),

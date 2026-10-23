@@ -127,7 +127,7 @@ class MessagesRepository {
 
   Future<void> updateGroup(Conversation c, {bool? studentsCanReply, bool? quietHours}) =>
       _conversations.doc(c.id).update({
-        if (studentsCanReply != null) 'studentsCanReply': studentsCanReply,
-        if (quietHours != null) 'quietHours': quietHours,
+        'studentsCanReply': ?studentsCanReply,
+        'quietHours': ?quietHours,
       });
 }

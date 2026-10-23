@@ -149,8 +149,9 @@ class EdulearnBackend {
       final rows = <Map<String, dynamic>>[];
       for (var offset = 0; ; offset += 1000) {
         var request = client.from(table).select(select);
-        if (column != null && equals != null)
+        if (column != null && equals != null) {
           request = request.eq(column, equals);
+        }
         final page = await request.order(order).range(offset, offset + 999);
         rows.addAll(page);
         if (page.length < 1000) break;
