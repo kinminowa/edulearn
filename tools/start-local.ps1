@@ -5,7 +5,9 @@ Set-Location -LiteralPath $root
 New-Item -ItemType Directory -Force -Path 'work' | Out-Null
 $cli = Join-Path $root 'apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js'
 if (!(Test-Path -LiteralPath $cli)) { throw 'Run npm ci in apps/student_app/firebase/functions first.' }
-$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+# Use Android Studio's bundled Java 21 only when no JAVA_HOME is set.
+$jbr = 'C:\Program Files\Android\Android Studio\jbr'
+if (!$env:JAVA_HOME -and (Test-Path -LiteralPath $jbr)) { $env:JAVA_HOME = $jbr }
 $env:FUNCTIONS_DISCOVERY_TIMEOUT = '90'
 New-Item -ItemType Directory -Force -Path 'work/emulator-temp' | Out-Null
 $env:TEMP = (Resolve-Path -LiteralPath 'work/emulator-temp').Path

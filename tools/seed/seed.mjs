@@ -145,7 +145,7 @@ const RIZAL_THIS_WEEK = {
   boss: ['Rizal and Philippine Nationalism', 'Comprehensive Test'],
 };
 const HARD = { 'Panahon ng Himagsikan': -0.14, 'Lokal na Pamahalaan': -0.11 };
-const POINTS = { quest: 20, quiz: 20, activity: 10, boss: 50, lesson: 0 };
+const POINTS = { quest: 20, quiz: 20, activity: 10, boss: 50, lesson: 0, material: 0 };
 
 // --------------------------------------------------------------- builder
 const mc = (id, text, choices, correctIndex, explanation = '') =>
@@ -795,6 +795,16 @@ async function main() {
   await auth.setCustomUserClaims(admin.uid, { role: 'admin' });
 
   const db = getFirestore();
+
+  // users/{uid} is what the security rules and the student backend check; the
+  // claim alone is not enough. Same records as createTeacherAccount / make_admin.mjs.
+  const roleRecords = db.batch();
+  roleRecords.set(db.collection('users').doc(user.uid), { role: 'teacher', active: true, email: EMAIL });
+  for (const t of EXTRA_TEACHERS) {
+    roleRecords.set(db.collection('users').doc(t.uid), { role: 'teacher', active: t.status !== 'disabled', email: t.email });
+  }
+  roleRecords.set(db.collection('users').doc(admin.uid), { role: 'admin', active: true, email: ADMIN_EMAIL });
+  await roleRecords.commit();
 
   if (flag('reset')) {
     console.log('Removing earlier data for this teacher…');
