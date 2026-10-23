@@ -34,7 +34,7 @@ before(async () => {
     create role authenticated;
     create role service_role bypassrls;
     create schema auth;
-    create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}');
+    create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}', email text);
     create function auth.jwt() returns jsonb language sql stable as
       $$select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb$$;
     create function auth.uid() returns uuid language sql stable as
@@ -49,10 +49,25 @@ before(async () => {
   for (const [name, id] of Object.entries(ids)) {
     await query('insert into auth.users(id) values ($1)', [id]);
     if (['admin', 'teacher', 'otherTeacher'].includes(name)) {
+      await query('update auth.users set raw_app_meta_data=$1 where id=$2',[{role:name==='admin'?'admin':'teacher'},id]);
       await query('insert into public.profiles(user_id, role, active, display_name) values ($1,$2,true,$3)',
         [id, name === 'admin' ? 'admin' : 'teacher', `Synthetic ${name}`]);
     }
   }
+});
+
+test('staff administration is server-only and live admin/profile records govern grants and revocation',async()=>{
+  ids.newStaff=randomUUID();await query('insert into auth.users(id,email,raw_app_meta_data) values ($1,$2,$3)',[ids.newStaff,'new-staff@example.test',{role:'teacher'}]);
+  await asUser('admin',()=>denied(rpc('server_create_teacher_profile',[ids.admin,ids.newStaff,'New Staff','new-staff@example.test'])));
+  await asUser(null,()=>rpc('server_create_teacher_profile',[ids.admin,ids.newStaff,'New Staff','new-staff@example.test']),'service_role');
+  await asUser(null,()=>rpc('server_set_admin_role',[ids.admin,ids.newStaff,true]),'service_role');
+  await asUser('newStaff',async()=>assert.equal((await query('select private.is_admin() as value'))[0].value,true),'authenticated','admin');
+  await asUser(null,()=>rpc('server_set_admin_role',[ids.admin,ids.newStaff,false]),'service_role');
+  await asUser('newStaff',async()=>assert.equal((await query('select private.is_admin() as value'))[0].value,false),'authenticated','admin');
+  await query('update public.profiles set active=false where user_id=$1',[ids.admin]);
+  await asUser(null,()=>denied(rpc('server_set_admin_role',[ids.admin,ids.newStaff,true])),'service_role');
+  await query('update public.profiles set active=true where user_id=$1',[ids.admin]);
+  await assert.rejects(asUser(null,()=>rpc('server_set_admin_role',[ids.admin,ids.admin,false]),'service_role'),e=>e.code==='22023');
 });
 after(async () => { await db.close(); });
 
@@ -291,4 +306,85 @@ test('progress commits are server-only, revision checked and idempotent across r
   await query('update public.profiles set active=false where user_id=$1',[ids.teacher]);
   await asUser(null,()=>denied(rpc('server_commit_game',[ids.game,1,{...state,xp:9},catalog,'action-3','hash-3',{}])),'service_role');
   await query('update public.profiles set active=true where user_id=$1',[ids.teacher]);
+});
+
+let classroomClass, classroomStudent, classroomWork;
+test('file lesson drafts are server-only, scoped to their owner, and cannot publish before verification',async()=>{
+  const args=[ids.teacher,classId,'Private file','text/plain',null,false];
+  await asUser('teacher',()=>denied(rpc('server_file_lesson',args)));
+  const file=await asUser(null,()=>rpc('server_file_lesson',args),'service_role');
+  assert.equal(file.storagePath,`${classId}/${file.lessonId}/source`);
+  await assert.rejects(asUser('teacher',()=>rpc('set_lesson_status',[file.lessonId,'published'])),e=>e.code==='22023');
+  await asUser(null,()=>denied(rpc('server_file_lesson',[ids.otherTeacher,classId,'Private file','text/plain',file.lessonId,true])),'service_role');
+  await asUser(null,()=>rpc('server_file_lesson',[...args.slice(0,4),file.lessonId,true]),'service_role');
+  assert.equal((await query('select status from public.lessons where id=$1',[file.lessonId]))[0].status,'published');
+});
+const classroomQuestions=[
+  {id:'mc',text:'Choose B',type:'multipleChoice',choices:['A','B'],correctIndex:1,points:5},
+  {id:'short',text:'Name our country',type:'shortAnswer',choices:[],answer:'Pilipinas',points:5},
+];
+test('teacher lessons and work reach only the enrolled student, without private keys or hidden scores',async()=>{
+  const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'Classroom','AP']));classroomClass=c.classId;
+  const issued=await asUser('admin',()=>rpc('provision_student',[c.classId,'Synthetic Classroom','CLASSROOM-1']));classroomStudent=issued.studentId;
+  ids.classroom=randomUUID();await query('insert into auth.users(id) values ($1)',[ids.classroom]);
+  await asUser('classroom',()=>rpc('join_student',['CLASSROOM-1',issued.code]));
+  await asUser('otherTeacher',()=>denied(rpc('publish_text_lesson',[c.classId,'Forged','No',null,'published'])));
+  const lesson=await asUser('teacher',()=>rpc('publish_text_lesson',[c.classId,'Our country','Read about the Philippines.',null,'published']));
+  await asUser('teacher',()=>rpc('publish_text_lesson',[c.classId,'Secret draft','Not published',null,'draft']));
+  const work=await asUser('teacher',()=>rpc('save_classwork',[c.classId,'Classroom quiz','quiz','published',
+    {attempts:2,timeLimitMinutes:10,showScoreImmediately:false},classroomQuestions,null,new Date(Date.now()+86400000).toISOString()]));
+  classroomWork=work.workId;
+  const overview=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.equal(overview.studentName,'Synthetic Classroom');assert.equal(overview.items.length,1);
+  assert.equal(overview.materials.length,1);assert.equal(overview.materials[0].title,'Our country');
+  assert.ok(!JSON.stringify(overview).includes('correctIndex'));
+  await asUser('classroom',()=>denied(query('select * from private.classwork_questions')));
+  await asUser('classroom',()=>denied(rpc('teacher_workspace',[])));
+  const begun=await asUser('classroom',()=>rpc('begin_student_activity',[classroomWork,false]));
+  assert.equal(begun.questions.length,2);assert.ok(!JSON.stringify(begun.questions).includes('correctIndex'));
+  const resumed=await asUser('classroom',()=>rpc('begin_student_activity',[classroomWork,false]));
+  assert.equal(resumed.startedAt,begun.startedAt);assert.deepEqual(resumed.questions,begun.questions);
+  const submitted=await asUser('classroom',()=>rpc('submit_student_activity',[classroomWork,[1,'wrong'],'']));
+  assert.equal(submitted.score,null);assert.equal(submitted.status,'Turned in');
+  const workspace=await asUser('teacher',()=>rpc('teacher_workspace',[]));
+  assert.equal(workspace.submissions.find(s=>s.work_id===classroomWork).score,5);
+  await asUser('classroom',()=>rpc('record_lesson_read',[lesson.lessonId]));
+  await asUser('classroom',()=>rpc('record_lesson_read',[lesson.lessonId]));
+  assert.equal((await query('select count(*)::int as n from public.lesson_reads where student_id=$1',[classroomStudent]))[0].n,1);
+});
+
+test('teacher return, best-score retakes, idempotent submission and scoped reopening remain server authoritative',async()=>{
+  const submission=(await query('select id from public.submissions where work_id=$1',[classroomWork]))[0];
+  await asUser('otherTeacher',()=>denied(rpc('return_submission',[submission.id,8,'Forged'])));
+  await asUser('teacher',()=>rpc('return_submission',[submission.id,8,'Keep practicing.']));
+  const before=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.equal(before.items[0].score,8);assert.equal(before.items[0].feedback,'Keep practicing.');
+  await asUser('classroom',()=>rpc('begin_student_activity',[classroomWork,true]));
+  const retake=await asUser('classroom',()=>rpc('submit_student_activity',[classroomWork,[0,'wrong'],'']));
+  assert.equal(retake.attemptsUsed,2);assert.equal(retake.canRetake,false);assert.equal(retake.score,null);
+  assert.equal((await query('select score from public.submissions where id=$1',[submission.id]))[0].score,8);
+  const duplicate=await asUser('classroom',()=>rpc('submit_student_activity',[classroomWork,[0,'wrong'],'']));
+  assert.equal(duplicate.attemptsUsed,2);
+  await asUser('otherTeacher',()=>denied(rpc('reopen_student_attempt',[classroomWork,classroomStudent])));
+  await asUser('teacher',()=>rpc('reopen_student_attempt',[classroomWork,classroomStudent]));
+  const reopened=await asUser('classroom',()=>rpc('begin_student_activity',[classroomWork,true]));
+  assert.equal(reopened.attemptNumber,3);
+  await query("update private.student_attempts set started_at=now()-interval '11 minutes' where work_id=$1",[classroomWork]);
+  await assert.rejects(asUser('classroom',()=>rpc('submit_student_activity',[classroomWork,[1,'Pilipinas'],''])),e=>e.code==='22023'&&/time limit/.test(e.message));
+});
+
+test('per-attempt shuffling maps answers back to the private key, and question edits invalidate an active attempt',async()=>{
+  const work=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Shuffled quiz','quiz','published',
+    {shuffleQuestions:true,shuffleChoices:true,showScoreImmediately:true},classroomQuestions,null,null]));
+  const begun=await asUser('classroom',()=>rpc('begin_student_activity',[work.workId,false]));
+  const answers=begun.questions.map(q=>q.type==='shortAnswer'?'  PILIPINAS  ':q.choices.indexOf('B'));
+  const result=await asUser('classroom',()=>rpc('submit_student_activity',[work.workId,answers,'']));
+  assert.equal(result.score,10);assert.equal(result.maxScore,10);assert.equal(result.status,'Returned');
+  const edit=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Edited quiz','quiz','published',{},classroomQuestions,null,null]));
+  await asUser('classroom',()=>rpc('begin_student_activity',[edit.workId,false]));
+  await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Edited quiz','quiz','published',{},
+    [{...classroomQuestions[0],text:'Changed question'},classroomQuestions[1]],edit.workId,null]));
+  await assert.rejects(asUser('classroom',()=>rpc('submit_student_activity',[edit.workId,[1,'Pilipinas'],''])),e=>e.code==='22023'&&/updated/.test(e.message));
+  await asUser('teacher',()=>rpc('reopen_student_attempt',[edit.workId,classroomStudent]));
+  assert.equal((await asUser('classroom',()=>rpc('begin_student_activity',[edit.workId,false]))).questions[0].text,'Changed question');
 });

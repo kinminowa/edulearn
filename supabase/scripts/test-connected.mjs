@@ -4,10 +4,11 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
+import {createClient} from '@supabase/supabase-js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const config=JSON.parse(await readFile(new URL('../client.local.json',import.meta.url),'utf8'));
 const key=config.SUPABASE_PUBLISHABLE_KEY,url=config.SUPABASE_URL;
-const actors=[];let classId;
+const actors=[];let classId,liveClient;const filePaths=[];
 const uuid=value=>{assert.match(value,/^[0-9a-f-]{36}$/);return value;};
 async function http(path,{session,method='GET',body}={}) {
   const res=await fetch(url+path,{method,headers:{apikey:key,'Content-Type':'application/json',
@@ -59,6 +60,47 @@ try {
   const first=await game(student,'studentAction',action),again=await game(student,'studentAction',action);
   assert.equal(first.status,200,`Game action failed: ${JSON.stringify(first.data)}`);
   assert.equal(first.data.state.characterId,'rizal');assert.deepEqual(first.data,again.data);
+  liveClient=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+  await liveClient.auth.setSession({access_token:student.access_token,refresh_token:student.refresh_token});
+  await liveClient.realtime.setAuth(student.access_token);
+  const visibleEvents=await liveClient.from('classroom_events').select().eq('class_id',classId);
+  assert.equal(visibleEvents.error,null);assert.equal(visibleEvents.data.length,1);
+  let eventSeen=false;
+  const channel=liveClient.channel(`probe-${randomUUID()}`).on('postgres_changes',
+    {event:'*',schema:'public',table:'classroom_events',filter:`class_id=eq.${classId}`},()=>{eventSeen=true;});
+  await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(Error('Realtime subscription timed out')),20000);
+    channel.subscribe(status=>{if(status==='SUBSCRIBED'){clearTimeout(timeout);resolve();}
+      if(['CHANNEL_ERROR','TIMED_OUT'].includes(status)){clearTimeout(timeout);reject(Error('Realtime subscription failed'));}});
+  });
+  await new Promise(resolve=>setTimeout(resolve,1000));
+  const lesson=await rpc(teacher,'publish_text_lesson',{class_id:classId,title:'Live synthetic lesson',body:'The Philippines is our country.'});
+  const deadline=Date.now()+15000;while(!eventSeen&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,200));
+  assert.equal(eventSeen,true,'Student did not receive the teacher change event');
+  const overview=await rpc(student,'get_student_classroom',{});
+  assert.ok(overview.materials.some(m=>m.id===lesson.lessonId));
+  const file=await http('/functions/v1/lesson-api',{session:teacher,method:'POST',body:{action:'upload',classId,title:'Private text file',contentType:'text/plain',base64:Buffer.from('Synthetic private lesson').toString('base64')}});
+  assert.equal(file.status,200,`Lesson upload failed: ${file.data.error}`);
+  filePaths.push(`${classId}/${uuid(file.data.lessonId)}/source`);
+  const read=await http('/functions/v1/lesson-api',{session:student,method:'POST',body:{action:'read',lessonId:file.data.lessonId}});
+  assert.equal(read.status,200);assert.equal(Buffer.from(read.data.base64,'base64').toString(),'Synthetic private lesson');
+  const forbidden=await http('/functions/v1/lesson-api',{session:outsider,method:'POST',body:{action:'read',lessonId:file.data.lessonId}});
+  assert.equal(forbidden.status,403);
+  const invalid=await http('/functions/v1/lesson-api',{session:teacher,method:'POST',body:{action:'upload',classId,title:'Invalid PDF',contentType:'application/pdf',base64:Buffer.from('not a PDF').toString('base64')}});
+  assert.equal(invalid.status,400);
+  const work=await rpc(teacher,'save_classwork',{class_id:classId,title:'Live quiz',type:'quiz',status:'published',config:{showScoreImmediately:false},questions:[{id:'q1',text:'Choose B',type:'multipleChoice',choices:['A','B'],correctIndex:1,points:10}]});
+  const begun=await rpc(student,'begin_student_activity',{work_id:work.workId});
+  assert.ok(!JSON.stringify(begun.questions).includes('correctIndex'));
+  const submitted=await rpc(student,'submit_student_activity',{work_id:work.workId,answers:[1]});
+  assert.equal(submitted.score,null);
+  const workspace=await rpc(teacher,'teacher_workspace',{});
+  const submission=workspace.submissions.find(s=>s.work_id===work.workId);
+  assert.equal(submission.score,10);
+  await rpc(teacher,'return_submission',{submission_id:submission.id,score:9,feedback:'Live feedback'});
+  const returned=await rpc(student,'get_student_classroom',{});
+  assert.equal(returned.items.find(i=>i.id===work.workId).score,9);
+  assert.equal(returned.items.find(i=>i.id===work.workId).feedback,'Live feedback');
+  await rpc(student,'record_lesson_read',{lesson_id:lesson.lessonId});
   const forged=await http(`/rest/v1/student_progress?student_id=eq.${provision.studentId}`,{
     session:student,method:'PATCH',body:{state:{xp:999999}}});
   assert.ok([401,403].includes(forged.status));
@@ -68,11 +110,32 @@ try {
   const revoked=await game(student,'getStudentQuestTrack');assert.equal(revoked.status,403);
   console.log(JSON.stringify({hostedAuth:true,classCreation:true,studentEnrollment:true,
     grade6Track:true,serverValidatedAction:true,idempotentReplay:true,directProgressWritesDenied:true,
-    otherStudentDataHidden:true,teacherDisablementRevokesStudent:true},null,2));
+    otherStudentDataHidden:true,teacherDisablementRevokesStudent:true,liveClassroomEvents:true,
+    teacherLessonToStudent:true,privateFileRoundTrip:true,outsiderFileDenied:true,invalidPdfDenied:true,
+    studentSubmissionToTeacher:true,teacherGradeToStudent:true},null,2));
 } finally {
+  await liveClient?.removeAllChannels();
+  if(filePaths.length){
+    const cli=fileURLToPath(new URL('../node_modules/supabase/dist/supabase.js',import.meta.url));
+    const result=spawnSync(process.execPath,[cli,'projects','api-keys','--project-ref',new URL(url).hostname.split('.')[0],'--output-format','json'],{cwd:root,encoding:'utf8',timeout:60000,windowsHide:true});
+    assert.equal(result.status,0,'Cannot obtain server key for temporary file cleanup');
+    const inventory=JSON.parse(result.stdout);
+    const find=value=>{if(value?.name==='service_role'&&value.api_key)return value.api_key;if(value&&typeof value==='object')for(const child of Object.values(value)){const key=find(child);if(key)return key;}};
+    const serverKey=find(inventory);assert.ok(serverKey,'Server cleanup key unavailable');
+    const server=createClient(url,serverKey,{auth:{persistSession:false,autoRefreshToken:false}});
+    const {error}=await server.storage.from('lesson-sources').remove(filePaths);assert.equal(error,null,'Temporary file cleanup failed');
+  }
   if(actors.length) {
     const list=actors.map(id=>`'${uuid(id)}'`).join(',');
     await sql(`begin;
+      delete from private.submission_attempts where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
+      delete from private.student_attempts where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
+      delete from public.submissions where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
+      delete from private.classwork_questions where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
+      delete from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}';
+      delete from public.lesson_reads where lesson_id in(select id from public.lessons where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
+      delete from public.lessons where class_id='${classId??'00000000-0000-0000-0000-000000000000'}';
+      delete from public.announcements where class_id='${classId??'00000000-0000-0000-0000-000000000000'}';
       delete from private.action_receipts where student_id in(select id from public.roster where auth_user_id in(${list}));
       delete from private.quest_archives where student_id in(select id from public.roster where auth_user_id in(${list}));
       delete from private.quest_catalogs where student_id in(select id from public.roster where auth_user_id in(${list}));

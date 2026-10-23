@@ -40,7 +40,7 @@ Deno.serve(async request=>{
       let result:Record<string,unknown>;
       if(method==='getStudentQuestTrack') {
         if(!context.state&&!state.name)state.name=context.name;
-        result={curriculum:publicCatalog(catalog),state};
+        result={curriculum:publicCatalog(catalog),state,summary:createEngine(catalog).summarize(state)};
       } else {
         if(!sameTrack||data.payload._trackId!==catalog.trackId)return response({error:'track_changed'},409);
         const engine=createEngine(catalog);
