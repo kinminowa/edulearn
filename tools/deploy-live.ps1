@@ -57,6 +57,7 @@ if ($problems.Count -gt 0) {
 if (-not $Execute) { Write-Host "`nDry run only. Re-run with -Execute to deploy." -ForegroundColor Yellow; exit 0 }
 
 if ($parts -contains 'hosting') {
+  $ErrorActionPreference = 'Continue'
   foreach ($app in 'teacher_web', 'admin_web') {
     Push-Location -LiteralPath "apps/$app"
     try {
@@ -65,6 +66,9 @@ if ($parts -contains 'hosting') {
     } finally { Pop-Location }
   }
 }
+# Firebase and Flutter print progress on stderr; Windows PowerShell 5.1 would treat
+# that as an error under 'Stop'. Judge each command by its exit code instead.
+$ErrorActionPreference = 'Continue'
 foreach ($step in $plan) {
   Write-Host "`n== $($step[0])" -ForegroundColor Cyan
   # --non-interactive: never stall on a prompt; Firebase then keeps (does not delete) resources missing from the repo.
