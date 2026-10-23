@@ -79,7 +79,9 @@ class FirebaseBackend {
       db.useFirestoreEmulator(host, 8080, automaticHostMapping: false);
       if (kIsWeb) {
         // Embedded browsers/proxies may buffer WebChannel streams indefinitely.
-        db.settings = db.settings.copyWith(webExperimentalForceLongPolling: true);
+        db.settings = db.settings.copyWith(
+          webExperimentalForceLongPolling: true,
+        );
       }
       functions.useFunctionsEmulator(host, 5001, automaticHostMapping: false);
       await storage.useStorageEmulator(host, 9199, automaticHostMapping: false);
@@ -129,9 +131,30 @@ class StudentEnrollment {
   String get studentPath => 'classes/$classId/students/$studentId';
 }
 
+/// Whether an auth error means the saved sign-in itself is unusable (deleted
+/// or expired account), as opposed to a network problem that a retry can fix.
+bool isStaleSignIn(FirebaseAuthException e) =>
+    e.code != 'network-request-failed' && e.code != 'too-many-requests';
+
 class EnrollmentService {
-  Future<StudentEnrollment?> restore() async {
+  /// The saved sign-in, or null when it is missing or no longer valid on the
+  /// server. A stale sign-in is discarded so the student sees the join screen
+  /// instead of an endless "connect to the internet" retry.
+  Future<User?> _validUser() async {
     final user = FirebaseBackend.auth.currentUser;
+    if (user == null) return null;
+    try {
+      await user.getIdToken(true);
+      return user;
+    } on FirebaseAuthException catch (e) {
+      if (!isStaleSignIn(e)) rethrow;
+      await FirebaseBackend.auth.signOut();
+      return null;
+    }
+  }
+
+  Future<StudentEnrollment?> restore() async {
+    final user = await _validUser();
     if (user == null) return null;
     final snapshot = await FirebaseBackend.db
         .doc('enrollments/${user.uid}')
@@ -151,7 +174,7 @@ class EnrollmentService {
     required String studentNumber,
     required String code,
   }) async {
-    if (FirebaseBackend.auth.currentUser == null) {
+    if (await _validUser() == null) {
       await FirebaseBackend.auth.signInAnonymously();
     }
     final data = await FirebaseBackend.call('joinStudent', {
@@ -165,6 +188,18 @@ class EnrollmentService {
 
 String backendMessage(Object error) {
   if (error is FirebaseFunctionsException) {
+    // Server checks send child-friendly messages; internal failures carry
+    // platform exception text (e.g. "java.util.concurrent.ExecutionException")
+    // that must never reach a student.
+    switch (error.code) {
+      case 'unauthenticated':
+        return 'Your sign-in on this device has expired. Tap “Use another student account”, then enter your join code again.';
+      case 'unavailable':
+        return 'Connect to the internet and try again. Your saved progress has not changed.';
+      case 'internal':
+      case 'unknown':
+        return 'Something went wrong connecting to your class. Please try again.';
+    }
     return error.message ?? 'The request failed. Please try again.';
   }
   if (error is FirebaseException) {

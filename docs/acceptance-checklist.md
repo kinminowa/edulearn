@@ -6,7 +6,12 @@ Setup: `./tools/start-local.ps1 -BuildWeb`, then `node tools/seed-demo.cjs`. Adm
 
 | Run | Date | By | Browser / device |
 |---|---|---|---|
-| 1 | | | |
+| 1 | 2026-10-23 | Claude via adb (screenshots + taps) | TECNO Spark 30C (Android, 720×1600), debug APK over USB to the local emulators |
+
+**Run 1 results** (student `DEMO-001` in "Grade 6 – AP6 Integrated"):
+- **Pass:** D1 (install, launch), S1 (join; only after "Use another student account", see F1), character change saved to the backend, S4–S7 (the quiz detail starts no timer; attempt 1 scored 5/10; "Attempt 1 of 3 · your best score counts"; Try again led to attempt 2 at 10/10, shown as "This attempt: 10/10 · Best: 10/10"), S10 (teacher and admin both see `DEMO-001` 10/10, attempt 2 of 3).
+- **Teacher → phone:** the announcement, quiz, written activity and text lesson published by the teacher all appear in the phone's Classroom.
+- **Not run:** S2–S3, S8–S9, S11–S18 and D2–D7. The USB connection kept dropping (F6).
 
 ## 1. Admin website
 
@@ -78,4 +83,9 @@ Setup: `./tools/start-local.ps1 -BuildWeb`, then `node tools/seed-demo.cjs`. Adm
 
 | # | Row | Severity | What happened | Follow-up |
 |---|---|---|---|---|
-| | | | | |
+| F1 | S1 | High | A saved sign-in whose account no longer exists (here, older emulator data) showed "Connect to the internet and try again" forever. The phone was online; the log showed `INVALID_REFRESH_TOKEN`. | **Fixed:** the app now checks the saved sign-in and discards a stale one, so the join screen appears. Network errors still keep the session. Unit-tested and **verified on the phone**: after its account was deleted, the app opened on the join screen |
+| F2 | S1 | High | Joining with that stale sign-in showed the student `java.util.concurrent.ExecutionException: 1 out of 2 underlying tasks failed` | **Fixed:** internal/unknown backend errors map to friendly text; "unauthenticated" explains how to rejoin. Unit-tested |
+| F3 | D2 | Low | First-run character screen showed Jose Rizal, but Gabriela was saved. Not reproduced: a later change (Andres) saved correctly | Watch for it in the next runs |
+| F4 | D2 | Low (cosmetic) | A black bar is drawn under the character on the selection screen | Check the 3D viewer / name-plate layout |
+| F5 | S6 | Low (cosmetic) | "Try again" is narrower than the full-width "View submission" button above it | **Fixed:** full width |
+| F6 | — | Environment | The USB link to the test laptop drops every few seconds (needed 3 install attempts) | Use a different cable/port, or Wi-Fi debugging |

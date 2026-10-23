@@ -166,7 +166,7 @@ class ActivityDetail extends StatelessWidget {
                     const SizedBox(height: 12),
                     OutlinedButton(
                       style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 48),
+                        minimumSize: const Size.fromHeight(48),
                       ),
                       onPressed: () async {
                         final again = await showDialog<bool>(
