@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_core/edulearn_core.dart' show prepareLocalAuthEmulator;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -21,6 +22,18 @@ const _forceEmulators = bool.fromEnvironment('USE_EMULATORS');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
+  if (EdulearnBackend.enabled) {
+    await EdulearnBackend.initialize();
+    final session = AdminSession.supabase();
+    await session.ready;
+    runApp(
+      ProviderScope(
+        overrides: [adminSessionProvider.overrideWithValue(session)],
+        child: const AdminApp(),
+      ),
+    );
+    return;
+  }
   if (_forceEmulators ||
       DefaultFirebaseOptions.currentPlatform.projectId.startsWith('demo-')) {
     prepareLocalAuthEmulator();

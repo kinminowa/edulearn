@@ -6,6 +6,8 @@ version: 0.1.0+1
 environment:
   sdk: ^3.11.0
 dependencies:
+  edulearn_backend:
+    path: ../../packages/edulearn_backend
   video_player: 2.10.1
   audioplayers: 6.6.0
   url_launcher: ^6.3.2

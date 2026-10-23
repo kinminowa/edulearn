@@ -1,69 +1,130 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:edulearn_core/edulearn_core.dart';
 
 /// School-wide Firestore reads and the few direct writes an admin may make
 /// (the rules allow them only for users with the `admin` role).
 class AdminRepository {
-  AdminRepository(this._db);
+  AdminRepository(this._firebaseDb);
+  AdminRepository.supabase() : _firebaseDb = null;
 
-  final FirebaseFirestore _db;
+  final FirebaseFirestore? _firebaseDb;
+  FirebaseFirestore get _db => _firebaseDb!;
 
   CollectionReference<Json> get _classes => _db.collection('classes');
   CollectionReference<Json> get _students => _db.collection('students');
 
-  Stream<List<Teacher>> watchTeachers() => _db
-      .collection('teachers')
-      .orderBy('displayName')
-      .snapshots()
-      .map((s) => s.docs.map(Teacher.fromDoc).toList());
+  Stream<List<Teacher>> watchTeachers() => _firebaseDb == null
+      ? EdulearnBackend.watch('profiles').map(
+          (rows) => rows
+              .where((r) => r['role'] == 'teacher')
+              .map(teacherFromSupabase)
+              .toList(),
+        )
+      : _db
+            .collection('teachers')
+            .orderBy('displayName')
+            .snapshots()
+            .map((s) => s.docs.map(Teacher.fromDoc).toList());
 
-  Stream<List<ClassRoom>> watchClasses() => _classes
-      .orderBy('gradeLevel')
-      .snapshots()
-      .map(
-        (s) => s.docs.map(ClassRoom.fromDoc).toList()
-          ..sort((a, b) {
-            final g = a.gradeLevel.compareTo(b.gradeLevel);
-            return g != 0 ? g : a.section.compareTo(b.section);
-          }),
-      );
+  Stream<List<ClassRoom>> watchClasses() => _firebaseDb == null
+      ? EdulearnBackend.watch(
+          'classes',
+          order: 'grade_level',
+        ).map((rows) => rows.map(classFromSupabase).toList())
+      : _classes
+            .orderBy('gradeLevel')
+            .snapshots()
+            .map(
+              (s) => s.docs.map(ClassRoom.fromDoc).toList()
+                ..sort((a, b) {
+                  final g = a.gradeLevel.compareTo(b.gradeLevel);
+                  return g != 0 ? g : a.section.compareTo(b.section);
+                }),
+            );
 
-  Stream<List<Student>> watchStudents() => _students
-      .orderBy('name')
-      .snapshots()
-      .map((s) => s.docs.map(Student.fromDoc).toList());
+  Stream<List<Student>> watchStudents() => _firebaseDb == null
+      ? EdulearnBackend.watch(
+          'roster',
+          select: '*, classes(grade_level)',
+          order: 'name',
+        ).map(
+          (rows) => rows
+              .where((r) => r['active'] == true)
+              .map(studentFromSupabase)
+              .toList(),
+        )
+      : _students
+            .orderBy('name')
+            .snapshots()
+            .map((s) => s.docs.map(Student.fromDoc).toList());
 
-  Stream<List<ClassRequest>> watchRequests() => _db
-      .collection('classRequests')
-      .orderBy('createdAt', descending: true)
-      .limit(300)
-      .snapshots()
-      .map((s) => s.docs.map(ClassRequest.fromDoc).toList());
+  Stream<List<ClassRequest>> watchRequests() => _firebaseDb == null
+      ? EdulearnBackend.watch(
+          'class_requests',
+        ).map((rows) => rows.map(classRequestFromSupabase).toList())
+      : _db
+            .collection('classRequests')
+            .orderBy('createdAt', descending: true)
+            .limit(300)
+            .snapshots()
+            .map((s) => s.docs.map(ClassRequest.fromDoc).toList());
 
-  Stream<List<AdminUser>> watchAdmins() => _db
-      .collection('admins')
-      .snapshots()
-      .map((s) => s.docs.map(AdminUser.fromDoc).toList());
+  Stream<List<AdminUser>> watchAdmins() => _firebaseDb == null
+      ? EdulearnBackend.watch('profiles').map(
+          (rows) => rows
+              .where((r) => r['role'] == 'admin' || r['admin'] == true)
+              .map(adminFromSupabase)
+              .toList(),
+        )
+      : _db
+            .collection('admins')
+            .snapshots()
+            .map((s) => s.docs.map(AdminUser.fromDoc).toList());
 
-  Stream<SchoolSettings> watchSettings() => _db
-      .collection('settings')
-      .doc('school')
-      .snapshots()
-      .map(
-        (d) => d.exists ? SchoolSettings.fromDoc(d) : const SchoolSettings(),
-      );
+  Stream<SchoolSettings> watchSettings() => _firebaseDb == null
+      ? EdulearnBackend.watch('school_settings', order: 'id').map(
+          (rows) => rows.isEmpty
+              ? const SchoolSettings()
+              : schoolFromSupabase(rows.single),
+        )
+      : _db
+            .collection('settings')
+            .doc('school')
+            .snapshots()
+            .map(
+              (d) =>
+                  d.exists ? SchoolSettings.fromDoc(d) : const SchoolSettings(),
+            );
 
-  Stream<List<MonthlyStat>> watchMonthlyStats(String classId) => _classes
-      .doc(classId)
-      .collection('monthlyStats')
-      .orderBy('month', descending: true)
-      .limit(24)
-      .snapshots()
-      .map((s) => s.docs.map(MonthlyStat.fromDoc).toList());
+  Stream<List<MonthlyStat>> watchMonthlyStats(String classId) =>
+      _firebaseDb == null
+      ? Stream.error(
+          const BackendFailure(
+            'migration_pending',
+            'School report migration is not complete.',
+          ),
+        )
+      : _classes
+            .doc(classId)
+            .collection('monthlyStats')
+            .orderBy('month', descending: true)
+            .limit(24)
+            .snapshots()
+            .map((s) => s.docs.map(MonthlyStat.fromDoc).toList());
 
-  Future<void> saveSettings(SchoolSettings s) =>
-      _db.collection('settings').doc('school').set(s.toMap());
+  Future<void> saveSettings(SchoolSettings s) async {
+    if (_firebaseDb == null) {
+      await EdulearnBackend.rpc('save_school_settings', {
+        'school_name': s.schoolName,
+        'school_year': s.schoolYear,
+        'contact_email': s.contactEmail,
+      });
+      return;
+    }
+    await _db.collection('settings').doc('school').set(s.toMap());
+  }
 
   // ---- classes (reassign / rename / archive; codes via functions)
   Future<void> updateClass(
@@ -72,35 +133,53 @@ class AdminRepository {
     required int gradeLevel,
     required String section,
     required String subject,
-  }) => _classes.doc(c.id).update({
-    'teacherId': teacherId,
-    'gradeLevel': gradeLevel,
-    'section': section.trim(),
-    'subject': subject.trim(),
-  });
-
-  Future<void> setArchived(ClassRoom c, bool archived) =>
-      _classes.doc(c.id).update({
-        'status': archived
-            ? ClassStatus.archived.name
-            : ClassStatus.active.name,
-        'archivedAt': archived ? FieldValue.serverTimestamp() : null,
+  }) async {
+    if (_firebaseDb == null) {
+      await EdulearnBackend.rpc('update_class', {
+        'class_id': c.id,
+        'teacher_id': teacherId,
+        'grade_level': gradeLevel,
+        'section': section.trim(),
+        'subject': subject.trim(),
       });
+      return;
+    }
+    await _classes.doc(c.id).update({
+      'teacherId': teacherId,
+      'gradeLevel': gradeLevel,
+      'section': section.trim(),
+      'subject': subject.trim(),
+    });
+  }
+
+  Future<void> setArchived(ClassRoom c, bool archived) async {
+    if (_firebaseDb == null) {
+      await EdulearnBackend.rpc('set_class_archived', {
+        'class_id': c.id,
+        'archived': archived,
+      });
+      return;
+    }
+    await _classes.doc(c.id).update({
+      'status': archived ? ClassStatus.archived.name : ClassStatus.active.name,
+      'archivedAt': archived ? FieldValue.serverTimestamp() : null,
+    });
+  }
 
   // ---- students (class rosters)
-  Json _studentData(ClassRoom c, String name, String number) => {
-    'name': name.trim(),
-    'studentNumber': number.trim(),
-    'classId': c.id,
-    'teacherId': c.teacherId,
-    'gradeLevel': c.gradeLevel,
-  };
-
   Future<String> addStudent(
     ClassRoom c, {
     required String name,
     required String number,
   }) async {
+    if (_firebaseDb == null) {
+      return (await EdulearnBackend.rpc('provision_student', {
+            'class_id': c.id,
+            'name': name.trim(),
+            'student_number': number.trim(),
+          }))['code']
+          as String;
+    }
     final result =
         await FirebaseFunctions.instanceFor(
           region: 'asia-southeast1',
@@ -120,6 +199,15 @@ class AdminRepository {
     required String name,
     required String number,
   }) async {
+    if (_firebaseDb == null) {
+      await EdulearnBackend.rpc('update_student_roster', {
+        'student_id': s.id,
+        'class_id': c.id,
+        'name': name.trim(),
+        'student_number': number.trim(),
+      });
+      return;
+    }
     await FirebaseFunctions.instanceFor(
       region: 'asia-southeast1',
     ).httpsCallable('updateStudentRoster').call({
@@ -130,8 +218,15 @@ class AdminRepository {
     });
   }
 
-  Future<void> deleteStudent(String studentId) =>
-      _students.doc(studentId).delete();
+  Future<void> deleteStudent(String studentId) async {
+    if (_firebaseDb == null) {
+      await EdulearnBackend.rpc('deactivate_student', {
+        'student_id': studentId,
+      });
+      return;
+    }
+    await _students.doc(studentId).delete();
+  }
 
   /// Each row uses the trusted account endpoint; no client-generated identities.
   Future<List<String>> importStudents(

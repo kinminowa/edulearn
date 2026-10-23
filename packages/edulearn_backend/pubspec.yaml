@@ -1,0 +1,15 @@
+name: edulearn_backend
+description: Supabase connection and server API for EduLearn.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: ^3.9.0
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.18.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

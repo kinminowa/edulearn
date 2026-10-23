@@ -1,0 +1,162 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+export 'package:supabase_flutter/supabase_flutter.dart'
+    show
+        AuthException,
+        PostgrestException,
+        AuthChangeEvent,
+        SignOutScope,
+        FunctionException;
+
+class BackendAccount {
+  const BackendAccount({required this.uid, this.email, this.displayName});
+  final String uid;
+  final String? email, displayName;
+}
+
+class BackendFailure implements Exception {
+  const BackendFailure(this.code, this.message);
+  final String code, message;
+  @override
+  String toString() => message;
+}
+
+void validateClientConfiguration(String url, String key) {
+  final uri = Uri.tryParse(url);
+  if (uri == null || uri.host.isEmpty || uri.userInfo.isNotEmpty ||
+      !(uri.scheme == 'https' || (uri.scheme == 'http' && ['127.0.0.1','localhost','10.0.2.2'].contains(uri.host)))) {
+    throw const BackendFailure('configuration','A valid Supabase HTTPS URL is required.');
+  }
+  if (key.startsWith('sb_publishable_') && key.length > 20) return;
+  if (key.split('.').length == 3) {
+    try {
+      final claims = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(key.split('.')[1]))));
+      if (claims is Map && claims['role'] == 'anon') return;
+    } catch (_) { /* Reject malformed client keys without logging their contents. */ }
+  }
+  throw const BackendFailure('configuration','Use a Supabase publishable or anon key. Server keys are not allowed in apps.');
+}
+
+class EdulearnBackend {
+  EdulearnBackend._();
+  static const enabled = String.fromEnvironment('BACKEND') == 'supabase';
+  static Future<void>? _initialization;
+  static SupabaseClient get client => Supabase.instance.client;
+  static BackendAccount? get account {
+    final u = client.auth.currentUser;
+    return u == null
+        ? null
+        : BackendAccount(
+            uid: u.id,
+            email: u.email,
+            displayName: u.userMetadata?['display_name'] as String?,
+          );
+  }
+
+  static Future<void> initialize() {
+    return _initialization ??= _initialize().catchError((Object error, StackTrace stack) {
+      _initialization = null;
+      Error.throwWithStackTrace(error, stack);
+    });
+  }
+  static Future<void> _initialize() async {
+    const url = String.fromEnvironment('SUPABASE_URL');
+    const key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+    validateClientConfiguration(url, key);
+    await Supabase.initialize(url: url, publishableKey: key);
+  }
+
+  static Stream<BackendAccount?> get authChanges =>
+      client.auth.onAuthStateChange.map((_) => account);
+
+  static Future<Map<String, dynamic>?> profile() async {
+    final id = account?.uid;
+    if (id == null) return null;
+    return client.from('profiles').select().eq('user_id', id).maybeSingle();
+  }
+
+  static Future<bool> hasAccess(String role) async {
+    final p = await profile();
+    final claim = client.auth.currentUser?.appMetadata['role'];
+    if (p?['active'] != true) return false;
+    return role == 'admin'
+        ? claim == 'admin' && (p?['role'] == 'admin' || p?['admin'] == true)
+        : p?['role'] == role &&
+              (claim == role || (role == 'teacher' && claim == 'admin'));
+  }
+
+  static Future<void> signIn(
+    String email,
+    String password, {
+    required String role,
+  }) async {
+    await client.auth.signInWithPassword(
+      email: email.trim(),
+      password: password,
+    );
+    try {
+      if (!await hasAccess(role)) {
+        throw const BackendFailure(
+          'approval',
+          'This account is not approved for this portal.',
+        );
+      }
+    } catch (_) {
+      await client.auth.signOut();
+      rethrow;
+    }
+  }
+
+  static Future<Map<String, dynamic>> rpc(
+    String name, [
+    Map<String, dynamic> params = const {},
+  ]) async {
+    final raw = await client.rpc(name, params: params);
+    final data = Map<String, dynamic>.from(raw as Map);
+    final error = data['error'];
+    if (error != null) {
+      throw BackendFailure('$error', switch (error) {
+        'invalid_code' =>
+          'The student number or code is incorrect, expired, or already used.',
+        'rate_limited' =>
+          'Too many attempts. Please wait a minute and try again.',
+        'student_number_exists' =>
+          'That student number is already on a roster. Issue a replacement code instead.',
+        'class_unavailable' =>
+          'This class is inactive. Please contact your teacher.',
+        'different_student' =>
+          'Sign out before joining as a different student.',
+        'account_unavailable' =>
+          'This account is inactive. Please contact your teacher.',
+        _ => 'The operation could not be completed. Please try again.',
+      });
+    }
+    return data;
+  }
+
+  /// A polling stream rechecks authorization on each request. Realtime is enabled
+  /// separately only after hosted RLS tests; no unauthorised local cache is emitted.
+  static Stream<List<Map<String, dynamic>>> watch(
+    String table, {
+    String? column,
+    Object? equals,
+    String order = 'created_at',
+    String select = '*',
+  }) async* {
+    while (true) {
+      final rows = <Map<String, dynamic>>[];
+      for (var offset = 0; ; offset += 1000) {
+        var request = client.from(table).select(select);
+        if (column != null && equals != null)
+          request = request.eq(column, equals);
+        final page = await request.order(order).range(offset, offset + 999);
+        rows.addAll(page);
+        if (page.length < 1000) break;
+      }
+      yield rows;
+      await Future<void>.delayed(const Duration(seconds: 5));
+    }
+  }
+}

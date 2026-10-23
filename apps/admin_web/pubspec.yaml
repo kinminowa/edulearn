@@ -10,6 +10,8 @@ environment:
 resolution: workspace
 
 dependencies:
+  edulearn_backend:
+    path: ../../packages/edulearn_backend
   flutter:
     sdk: flutter
   flutter_web_plugins:

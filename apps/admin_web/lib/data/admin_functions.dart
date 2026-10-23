@@ -1,19 +1,48 @@
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 
 /// Wrappers for the admin Cloud Functions (firebase/functions/src/admin).
 /// Each one checks on the server that the caller has the `admin` role.
 class AdminFunctions {
   AdminFunctions(this._functions);
+  AdminFunctions.supabase() : _functions = null;
 
-  final FirebaseFunctions _functions;
+  final FirebaseFunctions? _functions;
 
-  Future<Map<String, dynamic>> _call(String name, Map<String, dynamic> data) async {
+  Future<Map<String, dynamic>> _call(
+    String name,
+    Map<String, dynamic> data,
+  ) async {
+    if (_functions == null) {
+      final rpcName = switch (name) {
+        'createClass' => 'create_class',
+        'approveClassRequest' => 'approve_class_request',
+        'declineClassRequest' => 'decline_class_request',
+        'regenerateClassCode' => 'regenerate_class_code',
+        _ => null,
+      };
+      if (rpcName != null) {
+        final params = <String, dynamic>{
+          for (final e in data.entries)
+            e.key.replaceAllMapped(
+              RegExp(r'[A-Z]'),
+              (m) => '_${m[0]!.toLowerCase()}',
+            ): e.value,
+        };
+        return EdulearnBackend.rpc(rpcName, params);
+      }
+      throw const BackendFailure('migration_pending', 'Staff account management is not available in this pilot yet.');
+    }
     try {
       final result = await _functions.httpsCallable(name).call<Object?>(data);
       final value = result.data;
-      return value is Map ? Map<String, dynamic>.from(value) : <String, dynamic>{};
+      return value is Map
+          ? Map<String, dynamic>.from(value)
+          : <String, dynamic>{};
     } on FirebaseFunctionsException catch (e) {
-      throw AdminActionException(e.message ?? 'Something went wrong (${e.code}).');
+      throw AdminActionException(
+        e.message ?? 'Something went wrong (${e.code}).',
+      );
     }
   }
 
@@ -50,15 +79,23 @@ class AdminFunctions {
     return '${r['classCode'] ?? ''}';
   }
 
-  Future<void> declineClassRequest(String requestId, String note) =>
-      _call('declineClassRequest', {'requestId': requestId, 'note': note.trim()});
+  Future<void> declineClassRequest(String requestId, String note) => _call(
+    'declineClassRequest',
+    {'requestId': requestId, 'note': note.trim()},
+  );
 
   Future<String> regenerateClassCode(String classId) async =>
       '${(await _call('regenerateClassCode', {'classId': classId}))['classCode'] ?? ''}';
 
   /// Creates the teacher's sign-in; returns a link for them to set a password.
-  Future<String> createTeacherAccount({required String displayName, required String email}) async {
-    final r = await _call('createTeacherAccount', {'displayName': displayName.trim(), 'email': email.trim()});
+  Future<String> createTeacherAccount({
+    required String displayName,
+    required String email,
+  }) async {
+    final r = await _call('createTeacherAccount', {
+      'displayName': displayName.trim(),
+      'email': email.trim(),
+    });
     return '${r['resetLink'] ?? ''}';
   }
 

@@ -353,7 +353,7 @@ class _ActivityState extends State<StudentActivityScreen> {
   }
 
   String get draftKey =>
-      'classwork.draft.${FirebaseBackend.auth.currentUser?.uid}.${widget.workId}';
+      'classwork.draft.${FirebaseBackend.userId}.${widget.workId}';
   Timer? draftTimer;
   Timer? countdown;
   final clock = Stopwatch();

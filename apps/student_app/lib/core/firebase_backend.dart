@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'registered_firebase_options.dart';
 
 class FirebaseBackend {
@@ -15,12 +16,22 @@ class FirebaseBackend {
     defaultValue: '10.0.2.2',
   );
   static FirebaseAuth get auth => FirebaseAuth.instance;
+  static String? get userId => EdulearnBackend.enabled
+      ? EdulearnBackend.account?.uid
+      : auth.currentUser?.uid;
+  static Future<void> signOut() => EdulearnBackend.enabled
+      ? EdulearnBackend.client.auth.signOut()
+      : auth.signOut();
   static FirebaseFirestore get db => FirebaseFirestore.instance;
   static FirebaseStorage get storage => FirebaseStorage.instance;
   static FirebaseFunctions get functions =>
       FirebaseFunctions.instanceFor(region: 'asia-southeast1');
 
   static Future<void> initialize() async {
+    if (EdulearnBackend.enabled) {
+      await EdulearnBackend.initialize();
+      return;
+    }
     if (!emulator && !const bool.hasEnvironment('FIREBASE_PROJECT_ID')) {
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(
@@ -108,6 +119,49 @@ class FirebaseBackend {
     String name,
     Map<String, dynamic> data,
   ) async {
+    if (EdulearnBackend.enabled) {
+      if (!['getStudentQuestTrack', 'studentAction'].contains(name)) {
+        throw const BackendFailure(
+          'migration_pending',
+          'This classroom feature is not available in the connected pilot yet.',
+        );
+      }
+      try {
+        final response = await EdulearnBackend.client.functions.invoke(
+          'student-api',
+          body: {'action': name, 'data': data},
+        );
+        return Map<String, dynamic>.from(response.data as Map);
+      } on FunctionException catch (error) {
+        final details = error.details is Map ? error.details as Map : const {};
+        final code = details['error']?.toString();
+        throw BackendFailure(code ?? 'unavailable', switch (code) {
+          'unauthenticated' =>
+            'Your sign-in has expired. Use your join code again.',
+          'permission_denied' =>
+            'Class access has changed. Please contact your teacher.',
+          'track_changed' =>
+            'Your learning track changed. Reopen EduLearn to load your class grade.',
+          'chapter_locked' =>
+            'Your teacher has locked this chapter. Please check with your teacher.',
+          'rate_limited' =>
+            'Too many actions. Please wait a minute and try again.',
+          'action_unavailable' =>
+            details['message'] as String? ??
+                'This action is not available yet.',
+          'revision_conflict' =>
+            'Your progress changed on another request. Please try again.',
+          _ =>
+            'Could not update your progress. Please check your connection and try again.',
+        });
+      } catch (error) {
+        if (error is BackendFailure) rethrow;
+        throw const BackendFailure(
+          'unavailable',
+          'Could not update your progress. Please check your connection and try again.',
+        );
+      }
+    }
     final result = await functions.httpsCallable(name).call<dynamic>(data);
     return Map<String, dynamic>.from(result.data as Map);
   }
@@ -154,6 +208,48 @@ class EnrollmentService {
   }
 
   Future<StudentEnrollment?> restore() async {
+    if (EdulearnBackend.enabled) {
+      final current = EdulearnBackend.account;
+      if (current == null) return null;
+      try {
+        await EdulearnBackend.client.auth.getUser();
+      } on AuthException catch (e) {
+        if (['400', '401', '403'].contains(e.statusCode)) {
+          await EdulearnBackend.client.auth.signOut();
+          return null;
+        }
+        rethrow;
+      }
+      final e = await EdulearnBackend.client
+          .from('enrollments')
+          .select()
+          .eq('user_id', current.uid)
+          .maybeSingle();
+      if (e == null || e['active'] != true) return null;
+      final roster = await EdulearnBackend.client
+          .from('roster')
+          .select('id')
+          .eq('id', e['student_id'])
+          .maybeSingle();
+      if (roster == null) return null;
+      final cls = await EdulearnBackend.client
+          .from('classes')
+          .select()
+          .eq('id', e['class_id'])
+          .maybeSingle();
+      if (cls == null) return null;
+      return StudentEnrollment(
+        e['class_id'] as String,
+        e['student_id'] as String,
+        (await EdulearnBackend.client
+                .from('roster')
+                .select('student_number')
+                .eq('id', e['student_id'])
+                .single())['student_number']
+            as String,
+        'Grade ${cls['grade_level']} - ${cls['section']}',
+      );
+    }
     final user = await _validUser();
     if (user == null) return null;
     final snapshot = await FirebaseBackend.db
@@ -174,6 +270,16 @@ class EnrollmentService {
     required String studentNumber,
     required String code,
   }) async {
+    if (EdulearnBackend.enabled) {
+      if (EdulearnBackend.account == null)
+        await EdulearnBackend.client.auth.signInAnonymously();
+      return StudentEnrollment.fromMap(
+        await EdulearnBackend.rpc('join_student', {
+          'student_number': studentNumber.trim(),
+          'code': code.trim(),
+        }),
+      );
+    }
     if (await _validUser() == null) {
       await FirebaseBackend.auth.signInAnonymously();
     }
@@ -187,6 +293,9 @@ class EnrollmentService {
 }
 
 String backendMessage(Object error) {
+  if (error is BackendFailure) return error.message;
+  if (error is AuthException)
+    return 'Your sign-in could not be completed. Please check your connection and try again.';
   if (error is FirebaseFunctionsException) {
     // Server checks send child-friendly messages; internal failures carry
     // platform exception text (e.g. "java.util.concurrent.ExecutionException")

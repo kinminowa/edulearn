@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 
 enum AdminAccess { unknown, signedOut, admin, notAdmin }
 
@@ -10,28 +11,47 @@ enum AdminAccess { unknown, signedOut, admin, notAdmin }
 /// listens to this to guard every page.
 class AdminSession extends ChangeNotifier {
   AdminSession(this._auth) {
-    _sub = _auth.idTokenChanges().listen(_onUser);
+    _sub = _auth!.idTokenChanges().listen(_onUser);
   }
 
-  final FirebaseAuth _auth;
-  late final StreamSubscription<User?> _sub;
+  AdminSession.supabase() : _auth = null {
+    _sub = EdulearnBackend.authChanges.listen((_) => _onSupabaseUser());
+    _onSupabaseUser();
+    _approvalPoll = Timer.periodic(
+      const Duration(seconds: 5),
+      (_) => _onSupabaseUser(),
+    );
+  }
+
+  final FirebaseAuth? _auth;
+  late final StreamSubscription<dynamic> _sub;
+  Timer? _approvalPoll;
+  int _generation = 0;
   final _ready = Completer<void>();
 
   AdminAccess access = AdminAccess.unknown;
-  User? user;
+  BackendAccount? user;
 
   Future<void> get ready => _ready.future;
   bool get isAdmin => access == AdminAccess.admin;
 
   Future<void> _onUser(User? u) async {
-    user = u;
+    user = u == null
+        ? null
+        : BackendAccount(
+            uid: u.uid,
+            email: u.email,
+            displayName: u.displayName,
+          );
     if (u == null) {
       access = AdminAccess.signedOut;
     } else {
       try {
         final token = await u.getIdTokenResult();
-        if (_auth.currentUser?.uid != u.uid) return; // signed out meanwhile
-        access = token.claims?['role'] == 'admin' ? AdminAccess.admin : AdminAccess.notAdmin;
+        if (_auth!.currentUser?.uid != u.uid) return; // signed out meanwhile
+        access = token.claims?['role'] == 'admin'
+            ? AdminAccess.admin
+            : AdminAccess.notAdmin;
       } catch (_) {
         access = AdminAccess.notAdmin;
       }
@@ -40,24 +60,64 @@ class AdminSession extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signIn(String email, String password) =>
-      _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+  Future<void> _onSupabaseUser() async {
+    final generation = ++_generation;
+    final nextUser = EdulearnBackend.account;
+    AdminAccess next;
+    try {
+      next = nextUser == null
+          ? AdminAccess.signedOut
+          : await EdulearnBackend.hasAccess('admin')
+          ? AdminAccess.admin
+          : AdminAccess.notAdmin;
+    } catch (_) {
+      next = AdminAccess.notAdmin;
+    }
+    if (generation != _generation) return;
+    user = nextUser;
+    final changed = access != next;
+    access = next;
+    if (!_ready.isCompleted) _ready.complete();
+    if (changed) notifyListeners();
+  }
 
-  Future<void> sendPasswordReset(String email) => _auth.sendPasswordResetEmail(email: email.trim());
+  Future<void> signIn(String email, String password) async {
+    if (_auth == null) {
+      await EdulearnBackend.signIn(email, password, role: 'admin');
+      await _onSupabaseUser();
+    } else {
+      await _auth.signInWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+    }
+  }
+
+  Future<void> sendPasswordReset(String email) => _auth == null
+      ? EdulearnBackend.client.auth.resetPasswordForEmail(email.trim())
+      : _auth.sendPasswordResetEmail(email: email.trim());
 
   /// Picks up a role that was just granted (forces a fresh ID token).
   Future<void> refreshRole() async {
+    if (_auth == null) {
+      await EdulearnBackend.client.auth.refreshSession();
+      await _onSupabaseUser();
+      return;
+    }
     final u = _auth.currentUser;
     if (u == null) return;
     await u.getIdToken(true);
     await _onUser(u);
   }
 
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() =>
+      _auth == null ? EdulearnBackend.client.auth.signOut() : _auth.signOut();
 
   @override
   void dispose() {
     _sub.cancel();
+    _approvalPoll?.cancel();
+    _generation++;
     super.dispose();
   }
 }

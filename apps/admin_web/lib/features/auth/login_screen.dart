@@ -1,4 +1,5 @@
 import 'package:edulearn_ui/edulearn_ui.dart';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,6 +55,16 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
             'Sign-in failed (${e.code}). ${e.message == 'Error' ? 'Please retry or ask the administrator to check the sign-in service.' : e.message ?? ''}',
         },
       );
+    } on AuthException catch (_) {
+      if (mounted)
+        setState(
+          () => _error = 'Sign-in failed. Check your email and password.',
+        );
+    } on BackendFailure catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted)
+        setState(() => _error = 'Could not connect. Please try again.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -71,6 +82,11 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
       showToast('Password reset link sent to ${_email.text.trim()}');
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? e.code);
+    } catch (_) {
+      if (mounted)
+        setState(
+          () => _error = 'Could not send a reset link. Please try again.',
+        );
     }
   }
 

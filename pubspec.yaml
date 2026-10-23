@@ -11,4 +11,5 @@ workspace:
   - apps/admin_web
   - packages/edulearn_core
   - packages/edulearn_ui
+  - packages/edulearn_backend
   - apps/student_app
