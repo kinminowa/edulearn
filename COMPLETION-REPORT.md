@@ -81,7 +81,7 @@ Evidence logs are under `work/` (ignored by Git). The final artifact record is `
 
 ## Local addresses, tester accounts and Android
 
-See `START-LOCAL.md` for the local URLs, local-only admin/teacher password, seed procedure, current student code location, restart and save commands. These are laptop-local previews, **not public deployed URLs**.
+See `START_HERE.md` (Option B; originally `START-LOCAL.md`, now in `docs/legacy/`) for the local URLs, local-only admin/teacher password, seed procedure, current student code location, restart and save commands. These are laptop-local previews, **not public deployed URLs**.
 
 - Release APK: `apps/student_app/build/app/outputs/flutter-apk/app-release.apk`.
 - Connected debug APK: `apps/student_app/build/app/outputs/flutter-apk/app-debug.apk` (only claim available when present in the artifact record).

@@ -48,6 +48,8 @@ test('admin-created teachers are approved; status and admin role stay in sync', 
   const adminEmail = `admin-${randomUUID()}@example.test`;
   const adminUser = await auth.createUser({ email: adminEmail, password, emailVerified: true });
   await auth.setCustomUserClaims(adminUser.uid, { role: 'admin' });
+  // Admin callables also require an active users/{uid} admin record (as make_admin.mjs writes).
+  await db.doc(`users/${adminUser.uid}`).set({ role: 'admin', active: true });
   const adminToken = await signIn(adminEmail);
 
   const email = `teacher-${randomUUID()}@example.test`;

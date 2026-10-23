@@ -23,5 +23,6 @@ exit /b 1
 
 :portfree
 echo Opening the teacher website at http://localhost:%PORT%
-call flutter run -d chrome --web-port %PORT%
+rem STUDENT_APP_CONNECTED: published Classwork lessons/materials are copied to the student app.
+call flutter run -d chrome --web-port %PORT% --dart-define=STUDENT_APP_CONNECTED=true
 pause

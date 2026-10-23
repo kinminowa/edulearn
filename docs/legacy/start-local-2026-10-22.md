@@ -1,4 +1,6 @@
-# EduLearn · free connected testing
+# EduLearn · free connected testing (legacy, 22 October 2026)
+
+> **Superseded on 2026-10-23** by [START_HERE.md](../../START_HERE.md), which covers this Windows all-in-one setup as "Option B". Kept as the record of the 22 October verification setup.
 
 This workspace combines the existing student app with the current teacher/admin repository. All local apps use Firebase project `demo-edulearn`, isolated from the registered live project. No billing account is required. Use synthetic students only.
 

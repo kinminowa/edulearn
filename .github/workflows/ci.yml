@@ -1,0 +1,84 @@
+# Same checks as tools/verify.ps1 (and -Integration), on Linux.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.41.6'
+  NODE_VERSION: '22'
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            firebase/functions/package-lock.json
+            apps/student_app/firebase/functions/package-lock.json
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
+
+      - name: Rules are generated from their sources
+        run: python3 tools/merge-rules.py --check
+      - name: Flutter packages
+        run: flutter pub get
+      - name: Analyze (errors fail; warnings reported)
+        run: flutter analyze --no-pub --no-fatal-warnings --no-fatal-infos
+      - name: Flutter tests
+        run: |
+          for package in packages/edulearn_core packages/edulearn_ui apps/admin_web apps/teacher_web apps/student_app; do
+            echo "::group::$package"
+            (cd "$package" && flutter test --no-pub)
+            echo "::endgroup::"
+          done
+      - name: Student web logic tests
+        working-directory: apps/student_app
+        run: node --test test/*_test.mjs
+      - name: Teacher-portal functions (build + unit tests)
+        working-directory: firebase/functions
+        run: npm ci && npm test
+      - name: Edulearn functions (unit tests)
+        working-directory: apps/student_app/firebase/functions
+        run: npm ci && npm test
+      - name: Firestore rules tests (emulator)
+        working-directory: apps/student_app/firebase/functions
+        run: npm run test:rules
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            firebase/functions/package-lock.json
+            apps/student_app/firebase/functions/package-lock.json
+      - name: Install and build both function codebases
+        run: |
+          (cd firebase/functions && npm ci && npm run build)
+          (cd apps/student_app/firebase/functions && npm ci)
+      - name: Emulator integration suites
+        env:
+          FUNCTIONS_DISCOVERY_TIMEOUT: '90'
+        run: >
+          node apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js
+          emulators:exec --project demo-edulearn --only auth,firestore,functions,storage
+          "node --test --test-concurrency=1 apps/student_app/firebase/functions/integration/*.test.js firebase/functions/integration/*.test.mjs"

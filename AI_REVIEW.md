@@ -102,7 +102,7 @@ A new team member following `START_HERE.md` gets a different, older system.
 11. **Make `tools/verify.ps1` the single check:** add `edulearn_ui` tests, `npm test` for both backends, the emulator integration suites, and `flutter analyze`. Then wire the same script into GitHub Actions.
 
 ### Phase 3 — Close verified product gaps (prioritised for the thesis demo)
-12. **Browser acceptance pass** of the documented admin → teacher → student workflow (`START-LOCAL.md` §"Try the connected workflow"), recorded as a checklist with screenshots. This is the largest unverified area.
+12. **Browser acceptance pass** of the documented admin → teacher → student workflow (`START_HERE.md` §E "Try the connected workflow"; formerly `START-LOCAL.md`), recorded as a checklist with screenshots. This is the largest unverified area.
 13. **Student classroom hardening**, following `docs/claude-classroom-design-review.md`: an explicit Start-quiz flow with a server deadline, server-computed status, local drafts, and an offline banner. Quiz **retake/attempt controls** are needed because teachers can already configure attempts > 1.
 14. **Physical Android test:** enrollment, a 3D village session, Gabay TTS and low-memory behaviour.
 15. **Content:** obtain teacher-approved Grade 4 and 5 sequences plus the Chinese/English glossary. Engineering is blocked on this, so track it as an owner-assigned task.

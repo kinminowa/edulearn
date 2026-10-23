@@ -17,4 +17,5 @@ while in_use "$PORT"; do
   fi
 done
 echo "Opening the teacher website at http://localhost:$PORT"
-flutter run -d chrome --web-port "$PORT"
+# STUDENT_APP_CONNECTED: published Classwork lessons/materials are copied to the student app.
+flutter run -d chrome --web-port "$PORT" --dart-define=STUDENT_APP_CONNECTED=true

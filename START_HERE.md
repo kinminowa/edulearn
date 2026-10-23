@@ -1,109 +1,113 @@
 # START HERE — EduLearn
 
-**You don't need to copy or move any code.** Every file is already in the right place inside this `edulearn` folder. The `01_…`, `02_…` and `03_…code.md` documents are only for reading.
-
-This folder contains two complete Flutter websites that share the same code and data:
-
-- **Teacher website:** `apps/teacher_web`
-- **Admin website:** `apps/admin_web`
+Run the student app, the teacher website and the admin website on your own computer. Everything runs against **local Firebase emulators** (project `demo-edulearn`): no Firebase account, billing or internet project is needed, and nothing touches real data. Use synthetic students only.
 
 ---
 
 ## A. Install these once
 
-| Program | Where to get it | Check it works (in a terminal) |
+| Program | Version | Check it works |
 |---|---|---|
-| Flutter 3.32 or newer | https://docs.flutter.dev/get-started/install | `flutter --version` |
-| Node.js 22 (LTS) | https://nodejs.org | `node --version` |
-| Java 21 (JDK) | https://adoptium.net (Temurin 21) | `java -version` |
-| Google Chrome | https://www.google.com/chrome | |
-| VS Code + Flutter extension (optional) | https://code.visualstudio.com | |
+| Flutter | **3.41 or newer** (Dart 3.11; the student app needs it) | `flutter --version` |
+| Node.js | 22 LTS (24 also works) | `node --version` |
+| Java (JDK) | **21 or newer**, used by the Firebase emulators | `java -version` |
+| Google Chrome | any | |
+| Python | 3.x, only to regenerate security rules | `python --version` |
+| Android Studio | only for building or running the Android app | |
 
-Java is only used by the Firebase emulators, which run Firebase on your own computer. Firebase needs **version 21 or newer**.
+## B. Get the code and set up (once)
 
-## B. Unzip
+Clone the repository (keep it out of OneDrive and paths with spaces if you can), then run **`1-setup`** in the root folder: double-click `1-setup.bat` on Windows, or `./1-setup.sh` on Mac/Linux. It installs the Firebase CLI, Flutter packages for all three apps, both Cloud Functions codebases and the demo-data tool.
 
-Unzip `edulearn.zip` somewhere simple, for example `C:\projects\edulearn`. Avoid folders with spaces or OneDrive folders if you can.
+## C. Run it — pick one option
 
-## C. Run it (in order)
+### Option A — everyday development (Windows, Mac, Linux)
 
-On **Windows**, double-click the `.bat` files. On **Mac/Linux**, run the `.sh` files in Terminal (for example `./1-setup.sh`).
+Live reload: save a file and the app updates.
 
-| # | File | When | What you'll see |
-|---|---|---|---|
-| 1 | `1-setup` | First time only | Downloads packages and adds the `android`, `ios`, `windows`, `macos` and `linux` folders. It takes a few minutes and ends with "Setup finished". |
-| 2 | `2-start-firebase` | Every time | Firebase starts on your computer. **Keep this window open.** When it says "All emulators ready", continue. |
-| 3 | `3-load-demo-data` | First time (or to reset) | Loads the demo classes, students, teachers and admin. |
-| 4 | `4-run-teacher-website` | Whenever | Chrome opens the teacher website (http://localhost:5050). |
-| 5 | `5-run-admin-website` | Whenever | Chrome opens the admin website (http://localhost:5100). |
+| # | Run | What happens |
+|---|---|---|
+| 1 | `2-start-firebase` | Firebase emulators start. **Keep this window open.** Wait for "All emulators ready". |
+| 2 | `3-load-demo-data` | First time, or to reset: loads the demo school (3 classes, 68 students, classwork, chats…). |
+| 3 | `4-run-teacher-website` | Teacher website at http://localhost:5050 |
+| 4 | `5-run-admin-website` | Admin website at http://localhost:5100 |
+| 5 | Student app, from `apps/student_app`:<br>`node firebase/functions/scripts/seed-emulator.js` (once, prints a student code)<br>`flutter run -d chrome --dart-define-from-file=firebase/emulator.defines.json --dart-define=FIREBASE_EMULATOR_HOST=127.0.0.1` | Student app in Chrome, connected to the emulators |
 
-> **Already ran `1-setup` before this version?** Double-click `add-platform-folders` once. It adds the `android`, `ios`, `windows`, `macos` and `linux` folders without touching your code.
+| Sign in to | Email / number | Password / code |
+|---|---|---|
+| Teacher website (demo school) | `jean@edulearn.test` | `edulearn123` |
+| Admin website | `admin@edulearn.test` | `edulearn123` |
+| Teacher website (the student fixture's class) | `teacher-local@example.test` | `Local-emulator-only-4821` |
+| Student app | student number `QA-001` | the code printed by `seed-emulator.js`, also saved in `apps/student_app/firebase/emulator-qa.json` |
 
-> **Updating from an older zip?** Copy the new files over your folder (keep your `.git` folder), close and restart step 2 so Firebase loads the new security rules and functions, run step 3 once so the demo has chats, rewards and the new attendance details, then step 4. No new packages were added, so `1-setup` isn't needed again.
+In VS Code you can also pick **Teacher website**, **Admin website**, **Both websites** or **Student app (web, emulators)** under Run and Debug (step 1 must be running).
 
-**Sign in with:**
-- Teacher website: `jean@edulearn.test` / `edulearn123`
-- Admin website: `admin@edulearn.test` / `edulearn123`
+### Option B — all three apps at once, prebuilt (Windows)
 
-When you're done, click the Firebase window and press **Ctrl+C**. That saves the demo data, so next time you only need steps 2, 4 and 5.
+Closest to how the apps behave when deployed; no live reload.
 
-Firebase's own dashboard, where you can see the data, is at http://127.0.0.1:4000.
-
-### Using VS Code instead of steps 4–5
-
-Open the `edulearn` folder in VS Code (**File → Open Folder**). Go to **Run and Debug** and pick **Teacher website**, **Admin website** or **Both websites**, then press ▶. Step 2 must still be running.
-
----
-
-## D. Where things are
-
-```
-edulearn/
-├── apps/
-│   ├── teacher_web/       ← the teacher website: a normal Flutter project
-│   │   ├── lib/           ← its code (homepage, classes, reports…)
-│   │   ├── web/ test/ pubspec.yaml
-│   │   └── android/ ios/ windows/ macos/ linux/   ← added by 1-setup
-│   └── admin_web/         ← the admin website (same layout)
-│       └── lib/           ← its code (teachers, classes & codes, requests…)
-├── packages/
-│   ├── edulearn_core/     ← data models and logic shared by both websites
-│   └── edulearn_ui/       ← colors, fonts and widgets shared by both websites
-├── firebase/              ← security rules + Cloud Functions (the "backend")
-└── tools/seed/            ← the demo data
+```powershell
+./tools/start-local.ps1 -BuildWeb    # first time; afterwards ./tools/start-local.ps1
+node tools/seed-demo.cjs             # once; creates the accounts below and a student passcode
 ```
 
-Each app folder looks like a project made with `flutter create`. `build/` appears after the first run, and `.dart_tool/` appears after setup; both are made automatically. The two apps sit inside `apps/` so they can share `packages/`.
+Wait for `All emulators ready` in `work/emulators.log`.
 
-To change a screen, open its file under `apps/…/lib/features/`. For example:
-- `apps/teacher_web/lib/features/dashboard/`: the teacher homepage
-- `apps/admin_web/lib/features/classes/`: the admin Classes page
+| Open | Address |
+|---|---|
+| Admin website | http://127.0.0.1:5173 |
+| Teacher website | http://127.0.0.1:5174 |
+| Student app (web) | http://127.0.0.1:5175 |
+| Firebase Emulator UI | http://127.0.0.1:4000 |
 
-While a website is running, press **r** in its window (or save in VS Code) to see changes instantly.
+Sign in with `admin@edulearn.test` or `teacher@edulearn.test`, password `EduLearn-demo-4821!`. The student is **Demo Learner**: the student number and passcode are in `work/tester-credentials.json`. Run `node tools/seed-demo.cjs --web-student` for a second learner.
 
----
+> **Don't mix the two demo data sets.** Both create `admin@edulearn.test`, with different passwords, in the same saved emulator data (`.emulator-data/`). To switch options, stop the emulators and delete `.emulator-data/` first.
 
-## E. If something goes wrong
+## D. Stop and save
+
+- **Option A:** press **Ctrl+C** in the Firebase window. That saves the data, so next time you only need steps 1, 3 and 4.
+- **Option B:** run `./tools/save-local.ps1` before shutting down.
+
+## E. Try the connected workflow
+
+1. **Admin:** create a teacher, a Grade 4–6 class and a student. Copy the student's passcode before closing the dialog.
+2. **Teacher → Student App:** publish a text lesson or upload a PDF/TXT. In **Classwork**, publish a quiz with a future deadline.
+3. **Student app:** sign in with the student number and passcode. Open **Classroom**, read the lesson and answer the quiz. The teacher sees it in **Submissions** and **Gradebook**.
+4. **Teacher → Student App:** lock a chapter, and the student's actions there are rejected until you unlock it. Guardian report previews are generated here too; no email is sent.
+5. **Teacher → Classes → Request New Class:** the request appears in the admin's **Class Requests**. Teachers can't create classes themselves.
+
+## F. Android
+
+- **Android emulator:** from `apps/student_app`, run `flutter run --dart-define-from-file=firebase/emulator.defines.json`. It reaches your computer through `10.0.2.2`.
+- **Physical phone (USB):** run `./tools/connect-android.ps1` after plugging in, and keep the emulators running. A phone's own `127.0.0.1` is not your laptop.
+- **Release builds** use the live project, which isn't set up yet (see README → Going live).
+
+## G. Where things are
+
+- Screens: `apps/<app>/lib/features/<page>/`. For example, `apps/teacher_web/lib/features/dashboard/` is the teacher homepage.
+- Shared models and math: `packages/edulearn_core`. Theme and widgets: `packages/edulearn_ui`.
+- Backend: `firebase/functions` (teacher/admin) and `apps/student_app/firebase/functions` (student). Which one owns what: `docs/adr/001-backend-ownership.md`.
+- Security rules: edit the `*.source.rules` files, then run `python tools/merge-rules.py`. Never edit `firebase/firestore.rules` directly.
+
+## H. Checks before you push
+
+```powershell
+./tools/verify.ps1               # analysis, all unit tests, rules checks
+./tools/verify.ps1 -Integration  # also the emulator integration suite (stop your emulators first)
+```
+
+## I. If something goes wrong
 
 | Message | Fix |
 |---|---|
-| `Deploy target teacher not configured` | You have an old `2-start-firebase` — use the new zip (it starts only auth, firestore, functions and storage). |
-| `Port 8080 is not open` / `port taken` | An old Firebase window is still running. Close every black Firebase/Java window (or end `java.exe` in Task Manager) and start again. |
-| `WARNING: sun.misc.Unsafe …` lines | Harmless notices from newer Java versions — ignore them. |
-| `firebase-tools no longer supports Java version before 21` | Install Java 21 from adoptium.net, close the window, and run step 2 again. |
-| `'flutter' / 'node' / 'firebase' is not recognized` | Close all windows and open them again after installing. If it still fails, restart your computer so the new programs are on PATH. |
-| Sign-in says the email or password is wrong | Run step 3 (demo data) while step 2 is running. |
-| Page stays loading, or errors about `127.0.0.1:8080` / `connection refused` | Step 2 isn't running. Start it and wait for "All emulators ready". |
-| `Failed to bind web development server … errno = 10048 … port = 5050` | The website is already running in another window (or a leftover background copy). The run scripts now pick the next free port automatically (5051, 5052…). To free 5050 again, close the other EduLearn website windows, or restart your computer. |
-| Firebase: `Failed to load function definition … Timeout after 10000` | Windows took longer than 10 seconds to load the Cloud Functions the first time. `2-start-firebase` now waits up to 60 seconds; close the Firebase window (Ctrl+C) and start it again. |
-| Firebase: `requested "node" version "22" doesn't match your global version "24"` | Harmless — it runs with your Node 24. Installing Node 22 LTS removes the message. |
-| Android build: `minSdkVersion … cannot be smaller than 23` | Open `apps/<app>/android/app/build.gradle.kts` and set `minSdk = 23` (Firebase needs it). |
-| Messages / Rewards / Settings show “permission-denied” | Firebase is still using old security rules. Close the Firebase window (Ctrl+C) and run step 2 again. |
-| Settings › Sign out of all devices fails with `not-found` | The Cloud Functions didn't load. Restart step 2 and wait for "All emulators ready". |
-| Anything else | Copy the red error text and send it to me. |
-
----
-
-## F. Going live later (real Firebase project)
-
-Right now everything runs on your computer with a demo project called `demo-edulearn`. It's free and needs no Firebase account. When you're ready to publish, follow **"Going live with a real Firebase project"** in `README.md`. The main steps are: create a Firebase project, run `flutterfire configure` in each app folder, then deploy.
+| `Port 8080 is not open` / `port taken` | Another emulator is still running. Close every Firebase/Java window (or end `java.exe` in Task Manager) and start again. |
+| `firebase-tools no longer supports Java version before 21` | Install Java 21, reopen the terminal and run step 1 again. |
+| `Failed to load function definition … Timeout after 10000` | Windows took too long to load the functions. `2-start-firebase` and `start-local.ps1` already allow 60–90 s; restart them. |
+| Sign-in says the email or password is wrong | Load the demo data for the option you're using (step 2 or `seed-demo.cjs`) while the emulators run. Check you're not mixing option A and B accounts. |
+| Pages stay loading / `connection refused` on `127.0.0.1:8080` | The emulators aren't running. Start them and wait for "All emulators ready". |
+| `permission-denied` everywhere after an update | The emulators are using old rules or functions. Restart them. |
+| `Failed to bind … port = 5050` | The website is already open elsewhere. The run scripts try the next free port (5051…). |
+| `'flutter' / 'node' / 'firebase' is not recognized` | Reopen the terminal after installing; restart the computer if it still fails. |
+| `minSdkVersion … cannot be smaller than 23` | Set `minSdk = 23` in `apps/<app>/android/app/build.gradle.kts`. |
+| `requested "node" version "22" doesn't match … "24"` | Harmless. |
