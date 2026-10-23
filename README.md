@@ -70,18 +70,4 @@ It runs `flutter analyze` (errors fail; warnings are reported), Flutter tests fo
 
 Everything runs on local emulators until the school's Firebase project is ready. The live project is `edulearn-students-6f82` (`firebase use live`).
 
-1. In the Firebase console: enable the Blaze plan (needed for Cloud Functions and Storage), Authentication (Email/Password for staff, Anonymous for students), Firestore in `asia-southeast1`, Storage, and App Check (Play Integrity for Android, reCAPTCHA v3 for web).
-2. Teacher and admin websites: run `flutterfire configure` in `apps/teacher_web` and `apps/admin_web`. Build with `--dart-define=FIREBASE_RECAPTCHA_SITE_KEY=…`. Both apps refuse to start live without it.
-3. Rules, functions and hosting, from the repository root:
-   ```bash
-   python tools/merge-rules.py --check
-   firebase use live
-   firebase deploy --only firestore:rules,firestore:indexes,storage
-   firebase deploy --only functions       # deploys both codebases
-   (cd apps/teacher_web && flutter build web --release)
-   (cd apps/admin_web && flutter build web --release)
-   firebase deploy --only hosting
-   ```
-   The admin site needs its own hosting site first: `firebase hosting:sites:create <admin-site-id>`, then `firebase target:apply hosting admin <admin-site-id>` (and `teacher` for the default site).
-4. First administrator: they sign up once, then `cd tools/admin && npm install && node make_admin.mjs --project edulearn-students-6f82 --email <their email>`. After that, admins add teachers and other admins in the admin website.
-5. Student app: a release build uses the registered live project. It needs a school-owned signing key and Play Integrity registration before distribution (see `apps/student_app/docs/firebase-backend.md`).
+Follow **[docs/go-live-runbook.md](docs/go-live-runbook.md)**. It lists the console setup (billing and budget, Auth, Storage, App Check), the deploy steps, the first administrator, the Android release key and the post-launch checks, each marked with who does it and its status. Deploys go through `./tools/deploy-live.ps1`: by default it only checks prerequisites and prints the plan, and it deploys only with `-Execute`.
