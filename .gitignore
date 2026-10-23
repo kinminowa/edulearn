@@ -22,3 +22,13 @@ firebase/functions/lib/
 # OS / editor clutter
 .DS_Store
 Thumbs.db
+work/
+**/service-account*.json
+**/*adminsdk*.json
+**/*.jks
+**/key.properties
+
+# Build outputs and editor backups
+*.apk
+*.aab
+*.blend1
