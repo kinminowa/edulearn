@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../../..');
+const android=JSON.parse(fs.readFileSync(path.join(root,'android/app/google-services.json')));
+const web=JSON.parse(fs.readFileSync(path.join(root,'firebase/web-sdk-config.json')));
+const client=android.client.find(c=>c.client_info.android_client_info.package_name==='ph.edulearn.edulearn');
+const shared={FIREBASE_PROJECT_ID:web.projectId,FIREBASE_MESSAGING_SENDER_ID:web.messagingSenderId,FIREBASE_STORAGE_BUCKET:web.storageBucket,FIREBASE_AUTH_DOMAIN:web.authDomain};
+fs.writeFileSync(path.join(root,'firebase/android.defines.json'),JSON.stringify({...shared,FIREBASE_API_KEY:client.api_key[0].current_key,FIREBASE_APP_ID:client.client_info.mobilesdk_app_id},null,2)+'\n');
+fs.writeFileSync(path.join(root,'firebase/web.defines.json'),JSON.stringify({...shared,FIREBASE_API_KEY:web.apiKey,FIREBASE_APP_ID:web.appId,FIREBASE_RECAPTCHA_SITE_KEY:''},null,2)+'\n');
+const options=(apiKey,appId)=>`FirebaseOptions(apiKey: ${JSON.stringify(apiKey)}, appId: ${JSON.stringify(appId)}, messagingSenderId: ${JSON.stringify(web.messagingSenderId)}, projectId: ${JSON.stringify(web.projectId)}, storageBucket: ${JSON.stringify(web.storageBucket)}, authDomain: ${JSON.stringify(web.authDomain)})`;
+fs.writeFileSync(path.join(root,'lib/core/registered_firebase_options.dart'),`// Generated from this project's registered Firebase apps. Contains public client configuration only.\nimport 'package:firebase_core/firebase_core.dart';\nimport 'package:flutter/foundation.dart';\nclass RegisteredFirebaseOptions {\n  static FirebaseOptions get currentPlatform {\n    if (kIsWeb) return web;\n    if (defaultTargetPlatform == TargetPlatform.android) return android;\n    throw UnsupportedError('Register this platform in Firebase before running it.');\n  }\n  static const android = ${options(client.api_key[0].current_key,client.client_info.mobilesdk_app_id)};\n  static const web = ${options(web.apiKey,web.appId)};\n}\n`);
+console.log('Wrote app configuration for registered Android and web apps.');

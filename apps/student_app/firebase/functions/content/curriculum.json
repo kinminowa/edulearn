@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 2,
+  "markahan": {
+    "id": "m1",
+    "title": "Unang Markahan",
+    "topic": "Kinalalagyan ng Pilipinas at ang Malayang Kaisipan sa Mundo",
+    "venues": [
+      {
+        "id": "m1.a",
+        "code": "A",
+        "title": "Ang Kahalagahan ng Teritoryo ng Pilipinas",
+        "playable": true,
+        "environment": {
+          "model": "venues/a/world.glb",
+          "navigation": "venues/a/navigation.json",
+          "mapImage": "assets/images/territory-map.png",
+          "source": "Level1_Teritoryo_ng_Pilipinas.blend"
+        },
+        "days": [
+          {
+            "id": "m1.a.d1",
+            "number": 1,
+            "title": "Baybaying pamayanan",
+            "objective": "Makilala ang lupa at tubig bilang bahagi ng kapaligiran ng Pilipinas.",
+            "location": "Baybaying pamayanan",
+            "entry": {
+              "x": -4.9,
+              "z": -1
+            },
+            "destination": {
+              "x": -1,
+              "z": -6.4
+            },
+            "frontierZ": -18,
+            "interactions": [
+              {
+                "id": "m1.a.d1.fisher",
+                "kind": "npc",
+                "label": "Kausapin ang mangingisda",
+                "position": {
+                  "x": 5.9,
+                  "z": -7.9
+                },
+                "radius": 2.1,
+                "context": "Dito sa baybayin, makikita ang mga bangka at lambat. Umaasa ang pamayanan sa malinis na katubigan.",
+                "role": "Mangingisda",
+                "question": {
+                  "prompt": "Aling gawain ang karaniwang kabuhayan sa baybayin?",
+                  "answers": [
+                    "Pangingisda",
+                    "Pagmimina sa bundok",
+                    "Pag-aalaga ng niyebe",
+                    "Paglalakbay sa disyerto"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Ang pangingisda ay isang kabuhayang kaugnay ng yamang-dagat."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d1.shore",
+                "kind": "chest",
+                "label": "Kayamanan sa baybayin",
+                "position": {
+                  "x": -1,
+                  "z": -6.4
+                },
+                "radius": 2.1,
+                "context": "Tingnan ang lupang tinatayuan mo at ang dagat sa silangan ng pamayanan.",
+                "role": null,
+                "question": {
+                  "prompt": "Alin ang makikita sa baybaying lugar na ito?",
+                  "answers": [
+                    "Puro gusali lamang",
+                    "Lupa at katubigan",
+                    "Puro disyerto lamang",
+                    "Puro yelo lamang"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Magkaugnay ang lupa at tubig sa kapaligiran ng isang baybaying pamayanan."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "m1.a.d2",
+            "number": 2,
+            "title": "Tanaw sa kapuluan",
+            "objective": "Maipaliwanag ang kahulugan ng kapuluan.",
+            "location": "Tanaw sa kapuluan",
+            "entry": {
+              "x": -0.1,
+              "z": -22
+            },
+            "destination": {
+              "x": -0.1,
+              "z": -29.5
+            },
+            "frontierZ": -36,
+            "interactions": [
+              {
+                "id": "m1.a.d2.guide",
+                "kind": "npc",
+                "label": "Kausapin ang gabay",
+                "position": {
+                  "x": -1.6,
+                  "z": -31
+                },
+                "radius": 2.1,
+                "context": "Mula sa tanawan, makikita ang mga hugis-pulo sa dagat. Ang mga ito ay estilong panturo lamang, hindi opisyal na mapa.",
+                "role": "Gabay",
+                "question": {
+                  "prompt": "Ano ang ibig sabihin ng kapuluan?",
+                  "answers": [
+                    "Isang malaking lungsod",
+                    "Isang uri ng bangka",
+                    "Pangkat ng mga pulo",
+                    "Isang tuwid na kalsada"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Ang kapuluan ay pangkat ng mga pulo."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d2.archipelago",
+                "kind": "chest",
+                "label": "Kayamanan ng kapuluan",
+                "position": {
+                  "x": -0.1,
+                  "z": -29.5
+                },
+                "radius": 2.1,
+                "context": "Pagmasdan kung paano magkakahiwalay ngunit magkakalapit ang mga pulo.",
+                "role": null,
+                "question": {
+                  "prompt": "Bakit tinatawag na kapuluan ang Pilipinas?",
+                  "answers": [
+                    "Binubuo ito ng maraming pulo",
+                    "Iisa lamang ang pulo nito",
+                    "Wala itong katubigan",
+                    "Lahat ng bahagi nito ay bundok"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Binubuo ang Pilipinas ng maraming pulo na magkakaugnay bilang isang bansa."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "m1.a.d3",
+            "number": 3,
+            "title": "Pulo at katubigan",
+            "objective": "Maiugnay ang mga pulo, dagat, at kabuhayan.",
+            "location": "Pulo at katubigan",
+            "entry": {
+              "x": 4.1,
+              "z": -37.9
+            },
+            "destination": {
+              "x": 13.1,
+              "z": -42.1
+            },
+            "frontierZ": -45,
+            "interactions": [
+              {
+                "id": "m1.a.d3.island",
+                "kind": "object",
+                "label": "Pagmasdan ang maliit na pulo",
+                "position": {
+                  "x": 11,
+                  "z": -43
+                },
+                "radius": 2.1,
+                "context": "Tumawid ka sa boardwalk upang marating ang pulong napapaligiran ng tubig.",
+                "role": null,
+                "question": {
+                  "prompt": "Ano ang katangian ng isang pulo?",
+                  "answers": [
+                    "Lupang walang tubig sa paligid",
+                    "Lupang napapaligiran ng tubig",
+                    "Tubig sa loob ng gusali",
+                    "Bundok na nasa kalawakan"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Ang pulo ay anyong lupa na napapaligiran ng tubig."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d3.water",
+                "kind": "chest",
+                "label": "Kayamanan sa pulo",
+                "position": {
+                  "x": 13.1,
+                  "z": -42.1
+                },
+                "radius": 2.1,
+                "context": "Ang dagat ay daanan at tirahan ng mga yamang-dagat na mahalaga sa mga pamayanan.",
+                "role": null,
+                "question": {
+                  "prompt": "Bakit mahalaga ang katubigan sa mga pamayanang nasa mga pulo?",
+                  "answers": [
+                    "Para tapunan ng lahat ng basura",
+                    "Para mawala ang mga bangka",
+                    "Dahil wala itong pakinabang",
+                    "Para sa kabuhayan at paglalakbay"
+                  ],
+                  "correctIndex": 3,
+                  "explanation": "Nakatutulong ang katubigan sa kabuhayan at paglalakbay sa pagitan ng mga pulo."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "m1.a.d4",
+            "number": 4,
+            "title": "Mapa at teritoryo",
+            "objective": "Makilala ang lupa, katubigan, at himpapawid sa pag-aaral ng teritoryo.",
+            "location": "Mapa at teritoryo",
+            "entry": {
+              "x": 2.9,
+              "z": -44.8
+            },
+            "destination": {
+              "x": 4.4,
+              "z": -49.9
+            },
+            "frontierZ": -56,
+            "interactions": [
+              {
+                "id": "m1.a.d4.watcher",
+                "kind": "npc",
+                "label": "Kausapin ang tagapagbantay",
+                "position": {
+                  "x": 6.8,
+                  "z": -46.9
+                },
+                "radius": 2.1,
+                "context": "Mula sa bantayan, tanaw ang lupa at katubigan. May saklaw din na himpapawid ang teritoryo ng bansa.",
+                "role": "Tagapagbantay",
+                "question": {
+                  "prompt": "Aling pangkat ang tumutukoy sa mga pangunahing saklaw na pinag-aaralan natin?",
+                  "answers": [
+                    "Lupa lamang",
+                    "Mga gusali at sasakyan lamang",
+                    "Lupa, katubigan, at himpapawid",
+                    "Mga puno lamang"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Kasama sa pagtalakay sa pambansang teritoryo ang mga saklaw na lupa, tubig, at himpapawid."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d4.map",
+                "kind": "object",
+                "label": "Suriin ang monumentong mapa",
+                "position": {
+                  "x": -1,
+                  "z": -51.7
+                },
+                "radius": 2.1,
+                "context": "Ang pisikal na mapa ay representasyon na nakatutulong upang makita ang ayos at lokasyon ng mga lugar.",
+                "role": null,
+                "question": {
+                  "prompt": "Ano ang naitutulong ng mapa?",
+                  "answers": [
+                    "Tukuyin ang lokasyon at ugnayan ng mga lugar",
+                    "Palitan ang tunay na mga pulo",
+                    "Gawing iisang gusali ang bansa",
+                    "Alisin ang lahat ng dagat"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Ginagamit ang mapa upang maunawaan ang lokasyon at ugnayan ng mga lugar."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d4.territory",
+                "kind": "chest",
+                "label": "Kayamanan ng teritoryo",
+                "position": {
+                  "x": 4.4,
+                  "z": -49.9
+                },
+                "radius": 2.1,
+                "context": "Iugnay ang nakita sa bantayan at monumentong mapa sa konsepto ng teritoryo.",
+                "role": null,
+                "question": {
+                  "prompt": "Alin ang wastong pagtingin sa teritoryo ng Pilipinas?",
+                  "answers": [
+                    "Mga lungsod lamang",
+                    "Mga bundok lamang",
+                    "Lupain lamang at walang tubig",
+                    "May kaugnay na mga saklaw ng lupa, tubig, at himpapawid"
+                  ],
+                  "correctIndex": 3,
+                  "explanation": "Hindi lamang mga gusali o lungsod ang tinatalakay sa konsepto ng teritoryo."
+                },
+                "grants": {
+                  "xp": 15,
+                  "coins": 1,
+                  "collectibles": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "m1.a.d5",
+            "number": 5,
+            "title": "Daungan at huling paglalakbay",
+            "objective": "Maipaliwanag ang kahalagahan ng teritoryo at pangangalaga rito.",
+            "location": "Daungan at huling paglalakbay",
+            "entry": {
+              "x": -0.1,
+              "z": -56.2
+            },
+            "destination": {
+              "x": -1.9,
+              "z": -74.2
+            },
+            "frontierZ": -84,
+            "interactions": [
+              {
+                "id": "m1.a.d5.trader",
+                "kind": "npc",
+                "label": "Kausapin ang mangangalakal",
+                "position": {
+                  "x": -1.6,
+                  "z": -60.4
+                },
+                "radius": 2.1,
+                "context": "Sa daungan, may mga bangka at kalakal na nag-uugnay sa mga pamayanan.",
+                "role": "Mangangalakal",
+                "question": {
+                  "prompt": "Ano ang isang mahalagang gamit ng daungan?",
+                  "answers": [
+                    "Mag-imbak ng ulap",
+                    "Mag-ugnay ng paglalakbay at kalakalan",
+                    "Patuyuin ang lahat ng dagat",
+                    "Palitan ang mga pulo ng kalsada"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Tinutulungan ng daungan ang paglalakbay at palitan ng mga produkto."
+                },
+                "grants": {
+                  "xp": 20,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d5.teacher",
+                "kind": "npc",
+                "label": "Makipag-usap sa guro",
+                "position": {
+                  "x": 0.8,
+                  "z": -75.1
+                },
+                "radius": 2.1,
+                "context": "Balikan ang mga natuklasan: pamayanan, kapuluan, katubigan, mapa, at daungan.",
+                "role": "Guro",
+                "question": {
+                  "prompt": "Aling gawain ang nagpapakita ng pangangalaga sa ating kapaligiran?",
+                  "answers": [
+                    "Pagtatapon ng plastik sa dagat",
+                    "Pagsira sa mga bakawan",
+                    "Pagpapanatiling malinis ng baybayin",
+                    "Pagsira sa mga mapa"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Ang malinis na baybayin ay mahalaga sa mga tao at sa mga yamang-dagat."
+                },
+                "grants": {
+                  "xp": 20,
+                  "coins": 1,
+                  "collectibles": 0
+                }
+              },
+              {
+                "id": "m1.a.d5.final",
+                "kind": "chest",
+                "label": "Huling kayamanan ng Venue A",
+                "position": {
+                  "x": -1.9,
+                  "z": -74.2
+                },
+                "radius": 2.1,
+                "context": "Nakarating ka na sa pavilion. Gamitin ang kabuuan ng iyong mga natuklasan.",
+                "role": null,
+                "question": {
+                  "prompt": "Bakit mahalagang pag-aralan at pangalagaan ang teritoryo ng bansa?",
+                  "answers": [
+                    "Kaugnay ito ng tahanan, kabuhayan, yaman, at pagkakakilanlan ng mga mamamayan",
+                    "Para sa mga gusali lamang",
+                    "Upang pabayaan ang katubigan",
+                    "Dahil walang ugnayan ang mga pulo"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Magkaugnay ang mga tao, lugar, at likas na yaman sa isang bansa. Tapos na ang iyong paglalakbay sa Venue A!"
+                },
+                "grants": {
+                  "xp": 20,
+                  "coins": 1,
+                  "collectibles": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m1.b",
+        "code": "B",
+        "title": "Pagsibol ng Kamalayang Nasyonalismo",
+        "playable": false,
+        "environment": null,
+        "days": [
+          {
+            "id": "m1.b.d1",
+            "number": 1,
+            "title": "Araw 1",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.b.d2",
+            "number": 2,
+            "title": "Araw 2",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.b.d3",
+            "number": 3,
+            "title": "Araw 3",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.b.d4",
+            "number": 4,
+            "title": "Araw 4",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.b.d5",
+            "number": 5,
+            "title": "Araw 5",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          }
+        ]
+      },
+      {
+        "id": "m1.c",
+        "code": "C",
+        "title": "Mga Pangyayari at Kilusang Nagpausbong sa Damdaming Nasyonalismo",
+        "playable": false,
+        "environment": null,
+        "days": [
+          {
+            "id": "m1.c.d1",
+            "number": 1,
+            "title": "Araw 1",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.c.d2",
+            "number": 2,
+            "title": "Araw 2",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.c.d3",
+            "number": 3,
+            "title": "Araw 3",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.c.d4",
+            "number": 4,
+            "title": "Araw 4",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.c.d5",
+            "number": 5,
+            "title": "Araw 5",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          }
+        ]
+      },
+      {
+        "id": "m1.d",
+        "code": "D",
+        "title": "Ang Himagsikan sa Kolonyalismong Espanyol hanggang sa Deklarasyon ng Kalayaan",
+        "playable": false,
+        "environment": null,
+        "days": [
+          {
+            "id": "m1.d.d1",
+            "number": 1,
+            "title": "Araw 1",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.d.d2",
+            "number": 2,
+            "title": "Araw 2",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.d.d3",
+            "number": 3,
+            "title": "Araw 3",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.d.d4",
+            "number": 4,
+            "title": "Araw 4",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.d.d5",
+            "number": 5,
+            "title": "Araw 5",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          }
+        ]
+      },
+      {
+        "id": "m1.e",
+        "code": "E",
+        "title": "Digmaan sa Pagitan ng Pilipino at Amerikano",
+        "playable": false,
+        "environment": null,
+        "days": [
+          {
+            "id": "m1.e.d1",
+            "number": 1,
+            "title": "Araw 1",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.e.d2",
+            "number": 2,
+            "title": "Araw 2",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.e.d3",
+            "number": 3,
+            "title": "Araw 3",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.e.d4",
+            "number": 4,
+            "title": "Araw 4",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          },
+          {
+            "id": "m1.e.d5",
+            "number": 5,
+            "title": "Araw 5",
+            "objective": "Learning content pending",
+            "location": null,
+            "entry": null,
+            "destination": null,
+            "frontierZ": null,
+            "interactions": []
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "1987 Constitution, Article I",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/3/353"
+    },
+    {
+      "title": "DepEd Araling Panlipunan curriculum",
+      "url": "https://www.deped.gov.ph/wp-content/uploads/ARALING-PANLIPUNAN-GRADES-4-7.pdf"
+    }
+  ],
+  "contentStatus": "Sample learning activities for teacher review; the stylized world is not a legal boundary map."
+}

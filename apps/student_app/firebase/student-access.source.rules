@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function activeTeacher(classId) {
+      let c = get(/databases/$(database)/documents/classes/$(classId)).data;
+      let t = get(/databases/$(database)/documents/users/$(c.teacherId)).data;
+      return c.get('active', c.get('status', '') == 'active') == true && c.get('status', 'active') != 'archived' && t.active == true && t.role == 'teacher';
+    }
+    function teacher(classId) {
+      return signedIn() && activeTeacher(classId)
+        && get(/databases/$(database)/documents/classes/$(classId)).data.teacherId == request.auth.uid;
+    }
+    function student(classId) {
+      let e = get(/databases/$(database)/documents/enrollments/$(request.auth.uid)).data;
+      let s = get(/databases/$(database)/documents/classes/$(classId)/students/$(e.studentId)).data;
+      return signedIn() && e.active == true && e.classId == classId && s.active == true
+        && s.uid == request.auth.uid && activeTeacher(classId)
+        && e.teacherId == get(/databases/$(database)/documents/classes/$(classId)).data.teacherId
+        && rosterMatches(s, classId);
+    }
+    function rosterMatches(s, classId) {
+      let rosterId = s.get('legacyStudentId', null);
+      return rosterId == null || (
+        get(/databases/$(database)/documents/students/$(rosterId)).data.classId == classId
+        && get(/databases/$(database)/documents/students/$(rosterId)).data.teacherId == s.teacherId
+      );
+    }
+    function studentOwner(classId, studentId) {
+      return student(classId)
+        && get(/databases/$(database)/documents/enrollments/$(request.auth.uid)).data.studentId == studentId;
+    }
+    match /users/{uid} { allow get: if signedIn() && request.auth.uid == uid; }
+    match /enrollments/{uid} { allow get: if signedIn() && request.auth.uid == uid; }
+    match /classes/{classId} {
+      allow get: if teacher(classId) || student(classId);
+      allow list: if signedIn() && resource.data.teacherId == request.auth.uid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+      match /students/{studentId} {
+        allow get: if teacher(classId) || studentOwner(classId, studentId);
+        allow list: if teacher(classId);
+        match /{section}/{document} {
+          allow read: if section in ['progress', 'activity', 'lessonReads']
+            && (teacher(classId) || studentOwner(classId, studentId));
+        }
+      }
+      match /lessons/{lessonId} {
+        allow read: if teacher(classId) || (student(classId) && resource.data.status == 'published');
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
