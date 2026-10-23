@@ -50,9 +50,9 @@ jobs:
       - name: Teacher-portal functions (build + unit tests)
         working-directory: firebase/functions
         run: npm ci && npm test
-      - name: Edulearn functions (unit tests)
+      - name: Edulearn functions (unit tests + typecheck)
         working-directory: apps/student_app/firebase/functions
-        run: npm ci && npm test
+        run: npm ci && npm test && npm run typecheck
       - name: Firestore rules tests (emulator)
         working-directory: apps/student_app/firebase/functions
         run: npm run test:rules

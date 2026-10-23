@@ -31,6 +31,7 @@ foreach ($package in 'packages/edulearn_core', 'packages/edulearn_ui', 'apps/adm
 Step 'student web logic tests' 'apps/student_app' { node --test test/*_test.mjs }
 Step 'teacher-portal functions' 'firebase/functions' { npm test }
 Step 'edulearn functions' 'apps/student_app/firebase/functions' { npm test }
+Step 'edulearn typecheck' 'apps/student_app/firebase/functions' { npm run typecheck }
 Step 'firestore rules' 'apps/student_app/firebase/functions' { npm run test:rules }
 
 if ($Integration) {

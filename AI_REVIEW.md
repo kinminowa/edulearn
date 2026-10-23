@@ -81,6 +81,24 @@ A new team member following `START_HERE.md` gets a different, older system.
 
 ## 3. Recommended next steps
 
+### Progress (updated 23 October 2026)
+
+| Item | State |
+|---|---|
+| 1 Repo / remote | Work is committed on branch `integration/student-app`. **Open:** which remote to push to (team decision) |
+| 2–4 Ignore rules, commits, demo default project | Done |
+| 5 Backend ownership ADR | Done: `docs/adr/001-backend-ownership.md` (accepted and implemented) |
+| 6 Fail-loud rules generation | Done |
+| 7 Rules tests | Done: `npm run test:rules` |
+| 8 Type safety for the student backend | Done as `checkJs` (`npm run typecheck`); a full TypeScript rewrite was not done |
+| 9–11 Docs, architecture, verify + CI | Done. CI runs once the branch is on GitHub |
+| 12 Browser acceptance pass | **Waiting:** Claude in Chrome not connected; checklist in `docs/acceptance-checklist.md` |
+| 13 Classroom hardening | Retakes (best score) and teacher Reopen attempt done; offline banner not done (would need a new network-status dependency) |
+| 14 Physical Android test | **Waiting:** no phone connected |
+| 15 Grade 4–5 content | **Waiting on teachers** |
+| 16 Lower-priority features | Not started |
+| 17–19 Production | Prepared: `docs/go-live-runbook.md`, `tools/deploy-live.ps1`, release signing, Storage lifecycle. **Waiting:** billing and owner console steps, then explicit go-ahead to deploy |
+
 ### Phase 0 — Secure the work (do first, ~½ day)
 1. **Create a new repository or branch for the integrated system**, separate from the upstream teacher-demo `origin`, and decide where it lives (for example, a team GitHub repo).
 2. **Extend `.gitignore` before the first commit:** `**/auth_export/`, `**/firestore_export/`, `**/storage_export/`, `**/firebase-export-*/`, `apps/student_app/firebase/emulator-data/`, `apps/student_app/outputs/`, `preview-*.png`, `*.apk`, `local.properties`, and `.github/modernize/`. Decide whether large `design_sources/` and `.glb`/`.mp4` assets go in Git LFS.

@@ -362,7 +362,7 @@ exports.teacherStudentOverview = onCall(options, async r => {
   const page = await query.get();
   return { students: page.docs.map(d => { const { inviteHash, ...student } = d.data(); return { studentId: d.id, ...student }; }), nextCursor: page.size === 50 ? page.docs.at(-1).id : null };
 });
-Object.assign(exports, require('./teacher_bridge')({ db, role, teacherClass, member, options, uidOf, id, text, hash, className }));
+Object.assign(exports, require('./teacher_bridge')({ db, teacherClass, options, uidOf, id, text, hash }));
 // Replaces the bridge's teacher-only importClassRoster with the same checks,
 // generalised so an active administrator can import for the class's teacher.
 exports.importClassRoster = onCall(options, async r => {
