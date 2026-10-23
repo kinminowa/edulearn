@@ -11,5 +11,4 @@ workspace:
   - apps/admin_web
   - packages/edulearn_core
   - packages/edulearn_ui
-  # Coming next:
-  # - apps/student_app
+  - apps/student_app

@@ -2,6 +2,7 @@
 /// report math and PDF/CSV export. Used by the teacher website today and by
 /// the admin website and student app later.
 library;
+export 'src/emulator_startup.dart';
 
 export 'src/calendar/calendar_math.dart';
 export 'src/dates.dart';
