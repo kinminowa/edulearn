@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:edulearn_core/edulearn_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
@@ -9,6 +10,28 @@ class ClassworkRepository {
   final FirebaseFirestore _db;
   final FirebaseStorage _storage;
   final String uid;
+  Future<void> _syncStudentLesson(ClassworkItem item, String itemId) async {
+    if (!const bool.fromEnvironment('STUDENT_APP_CONNECTED') ||
+        ![ClassworkType.lesson, ClassworkType.material].contains(item.type)) {
+      return;
+    }
+    try {
+      final result =
+          await FirebaseFunctions.instanceFor(region: 'asia-southeast1')
+              .httpsCallable('syncTeacherLesson')
+              .call({'classId': item.classId, 'classworkId': itemId});
+      final data = Map<String, dynamic>.from(result.data as Map);
+      if ((data['skipped'] as List).isNotEmpty || data['restricted'] == true) {
+        throw StateError(
+          'Classwork saved. Some content was not shared with the student app. Open Student App → Sync Classwork lessons for details. PDF / UTF-8 TXT up to 10 MB and whole-class lessons are supported.',
+        );
+      }
+    } on FirebaseFunctionsException catch (e) {
+      throw StateError(
+        'Classwork saved, but student-app sync failed: ${e.message}. Retry from Student App → Sync Classwork lessons.',
+      );
+    }
+  }
 
   CollectionReference<Json> get _items => _db.collection('classwork');
 
@@ -24,8 +47,14 @@ class ClassworkRepository {
       .snapshots()
       .map((s) => s.docs.map(ClassTopic.fromDoc).toList());
 
-  Future<String> createTopic(String classId, String name, double position) async {
-    final doc = await _topics(classId).add(ClassTopic(name: name, position: position).toMap());
+  Future<String> createTopic(
+    String classId,
+    String name,
+    double position,
+  ) async {
+    final doc = await _topics(
+      classId,
+    ).add(ClassTopic(name: name, position: position).toMap());
     return doc.id;
   }
 
@@ -56,12 +85,17 @@ class ClassworkRepository {
   }
 
   // ---------------------------------------------------------------- items
-  Stream<ClassworkItem?> watchItem(String id) =>
-      _items.doc(id).snapshots().map((d) => d.exists ? ClassworkItem.fromDoc(d) : null);
+  Stream<ClassworkItem?> watchItem(String id) => _items
+      .doc(id)
+      .snapshots()
+      .map((d) => d.exists ? ClassworkItem.fromDoc(d) : null);
 
   /// Creates or updates an item; with [questions] (quiz / boss) the answer
   /// key is saved in the same batch. Returns the item id.
-  Future<String> save(ClassworkItem item, {List<QuizQuestion>? questions}) async {
+  Future<String> save(
+    ClassworkItem item, {
+    List<QuizQuestion>? questions,
+  }) async {
     final ref = item.id.isEmpty ? _items.doc() : _items.doc(item.id);
     final data = <String, dynamic>{
       ...item.toMap(),
@@ -77,9 +111,12 @@ class ClassworkRepository {
       batch.update(ref, data);
     }
     if (questions != null) {
-      batch.set(_answerKey(ref.id), {'questions': [for (final q in questions) q.toMap()]});
+      batch.set(_answerKey(ref.id), {
+        'questions': [for (final q in questions) q.toMap()],
+      });
     }
     await batch.commit();
+    await _syncStudentLesson(item, ref.id);
     return ref.id;
   }
 
@@ -90,36 +127,54 @@ class ClassworkRepository {
     return raw is List ? raw.map(QuizQuestion.fromMap).toList() : const [];
   }
 
-  Future<void> setStatus(ClassworkItem item, ClassworkStatus status) => _items.doc(item.id).update({
-        'status': status.name,
-        if (status != ClassworkStatus.scheduled) 'publishAt': null,
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
+  Future<void> setStatus(ClassworkItem item, ClassworkStatus status) async {
+    await _items.doc(item.id).update({
+      'status': status.name,
+      if (status != ClassworkStatus.scheduled) 'publishAt': null,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    await _syncStudentLesson(item, item.id);
+  }
 
-  Future<void> moveToTopic(ClassworkItem item, String? topicId, {double? position}) =>
-      _items.doc(item.id).update({
-        'topicId': topicId,
-        'position': position ?? DateTime.now().millisecondsSinceEpoch / 1000,
-      });
+  Future<void> moveToTopic(
+    ClassworkItem item,
+    String? topicId, {
+    double? position,
+  }) => _items.doc(item.id).update({
+    'topicId': topicId,
+    'position': position ?? DateTime.now().millisecondsSinceEpoch / 1000,
+  });
 
   /// Saves a new order after a drag (positions 1, 2, 3…).
   Future<void> reorder(List<ClassworkItem> ordered) async {
     final batch = _db.batch();
     for (var i = 0; i < ordered.length; i++) {
-      if (ordered[i].position != i + 1) batch.update(_items.doc(ordered[i].id), {'position': i + 1});
+      if (ordered[i].position != i + 1) {
+        batch.update(_items.doc(ordered[i].id), {'position': i + 1});
+      }
     }
     await batch.commit();
   }
 
   /// Deletes the item. The onClassworkWritten function then removes its
   /// submissions, missing-work rows, comments and answer key.
-  Future<void> delete(ClassworkItem item) => _items.doc(item.id).delete();
+  Future<void> delete(ClassworkItem item) async {
+    await _items.doc(item.id).delete();
+    await _syncStudentLesson(item, item.id);
+  }
 
   /// "Duplicate": a draft copy in the same class and topic.
   Future<String> duplicate(ClassworkItem item) async {
-    final questions = item.type.hasQuestions ? await loadQuestions(item.id) : null;
+    final questions = item.type.hasQuestions
+        ? await loadQuestions(item.id)
+        : null;
     return save(
-      item.copyWith(id: '', title: 'Copy of ${item.title}', status: ClassworkStatus.draft, clearPublishAt: true),
+      item.copyWith(
+        id: '',
+        title: 'Copy of ${item.title}',
+        status: ClassworkStatus.draft,
+        clearPublishAt: true,
+      ),
       questions: questions,
     );
   }
@@ -137,7 +192,9 @@ class ClassworkRepository {
       final attachments = copyFiles
           ? [for (final a in item.attachments) await _copyFile(a)]
           : item.attachments;
-      final questions = item.type.hasQuestions ? await loadQuestions(item.id) : null;
+      final questions = item.type.hasQuestions
+          ? await loadQuestions(item.id)
+          : null;
       await save(
         item.copyWith(
           id: '',
@@ -161,7 +218,8 @@ class ClassworkRepository {
     if (path == null) return a; // links, videos, demo files
     final bytes = await _storage.ref(path).getData(30 * 1024 * 1024);
     if (bytes == null) return a;
-    final copyPath = 'stream/$uid/${DateTime.now().millisecondsSinceEpoch}_${path.split('/').last}';
+    final copyPath =
+        'stream/$uid/${DateTime.now().millisecondsSinceEpoch}_${path.split('/').last}';
     final ref = _storage.ref(copyPath);
     await ref.putData(bytes);
     return PostAttachment(

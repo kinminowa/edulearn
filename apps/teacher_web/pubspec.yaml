@@ -27,6 +27,7 @@ dependencies:
   cloud_firestore: ^6.5.0
   cloud_functions: ^6.0.2
   firebase_storage: ^13.2.0
+  firebase_app_check: ^0.4.8
 
   # State, navigation, utilities
   flutter_riverpod: ^2.6.1
@@ -38,7 +39,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
+

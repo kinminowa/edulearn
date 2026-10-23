@@ -10,6 +10,7 @@ import '../core/navigation.dart';
 import '../features/analytics/analytics_page.dart';
 import '../features/attendance/attendance_page.dart';
 import '../features/auth/login_screen.dart';
+import '../features/student_app/student_app_page.dart';
 import '../features/calendar/calendar_page.dart';
 import '../features/classes/class_detail_page.dart';
 import '../features/classes/classes_page.dart';
@@ -65,19 +66,32 @@ final routerProvider = Provider<GoRouter>((ref) {
         final from = state.uri.toString();
         return from == Routes.dashboard
             ? Routes.login
-            : Uri(path: Routes.login, queryParameters: {'from': from}).toString();
+            : Uri(
+                path: Routes.login,
+                queryParameters: {'from': from},
+              ).toString();
       }
       if (atLogin) return state.uri.queryParameters['from'] ?? Routes.dashboard;
       return null;
     },
     routes: [
-      GoRoute(path: Routes.login, builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: Routes.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
       ShellRoute(
-        builder: (context, state, child) => AppShell(location: state.uri.path, child: child),
+        builder: (context, state, child) =>
+            AppShell(location: state.uri.path, child: child),
         routes: [
           GoRoute(
+            path: '/student-app',
+            builder: (context, state) =>
+                StudentAppPage(classId: state.uri.queryParameters['classId']),
+          ),
+          GoRoute(
             path: Routes.dashboard,
-            pageBuilder: (context, state) => _page(state, const DashboardPage()),
+            pageBuilder: (context, state) =>
+                _page(state, const DashboardPage()),
           ),
           GoRoute(
             path: Routes.classes,
@@ -107,8 +121,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'settings',
-                pageBuilder: (context, state) =>
-                    _page(state, ClassSettingsPage(classId: state.uri.queryParameters['classId'])),
+                pageBuilder: (context, state) => _page(
+                  state,
+                  ClassSettingsPage(
+                    classId: state.uri.queryParameters['classId'],
+                  ),
+                ),
               ),
             ],
           ),
@@ -128,7 +146,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 pageBuilder: (context, state) => _page(
                   state,
                   ClassworkEditorPage(
-                    type: ClassworkType.parse(state.uri.queryParameters['type']),
+                    type: ClassworkType.parse(
+                      state.uri.queryParameters['type'],
+                    ),
                     classId: state.uri.queryParameters['classId'],
                     studentId: state.uri.queryParameters['studentId'],
                   ),
@@ -136,15 +156,19 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               GoRoute(
                 path: 'edit/:id',
-                pageBuilder: (context, state) =>
-                    _page(state, ClassworkEditorPage(itemId: state.pathParameters['id'])),
+                pageBuilder: (context, state) => _page(
+                  state,
+                  ClassworkEditorPage(itemId: state.pathParameters['id']),
+                ),
               ),
             ],
           ),
           GoRoute(
             path: NavSection.gradebook.path,
-            pageBuilder: (context, state) =>
-                _page(state, GradebookPage(classId: state.uri.queryParameters['classId'])),
+            pageBuilder: (context, state) => _page(
+              state,
+              GradebookPage(classId: state.uri.queryParameters['classId']),
+            ),
           ),
           GoRoute(
             path: NavSection.calendar.path,
@@ -215,8 +239,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: NavSection.rewards.path,
-            pageBuilder: (context, state) =>
-                _page(state, RewardsPage(classId: state.uri.queryParameters['classId'])),
+            pageBuilder: (context, state) => _page(
+              state,
+              RewardsPage(classId: state.uri.queryParameters['classId']),
+            ),
           ),
           GoRoute(
             path: NavSection.messages.path,
@@ -231,15 +257,24 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: NavSection.settings.path,
-            pageBuilder: (context, state) =>
-                _page(state, SettingsPage(section: SettingsSection.parse(state.uri.queryParameters['section']))),
+            pageBuilder: (context, state) => _page(
+              state,
+              SettingsPage(
+                section: SettingsSection.parse(
+                  state.uri.queryParameters['section'],
+                ),
+              ),
+            ),
           ),
           for (final section in NavSection.values.where((s) => !s.isBuilt))
             GoRoute(
               path: section.path,
               pageBuilder: (context, state) => _page(
                 state,
-                PlaceholderPage(section: section, classId: state.uri.queryParameters['classId']),
+                PlaceholderPage(
+                  section: section,
+                  classId: state.uri.queryParameters['classId'],
+                ),
               ),
             ),
         ],

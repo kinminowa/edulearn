@@ -51,7 +51,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Archive Grade 4 – Rizal?'), findsOneWidget);
-    final archive = find.widgetWithText(FilledButton, 'Archive Class');
+    final archive = find.widgetWithText(FilledButton, 'Archive class');
     expect(tester.widget<FilledButton>(archive).onPressed, isNull);
 
     await tester.tap(find.byType(Checkbox));
@@ -63,3 +63,4 @@ void main() {
     expect(result, isTrue);
   });
 }
+

@@ -49,11 +49,22 @@ class AuthRepository {
 
   /// Creates `teachers/{uid}` on first sign-in.
   Future<void> _ensureProfile(User user, {String? name}) async {
+    final approved = await _db.collection('users').doc(user.uid).get();
+    if (approved.data()?['active'] != true ||
+        approved.data()?['role'] != 'teacher') {
+      await _auth.signOut();
+      throw FirebaseAuthException(
+        code: 'teacher-approval-required',
+        message:
+            'An administrator must approve your teacher account before you can sign in.',
+      );
+    }
     final ref = _db.collection('teachers').doc(user.uid);
     final snap = await ref.get();
     if (snap.exists) return;
     await ref.set({
-      'displayName': name ?? user.displayName ?? user.email?.split('@').first ?? 'Teacher',
+      'displayName':
+          name ?? user.displayName ?? user.email?.split('@').first ?? 'Teacher',
       'email': user.email,
       'photoUrl': user.photoURL,
       'role': 'teacher',

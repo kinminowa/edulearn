@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 enum NavSection {
   dashboard('Dashboard', Icons.home_outlined, '/'),
   classes('Classes', Icons.menu_book_outlined, '/classes'),
+  studentApp('Student App', Icons.sports_esports_outlined, '/student-app'),
   stream('Stream', Icons.dynamic_feed_outlined, '/stream'),
   classwork('Classwork', Icons.description_outlined, '/classwork'),
   calendar('Calendar', Icons.calendar_month_outlined, '/calendar'),
@@ -49,8 +50,10 @@ enum ClassTab {
   final String label;
   final IconData icon;
 
-  static ClassTab parse(String? v) =>
-      ClassTab.values.firstWhere((t) => t.name == v, orElse: () => ClassTab.overview);
+  static ClassTab parse(String? v) => ClassTab.values.firstWhere(
+    (t) => t.name == v,
+    orElse: () => ClassTab.overview,
+  );
 }
 
 /// Every URL in the app is built here, so links between pages stay in sync.
@@ -59,8 +62,12 @@ abstract final class Routes {
   static const dashboard = '/';
   static const classes = '/classes';
 
-  static String classDetail(String classId, [ClassTab tab = ClassTab.overview]) =>
-      _withQuery('/classes/$classId', {'tab': tab == ClassTab.overview ? null : tab.name});
+  static String classDetail(
+    String classId, [
+    ClassTab tab = ClassTab.overview,
+  ]) => _withQuery('/classes/$classId', {
+    'tab': tab == ClassTab.overview ? null : tab.name,
+  });
 
   /// [post]: a PostRef.encode() value — opens that post's class comments.
   static String stream({String? classId, String? post}) =>
@@ -68,11 +75,22 @@ abstract final class Routes {
 
   /// [item] opens that item's preview; [topic] shows only that topic.
   static String classwork({String? classId, String? item, String? topic}) =>
-      _withQuery('/classwork', {'classId': classId, 'item': item, 'topic': topic});
+      _withQuery('/classwork', {
+        'classId': classId,
+        'item': item,
+        'topic': topic,
+      });
 
   /// Full-page "Create quest" etc. [studentId] pre-assigns a remedial item.
-  static String classworkNew(ClassworkType type, {String? classId, String? studentId}) =>
-      _withQuery('/classwork/new', {'type': type.name, 'classId': classId, 'studentId': studentId});
+  static String classworkNew(
+    ClassworkType type, {
+    String? classId,
+    String? studentId,
+  }) => _withQuery('/classwork/new', {
+    'type': type.name,
+    'classId': classId,
+    'studentId': studentId,
+  });
 
   static String classworkEdit(String itemId) => '/classwork/edit/$itemId';
 
@@ -84,9 +102,11 @@ abstract final class Routes {
   static String reviewSubmission(String itemId, String studentId) =>
       _withQuery('/submissions/review', {'item': itemId, 'student': studentId});
 
-  static String gradebook({String? classId}) => _withQuery('/gradebook', {'classId': classId});
+  static String gradebook({String? classId}) =>
+      _withQuery('/gradebook', {'classId': classId});
 
-  static String classSettings(String classId) => _withQuery('/stream/settings', {'classId': classId});
+  static String classSettings(String classId) =>
+      _withQuery('/stream/settings', {'classId': classId});
 
   static String students({String? classId, String? studentId}) =>
       _withQuery('/students', {'classId': classId, 'student': studentId});
@@ -94,25 +114,40 @@ abstract final class Routes {
   /// [panel]: completion | score | attendance | missing — opens that
   /// detail panel on arrival.
   static String reports({String? classId, String? period, String? panel}) =>
-      _withQuery('/reports', {'classId': classId, 'period': period, 'panel': panel});
+      _withQuery('/reports', {
+        'classId': classId,
+        'period': period,
+        'panel': panel,
+      });
 
   /// [range]: week | month | quarter.
   static String analytics({String? classId, String? range}) =>
       _withQuery('/analytics', {'classId': classId, 'range': range});
 
   /// [date]: the school day to open (defaults to today).
-  static String attendance({String? classId, DateTime? date}) =>
-      _withQuery('/attendance', {'classId': classId, 'date': date == null ? null : dateKey(date)});
+  static String attendance({String? classId, DateTime? date}) => _withQuery(
+    '/attendance',
+    {'classId': classId, 'date': date == null ? null : dateKey(date)},
+  );
 
-  static String rewards({String? classId}) => _withQuery('/rewards', {'classId': classId});
+  static String rewards({String? classId}) =>
+      _withQuery('/rewards', {'classId': classId});
 
   /// Opens a conversation: by id, or the chat with [studentId] (created if
   /// needed), or the class group of [groupClassId].
-  static String messages({String? conversation, String? studentId, String? groupClassId}) =>
-      _withQuery('/messages', {'c': conversation, 'student': studentId, 'group': groupClassId});
+  static String messages({
+    String? conversation,
+    String? studentId,
+    String? groupClassId,
+  }) => _withQuery('/messages', {
+    'c': conversation,
+    'student': studentId,
+    'group': groupClassId,
+  });
 
   /// [section]: profile | notifications | classwork | grading | region | security.
-  static String settings({String? section}) => _withQuery('/settings', {'section': section});
+  static String settings({String? section}) =>
+      _withQuery('/settings', {'section': section});
 
   static String section(NavSection s, {String? classId}) =>
       _withQuery(s.path, {'classId': classId});

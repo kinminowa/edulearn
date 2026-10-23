@@ -40,6 +40,22 @@
       if (s) s.remove();
     });
   </script>
+      <script>
+    // Reset only a cached local-emulator routing hint before FlutterFire starts.
+    // FlutterFire 6.3.0 can skip emulator setup after a browser refresh.
+    // Authentication credentials and all unrelated storage remain untouched.
+    (function () {
+      try {
+        var originKey = '[DEFAULT]-firebaseEmulatorOrigin';
+        if (window.sessionStorage.getItem(originKey) === 'http://127.0.0.1:9099') {
+          window.sessionStorage.removeItem(originKey);
+        }
+      } catch (_) { /* Blocked storage must not prevent app startup. */ }
+    }());
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
+
+
+

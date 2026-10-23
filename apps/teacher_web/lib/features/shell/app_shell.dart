@@ -1,59 +1,29 @@
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/routes.dart';
+import '../../providers/core_providers.dart';
+import '../../providers/messages_providers.dart';
 import 'sidebar.dart';
 
-/// Sidebar + page. Wide screens get the full sidebar, tablets an icon rail,
-/// phones a drawer.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.location, required this.child});
-
   final String location;
   final Widget child;
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final current = NavSection.fromPath(location);
-    return LayoutBuilder(builder: (context, c) {
-      if (c.maxWidth < Breakpoints.compact) {
-        return Scaffold(
-          drawer: Drawer(
-            width: 240,
-            backgroundColor: AppColors.sidebar,
-            shape: const RoundedRectangleBorder(),
-            child: Builder(
-              builder: (drawerContext) => Sidebar(
-                current: current,
-                onNavigate: () => Navigator.of(drawerContext).pop(),
-              ),
-            ),
-          ),
-          appBar: AppBar(
-            backgroundColor: AppColors.sidebar,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            titleSpacing: 0,
-            title: Row(
-              children: [
-                const Icon(Icons.school_rounded, color: AppColors.gold),
-                const SizedBox(width: 8),
-                Text('EduLearn',
-                    style: AppTheme.font(size: 18, weight: FontWeight.w800, color: AppColors.gold)),
-              ],
-            ),
-          ),
-          body: child,
-        );
-      }
-      return Scaffold(
-        body: Row(
-          children: [
-            Sidebar(current: current, compact: c.maxWidth < Breakpoints.wide),
-            Expanded(child: child),
-          ],
-        ),
-      );
-    });
+    final uid = ref.watch(uidProvider);
+    ref.watch(teacherPreferencesProvider);
+    return DashboardShell(
+      key: ValueKey(uid),
+      workspace: 'EduLearn Teacher',
+      section: current.label,
+      preferenceKey: 'edulearn.teacher.$uid.navigation.expanded',
+      badgeCount: ref.watch(unreadMessageCountProvider),
+      navigationBuilder: (context, close) =>
+          Sidebar(current: current, onNavigate: close),
+      child: child,
+    );
   }
 }
