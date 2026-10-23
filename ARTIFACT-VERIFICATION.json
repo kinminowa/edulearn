@@ -1,0 +1,108 @@
+{
+  "app-release.apk": {
+    "path": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\build\\app\\outputs\\flutter-apk\\app-release.apk",
+    "exists": true,
+    "bytes": 106694053,
+    "sha256": "9f30ea0b34fe8cc369a5b43759087ccbc593d487606c739645f08922a0ecc2d9",
+    "currentGameAssets": true,
+    "apkSignatureV2Verified": true,
+    "developmentSigningKey": true
+  },
+  "app-debug.apk": {
+    "path": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\apps\\student_app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+    "exists": true,
+    "bytes": 235908149,
+    "sha256": "ed44a5d43861537d2ea136ddb73faac8e7353cf5105d2368b89a7950638bbb64",
+    "currentGameAssets": true,
+    "apkSignatureV2Verified": true,
+    "developmentSigningKey": true
+  },
+  "flutterTests": [
+    {
+      "package": "packages/edulearn_core",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\test-packages-edulearn_core.log"
+    },
+    {
+      "package": "apps/admin_web",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\test-apps-admin_web.log"
+    },
+    {
+      "package": "apps/teacher_web",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\test-apps-teacher_web.log"
+    },
+    {
+      "package": "apps/student_app",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\test-apps-student_app-final.log"
+    }
+  ],
+  "unitAndWidgetTestsPassed": 121,
+  "backendIntegrationScenariosPassed": 5,
+  "integrationLogs": [
+    "work/admin-integration.log",
+    "work/backend-integration-retry.log",
+    "work/system-workflow.log",
+    "work/admin-revocation.log"
+  ],
+  "webBuilds": [
+    {
+      "app": "admin_web",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\build-admin_web.log"
+    },
+    {
+      "app": "teacher_web",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\build-teacher_web.log"
+    },
+    {
+      "app": "student_app",
+      "exitCode": 0,
+      "log": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\edulearn\\work\\build-student_app.log",
+      "finalLog": "work/build-student_app.log"
+    }
+  ],
+  "httpSmoke": [
+    {
+      "port": 5173,
+      "status": 200,
+      "hasBootstrap": true
+    },
+    {
+      "port": 5174,
+      "status": 200,
+      "hasBootstrap": true
+    },
+    {
+      "port": 5175,
+      "status": 200,
+      "hasBootstrap": true
+    }
+  ],
+  "android": {
+    "debugInstall": "Success",
+    "debugLaunch": "Success; login screen observed",
+    "freshEnrollment": "Passed with patched APK; newly signed-in learner reached character selection without false revocation",
+    "characterSave": "Passed; server response applied and learner home showed Jose Rizal",
+    "coldRestartPersistence": "Passed; learner home and Jose Rizal restored after force-stop and restart",
+    "releaseInstall": "Success with final APK",
+    "releaseLaunch": "Status: ok, LaunchState: COLD, TotalTime: 4382 ms; login screen observed",
+    "fullNativePlaythrough": "Not verified",
+    "knownLimitations": [
+      "Low-memory emulator cold starts were unstable; successful testing used 3072 MB after boot settled.",
+      "ModelViewer lifecycle warning observed during earlier revocation/disposal test; rapid-navigation QA remains incomplete."
+    ]
+  },
+  "testerReadiness": {
+    "project": "demo-edulearn",
+    "studentNumber": "DEMO-WEB-2",
+    "rosterExists": true,
+    "passcodeUnused": true,
+    "codeExpiresAt": "2026-10-28T16:56:01.596Z"
+  },
+  "browserWalkthrough": "Not verified: automatic browser authority declined local-console access",
+  "liveDeployment": "Not deployed: free local testing requested; live services unconfigured"
+}

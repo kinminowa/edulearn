@@ -1,0 +1,21 @@
+{
+  "revision": "Classroom and profile",
+  "dateManila": "2026-10-22",
+  "apk": "C:\\Users\\Quinjoa\\Documents\\Codex\\2026-10-21\\google-drive-plugin-google-drive-openai-2\\outputs\\EduLearn-USB-test.apk",
+  "bytes": 235955437,
+  "sha256": "4F35AD50CBBF631ADC16C1774467938FE799E9AA31CBA096FD2539A02FB7A594",
+  "buildMode": "debug; demo-edulearn; host 127.0.0.1 over adb reverse",
+  "device": "TECNO KL5",
+  "installation": "Success",
+  "launch": "Status: ok",
+  "appDataPreserved": true,
+  "studentFlutterTests": 37,
+  "teacherFlutterTests": 28,
+  "backendUnitTests": 9,
+  "backendIntegrationWorkflows": 2,
+  "teacherWebBuild": "passed",
+  "studentWebBuild": "passed",
+  "visualWalkthrough": "Owner chose to check screens; no automated visual walkthrough completed",
+  "productionDeployment": false,
+  "profileVisualFollowUp": "Forest green, mint, cream and gold; selected character portrait; adventure progress; learner passport. 3 targeted widget tests passed; installed and launched successfully."
+}

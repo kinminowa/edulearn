@@ -1,5 +1,7 @@
 # EduLearn
 
+> This workspace now includes the existing student application and a connected, free Firebase emulator setup. Start with [START-LOCAL.md](START-LOCAL.md) and read [COMPLETION-REPORT.md](COMPLETION-REPORT.md) for verified features and outstanding production requirements. The earlier portal documentation below describes the original project; live deployment is not complete.
+
 **EduLearn: A Mobile Interactive Learning Application on Araling Panlipunan for Grade 4, 5, and 6 in Philippine Cultural College**
 
 EduLearn is a hybrid role-based learning platform (mobile app + web portal) that helps Grade 4–6 Chinese-national students at Philippine Cultural College overcome language barriers in learning Araling Panlipunan through gamified quests, real-time translation support, and automated progress reporting.
@@ -386,3 +388,16 @@ Seeded documents carry `seed: true`, so the triggers don't double-count them.
 - **Time zone.** Report and chart documents are keyed by Manila date (`2026-09`, `2026-09-26`), so they read correctly on any device time zone.
 - **Next modules.** Each remaining sidebar section only needs a page in `apps/teacher_web/lib/features/<name>/` and one route change in `app/router.dart`. The links already pass `?classId=`.
 - **Roles.** `admin` and `teacher` custom claims are in place (`firebase/firestore.rules` has an `isAdmin()` check). For the student app, add a `student` role, student read rules, and a `joinClass` function that looks up `classCodes/{code}`. `onSubmissionWritten` already handles submissions from the student app.
+
+
+## 2026-10-23: distinct lessons and integrated Gabay
+
+Grade 6 now contains 120 distinct authored daily lessons across Q1–Q4 (25/25/35/35), following the supplied school outline. Sources, period notes and teacher-review-pending status accompany the lessons. Grades 4 and 5 retain their 20 starter lessons each; this is not a claim of current curriculum certification or completed teacher approval.
+
+Home and gameplay Gabay use the same active lesson evidence, including published teacher edits. Gabay offers lesson explanations, language and vocabulary support, journal access, directions and the existing shared hint budget. Android read-aloud uses an installed offline Filipino/English voice and clearly reports unavailable voices. This is an offline lesson helper, not open-ended AI chat.
+
+Content refresh preserves existing lesson/interaction IDs, rewards, progress and detected teacher edits. Full authored quarter backgrounds and five-marker Next/Previous navigation remain intact. Regenerate content with `node tools/build_school_ap6.cjs` from the repository root.
+
+Validation: 54 Flutter tests, 25 backend tests, connected Firebase integration, navigation checks for 160 days/409 evidence locations, and Q1–Q4 WebGL checks passed. The debug Android APK compiled successfully. See the adjacent output artifacts `EduLearn-Gabay-verification.json`, `EduLearn-grade-content-audit.json` and `EduLearn-120-distinct-lessons.json` for review.
+
+The installer uses local Firebase emulators with login on first run. Start the existing local environment and connect Android using the repository tools before testing connected login. No live Firebase deployment or billing changes were made. Physical-device installation and audible TTS verification remain pending because no phone was connected at packaging time.
