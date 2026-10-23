@@ -52,6 +52,15 @@ try {
 }
 
 await auth.setCustomUserClaims(user.uid, { ...(user.customClaims ?? {}), role: 'admin' });
+const db = getFirestore();
+const existing = (await db.doc(`users/${user.uid}`).get()).data();
+await db.doc(`users/${user.uid}`).set({
+  role: existing?.role === 'teacher' ? 'teacher' : 'admin',
+  admin: true,
+  active: true,
+  email,
+  updatedAt: FieldValue.serverTimestamp(),
+}, { merge: true });
 await getFirestore().doc(`admins/${user.uid}`).set({
   displayName: user.displayName ?? email,
   email,
