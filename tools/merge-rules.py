@@ -1,15 +1,58 @@
-"""Combine current portal policy with the student contract, deterministically."""
+"""Combine current portal policy with the student contract, deterministically.
+
+Every patch must match its anchor exactly once; otherwise the script stops
+without writing, so an edited source can never silently drop a security check.
+
+  python tools/merge-rules.py           write firebase/firestore.rules (+ student copy)
+  python tools/merge-rules.py --check   exit 1 if the generated files are out of date
+"""
+import sys
 from pathlib import Path
+
 root = Path(__file__).resolve().parents[1]
-portal = (root / 'firebase/teacher-portal.source.rules').read_text(encoding='utf-8-sig')
-student = (root / 'apps/student_app/firebase/student-access.source.rules').read_text(encoding='utf-8-sig')
-portal = portal.replace("function isAdmin() { return signedIn() && request.auth.token.role == 'admin'; }", "function isAdmin() { return signedIn() && request.auth.token.role == 'admin' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('admin', false) == true); }")
-portal = portal.replace("function isMine(data) { return signedIn() && data.teacherId == uid(); }", "function approvedTeacher() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true; }\n    function isMine(data) { return approvedTeacher() && data.teacherId == uid(); }")
-portal = portal.replace('return classId is string &&', 'return approvedTeacher() && classId is string &&').replace('return studentId is string &&', 'return approvedTeacher() && studentId is string &&')
-portal = portal.replace("allow create: if signedIn() && uid() == teacherId\n        && request.resource.data.role == 'teacher';", "allow create: if false; // server-provisioned approved teachers only")
-portal = portal.replace('allow create, update: if isAdmin() && validStudent(request.resource.data);', 'allow create: if false; // trusted roster provisioning only\n      allow update: if isAdmin() && validStudent(request.resource.data) && request.resource.data.studentNumber == resource.data.studentNumber && request.resource.data.classId == resource.data.classId && request.resource.data.teacherId == resource.data.teacherId;')
-body = student.split('match /databases/{database}/documents {', 1)[1].rsplit('  }', 1)[0]
-body = body.replace('    function signedIn() { return request.auth != null; }', '')
+portal_path = root / 'firebase/teacher-portal.source.rules'
+student_path = root / 'apps/student_app/firebase/student-access.source.rules'
+outputs = [root / 'firebase/firestore.rules', root / 'apps/student_app/firebase/enrollment.firestore.rules']
+
+
+def swap(text, old, new, label):
+    count = text.count(old)
+    if count != 1:
+        sys.exit(f'merge-rules: anchor "{label}" found {count} times (expected 1) in the source rules. '
+                 'Update tools/merge-rules.py to match the edited source; nothing was written.')
+    return text.replace(old, new)
+
+
+portal = portal_path.read_text(encoding='utf-8-sig')
+student = student_path.read_text(encoding='utf-8-sig')
+
+portal = swap(portal,
+    "function isAdmin() { return signedIn() && request.auth.token.role == 'admin'; }",
+    "function isAdmin() { return signedIn() && request.auth.token.role == 'admin' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('admin', false) == true); }",
+    'isAdmin requires an active users/{uid} admin record')
+portal = swap(portal,
+    "function isMine(data) { return signedIn() && data.teacherId == uid(); }",
+    "function approvedTeacher() { return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher' && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true; }\n    function isMine(data) { return approvedTeacher() && data.teacherId == uid(); }",
+    'isMine requires an approved teacher')
+portal = swap(portal, 'return classId is string &&', 'return approvedTeacher() && classId is string &&',
+    'class ownership requires an approved teacher')
+portal = swap(portal, 'return studentId is string &&', 'return approvedTeacher() && studentId is string &&',
+    'student ownership requires an approved teacher')
+portal = swap(portal,
+    "allow create: if signedIn() && uid() == teacherId\n        && request.resource.data.role == 'teacher';",
+    "allow create: if false; // server-provisioned approved teachers only",
+    'no self-registered teacher profiles')
+portal = swap(portal,
+    'allow create, update: if isAdmin() && validStudent(request.resource.data);',
+    'allow create: if false; // trusted roster provisioning only\n      allow update: if isAdmin() && validStudent(request.resource.data) && request.resource.data.studentNumber == resource.data.studentNumber && request.resource.data.classId == resource.data.classId && request.resource.data.teacherId == resource.data.teacherId;',
+    'roster entries are provisioned by the server only')
+
+opening = 'match /databases/{database}/documents {'
+if student.count(opening) != 1 or '  }' not in student:
+    sys.exit('merge-rules: the student rules no longer have a single documents block; nothing was written.')
+body = student.split(opening, 1)[1].rsplit('  }', 1)[0]
+body = swap(body, '    function signedIn() { return request.auth != null; }', '',
+    'student signedIn() duplicate')
 extra = '''
     match /classes/{classId}/chapterGates/{venueId} {
       allow read: if teacher(classId) || student(classId) || isAdmin();
@@ -21,8 +64,17 @@ extra = '''
     }
 '''
 end = portal.rfind('  }')
+if end < 0:
+    sys.exit('merge-rules: the portal rules have no closing block; nothing was written.')
 combined = '// GENERATED by tools/merge-rules.py. Deploy only the workspace root policy.\n' + portal[:end] + body + extra + portal[end:]
-(root / 'firebase/firestore.rules').write_text(combined, encoding='utf-8')
-(root / 'apps/student_app/firebase/enrollment.firestore.rules').write_text(combined, encoding='utf-8')
-print('Combined current portal and student rules; no deployment performed.')
 
+if '--check' in sys.argv[1:]:
+    stale = [str(p.relative_to(root)) for p in outputs
+             if not p.exists() or p.read_text(encoding='utf-8') != combined]
+    if stale:
+        sys.exit('merge-rules: out of date, run python tools/merge-rules.py: ' + ', '.join(stale))
+    print('Generated rules are up to date.')
+else:
+    for p in outputs:
+        p.write_text(combined, encoding='utf-8')
+    print('Combined current portal and student rules; no deployment performed.')
