@@ -39,6 +39,23 @@ and the linked project. Do not run it against a project with real student data.
 Hosted checks passed: class creation, student enrollment, Grade 6 curriculum,
 server-validated character action, duplicate replay, denied direct progress writes,
 cross-student isolation and teacher disablement. Administrator email/password login
-has not been tested; the first administrator's email is still needed.
+was subsequently verified for synthetic demo staff accounts (see below).
+
+## Demo accounts
+
+`node scripts/seed-demo.mjs` seeds only a fresh, empty application. It refuses to
+run when app accounts/data or Storage objects exist. It removes stale test counters
+only while no accounts or roster entries exist, then creates a confirmed synthetic
+administrator, a confirmed synthetic teacher and one class/learner for each of
+Grades 4, 5 and 6. Passwords are generated randomly; no email is sent.
+
+The script obtains an administrative API key through the authenticated CLI and
+keeps it in memory only. The generated demo passwords and fresh seven-day student
+codes are written to ignored `../work/edulearn-demo-accounts.json`, never the repo.
+Student Auth accounts are created on first join; the seed leaves all three codes
+unused. Student sign-in requires the student number and join code, not class code.
+Teacher Auth and class-read checks pass, but the teacher portal itself is still on
+the Firebase path until its repositories are migrated. Do not broadly reset a
+populated database to rerun this seed; review the intended cleanup scope first.
 
 All requirements in `../docs/supabase-migration-acceptance.md` remain release gates.
