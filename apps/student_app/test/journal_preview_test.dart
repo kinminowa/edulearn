@@ -1,4 +1,4 @@
-import 'flutter_sdk_fonts.dart';
+import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -41,7 +41,9 @@ void main() {
         fontFamily: 'Baloo',
       );
       await ui.loadFontFromList(
-        await flutterSdkFont('materialicons-regular.otf'),
+        (await rootBundle.load(
+          'fonts/MaterialIcons-Regular.otf',
+        )).buffer.asUint8List(),
         fontFamily: 'MaterialIcons',
       );
     });
