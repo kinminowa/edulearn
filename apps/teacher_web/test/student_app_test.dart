@@ -118,7 +118,7 @@ void main() {
       expect(request['classId'], 'class-1');
       expect(request['revision'], 0);
       final edits = request['edits'] as List;
-      expect(edits.length, 20);
+      expect(edits.length, 120);
       expect(edits.first['prompt'], 'Which answer follows our lesson?');
       expect(edits.first.containsKey('grants'), false);
       expect(request.containsKey('gradeLevel'), false);
@@ -157,7 +157,12 @@ void main() {
       expect(find.text('Level 2'), findsOneWidget);
       expect(find.text('1/25'), findsOneWidget);
       expect(find.text('Teacher PDF'), findsOneWidget);
-      await tester.ensureVisible(find.text('Write lesson'));
+      await tester.scrollUntilVisible(
+        find.text('Write lesson'),
+        600,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Write lesson'));
       await tester.pump(const Duration(milliseconds: 400));
       await tester.enterText(find.byType(TextFormField).at(0), 'AP lesson');

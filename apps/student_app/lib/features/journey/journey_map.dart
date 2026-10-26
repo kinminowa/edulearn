@@ -93,7 +93,7 @@ class _JourneyMapScreenState extends State<JourneyMapScreen> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: store,
-    builder: (context, _) => store.curriculum!.gradeLevel == 6
+    builder: (context, _) => store.curriculum!.gradeLevel != null
         ? ChapterPreviewMap(
             store: store,
             opening: opening,

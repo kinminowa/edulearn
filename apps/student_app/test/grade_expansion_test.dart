@@ -8,6 +8,7 @@ import 'package:edulearn/features/journey/curriculum.dart';
 import 'package:edulearn/features/journey/journey_progress.dart';
 import 'package:edulearn/features/journey/gameplay_paths.dart';
 import 'package:edulearn/features/journey/chapter_preview_map.dart';
+import 'package:edulearn/features/journey/journey_map.dart';
 import 'progress_test.dart' show MemoryRepository;
 
 Map<String, dynamic> gradeData(int grade) => Map<String, dynamic>.from(
@@ -20,6 +21,21 @@ Map<String, dynamic> gradeData(int grade) => Map<String, dynamic>.from(
 
 void main() {
   for (final grade in [4, 5]) {
+    testWidgets('Grade $grade uses the same journey map component as Grade 6', (
+      tester,
+    ) async {
+      final store = StudentStore(
+        MemoryRepository(),
+        curriculum: Curriculum.fromJson(gradeData(grade)),
+      );
+      await tester.pumpWidget(
+        MaterialApp(home: JourneyMapScreen(store: store)),
+      );
+      await tester.pump();
+      expect(find.byType(ChapterPreviewMap), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    });
     test(
       'Grade $grade: all 120 levels appear exactly once in the shared quarter paths',
       () {
