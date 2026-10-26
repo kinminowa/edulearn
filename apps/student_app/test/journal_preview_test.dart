@@ -33,10 +33,6 @@ void main() {
     final boundary = GlobalKey();
     await tester.runAsync(() async {
       await ui.loadFontFromList(
-        await flutterSdkFont('roboto-regular.ttf'),
-        fontFamily: 'Roboto',
-      );
-      await ui.loadFontFromList(
         File('assets/fonts/Montserrat-Variable.ttf').readAsBytesSync(),
         fontFamily: 'Montserrat',
       );
@@ -45,7 +41,7 @@ void main() {
         fontFamily: 'Baloo',
       );
       await ui.loadFontFromList(
-        await flutterSdkFont('MaterialIcons-Regular.otf'),
+        await flutterSdkFont('materialicons-regular.otf'),
         fontFamily: 'MaterialIcons',
       );
     });
@@ -55,9 +51,7 @@ void main() {
         key: boundary,
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: eduTheme().copyWith(
-            textTheme: eduTheme().textTheme.apply(fontFamily: 'Roboto'),
-          ),
+          theme: eduTheme(),
           home: ExplorerJournalScreen(store: store),
         ),
       ),

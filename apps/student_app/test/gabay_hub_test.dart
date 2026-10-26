@@ -293,11 +293,7 @@ void main() {
         fontFamily: 'NotoSansSC',
       );
       await ui.loadFontFromList(
-        await flutterSdkFont('roboto-regular.ttf'),
-        fontFamily: 'Roboto',
-      );
-      await ui.loadFontFromList(
-        await flutterSdkFont('MaterialIcons-Regular.otf'),
+        await flutterSdkFont('materialicons-regular.otf'),
         fontFamily: 'MaterialIcons',
       );
     });
@@ -309,9 +305,7 @@ void main() {
         key: key,
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: eduTheme().copyWith(
-            textTheme: eduTheme().textTheme.apply(fontFamily: 'Roboto'),
-          ),
+          theme: eduTheme(),
           home: GabayHubScreen(
             store: store,
             gameplay: true,
