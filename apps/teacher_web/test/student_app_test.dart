@@ -136,6 +136,9 @@ void main() {
     expect(gameStageLabel('m1.b.d1'), 'Level 6');
     expect(gameStageLabel(null), 'Not started');
     expect(gameStageLabel('g6.q3.a.d4'), 'Grade 6 · Quarter 3 · Mission 4');
+    expect(gameStageLabel('g4.q1.c2.d1'), 'Grade 4 · Q1 · Chapter 2 · Day 1');
+    expect(gameStageLabel('g5.q4.c7.d5'), 'Grade 5 · Q4 · Chapter 7 · Day 5');
+    expect(gameStageLabel('pcc6.q3.c2.d4'), 'Grade 6 · Q3 · Chapter 2 · Day 4');
   });
   testWidgets(
     'teacher sees connected roster, game totals and published manuscripts',

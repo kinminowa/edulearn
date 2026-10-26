@@ -5,10 +5,10 @@ import 'package:cloud_functions/cloud_functions.dart';
 
 String gameStageLabel(Object? value) {
   final school = RegExp(
-    r'^pcc6\.q([1-4])\.c([1-9][0-9]*)\.d([1-5])$',
+    r'^(?:pcc|g)([456])\.q([1-4])\.c([1-9][0-9]*)\.d([1-5])$',
   ).firstMatch(value?.toString() ?? '');
   if (school != null) {
-    return 'Grade 6 · Q${school[1]} · Chapter ${school[2]} · Day ${school[3]}';
+    return 'Grade ${school[1]} · Q${school[2]} · Chapter ${school[3]} · Day ${school[4]}';
   }
   final quarter = RegExp(
     r'^g([456])\.q([1-4])\.a\.d([1-5])$',

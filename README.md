@@ -18,15 +18,19 @@ A role-based learning platform for Grade 4–6 students at Philippine Cultural C
 
 | Area | Verified result |
 |---|---|
-| Production Android APK | Version 0.1.0, build 18; signed ARM64 and ARMv7 APKs built; ARM64 installed and tested on TECNO Android 14 |
-| Production backend | Session-security migrations and all three audited Supabase Edge Functions deployed and verified |
-| Production phone smoke | Enrollment, Andres selection carried into gameplay, teacher lesson reading, game lesson completion, Level 2, and cold restart passed; full saved progress unchanged |
-| Physical-device acceptance | QA17 passed 25/25 cases covering all 18 characters, four quarter worlds, audio, movement, settings, progression, and recovery |
-| Automated verification | Final local audit: 333/333 cases and 10/10 Firebase integration scenarios passed; production backend: 18/18 live checks passed |
-| GitHub CI | Both `checks` and `integration` passed in the [verified run](https://github.com/kinminowa/edulearn/actions/runs/40277713370) |
-| APK distribution | Build 18 is ready for distribution; its public download links have **not** been published or updated by this release operation |
+| Production Android APK | Version 0.1.0, build 21, signed ARM64; upgraded and tested on TECNO Android 14. Earlier build 18 also has an ARMv7 artifact |
+| Production backend | Session-security migrations verified; `student-api` version 8 deployed with the 120-day Grade 4–5 expansion; `lesson-api` and `staff-admin` version 3 |
+| Production phone smoke | Grades 4 and 5 passed enrollment, Andres carry-over, teacher lesson reading, Day 1 completion, Level 2, exact saved-state preservation after cold restart, and the shared 120-level map on build 21. Grade 6 passed the earlier build 18 smoke; its catalog is unchanged |
+| Physical-device acceptance | Grades 4–5 passed eight representative new-quarter lesson cases plus QA20 map/upgrade checks. Earlier QA17 passed 25/25 cases covering all 18 characters, four worlds, audio, movement, settings, progression, and recovery |
+| Automated verification | Expanded suite: 12/12 Firebase integration scenarios, all app/portal suites, 37 student-function cases, 58 Supabase cases, world navigation, type checking and rules checks passed. All 120 days per grade are covered by engine tests |
+| GitHub CI | Both `checks` and `integration` passed for the expansion in [run 40293005979](https://github.com/kinminowa/edulearn/actions/runs/40293005979); the badge above tracks current `main` |
+| APK distribution | Build 21 ARM64 is verified locally; public APK download links have **not** been updated by this operation |
 
-These results cover the documented release scope. They do not establish full legacy portal parity, coverage of every Android device, or absence of future bugs. Grade 6 has the strongest end-to-end evidence; broader content limitations remain documented.
+The Grade 4–5 expansion contains 120 distinct learning days per grade (360 total), using the same gameplay, characters, controls and quarter maps. Grade 6 content is unchanged. See the [Grade 4–5 content and migration report](docs/quarter-worlds/07-grade4-5-expansion.md) for sources and progress preservation, and the [Grade 4–5 acceptance report](docs/audits/2026-10-26-grade4-5-acceptance.md) for build hashes and executed checks. Newly authored content and translations await teacher review. An APK installed locally or source pushed to GitHub does not automatically update public downloads.
+
+Verification covers the documented release scope, rather than full legacy portal parity or every Android device.
+
+The Grade 4–5 expansion passed both GitHub jobs (`checks` and `integration`) in [run 40293005979](https://github.com/kinminowa/edulearn/actions/runs/40293005979), using Node 22 and Flutter 3.41.6. This includes all 12 Firebase integration scenarios, the app/portal tests, backend tests, type checking and Firestore rules checks. Dependency audits of Supabase and both Firebase function trees report zero known vulnerabilities.
 
 - [Production release report: build, APK hashes, backend rollout, and phone results](docs/releases/2026-10-26-production-release.md)
 - [Android physical-device acceptance](docs/audits/2026-10-26-android-device-acceptance.md)
@@ -44,7 +48,7 @@ Attendance, messaging, schedules, rewards management, school rollups/exports, gu
 
 | Part | Folder | State |
 |---|---|---|
-| Student app (Android first) | `apps/student_app` | Enrollment, Grade 6 quests Q1–Q4, 18 characters, Gabay, lessons and classroom quizzes; physical acceptance and production smoke passed |
+| Student app (Android first) | `apps/student_app` | 120 days each for Grades 4–6, shared Q1–Q4 gameplay and 18 characters, Gabay, lessons and classroom quizzes; Grade 4–5 production phone smoke passed on build 21 |
 | Teacher website | `apps/teacher_web` | Built. Every sidebar page plus the **Student App** page (lessons, quest plans, chapter gates, guardian report previews) |
 | Admin website | `apps/admin_web` | Built. Teachers, classes and codes, class requests, rosters and passcodes, reports, settings |
 | Connected backend | `supabase/` | Production migrations and three Edge Functions deployed and verified |
