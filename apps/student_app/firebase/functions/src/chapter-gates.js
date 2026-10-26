@@ -3,7 +3,8 @@ const {getFirestore,FieldValue}=require('firebase-admin/firestore');
 const {onCall,HttpsError}=require('firebase-functions/v2/https');
 const {days}=require('./progress');
 const {tracks}=require('./grade-quests');
-const gradeVenues=tracks.flatMap(t=>t.markahan.venues);
+// Chapter gating needs IDs only; grade catalogs have different lesson metadata.
+const gradeVenues=tracks.flatMap(t=>t.markahan.venues.map(v=>({id:v.id,days:v.days.map(d=>({id:d.id}))})));
 const allDays=[...days,...gradeVenues.flatMap(v=>v.days.map(d=>({...d,venue:v})))];
 const venueIds=[...new Set(allDays.map(d=>d.venue.id))];
 function gateForAction(state,action,payload){
