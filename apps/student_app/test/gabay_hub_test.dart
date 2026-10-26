@@ -1,3 +1,4 @@
+import 'flutter_sdk_fonts.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -292,15 +293,11 @@ void main() {
         fontFamily: 'NotoSansSC',
       );
       await ui.loadFontFromList(
-        File(
-          'C:/flutter/bin/cache/artifacts/material_fonts/roboto-regular.ttf',
-        ).readAsBytesSync(),
+        await flutterSdkFont('roboto-regular.ttf'),
         fontFamily: 'Roboto',
       );
       await ui.loadFontFromList(
-        File(
-          'C:/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-        ).readAsBytesSync(),
+        await flutterSdkFont('MaterialIcons-Regular.otf'),
         fontFamily: 'MaterialIcons',
       );
     });

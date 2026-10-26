@@ -12,6 +12,7 @@ concurrency:
 env:
   FLUTTER_VERSION: '3.41.6'
   NODE_VERSION: '22'
+  NPM_VERSION: '11.11.0'
 
 jobs:
   checks:
@@ -32,6 +33,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '${{ env.FLUTTER_VERSION }}', channel: stable, cache: true }
 
+      - name: Use the lockfile-generating npm version
+        run: npm install --global npm@${{ env.NPM_VERSION }}
       - name: Rules are generated from their sources
         run: python3 tools/merge-rules.py --check
       - name: Flutter packages
@@ -79,6 +82,8 @@ jobs:
           cache-dependency-path: |
             firebase/functions/package-lock.json
             apps/student_app/firebase/functions/package-lock.json
+      - name: Use the lockfile-generating npm version
+        run: npm install --global npm@${{ env.NPM_VERSION }}
       - name: Install and build both function codebases
         run: |
           (cd firebase/functions && npm ci && npm run build)
