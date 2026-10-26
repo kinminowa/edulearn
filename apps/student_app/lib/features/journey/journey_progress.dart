@@ -23,11 +23,14 @@ class JourneyProgress {
       curriculum.quarterNumbers.every(quarterComplete);
   bool venueUnlocked(String id) {
     final index = curriculum.venues.indexWhere((v) => v.id == id);
-    return index == 0 ||
-        (index > 0 && venueComplete(curriculum.venues[index - 1].id));
+    return index >= 0 &&
+        curriculum.venues.take(index).every((v) => venueComplete(v.id));
   }
 
   bool unlocked(String id) {
+    if (curriculum.retainedCompleted.contains(id) && completed.contains(id)) {
+      return true;
+    }
     final day = curriculum.day(id);
     final venue = curriculum.venue(day.venueId);
     return venueUnlocked(venue.id) &&
@@ -115,6 +118,23 @@ class JourneyProgress {
     final savedCompleted = (data['completed'] as List? ?? [])
         .whereType<String>()
         .toSet();
+    // Preserve only server-validated starter credits after insertion of new prerequisites.
+    for (final day in curriculum.days) {
+      p.claims.addAll(
+        day.interactions
+            .where(
+              (i) =>
+                  curriculum.retainedClaims.contains(i.id) &&
+                  savedClaims.contains(i.id),
+            )
+            .map((i) => i.id),
+      );
+      if (curriculum.retainedCompleted.contains(day.id) &&
+          savedCompleted.contains(day.id) &&
+          p.readyToComplete(day.id)) {
+        p.completed.add(day.id);
+      }
+    }
     // Validate in curriculum order, so forged/stale future unlocks do not skip prerequisites.
     for (final day in curriculum.days) {
       if (!curriculum.venue(day.venueId).playable || !p.unlocked(day.id)) {

@@ -1,0 +1,3288 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "schemaVersion": 3,
+      "trackId": "ap-g4-v1",
+      "gradeLevel": 4,
+      "contentStatus": "teacher-review",
+      "source": {
+        "title": "DepEd MATATAG Araling Panlipunan Grades 4–10, August 2023",
+        "url": "https://eduksama.com/wp-content/uploads/2024/10/FINAL-MATATAG-Araling-Panlipunan-CG-2023-Grades-4-10.pdf",
+        "pages": "16–20"
+      },
+      "coverageNote": "Original starter missions across four quarters; not full competency coverage or an approved school lesson plan.",
+      "markahan": {
+        "id": "g4",
+        "title": "Grade 4 • Apat na Markahan",
+        "topic": "Araling Panlipunan",
+        "venues": [
+          {
+            "id": "g4.q1.a",
+            "code": "Q1",
+            "quarter": 1,
+            "title": "Heograpiya ng Pilipinas",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q1/q1_gameplay_setting.glb",
+              "navigation": "quarters/q1/q1_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/territory-map.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q1-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g4.q1.a.d1",
+                "number": 1,
+                "title": "Bantay-baybay",
+                "objective": "Siyasatin: Aling kabuhayan ang angkop sa lugar?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": 20.6,
+                  "z": 17
+                },
+                "destination": {
+                  "x": 24.2,
+                  "z": 19.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q1.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Bantay-baybay",
+                    "position": {
+                      "x": 22.4,
+                      "z": 18.2
+                    },
+                    "radius": 2.1,
+                    "context": "Ang pamayanan ay nasa pagitan ng lupa at dagat. Maraming bangka at lambat sa pampang.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling kabuhayan ang angkop sa lugar?",
+                      "answers": [
+                        "Pagtatanim ng gulay sa disyerto",
+                        "Pangingisda",
+                        "Pagmimina sa bundok"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Pangingisda. Ang pamayanan ay nasa pagitan ng lupa at dagat. Maraming bangka at lambat sa pampang."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Bantay-baybay",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q1.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "Ang pamayanan ay nasa pagitan ng lupa at dagat."
+                    },
+                    {
+                      "id": "g4.q1.a.d1.evidence2",
+                      "title": "Tala 2",
+                      "body": "Maraming bangka at lambat sa pampang."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Bantay-baybay",
+                  "objective": "Siyasatin: Aling kabuhayan ang angkop sa lugar?",
+                  "reading": "Ang pamayanan ay nasa pagitan ng lupa at dagat. Maraming bangka at lambat sa pampang.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q1.a.d2",
+                "number": 2,
+                "title": "Mambabasa ng mapa",
+                "objective": "Siyasatin: Ano ang ipinakikita ng asul na bahagi?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": 23,
+                  "z": 21.2
+                },
+                "destination": {
+                  "x": 25.4,
+                  "z": 21.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q1.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Mambabasa ng mapa",
+                    "position": {
+                      "x": 24.2,
+                      "z": 23
+                    },
+                    "radius": 2.1,
+                    "context": "Sa legend ng ating halimbawang mapa, ang asul ay tubig at ang berde ay lupa.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang ipinakikita ng asul na bahagi?",
+                      "answers": [
+                        "Bundok",
+                        "Kalsada",
+                        "Katubigan"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Katubigan. Sa legend ng ating halimbawang mapa, ang asul ay tubig at ang berde ay lupa."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Mambabasa ng mapa",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q1.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "Sa legend ng ating halimbawang mapa, ang asul ay tubig at ang berde ay lupa."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Mambabasa ng mapa",
+                  "objective": "Siyasatin: Ano ang ipinakikita ng asul na bahagi?",
+                  "reading": "Sa legend ng ating halimbawang mapa, ang asul ay tubig at ang berde ay lupa.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q1.a.d3",
+                "number": 3,
+                "title": "Mga pulong magkakaugnay",
+                "objective": "Siyasatin: Ano ang tawag sa pangkat ng mga pulo?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": 27.2,
+                  "z": 20
+                },
+                "destination": {
+                  "x": 30.2,
+                  "z": 19.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q1.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Mga pulong magkakaugnay",
+                    "position": {
+                      "x": 29,
+                      "z": 21.2
+                    },
+                    "radius": 2.1,
+                    "context": "Ang Pilipinas ay binubuo ng maraming pulo. Dinaraanan ng mga bangka ang katubigan upang maghatid ng produkto.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang tawag sa pangkat ng mga pulo?",
+                      "answers": [
+                        "Kapuluan",
+                        "Kontinente",
+                        "Tangway"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Kapuluan. Ang Pilipinas ay binubuo ng maraming pulo. Dinaraanan ng mga bangka ang katubigan upang maghatid ng produkto."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Mga pulong magkakaugnay",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q1.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "Ang Pilipinas ay binubuo ng maraming pulo."
+                    },
+                    {
+                      "id": "g4.q1.a.d3.evidence2",
+                      "title": "Tala 2",
+                      "body": "Dinaraanan ng mga bangka ang katubigan upang maghatid ng produkto."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Mga pulong magkakaugnay",
+                  "objective": "Siyasatin: Ano ang tawag sa pangkat ng mga pulo?",
+                  "reading": "Ang Pilipinas ay binubuo ng maraming pulo. Dinaraanan ng mga bangka ang katubigan upang maghatid ng produkto.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q1.a.d4",
+                "number": 4,
+                "title": "Direksiyon ng paglalakbay",
+                "objective": "Siyasatin: Saan tutungo mula sa paaralan upang makarating sa palengke?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": 31.4,
+                  "z": 21.2
+                },
+                "destination": {
+                  "x": 32,
+                  "z": 24.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q1.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Direksiyon ng paglalakbay",
+                    "position": {
+                      "x": 30.2,
+                      "z": 23
+                    },
+                    "radius": 2.1,
+                    "context": "Nasa hilaga ng paaralan ang palengke sa ating halimbawang mapa.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Saan tutungo mula sa paaralan upang makarating sa palengke?",
+                      "answers": [
+                        "Kanluran",
+                        "Hilaga",
+                        "Timog"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Hilaga. Nasa hilaga ng paaralan ang palengke sa ating halimbawang mapa."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Direksiyon ng paglalakbay",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q1.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "Nasa hilaga ng paaralan ang palengke sa ating halimbawang mapa."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Direksiyon ng paglalakbay",
+                  "objective": "Siyasatin: Saan tutungo mula sa paaralan upang makarating sa palengke?",
+                  "reading": "Nasa hilaga ng paaralan ang palengke sa ating halimbawang mapa.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q1.a.d5",
+                "number": 5,
+                "title": "Plano para sa pamayanan",
+                "objective": "Ilapat: Aling plano ang mas ligtas?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": 33.8,
+                  "z": 23
+                },
+                "destination": {
+                  "x": 33.2,
+                  "z": 20
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q1.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Plano para sa pamayanan",
+                    "position": {
+                      "x": 35,
+                      "z": 21.2
+                    },
+                    "radius": 2.1,
+                    "context": "May mga bahay sa mababang baybayin. Nagbabala ang barangay na maaaring tumaas ang tubig dahil sa bagyo.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling plano ang mas ligtas?",
+                      "answers": [
+                        "Manatili sa dalampasigan upang manood",
+                        "Itago ang babala sa mga kapitbahay",
+                        "Sundin ang abiso at pumunta sa itinalagang ligtas na lugar"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Sundin ang abiso at pumunta sa itinalagang ligtas na lugar. May mga bahay sa mababang baybayin. Nagbabala ang barangay na maaaring tumaas ang tubig dahil sa bagyo."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Plano para sa pamayanan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q1.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "May mga bahay sa mababang baybayin."
+                    },
+                    {
+                      "id": "g4.q1.a.d5.evidence2",
+                      "title": "Tala 2",
+                      "body": "Nagbabala ang barangay na maaaring tumaas ang tubig dahil sa bagyo."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Plano para sa pamayanan",
+                  "objective": "Ilapat: Aling plano ang mas ligtas?",
+                  "reading": "May mga bahay sa mababang baybayin. Nagbabala ang barangay na maaaring tumaas ang tubig dahil sa bagyo.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "g4.q2.a",
+            "code": "Q2",
+            "quarter": 2,
+            "title": "Pambansang ekonomiya",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q2/q2_gameplay_setting.glb",
+              "navigation": "quarters/q2/q2_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/q2-whole-map-v002.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q2-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g4.q2.a.d1",
+                "number": 1,
+                "title": "Yamang tubig",
+                "objective": "Siyasatin: Alin ang likas na yamang kaugnay nito?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": -12.2,
+                  "z": -3.4
+                },
+                "destination": {
+                  "x": -12.2,
+                  "z": -1
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q2.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Yamang tubig",
+                    "position": {
+                      "x": -10.4,
+                      "z": -2.2
+                    },
+                    "radius": 2.1,
+                    "context": "Nanggagaling sa dagat ang isdang ibinebenta sa palengke. Kailangang mapangalagaan ang tirahan ng isda.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Alin ang likas na yamang kaugnay nito?",
+                      "answers": [
+                        "Yamang mineral",
+                        "Yamang lupa lamang",
+                        "Yamang tubig"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Yamang tubig. Nanggagaling sa dagat ang isdang ibinebenta sa palengke. Kailangang mapangalagaan ang tirahan ng isda."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Yamang tubig",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q2.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "Nanggagaling sa dagat ang isdang ibinebenta sa palengke."
+                    },
+                    {
+                      "id": "g4.q2.a.d1.evidence2",
+                      "title": "Tala 2",
+                      "body": "Kailangang mapangalagaan ang tirahan ng isda."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Yamang tubig",
+                  "objective": "Siyasatin: Alin ang likas na yamang kaugnay nito?",
+                  "reading": "Nanggagaling sa dagat ang isdang ibinebenta sa palengke. Kailangang mapangalagaan ang tirahan ng isda.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q2.a.d2",
+                "number": 2,
+                "title": "Mula bukid sa hapag",
+                "objective": "Siyasatin: Aling sektor ang direktang nagtanim ng palay?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": -10.4,
+                  "z": 0.2
+                },
+                "destination": {
+                  "x": -12.2,
+                  "z": 3.8
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q2.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Mula bukid sa hapag",
+                    "position": {
+                      "x": -12.2,
+                      "z": 1.4
+                    },
+                    "radius": 2.1,
+                    "context": "Nagtanim ang magsasaka ng palay, giniling ito at naging bigas na iniluto sa tahanan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling sektor ang direktang nagtanim ng palay?",
+                      "answers": [
+                        "Agrikultura",
+                        "Transportasyon",
+                        "Komunikasyon"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Agrikultura. Nagtanim ang magsasaka ng palay, giniling ito at naging bigas na iniluto sa tahanan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Mula bukid sa hapag",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q2.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "Nagtanim ang magsasaka ng palay, giniling ito at naging bigas na iniluto sa tahanan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Mula bukid sa hapag",
+                  "objective": "Siyasatin: Aling sektor ang direktang nagtanim ng palay?",
+                  "reading": "Nagtanim ang magsasaka ng palay, giniling ito at naging bigas na iniluto sa tahanan.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q2.a.d3",
+                "number": 3,
+                "title": "Ugnayan ng hanapbuhay",
+                "objective": "Siyasatin: Ano ang ambag ng transportasyon sa ekonomiya?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": -10.4,
+                  "z": 5
+                },
+                "destination": {
+                  "x": -10.4,
+                  "z": 7.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q2.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Ugnayan ng hanapbuhay",
+                    "position": {
+                      "x": -12.2,
+                      "z": 6.2
+                    },
+                    "radius": 2.1,
+                    "context": "Inihatid ng drayber ang ani ng magsasaka sa pamilihan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang ambag ng transportasyon sa ekonomiya?",
+                      "answers": [
+                        "Pinapalitan nito ang lahat ng magsasaka",
+                        "Naiuugnay nito ang produkto at mamimili",
+                        "Pinatitigil nito ang lahat ng bentahan"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Naiuugnay nito ang produkto at mamimili. Inihatid ng drayber ang ani ng magsasaka sa pamilihan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Ugnayan ng hanapbuhay",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q2.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "Inihatid ng drayber ang ani ng magsasaka sa pamilihan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Ugnayan ng hanapbuhay",
+                  "objective": "Siyasatin: Ano ang ambag ng transportasyon sa ekonomiya?",
+                  "reading": "Inihatid ng drayber ang ani ng magsasaka sa pamilihan.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q2.a.d4",
+                "number": 4,
+                "title": "Pangangalaga sa yaman",
+                "objective": "Siyasatin: Bakit mahalaga ito?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": -12.2,
+                  "z": 8.6
+                },
+                "destination": {
+                  "x": -15.2,
+                  "z": 9.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q2.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Pangangalaga sa yaman",
+                    "position": {
+                      "x": -14,
+                      "z": 7.4
+                    },
+                    "radius": 2.1,
+                    "context": "Iminumungkahi ng samahan na iwasan ang mapanirang pangingisda.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Bakit mahalaga ito?",
+                      "answers": [
+                        "Nauubos agad ang lahat ng isda",
+                        "Hindi na kailangan ang malinis na tubig",
+                        "Napapanatili ang yamang-dagat para sa susunod na salinlahi"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Napapanatili ang yamang-dagat para sa susunod na salinlahi. Iminumungkahi ng samahan na iwasan ang mapanirang pangingisda."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Pangangalaga sa yaman",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q2.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "Iminumungkahi ng samahan na iwasan ang mapanirang pangingisda."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pangangalaga sa yaman",
+                  "objective": "Siyasatin: Bakit mahalaga ito?",
+                  "reading": "Iminumungkahi ng samahan na iwasan ang mapanirang pangingisda.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q2.a.d5",
+                "number": 5,
+                "title": "Matalinong proyekto",
+                "objective": "Ilapat: Aling proyekto ang makatutulong sa pangmatagalang pag-unlad?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": -16.4,
+                  "z": 11
+                },
+                "destination": {
+                  "x": -13.4,
+                  "z": 14
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q2.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Matalinong proyekto",
+                    "position": {
+                      "x": -14.6,
+                      "z": 12.2
+                    },
+                    "radius": 2.1,
+                    "context": "May pondong pambili ng kagamitan para sa kabuhayan. Kailangan ding iwasan ang polusyon sa ilog.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling proyekto ang makatutulong sa pangmatagalang pag-unlad?",
+                      "answers": [
+                        "Kabuhayang may wastong pamamahala ng basura",
+                        "Pagtatapon ng dumi sa ilog para makatipid",
+                        "Pagputol ng lahat ng bakawan"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Kabuhayang may wastong pamamahala ng basura. May pondong pambili ng kagamitan para sa kabuhayan. Kailangan ding iwasan ang polusyon sa ilog."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Matalinong proyekto",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q2.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "May pondong pambili ng kagamitan para sa kabuhayan."
+                    },
+                    {
+                      "id": "g4.q2.a.d5.evidence2",
+                      "title": "Tala 2",
+                      "body": "Kailangan ding iwasan ang polusyon sa ilog."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Matalinong proyekto",
+                  "objective": "Ilapat: Aling proyekto ang makatutulong sa pangmatagalang pag-unlad?",
+                  "reading": "May pondong pambili ng kagamitan para sa kabuhayan. Kailangan ding iwasan ang polusyon sa ilog.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "g4.q3.a",
+            "code": "Q3",
+            "quarter": 3,
+            "title": "Pambansang pamahalaan",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q3/q3_gameplay_setting.glb",
+              "navigation": "quarters/q3/q3_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/q3-themepark-whole-map-v001.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q3-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g4.q3.a.d1",
+                "number": 1,
+                "title": "Serbisyo sa mamamayan",
+                "objective": "Siyasatin: Ano ang layunin ng mga serbisyong ito?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": 37.4,
+                  "z": -25.8
+                },
+                "destination": {
+                  "x": 37.4,
+                  "z": -28.2
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g4.q3.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Serbisyo sa mamamayan",
+                    "position": {
+                      "x": 35.6,
+                      "z": -27
+                    },
+                    "radius": 2.1,
+                    "context": "May pampublikong paaralan at health center sa pamayanan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang layunin ng mga serbisyong ito?",
+                      "answers": [
+                        "Tugunan ang pangangailangan ng mamamayan",
+                        "Paglingkuran lamang ang mayayaman",
+                        "Ipagbawal ang pag-aaral"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Tugunan ang pangangailangan ng mamamayan. May pampublikong paaralan at health center sa pamayanan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Serbisyo sa mamamayan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q3.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "May pampublikong paaralan at health center sa pamayanan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Serbisyo sa mamamayan",
+                  "objective": "Siyasatin: Ano ang layunin ng mga serbisyong ito?",
+                  "reading": "May pampublikong paaralan at health center sa pamayanan.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q3.a.d2",
+                "number": 2,
+                "title": "Tatlong sangay",
+                "objective": "Siyasatin: Aling sangay ang pangunahing gumagawa ng batas?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": 35.6,
+                  "z": -29.4
+                },
+                "destination": {
+                  "x": 35,
+                  "z": -32.4
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g4.q3.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Tatlong sangay",
+                    "position": {
+                      "x": 36.8,
+                      "z": -31.2
+                    },
+                    "radius": 2.1,
+                    "context": "May magkakaibang tungkulin ang lehislatura, ehekutibo at hudikatura.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling sangay ang pangunahing gumagawa ng batas?",
+                      "answers": [
+                        "Ehekutibo",
+                        "Lehislatura",
+                        "Hudikatura"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Lehislatura. May magkakaibang tungkulin ang lehislatura, ehekutibo at hudikatura."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Tatlong sangay",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q3.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "May magkakaibang tungkulin ang lehislatura, ehekutibo at hudikatura."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Tatlong sangay",
+                  "objective": "Siyasatin: Aling sangay ang pangunahing gumagawa ng batas?",
+                  "reading": "May magkakaibang tungkulin ang lehislatura, ehekutibo at hudikatura.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q3.a.d3",
+                "number": 3,
+                "title": "Paggamit ng pondo",
+                "objective": "Siyasatin: Alin ang halimbawa ng serbisyong pampubliko?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": 33.2,
+                  "z": -31.2
+                },
+                "destination": {
+                  "x": 30.8,
+                  "z": -34.8
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g4.q3.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Paggamit ng pondo",
+                    "position": {
+                      "x": 32,
+                      "z": -33
+                    },
+                    "radius": 2.1,
+                    "context": "Ang buwis ay nakatutulong sa pagpopondo ng mga pampublikong serbisyo.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Alin ang halimbawa ng serbisyong pampubliko?",
+                      "answers": [
+                        "Pagbili ng personal na laruan ng opisyal",
+                        "Pagpili ng paboritong kulay",
+                        "Pag-aayos ng pampublikong kalsada"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Pag-aayos ng pampublikong kalsada. Ang buwis ay nakatutulong sa pagpopondo ng mga pampublikong serbisyo."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Paggamit ng pondo",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q3.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "Ang buwis ay nakatutulong sa pagpopondo ng mga pampublikong serbisyo."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Paggamit ng pondo",
+                  "objective": "Siyasatin: Alin ang halimbawa ng serbisyong pampubliko?",
+                  "reading": "Ang buwis ay nakatutulong sa pagpopondo ng mga pampublikong serbisyo.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q3.a.d4",
+                "number": 4,
+                "title": "Pakikinig sa pamayanan",
+                "objective": "Siyasatin: Paano makikilahok nang responsable?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": 29.6,
+                  "z": -33
+                },
+                "destination": {
+                  "x": 26.6,
+                  "z": -33.6
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g4.q3.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Pakikinig sa pamayanan",
+                    "position": {
+                      "x": 28.4,
+                      "z": -34.8
+                    },
+                    "radius": 2.1,
+                    "context": "May pagpupulong tungkol sa sirang tulay. Inaanyayahan ang mamamayan na magbigay ng maayos na mungkahi.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Paano makikilahok nang responsable?",
+                      "answers": [
+                        "Iulat ang problema at magmungkahi nang may paggalang",
+                        "Manira ng gamit sa pulong",
+                        "Pigilan ang lahat na magsalita"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Iulat ang problema at magmungkahi nang may paggalang. May pagpupulong tungkol sa sirang tulay. Inaanyayahan ang mamamayan na magbigay ng maayos na mungkahi."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Pakikinig sa pamayanan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q3.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "May pagpupulong tungkol sa sirang tulay."
+                    },
+                    {
+                      "id": "g4.q3.a.d4.evidence2",
+                      "title": "Tala 2",
+                      "body": "Inaanyayahan ang mamamayan na magbigay ng maayos na mungkahi."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pakikinig sa pamayanan",
+                  "objective": "Siyasatin: Paano makikilahok nang responsable?",
+                  "reading": "May pagpupulong tungkol sa sirang tulay. Inaanyayahan ang mamamayan na magbigay ng maayos na mungkahi.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q3.a.d5",
+                "number": 5,
+                "title": "Pananagutan",
+                "objective": "Ilapat: Anong pagpapahalaga ang ipinakikita?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": 24.8,
+                  "z": -34.8
+                },
+                "destination": {
+                  "x": 25.4,
+                  "z": -31.8
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g4.q3.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Pananagutan",
+                    "position": {
+                      "x": 23.6,
+                      "z": -33
+                    },
+                    "radius": 2.1,
+                    "context": "May nakalaang pondong panglinis ng ilog. Humihingi ang mamamayan ng malinaw na ulat ng paggasta.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Anong pagpapahalaga ang ipinakikita?",
+                      "answers": [
+                        "Pagbibigay ng pondo sa kaibigan lamang",
+                        "Pananagutan at pagiging bukas sa mamamayan",
+                        "Paglilihim sa lahat ng paggasta"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Pananagutan at pagiging bukas sa mamamayan. May nakalaang pondong panglinis ng ilog. Humihingi ang mamamayan ng malinaw na ulat ng paggasta."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Pananagutan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q3.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "May nakalaang pondong panglinis ng ilog."
+                    },
+                    {
+                      "id": "g4.q3.a.d5.evidence2",
+                      "title": "Tala 2",
+                      "body": "Humihingi ang mamamayan ng malinaw na ulat ng paggasta."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pananagutan",
+                  "objective": "Ilapat: Anong pagpapahalaga ang ipinakikita?",
+                  "reading": "May nakalaang pondong panglinis ng ilog. Humihingi ang mamamayan ng malinaw na ulat ng paggasta.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "g4.q4.a",
+            "code": "Q4",
+            "quarter": 4,
+            "title": "Pagkakakilanlan at pagkamamamayan",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q4/q4_gameplay_setting.glb",
+              "navigation": "quarters/q4/q4_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/q4-themepark-whole-map-v001.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q4-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g4.q4.a.d1",
+                "number": 1,
+                "title": "Mga sagisag",
+                "objective": "Siyasatin: Paano ito pahahalagahan?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": -30.6,
+                  "z": -2.8
+                },
+                "destination": {
+                  "x": -30,
+                  "z": 0.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q4.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Mga sagisag",
+                    "position": {
+                      "x": -31.8,
+                      "z": -1
+                    },
+                    "radius": 2.1,
+                    "context": "Ang watawat ay isa sa mga pambansang sagisag ng Pilipinas.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Paano ito pahahalagahan?",
+                      "answers": [
+                        "Sirain ito para sa laro",
+                        "Igalang ito at alamin ang kahulugan nito",
+                        "Gamitin ito bilang basahan"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Igalang ito at alamin ang kahulugan nito. Ang watawat ay isa sa mga pambansang sagisag ng Pilipinas."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Mga sagisag",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q4.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "Ang watawat ay isa sa mga pambansang sagisag ng Pilipinas."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Mga sagisag",
+                  "objective": "Siyasatin: Paano ito pahahalagahan?",
+                  "reading": "Ang watawat ay isa sa mga pambansang sagisag ng Pilipinas.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q4.a.d2",
+                "number": 2,
+                "title": "Karapatan ng bata",
+                "objective": "Siyasatin: Aling karapatan ang tinutukoy?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": -28.8,
+                  "z": -1.6
+                },
+                "destination": {
+                  "x": -28.8,
+                  "z": -5.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q4.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Karapatan ng bata",
+                    "position": {
+                      "x": -27.6,
+                      "z": -3.4
+                    },
+                    "radius": 2.1,
+                    "context": "Lahat ng bata ay dapat magkaroon ng pagkakataong matuto sa ligtas na kapaligiran.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling karapatan ang tinutukoy?",
+                      "answers": [
+                        "Karapatang manakit",
+                        "Karapatang kumuha ng gamit ng iba",
+                        "Karapatan sa edukasyon"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Karapatan sa edukasyon. Lahat ng bata ay dapat magkaroon ng pagkakataong matuto sa ligtas na kapaligiran."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Karapatan ng bata",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q4.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "Lahat ng bata ay dapat magkaroon ng pagkakataong matuto sa ligtas na kapaligiran."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Karapatan ng bata",
+                  "objective": "Siyasatin: Aling karapatan ang tinutukoy?",
+                  "reading": "Lahat ng bata ay dapat magkaroon ng pagkakataong matuto sa ligtas na kapaligiran.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q4.a.d3",
+                "number": 3,
+                "title": "Tungkulin sa kapuwa",
+                "objective": "Siyasatin: Ano ang magalang na pakikitungo?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": -30,
+                  "z": -7
+                },
+                "destination": {
+                  "x": -32.4,
+                  "z": -7
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q4.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Tungkulin sa kapuwa",
+                    "position": {
+                      "x": -31.2,
+                      "z": -5.2
+                    },
+                    "radius": 2.1,
+                    "context": "May bagong kaklaseng nagsasalita ng ibang wika sa bahay.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang magalang na pakikitungo?",
+                      "answers": [
+                        "Isama siya at igalang ang kaniyang wika",
+                        "Pagtawanan ang kaniyang pananalita",
+                        "Ipagbawal siyang makipaglaro"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Isama siya at igalang ang kaniyang wika. May bagong kaklaseng nagsasalita ng ibang wika sa bahay."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Tungkulin sa kapuwa",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q4.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "May bagong kaklaseng nagsasalita ng ibang wika sa bahay."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Tungkulin sa kapuwa",
+                  "objective": "Siyasatin: Ano ang magalang na pakikitungo?",
+                  "reading": "May bagong kaklaseng nagsasalita ng ibang wika sa bahay.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q4.a.d4",
+                "number": 4,
+                "title": "Pagkakaisa sa pagkakaiba",
+                "objective": "Siyasatin: Ano ang mabuting pananaw sa pagkakaibang ito?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": -31.2,
+                  "z": -8.8
+                },
+                "destination": {
+                  "x": -25.8,
+                  "z": -7
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q4.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Pagkakaisa sa pagkakaiba",
+                    "position": {
+                      "x": -27.6,
+                      "z": -8.2
+                    },
+                    "radius": 2.1,
+                    "context": "Iba-iba ang pagkain, wika at kaugalian ng mga rehiyon sa bansa.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang mabuting pananaw sa pagkakaibang ito?",
+                      "answers": [
+                        "Walang halaga ang ibang rehiyon",
+                        "Bahagi ito ng mayamang kulturang Pilipino",
+                        "May iisang kulturang dapat sundin ng lahat"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Bahagi ito ng mayamang kulturang Pilipino. Iba-iba ang pagkain, wika at kaugalian ng mga rehiyon sa bansa."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Pagkakaisa sa pagkakaiba",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q4.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "Iba-iba ang pagkain, wika at kaugalian ng mga rehiyon sa bansa."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pagkakaisa sa pagkakaiba",
+                  "objective": "Siyasatin: Ano ang mabuting pananaw sa pagkakaibang ito?",
+                  "reading": "Iba-iba ang pagkain, wika at kaugalian ng mga rehiyon sa bansa.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g4.q4.a.d5",
+                "number": 5,
+                "title": "Munting mamamayan",
+                "objective": "Ilapat: Aling gawain ang nagpapakita ng responsableng pagkamamamayan?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": -24.6,
+                  "z": -5.2
+                },
+                "destination": {
+                  "x": -22.2,
+                  "z": -9.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g4.q4.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Munting mamamayan",
+                    "position": {
+                      "x": -23.4,
+                      "z": -7.6
+                    },
+                    "radius": 2.1,
+                    "context": "Naglulunsad ang klase ng kampanya upang pangalagaan ang pampublikong parke.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling gawain ang nagpapakita ng responsableng pagkamamamayan?",
+                      "answers": [
+                        "Sirain ang mga halaman",
+                        "Iwan ang paglilinis sa iba palagi",
+                        "Makilahok at hikayatin ang wastong pagtatapon ng basura"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Makilahok at hikayatin ang wastong pagtatapon ng basura. Naglulunsad ang klase ng kampanya upang pangalagaan ang pampublikong parke."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 4,
+                "adventure": {
+                  "title": "Misiyon: Munting mamamayan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g4.q4.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "Naglulunsad ang klase ng kampanya upang pangalagaan ang pampublikong parke."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Munting mamamayan",
+                  "objective": "Ilapat: Aling gawain ang nagpapakita ng responsableng pagkamamamayan?",
+                  "reading": "Naglulunsad ang klase ng kampanya upang pangalagaan ang pampublikong parke.",
+                  "english": "Read the evidence for this Grade 4 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 3,
+      "trackId": "ap-g5-v1",
+      "gradeLevel": 5,
+      "contentStatus": "teacher-review",
+      "source": {
+        "title": "DepEd MATATAG Araling Panlipunan Grades 4–10, August 2023",
+        "url": "https://eduksama.com/wp-content/uploads/2024/10/FINAL-MATATAG-Araling-Panlipunan-CG-2023-Grades-4-10.pdf",
+        "pages": "22–30"
+      },
+      "coverageNote": "Original starter missions across four quarters; not full competency coverage or an approved school lesson plan.",
+      "markahan": {
+        "id": "g5",
+        "title": "Grade 5 • Apat na Markahan",
+        "topic": "Araling Panlipunan",
+        "venues": [
+          {
+            "id": "g5.q1.a",
+            "code": "Q1",
+            "quarter": 1,
+            "title": "Pinagmulan at mga sinaunang bayan",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q1/q1_gameplay_setting.glb",
+              "navigation": "quarters/q1/q1_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/territory-map.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q1-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g5.q1.a.d1",
+                "number": 1,
+                "title": "Siyasatin ang bakas",
+                "objective": "Siyasatin: Bakit mahalaga ang maayos na pagtatala?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": 20.6,
+                  "z": 17
+                },
+                "destination": {
+                  "x": 24.2,
+                  "z": 19.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q1.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Siyasatin ang bakas",
+                    "position": {
+                      "x": 22.4,
+                      "z": 18.2
+                    },
+                    "radius": 2.1,
+                    "context": "May natagpuang lumang palayok at kasangkapan sa isang pook. Itinatala ng arkeologo ang lugar at lalim na pinagmulan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Bakit mahalaga ang maayos na pagtatala?",
+                      "answers": [
+                        "Ginagawa nitong tiyak ang lahat ng hula",
+                        "Pinapalitan nito ang pagsusuri sa bagay",
+                        "Nakatutulong ito sa pag-unawa sa gamit at panahon ng ebidensiya"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Nakatutulong ito sa pag-unawa sa gamit at panahon ng ebidensiya. May natagpuang lumang palayok at kasangkapan sa isang pook. Itinatala ng arkeologo ang lugar at lalim na pinagmulan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Siyasatin ang bakas",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q1.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "May natagpuang lumang palayok at kasangkapan sa isang pook."
+                    },
+                    {
+                      "id": "g5.q1.a.d1.evidence2",
+                      "title": "Tala 2",
+                      "body": "Itinatala ng arkeologo ang lugar at lalim na pinagmulan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Siyasatin ang bakas",
+                  "objective": "Siyasatin: Bakit mahalaga ang maayos na pagtatala?",
+                  "reading": "May natagpuang lumang palayok at kasangkapan sa isang pook. Itinatala ng arkeologo ang lugar at lalim na pinagmulan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q1.a.d2",
+                "number": 2,
+                "title": "Salaysay at ebidensiya",
+                "objective": "Siyasatin: Paano wastong pag-aaralan ang dalawang paliwanag?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": 23,
+                  "z": 21.2
+                },
+                "destination": {
+                  "x": 25.4,
+                  "z": 21.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q1.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Salaysay at ebidensiya",
+                    "position": {
+                      "x": 24.2,
+                      "z": 23
+                    },
+                    "radius": 2.1,
+                    "context": "May alamat tungkol sa pinagmulan ng pulo at may pag-aaral tungkol sa paggalaw ng lupa.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Paano wastong pag-aaralan ang dalawang paliwanag?",
+                      "answers": [
+                        "Kilalanin ang uri at ebidensiya ng bawat paliwanag",
+                        "Ituring na siyentipikong pagsukat ang lahat ng alamat",
+                        "Huwag suriin ang anumang sanggunian"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Kilalanin ang uri at ebidensiya ng bawat paliwanag. May alamat tungkol sa pinagmulan ng pulo at may pag-aaral tungkol sa paggalaw ng lupa."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Salaysay at ebidensiya",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q1.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "May alamat tungkol sa pinagmulan ng pulo at may pag-aaral tungkol sa paggalaw ng lupa."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Salaysay at ebidensiya",
+                  "objective": "Siyasatin: Paano wastong pag-aaralan ang dalawang paliwanag?",
+                  "reading": "May alamat tungkol sa pinagmulan ng pulo at may pag-aaral tungkol sa paggalaw ng lupa.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q1.a.d3",
+                "number": 3,
+                "title": "Pamayanang baybayin",
+                "objective": "Siyasatin: Anong ugnayan ang maaaring siyasatin?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": 27.2,
+                  "z": 20
+                },
+                "destination": {
+                  "x": 30.2,
+                  "z": 19.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q1.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Pamayanang baybayin",
+                    "position": {
+                      "x": 29,
+                      "z": 21.2
+                    },
+                    "radius": 2.1,
+                    "context": "Ang isang sinaunang pamayanan ay malapit sa dagat at may mga bangkang pangkalakalan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Anong ugnayan ang maaaring siyasatin?",
+                      "answers": [
+                        "Pangalan ng kasalukuyang mall",
+                        "Heograpiya at kabuhayan ng pamayanan",
+                        "Kulay ng bangka at dami ng bituin lamang"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Heograpiya at kabuhayan ng pamayanan. Ang isang sinaunang pamayanan ay malapit sa dagat at may mga bangkang pangkalakalan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pamayanang baybayin",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q1.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "Ang isang sinaunang pamayanan ay malapit sa dagat at may mga bangkang pangkalakalan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pamayanang baybayin",
+                  "objective": "Siyasatin: Anong ugnayan ang maaaring siyasatin?",
+                  "reading": "Ang isang sinaunang pamayanan ay malapit sa dagat at may mga bangkang pangkalakalan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q1.a.d4",
+                "number": 4,
+                "title": "Pamumuno noon",
+                "objective": "Siyasatin: Ano ang dapat tandaan sa paghahambing sa kasalukuyan?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": 31.4,
+                  "z": 21.2
+                },
+                "destination": {
+                  "x": 32,
+                  "z": 24.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q1.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Pamumuno noon",
+                    "position": {
+                      "x": 30.2,
+                      "z": 23
+                    },
+                    "radius": 2.1,
+                    "context": "Sa maraming sinaunang barangay, ang datu ay may tungkuling mamuno sa pamayanan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang dapat tandaan sa paghahambing sa kasalukuyan?",
+                      "answers": [
+                        "Ipagpalagay na magkapareho ang lahat ng batas noon at ngayon",
+                        "Gamitin lamang ang kasalukuyang larawan",
+                        "Suriin ang magkaibang panahon at tungkulin"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Suriin ang magkaibang panahon at tungkulin. Sa maraming sinaunang barangay, ang datu ay may tungkuling mamuno sa pamayanan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pamumuno noon",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q1.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "Sa maraming sinaunang barangay, ang datu ay may tungkuling mamuno sa pamayanan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pamumuno noon",
+                  "objective": "Siyasatin: Ano ang dapat tandaan sa paghahambing sa kasalukuyan?",
+                  "reading": "Sa maraming sinaunang barangay, ang datu ay may tungkuling mamuno sa pamayanan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q1.a.d5",
+                "number": 5,
+                "title": "Kababaihan sa kasaysayan",
+                "objective": "Ilapat: Anong kongklusyon ang makatuwiran?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": 33.8,
+                  "z": 23
+                },
+                "destination": {
+                  "x": 33.2,
+                  "z": 20
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q1.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Kababaihan sa kasaysayan",
+                    "position": {
+                      "x": 35,
+                      "z": 21.2
+                    },
+                    "radius": 2.1,
+                    "context": "Inilalarawan ng mga sanggunian ang kababaihang namumuno sa ritwal, nakikipagkalakalan at may iba pang tungkulin.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Anong kongklusyon ang makatuwiran?",
+                      "answers": [
+                        "Mahalagang pag-aralan ang iba-ibang ambag ng kababaihan",
+                        "Walang gampanin ang kababaihan noon",
+                        "Iisa ang tungkulin ng lahat ng babae sa bawat pamayanan"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Mahalagang pag-aralan ang iba-ibang ambag ng kababaihan. Inilalarawan ng mga sanggunian ang kababaihang namumuno sa ritwal, nakikipagkalakalan at may iba pang tungkulin."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 1,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Kababaihan sa kasaysayan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q1.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "Inilalarawan ng mga sanggunian ang kababaihang namumuno sa ritwal, nakikipagkalakalan at may iba pang tungkulin."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Kababaihan sa kasaysayan",
+                  "objective": "Ilapat: Anong kongklusyon ang makatuwiran?",
+                  "reading": "Inilalarawan ng mga sanggunian ang kababaihang namumuno sa ritwal, nakikipagkalakalan at may iba pang tungkulin.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "g5.q2.a",
+            "code": "Q2",
+            "quarter": 2,
+            "title": "Sinaunang kalinangang bayan",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q2/q2_gameplay_setting.glb",
+              "navigation": "quarters/q2/q2_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/q2-whole-map-v002.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q2-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g5.q2.a.d1",
+                "number": 1,
+                "title": "Pamana ng pagsulat",
+                "objective": "Siyasatin: Ano ang ipinahihiwatig nito?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": -12.2,
+                  "z": -3.4
+                },
+                "destination": {
+                  "x": -12.2,
+                  "z": -1
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q2.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Pamana ng pagsulat",
+                    "position": {
+                      "x": -10.4,
+                      "z": -2.2
+                    },
+                    "radius": 2.1,
+                    "context": "Makikita sa ilang makasaysayang tala ang paggamit ng baybayin.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang ipinahihiwatig nito?",
+                      "answers": [
+                        "May mga sinaunang pamayanang may sistema ng pagsulat",
+                        "Walang anumang komunikasyon noon",
+                        "Lahat ng mamamayan ay gumamit ng iisang paraan sa lahat ng panahon"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "May mga sinaunang pamayanang may sistema ng pagsulat. Makikita sa ilang makasaysayang tala ang paggamit ng baybayin."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pamana ng pagsulat",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q2.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "Makikita sa ilang makasaysayang tala ang paggamit ng baybayin."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pamana ng pagsulat",
+                  "objective": "Siyasatin: Ano ang ipinahihiwatig nito?",
+                  "reading": "Makikita sa ilang makasaysayang tala ang paggamit ng baybayin.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q2.a.d2",
+                "number": 2,
+                "title": "Paglalayag at palitan",
+                "objective": "Siyasatin: Ano ang maaaring ipahiwatig, matapos suriin ang pinagmulan?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": -10.4,
+                  "z": 0.2
+                },
+                "destination": {
+                  "x": -12.2,
+                  "z": 3.8
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q2.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Paglalayag at palitan",
+                    "position": {
+                      "x": -12.2,
+                      "z": 1.4
+                    },
+                    "radius": 2.1,
+                    "context": "May mga kagamitang mula sa ibang lugar na natagpuan sa pook pangkalakalan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang maaaring ipahiwatig, matapos suriin ang pinagmulan?",
+                      "answers": [
+                        "Lahat ng bagay ay gawa sa iisang bahay",
+                        "May ugnayan at palitan ng produkto sa ibang pamayanan",
+                        "Walang naglalakbay noon"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "May ugnayan at palitan ng produkto sa ibang pamayanan. May mga kagamitang mula sa ibang lugar na natagpuan sa pook pangkalakalan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Paglalayag at palitan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q2.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "May mga kagamitang mula sa ibang lugar na natagpuan sa pook pangkalakalan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Paglalayag at palitan",
+                  "objective": "Siyasatin: Ano ang maaaring ipahiwatig, matapos suriin ang pinagmulan?",
+                  "reading": "May mga kagamitang mula sa ibang lugar na natagpuan sa pook pangkalakalan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q2.a.d3",
+                "number": 3,
+                "title": "Paggalang sa paniniwala",
+                "objective": "Siyasatin: Paano ito pag-aaralan?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": -10.4,
+                  "z": 5
+                },
+                "destination": {
+                  "x": -10.4,
+                  "z": 7.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q2.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Paggalang sa paniniwala",
+                    "position": {
+                      "x": -12.2,
+                      "z": 6.2
+                    },
+                    "radius": 2.1,
+                    "context": "Iba-iba ang paniniwala at ritwal ng mga sinaunang pamayanan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Paano ito pag-aaralan?",
+                      "answers": [
+                        "Tawaging walang halaga ang lahat ng paniniwala",
+                        "Ipagpalagay na iisa ang lahat ng pamayanan",
+                        "Unawain ang konteksto at igalang ang pagkakaiba"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Unawain ang konteksto at igalang ang pagkakaiba. Iba-iba ang paniniwala at ritwal ng mga sinaunang pamayanan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Paggalang sa paniniwala",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q2.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "Iba-iba ang paniniwala at ritwal ng mga sinaunang pamayanan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Paggalang sa paniniwala",
+                  "objective": "Siyasatin: Paano ito pag-aaralan?",
+                  "reading": "Iba-iba ang paniniwala at ritwal ng mga sinaunang pamayanan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q2.a.d4",
+                "number": 4,
+                "title": "Kalinangang buhay",
+                "objective": "Siyasatin: Ano ang ipinakikita ng gawaing ito?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": -12.2,
+                  "z": 8.6
+                },
+                "destination": {
+                  "x": -15.2,
+                  "z": 9.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q2.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Kalinangang buhay",
+                    "position": {
+                      "x": -14,
+                      "z": 7.4
+                    },
+                    "radius": 2.1,
+                    "context": "May pamayanang nagpapatuloy sa paghahabi at itinuturo ito sa kabataan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang ipinakikita ng gawaing ito?",
+                      "answers": [
+                        "Pagpapatuloy at pagpapasa ng kaalamang pangkultura",
+                        "Pagkawala ng lahat ng kultura",
+                        "Pagbabawal sa bagong henerasyon na matuto"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Pagpapatuloy at pagpapasa ng kaalamang pangkultura. May pamayanang nagpapatuloy sa paghahabi at itinuturo ito sa kabataan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Kalinangang buhay",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q2.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "May pamayanang nagpapatuloy sa paghahabi at itinuturo ito sa kabataan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Kalinangang buhay",
+                  "objective": "Siyasatin: Ano ang ipinakikita ng gawaing ito?",
+                  "reading": "May pamayanang nagpapatuloy sa paghahabi at itinuturo ito sa kabataan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q2.a.d5",
+                "number": 5,
+                "title": "Palitan ng kultura",
+                "objective": "Ilapat: Aling pahayag ang mas maingat?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": -16.4,
+                  "z": 11
+                },
+                "destination": {
+                  "x": -13.4,
+                  "z": 14
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q2.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Palitan ng kultura",
+                    "position": {
+                      "x": -14.6,
+                      "z": 12.2
+                    },
+                    "radius": 2.1,
+                    "context": "Sa pakikipagkalakalan, naipapasa rin ang ideya at mga kasanayan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling pahayag ang mas maingat?",
+                      "answers": [
+                        "Laging nawawala agad ang sariling kultura",
+                        "Maaaring magbago ang kultura sa pakikipag-ugnayan",
+                        "Hindi kailanman nagbabago ang kultura"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Maaaring magbago ang kultura sa pakikipag-ugnayan. Sa pakikipagkalakalan, naipapasa rin ang ideya at mga kasanayan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 2,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Palitan ng kultura",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q2.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "Sa pakikipagkalakalan, naipapasa rin ang ideya at mga kasanayan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Palitan ng kultura",
+                  "objective": "Ilapat: Aling pahayag ang mas maingat?",
+                  "reading": "Sa pakikipagkalakalan, naipapasa rin ang ideya at mga kasanayan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "g5.q3.a",
+            "code": "Q3",
+            "quarter": 3,
+            "title": "Pagtugon sa kolonyalismong Espanyol",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q3/q3_gameplay_setting.glb",
+              "navigation": "quarters/q3/q3_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/q3-themepark-whole-map-v001.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q3-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g5.q3.a.d1",
+                "number": 1,
+                "title": "Pagbabago ng pamayanan",
+                "objective": "Siyasatin: Anong pagbabago ang dapat siyasatin?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": 37.4,
+                  "z": -25.8
+                },
+                "destination": {
+                  "x": 37.4,
+                  "z": -28.2
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g5.q3.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Pagbabago ng pamayanan",
+                    "position": {
+                      "x": 35.6,
+                      "z": -27
+                    },
+                    "radius": 2.1,
+                    "context": "Sa ilang lugar, pinagsama ang mga pamayanan sa ilalim ng patakarang reduccion.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Anong pagbabago ang dapat siyasatin?",
+                      "answers": [
+                        "Pagdami ng eroplano noon",
+                        "Paninirahan at pamamahala sa mga pamayanan",
+                        "Pag-iral ng internet noon"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Paninirahan at pamamahala sa mga pamayanan. Sa ilang lugar, pinagsama ang mga pamayanan sa ilalim ng patakarang reduccion."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pagbabago ng pamayanan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q3.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "Sa ilang lugar, pinagsama ang mga pamayanan sa ilalim ng patakarang reduccion."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pagbabago ng pamayanan",
+                  "objective": "Siyasatin: Anong pagbabago ang dapat siyasatin?",
+                  "reading": "Sa ilang lugar, pinagsama ang mga pamayanan sa ilalim ng patakarang reduccion.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q3.a.d2",
+                "number": 2,
+                "title": "Buhay sa ilalim ng patakaran",
+                "objective": "Siyasatin: Ano ang mahalagang tanong sa pagsusuri?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": 35.6,
+                  "z": -29.4
+                },
+                "destination": {
+                  "x": 35,
+                  "z": -32.4
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g5.q3.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Buhay sa ilalim ng patakaran",
+                    "position": {
+                      "x": 36.8,
+                      "z": -31.2
+                    },
+                    "radius": 2.1,
+                    "context": "May tala tungkol sa sapilitang paggawa sa panahon ng kolonyalismong Espanyol.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang mahalagang tanong sa pagsusuri?",
+                      "answers": [
+                        "Anong tatak ng telepono ang gamit nila?",
+                        "Paano sila bumoto online?",
+                        "Paano naapektuhan ang kabuhayan at pamilya ng mga tao?"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Paano naapektuhan ang kabuhayan at pamilya ng mga tao?. May tala tungkol sa sapilitang paggawa sa panahon ng kolonyalismong Espanyol."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Buhay sa ilalim ng patakaran",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q3.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "May tala tungkol sa sapilitang paggawa sa panahon ng kolonyalismong Espanyol."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Buhay sa ilalim ng patakaran",
+                  "objective": "Siyasatin: Ano ang mahalagang tanong sa pagsusuri?",
+                  "reading": "May tala tungkol sa sapilitang paggawa sa panahon ng kolonyalismong Espanyol.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q3.a.d3",
+                "number": 3,
+                "title": "Mga tinig ng pagtutol",
+                "objective": "Siyasatin: Ano ang ipinakikita ng mga pagtutol?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": 33.2,
+                  "z": -31.2
+                },
+                "destination": {
+                  "x": 30.8,
+                  "z": -34.8
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g5.q3.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Mga tinig ng pagtutol",
+                    "position": {
+                      "x": 32,
+                      "z": -33
+                    },
+                    "radius": 2.1,
+                    "context": "May mga pamayanang tumutol sa pang-aabuso sa buwis at paggawa.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang ipinakikita ng mga pagtutol?",
+                      "answers": [
+                        "May pagkilos laban sa mga suliraning nararanasan",
+                        "Lahat ay laging sumang-ayon sa lahat ng patakaran",
+                        "Walang epekto ang mga patakaran sa tao"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "May pagkilos laban sa mga suliraning nararanasan. May mga pamayanang tumutol sa pang-aabuso sa buwis at paggawa."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Mga tinig ng pagtutol",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q3.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "May mga pamayanang tumutol sa pang-aabuso sa buwis at paggawa."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Mga tinig ng pagtutol",
+                  "objective": "Siyasatin: Ano ang ipinakikita ng mga pagtutol?",
+                  "reading": "May mga pamayanang tumutol sa pang-aabuso sa buwis at paggawa.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q3.a.d4",
+                "number": 4,
+                "title": "Iba-ibang karanasan",
+                "objective": "Siyasatin: Aling pag-aaral ang mas makatarungan?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": 29.6,
+                  "z": -33
+                },
+                "destination": {
+                  "x": 26.6,
+                  "z": -33.6
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g5.q3.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Iba-ibang karanasan",
+                    "position": {
+                      "x": 28.4,
+                      "z": -34.8
+                    },
+                    "radius": 2.1,
+                    "context": "Magkaiba ang karanasan ng mga pamayanan sa Luzon, Visayas at Mindanao sa pananakop.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling pag-aaral ang mas makatarungan?",
+                      "answers": [
+                        "Balewalain ang mga lokal na salaysay",
+                        "Paghambingin ang maraming sanggunian at lokal na karanasan",
+                        "Ipagpalagay na iisa ang nangyari sa lahat ng lugar"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Paghambingin ang maraming sanggunian at lokal na karanasan. Magkaiba ang karanasan ng mga pamayanan sa Luzon, Visayas at Mindanao sa pananakop."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Iba-ibang karanasan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q3.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "Magkaiba ang karanasan ng mga pamayanan sa Luzon, Visayas at Mindanao sa pananakop."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Iba-ibang karanasan",
+                  "objective": "Siyasatin: Aling pag-aaral ang mas makatarungan?",
+                  "reading": "Magkaiba ang karanasan ng mga pamayanan sa Luzon, Visayas at Mindanao sa pananakop.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q3.a.d5",
+                "number": 5,
+                "title": "Sanhi at bunga",
+                "objective": "Ilapat: Alin ang sanhi sa salaysay?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": 24.8,
+                  "z": -34.8
+                },
+                "destination": {
+                  "x": 25.4,
+                  "z": -31.8
+                },
+                "frontierZ": -69,
+                "interactions": [
+                  {
+                    "id": "g5.q3.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Sanhi at bunga",
+                    "position": {
+                      "x": 23.6,
+                      "z": -33
+                    },
+                    "radius": 2.1,
+                    "context": "Ipinakikita ng isang tala na ang mabigat na singil ay nagbawas sa kita ng pamilya at nagdulot ng pagtutol.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Alin ang sanhi sa salaysay?",
+                      "answers": [
+                        "Pagbabawas ng kita bilang bunga",
+                        "Pagtutol bilang bunga",
+                        "Mabigat na singil"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Mabigat na singil. Ipinakikita ng isang tala na ang mabigat na singil ay nagbawas sa kita ng pamilya at nagdulot ng pagtutol."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 3,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Sanhi at bunga",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q3.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "Ipinakikita ng isang tala na ang mabigat na singil ay nagbawas sa kita ng pamilya at nagdulot ng pagtutol."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Sanhi at bunga",
+                  "objective": "Ilapat: Alin ang sanhi sa salaysay?",
+                  "reading": "Ipinakikita ng isang tala na ang mabigat na singil ay nagbawas sa kita ng pamilya at nagdulot ng pagtutol.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "g5.q4.a",
+            "code": "Q4",
+            "quarter": 4,
+            "title": "Pag-usbong ng nasyonalismo",
+            "playable": true,
+            "environment": {
+              "model": "quarters/q4/q4_gameplay_setting.glb",
+              "navigation": "quarters/q4/q4_gameplay_setting.navigation.json",
+              "mapImage": "assets/images/q4-themepark-whole-map-v001.png",
+              "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+              "settingNote": "Learning hub lamang; hindi muling paglikha ng makasaysayang tagpo.",
+              "layoutRevision": "q4-gameplay-setting-20261024-v2",
+              "mapPoints": [
+                {
+                  "x": 0.25,
+                  "y": 0.65
+                },
+                {
+                  "x": 0.5,
+                  "y": 0.68
+                },
+                {
+                  "x": 0.75,
+                  "y": 0.6
+                },
+                {
+                  "x": 0.62,
+                  "y": 0.46
+                },
+                {
+                  "x": 0.35,
+                  "y": 0.48
+                }
+              ],
+              "mapScope": "chapter"
+            },
+            "days": [
+              {
+                "id": "g5.q4.a.d1",
+                "number": 1,
+                "title": "Pagbubukas ng isipan",
+                "objective": "Siyasatin: Paano ito maaaring maiugnay sa nasyonalismo?",
+                "location": "Baybaying pamayanan",
+                "entry": {
+                  "x": -30.6,
+                  "z": -2.8
+                },
+                "destination": {
+                  "x": -30,
+                  "z": 0.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q4.a.d1.mission",
+                    "kind": "npc",
+                    "label": "Pagbubukas ng isipan",
+                    "position": {
+                      "x": -31.8,
+                      "z": -1
+                    },
+                    "radius": 2.1,
+                    "context": "Lumawak ang kalakalan at paglalakbay noong ika-19 na siglo. Naipapasa ang mga bagong ideya.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Paano ito maaaring maiugnay sa nasyonalismo?",
+                      "answers": [
+                        "Pinatunayan nitong walang kaugnayan ang daigdig sa Pilipinas",
+                        "Pinatigil nito ang lahat ng talakayan",
+                        "Nakatulong ang palitan ng ideya sa kamalayang pambansa"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "Nakatulong ang palitan ng ideya sa kamalayang pambansa. Lumawak ang kalakalan at paglalakbay noong ika-19 na siglo. Naipapasa ang mga bagong ideya."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pagbubukas ng isipan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q4.a.d1.evidence1",
+                      "title": "Tala 1",
+                      "body": "Lumawak ang kalakalan at paglalakbay noong ika-19 na siglo."
+                    },
+                    {
+                      "id": "g5.q4.a.d1.evidence2",
+                      "title": "Tala 2",
+                      "body": "Naipapasa ang mga bagong ideya."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pagbubukas ng isipan",
+                  "objective": "Siyasatin: Paano ito maaaring maiugnay sa nasyonalismo?",
+                  "reading": "Lumawak ang kalakalan at paglalakbay noong ika-19 na siglo. Naipapasa ang mga bagong ideya.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q4.a.d2",
+                "number": 2,
+                "title": "Mga sulatin at reporma",
+                "objective": "Siyasatin: Anong pamamaraan ang kanilang ginamit?",
+                "location": "Tanaw sa kapuluan",
+                "entry": {
+                  "x": -28.8,
+                  "z": -1.6
+                },
+                "destination": {
+                  "x": -28.8,
+                  "z": -5.2
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q4.a.d2.mission",
+                    "kind": "npc",
+                    "label": "Mga sulatin at reporma",
+                    "position": {
+                      "x": -27.6,
+                      "z": -3.4
+                    },
+                    "radius": 2.1,
+                    "context": "Gumamit ng pahayagan at sanaysay ang mga propagandista upang ilahad ang mga suliranin at mungkahing reporma.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Anong pamamaraan ang kanilang ginamit?",
+                      "answers": [
+                        "Mapanuring pagsulat at pagpapahayag",
+                        "Pagbabawal sa pagbasa",
+                        "Paglikha ng makabagong telebisyon noon"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Mapanuring pagsulat at pagpapahayag. Gumamit ng pahayagan at sanaysay ang mga propagandista upang ilahad ang mga suliranin at mungkahing reporma."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Mga sulatin at reporma",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q4.a.d2.evidence1",
+                      "title": "Tala 1",
+                      "body": "Gumamit ng pahayagan at sanaysay ang mga propagandista upang ilahad ang mga suliranin at mungkahing reporma."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Mga sulatin at reporma",
+                  "objective": "Siyasatin: Anong pamamaraan ang kanilang ginamit?",
+                  "reading": "Gumamit ng pahayagan at sanaysay ang mga propagandista upang ilahad ang mga suliranin at mungkahing reporma.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q4.a.d3",
+                "number": 3,
+                "title": "Pagbasa kay Rizal",
+                "objective": "Siyasatin: Bakit mahalagang basahin ang mga ito sa konteksto ng panahon?",
+                "location": "Pulo at katubigan",
+                "entry": {
+                  "x": -30,
+                  "z": -7
+                },
+                "destination": {
+                  "x": -32.4,
+                  "z": -7
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q4.a.d3.mission",
+                    "kind": "npc",
+                    "label": "Pagbasa kay Rizal",
+                    "position": {
+                      "x": -31.2,
+                      "z": -5.2
+                    },
+                    "radius": 2.1,
+                    "context": "Inilantad ng mga nobela ni Jose Rizal ang mga suliranin at pang-aabuso sa lipunan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Bakit mahalagang basahin ang mga ito sa konteksto ng panahon?",
+                      "answers": [
+                        "Upang hindi na gumamit ng iba pang sanggunian",
+                        "Upang maunawaan ang mga puna at kaisipang panlipunan",
+                        "Upang ituring na dokumentaryong tala ang bawat tagpo"
+                      ],
+                      "correctIndex": 1,
+                      "explanation": "Upang maunawaan ang mga puna at kaisipang panlipunan. Inilantad ng mga nobela ni Jose Rizal ang mga suliranin at pang-aabuso sa lipunan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pagbasa kay Rizal",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q4.a.d3.evidence1",
+                      "title": "Tala 1",
+                      "body": "Inilantad ng mga nobela ni Jose Rizal ang mga suliranin at pang-aabuso sa lipunan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pagbasa kay Rizal",
+                  "objective": "Siyasatin: Bakit mahalagang basahin ang mga ito sa konteksto ng panahon?",
+                  "reading": "Inilantad ng mga nobela ni Jose Rizal ang mga suliranin at pang-aabuso sa lipunan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q4.a.d4",
+                "number": 4,
+                "title": "Pag-uugnay ng ebidensiya",
+                "objective": "Siyasatin: Ano ang unang dapat suriin?",
+                "location": "Mapa at teritoryo",
+                "entry": {
+                  "x": -31.2,
+                  "z": -8.8
+                },
+                "destination": {
+                  "x": -25.8,
+                  "z": -7
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q4.a.d4.mission",
+                    "kind": "npc",
+                    "label": "Pag-uugnay ng ebidensiya",
+                    "position": {
+                      "x": -27.6,
+                      "z": -8.2
+                    },
+                    "radius": 2.1,
+                    "context": "May liham at artikulong parehong humihiling ng pagbabago ngunit magkaiba ang may-akda at mambabasa.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Ano ang unang dapat suriin?",
+                      "answers": [
+                        "Haba lamang ng papel",
+                        "Kulay lamang ng tinta",
+                        "May-akda, layunin, panahon at mambabasa"
+                      ],
+                      "correctIndex": 2,
+                      "explanation": "May-akda, layunin, panahon at mambabasa. May liham at artikulong parehong humihiling ng pagbabago ngunit magkaiba ang may-akda at mambabasa."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 0
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pag-uugnay ng ebidensiya",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q4.a.d4.evidence1",
+                      "title": "Tala 1",
+                      "body": "May liham at artikulong parehong humihiling ng pagbabago ngunit magkaiba ang may-akda at mambabasa."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pag-uugnay ng ebidensiya",
+                  "objective": "Siyasatin: Ano ang unang dapat suriin?",
+                  "reading": "May liham at artikulong parehong humihiling ng pagbabago ngunit magkaiba ang may-akda at mambabasa.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              },
+              {
+                "id": "g5.q4.a.d5",
+                "number": 5,
+                "title": "Pamana ng kamalayan",
+                "objective": "Ilapat: Aling mensahe ang nakabatay sa makabuluhang nasyonalismo?",
+                "location": "Daungan at huling paglalakbay",
+                "entry": {
+                  "x": -24.6,
+                  "z": -5.2
+                },
+                "destination": {
+                  "x": -22.2,
+                  "z": -9.4
+                },
+                "frontierZ": -70,
+                "interactions": [
+                  {
+                    "id": "g5.q4.a.d5.mission",
+                    "kind": "npc",
+                    "label": "Pamana ng kamalayan",
+                    "position": {
+                      "x": -23.4,
+                      "z": -7.6
+                    },
+                    "radius": 2.1,
+                    "context": "Gagawa ang klase ng poster tungkol sa pagmamahal sa bayan.",
+                    "role": "Guro",
+                    "question": {
+                      "prompt": "Aling mensahe ang nakabatay sa makabuluhang nasyonalismo?",
+                      "answers": [
+                        "Paglingkuran ang kapuwa at suriin ang kasaysayan nang may ebidensiya",
+                        "Kamuhian ang lahat ng ibang bansa",
+                        "Ipagkalat ang anumang kuwento kahit walang batayan"
+                      ],
+                      "correctIndex": 0,
+                      "explanation": "Paglingkuran ang kapuwa at suriin ang kasaysayan nang may ebidensiya. Gagawa ang klase ng poster tungkol sa pagmamahal sa bayan."
+                    },
+                    "grants": {
+                      "xp": 20,
+                      "coins": 1,
+                      "collectibles": 1
+                    }
+                  }
+                ],
+                "quarter": 4,
+                "gradeLevel": 5,
+                "adventure": {
+                  "title": "Misiyon: Pamana ng kamalayan",
+                  "brief": "Tulungan si Gabay na tipunin ang mga tala sa lugar. Basahin ang ebidensiya, saka ipagpatuloy ang aralin.",
+                  "clues": [
+                    {
+                      "id": "g5.q4.a.d5.evidence1",
+                      "title": "Tala 1",
+                      "body": "Gagawa ang klase ng poster tungkol sa pagmamahal sa bayan."
+                    }
+                  ]
+                },
+                "gabay": {
+                  "version": "context-guide-v1",
+                  "title": "Pamana ng kamalayan",
+                  "objective": "Ilapat: Aling mensahe ang nakabatay sa makabuluhang nasyonalismo?",
+                  "reading": "Gagawa ang klase ng poster tungkol sa pagmamahal sa bayan.",
+                  "english": "Read the evidence for this Grade 5 lesson. Explain your reasoning using the supplied reading, not a guess.",
+                  "hint": "Balikan ang ebidensiya ng iyong guro. Tukuyin kung aling detalye ang kaugnay ng tanong bago pumili o mag-ugnay.",
+                  "activity": "Basahin ang tala, tipunin ang ebidensiya at sagutin ang gawain gamit ang patunay.",
+                  "reflection": "Aling detalye sa binasa ang batayan ng iyong paliwanag?",
+                  "vocabulary": [],
+                  "sources": [],
+                  "reviewStatus": "teacher-review-pending",
+                  "period": null
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

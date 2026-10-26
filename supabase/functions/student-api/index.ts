@@ -40,8 +40,9 @@ Deno.serve(async request=>{
       const baseline=catalogForGrade(context.gradeLevel);
       const sameTrack=context.catalog?.trackId===baseline.trackId&&context.state?.trackId===baseline.trackId;
       const archive=context.archives?.[baseline.trackId];
-      const catalog=refreshSceneLayout(sameTrack?context.catalog:archive?.catalog??baseline,baseline);
-      let state=sameTrack?context.state:archive?.state??migrateState(context.state,catalog);
+      const previousState=sameTrack?context.state:archive?.state??context.state;
+      const catalog=refreshSceneLayout(sameTrack?context.catalog:archive?.catalog??baseline,baseline,previousState);
+      let state=migrateState(previousState,catalog);
       let result:Record<string,unknown>;
       if(method==='getStudentQuestTrack') {
         if(!context.state&&!state.name)state.name=context.name;

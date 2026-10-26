@@ -111,6 +111,13 @@ class LessonVenue {
 class Curriculum {
   Curriculum.fromJson(Map<String, dynamic> data)
     : schoolSequence = data['schemaVersion'] == 4,
+      expandedCourse = data['courseExpansion'] is Map,
+      retainedCompleted = Set<String>.from(
+        data['progressRetention']?['completed'] as List? ?? [],
+      ),
+      retainedClaims = Set<String>.from(
+        data['progressRetention']?['claims'] as List? ?? [],
+      ),
       trackId = data['trackId'] as String?,
       gradeLevel = data['gradeLevel'] as int?,
       title = data['markahan']['title'] as String,
@@ -118,7 +125,9 @@ class Curriculum {
       venues = (data['markahan']['venues'] as List)
           .map((e) => LessonVenue(Map<String, dynamic>.from(e)))
           .toList() {
-    if ((!schoolSequence && venues.length != (trackId == null ? 5 : 4)) ||
+    if ((!schoolSequence &&
+            !expandedCourse &&
+            venues.length != (trackId == null ? 5 : 4)) ||
         venues.isEmpty ||
         venues.any((v) => v.days.length != 5)) {
       throw const FormatException(
@@ -153,6 +162,9 @@ class Curriculum {
   final String title, topic;
   final String? trackId;
   final bool schoolSequence;
+  final bool expandedCourse;
+  // Migration credits come from the authenticated pinned catalog, never a client action.
+  final Set<String> retainedCompleted, retainedClaims;
   final int? gradeLevel;
   final List<LessonVenue> venues;
   List<int> get quarterNumbers =>

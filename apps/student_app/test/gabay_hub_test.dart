@@ -65,10 +65,10 @@ void main() {
   });
   setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets(
-    'all 160 Chinese explanations match actual evidence and reject teacher changes',
+    'all 360 Chinese explanations match actual evidence and reject teacher changes',
     (tester) async {
       final translations = await GabayTranslations.load();
-      expect(translations.records.length, 160);
+      expect(translations.records.length, 360);
       for (final grade in [4, 5, 6]) {
         final c = curriculum(grade);
         final store = StudentStore(MemoryRepository(), curriculum: c);

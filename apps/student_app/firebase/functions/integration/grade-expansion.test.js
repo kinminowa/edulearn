@@ -1,0 +1,51 @@
+const {test,after}=require('node:test');
+const assert=require('node:assert/strict');
+const {randomUUID}=require('node:crypto');
+const {initializeApp:adminApp}=require('firebase-admin/app');
+const {getAuth:adminAuth}=require('firebase-admin/auth');
+const {getFirestore:adminDb}=require('firebase-admin/firestore');
+const {initializeApp,deleteApp}=require('firebase/app');
+const {getAuth,connectAuthEmulator,signInAnonymously,signInWithEmailAndPassword}=require('firebase/auth');
+const {getFunctions,connectFunctionsEmulator,httpsCallable}=require('firebase/functions');
+const {createEngine}=require('../src/progress');
+const starters=require('../content/grade_quests_starters.json').tracks;
+process.env.GCLOUD_PROJECT='demo-edulearn';
+process.env.FIRESTORE_EMULATOR_HOST='127.0.0.1:8080';
+process.env.FIREBASE_AUTH_EMULATOR_HOST='127.0.0.1:9099';
+const admin=adminApp({projectId:'demo-edulearn'}),db=adminDb(admin),apps=[];
+after(async()=>Promise.all(apps.map(deleteApp)));
+async function client(teacher=false){
+ const app=initializeApp({projectId:'demo-edulearn',apiKey:'demo-key',appId:'1:123:web:test'},randomUUID());apps.push(app);
+ const auth=getAuth(app);connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
+ const f=getFunctions(app,'asia-southeast1');connectFunctionsEmulator(f,'127.0.0.1',5001);
+ if(teacher){const email=`grade45-${randomUUID()}@example.test`,password='Synthetic-Grade45-4821';
+  const u=await adminAuth(admin).createUser({email,password,emailVerified:true});await db.doc(`users/${u.uid}`).set({role:'teacher',active:true});
+  await signInWithEmailAndPassword(auth,email,password);
+ }else await signInAnonymously(auth);
+ return{auth,call:async(name,data={})=>(await httpsCallable(f,name)(data)).data};
+}
+for(const grade of [4,5])test(`Grade ${grade}: enrollment routes 120 days and upgrades a pinned starter with all earned progress`,{timeout:180000},async()=>{
+ const teacher=await client(true),student=await client(),classId='g45_'+randomUUID();
+ await db.doc(`classes/${classId}`).set({teacherId:teacher.auth.currentUser.uid,gradeLevel:grade,section:'Grade expansion',status:'active',subject:'AP'});
+ const number='G45-'+randomUUID().slice(0,8),invite=await teacher.call('issueStudentCode',{classId,studentNumber:number,name:'Grade learner'});
+ const enrolled=await student.call('joinStudent',{studentNumber:number,code:invite.code}),base=`classes/${classId}/students/${enrolled.studentId}`;
+ const track=await student.call('getStudentQuestTrack',{gradeLevel:grade===4?5:4});
+ assert.equal(track.curriculum.gradeLevel,grade);assert.equal(track.curriculum.markahan.venues.flatMap(v=>v.days).length,120);
+ const old=starters.find(c=>c.gradeLevel===grade),engine=createEngine(old);let state=engine.initial('Existing learner');state.characterId='andres';
+ for(const d of engine.days){if(state.journey.currentDayId!==d.id)state=engine.applyAction(state,'selectDay',{id:d.id}).state;
+  for(const i of d.interactions)state=engine.applyAction(state,'answerLearning',{id:i.id,choice:i.question.correctIndex}).state;
+  state=engine.applyAction(state,'completeDay').state;if(state.journey.pending)state=engine.applyAction(state,'arriveDay',{id:state.journey.pending.to}).state;
+ }
+ await db.doc(`${base}/questCatalog/pinned`).set({catalog:old});await db.doc(`${base}/progress/state`).set(state);
+ const upgraded=await student.call('getStudentQuestTrack');assert.equal(upgraded.curriculum.markahan.venues.flatMap(v=>v.days).length,120);
+ assert.equal(upgraded.state.characterId,'andres');assert.deepEqual(upgraded.state.journey.completed,state.journey.completed);
+ assert.deepEqual(upgraded.state.journey.claims,state.journey.claims);assert.equal(upgraded.state.journey.currentDayId,`g${grade}.q1.c2.d1`);
+ const pinned=(await db.doc(`${base}/questCatalog/pinned`).get()).data().catalog;
+ assert.equal(pinned.progressRetention.completed.length,20);assert.equal(createEngine(pinned).summarize(upgraded.state).xp,400);
+ assert.deepEqual((await student.call('getStudentQuestTrack')).state,upgraded.state);
+ const future=pinned.markahan.venues.at(-1).days.at(-1).id;
+ await assert.rejects(student.call('studentAction',{actionId:randomUUID(),action:'selectDay',payload:{id:future,_trackId:old.trackId}}));
+ const current=createEngine(pinned).days.find(d=>d.id===upgraded.state.journey.currentDayId),i=current.interactions[0];
+ const solved=await student.call('studentAction',{actionId:randomUUID(),action:'answerLearning',payload:{id:i.id,choice:i.question.correctIndex,_trackId:old.trackId}});
+ assert.equal(solved.correct,true);assert.equal(createEngine(pinned).summarize(solved.state).xp,420);
+});

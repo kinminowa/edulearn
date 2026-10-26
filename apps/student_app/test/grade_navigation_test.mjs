@@ -11,4 +11,4 @@ for(const track of read('../assets/village/grade_quests.json').tracks)for(const 
   missions++;
  }
 }
-assert.equal(missions,160);console.log('PASS: all 160 grade-specific days and destinations are reachable in their assigned world.');
+assert.equal(missions,360);console.log('PASS: all 360 grade-specific days and destinations are reachable in their assigned world.');

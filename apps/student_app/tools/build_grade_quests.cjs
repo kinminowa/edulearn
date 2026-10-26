@@ -126,3 +126,4 @@ for(const destination of ['assets/village/grade_quests.json','firebase/functions
 console.log(`Built ${tracks.length} grade tracks, ${tracks.flatMap(t=>t.markahan.venues.flatMap(v=>v.days)).length} missions.`);
 // Always restore the school AP6 sequence after generating the Grade 4–5 baseline.
 require('./build_school_ap6.cjs');
+require('./build_grade45.cjs');

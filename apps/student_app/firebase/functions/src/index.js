@@ -224,14 +224,16 @@ exports.getStudentQuestTrack = onCall(options,async r=>{
   const pinRef=m.studentRef.collection('questCatalog').doc('pinned'),stateRef=m.studentRef.collection('progress').doc('state');
   const [pin,state,plan,archive]=await Promise.all([tx.get(pinRef),tx.get(stateRef),tx.get(db.doc(`classes/${m.enrollment.classId}/questPlans/current`)),tx.get(m.studentRef.collection('questArchives').doc(baseline.trackId))]);
   if(pin.data()?.catalog?.gradeLevel===grade&&pin.data()?.catalog?.trackId===baseline.trackId&&state.data()?.trackId===pin.data().catalog.trackId){
-   const catalog=refreshSceneLayout(pin.data().catalog,baseline);
+   const catalog=refreshSceneLayout(pin.data().catalog,baseline,state.data());
+   const next=migrateState(state.data(),catalog);
    if(JSON.stringify(catalog)!==JSON.stringify(pin.data().catalog))tx.set(pinRef,{catalog,layoutUpdatedAt:FieldValue.serverTimestamp()},{merge:true});
-   return {curriculum:publicCatalog(catalog),state:state.data()};
+   if(JSON.stringify(next)!==JSON.stringify(state.data())){tx.set(stateRef,next);tx.update(m.studentRef,{summary:createEngine(catalog).summarize(next)});}
+   return {curriculum:publicCatalog(catalog),state:next};
   }
-  const catalog=refreshSceneLayout(archive.data()?.catalog||applySchoolPlan(baseline,plan.data()),baseline);
+  const catalog=refreshSceneLayout(archive.data()?.catalog||applySchoolPlan(baseline,plan.data()),baseline,archive.data()?.state);
   const previous=state.data();
   if(previous)tx.set(m.studentRef.collection('questArchives').doc(previous.trackId||'legacy-v2'),{state:previous,catalog:pin.data()?.catalog||null,archivedAt:FieldValue.serverTimestamp()});
-  const next=archive.data()?.state||migrateState(previous,catalog);
+  const next=migrateState(archive.data()?.state||previous,catalog);
   tx.set(pinRef,{catalog,pinnedAt:FieldValue.serverTimestamp()});tx.set(stateRef,next);
   tx.update(m.studentRef,{summary:createEngine(catalog).summarize(next)});
   return {curriculum:publicCatalog(catalog),state:next};

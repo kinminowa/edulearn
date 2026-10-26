@@ -2721,6 +2721,3206 @@
         "hint": "回到本課資料，找出與問題有關的細節。先比較證據，再作判斷；不要只憑猜測。",
         "reflection": "本課哪一項資料支持你的解釋？"
       }
+    },
+    "g4.q1.c2.d1": {
+      "sourceReading": "Ang mga guhit ng latitud at longhitud ay bumubuo ng koordinado sa mapa. Sa halimbawang tala, ang isang pook ay nasa 14° hilaga at 121° silangan; ang pares ng sukat ang tumutukoy sa tiyak na lokasyon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tiyak na lokasyon",
+        "explanation": "经纬度的组合表示绝对位置；靠近学校则是相对位置。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tiyak na lokasyon",
+        "explanation": "經緯度的組合表示絕對位置；靠近學校則是相對位置。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c2.d2": {
+      "sourceReading": "Ipinakikita ng ating halimbawa ang klinika sa silangan ng paaralan. Relatibo ang lokasyong ito dahil inihahambing ang dalawang pook sa halip na gumamit ng pares ng koordinado.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Relatibong kinalalagyan",
+        "explanation": "相对位置说明一个地点与另一个地点的关系，例如诊所在学校东边。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Relatibong kinalalagyan",
+        "explanation": "相對位置說明一個地點與另一個地點的關係，例如診所在學校東邊。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c2.d3": {
+      "sourceReading": "Sa halimbawang mapa, bituin ang tanda ng munisipyo at tatsulok ang tanda ng bundok. Nakasulat ang kahulugan ng mga tandang ito sa legend; hindi pare-pareho ang simbolo sa lahat ng mapa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Susi sa mga simbolo",
+        "explanation": "不同地图的符号可能不同；阅读图例才能知道星号代表什么。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Susi sa mga simbolo",
+        "explanation": "不同地圖的符號可能不同；閱讀圖例才能知道星號代表什麼。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c2.d4": {
+      "sourceReading": "Sa ating guhit, ang isang sentimetro ay katumbas ng isang kilometro sa tunay na lugar. Kung dalawang sentimetro ang pagitan ng dalawang pook, dalawang kilometro ang katumbas na layo sa iskalang ito.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Iskalang may sukat",
+        "explanation": "若图上每厘米代表一公里，两厘米就代表两公里。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Iskalang may sukat",
+        "explanation": "若圖上每釐米代表一公里，兩釐米就代表兩公里。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c2.d5": {
+      "sourceReading": "Ang compass rose ng halimbawa ay may hilaga sa itaas at silangan sa kanan. Bago sundan ang ruta, ihambing muna ang mga direksiyon sa compass rose upang hindi mapagpalit ang patutunguhan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Oryentasyon bago maglakbay",
+        "explanation": "先查看方向标，再依照地图寻找路线，避免把方向弄反。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Oryentasyon bago maglakbay",
+        "explanation": "先查看方向標，再依照地圖尋找路線，避免把方向弄反。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c3.d1": {
+      "sourceReading": "Hindi lamang guhit sa mapa ang isang bansa. May mga taong naninirahan sa teritoryo, may pamahalaang nangangasiwa, at may soberanyang kaugnay ng kapangyarihang mamahala.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tao at bansa",
+        "explanation": "国家涉及人民、领土、政府与主权，不只是地图上的线条。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tao at bansa",
+        "explanation": "國家涉及人民、領土、政府與主權，不只是地圖上的線條。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c3.d2": {
+      "sourceReading": "Inilalarawan ng Saligang Batas ang pambansang teritoryo sa mga saklaw na lupa, tubig, at himpapawid. Hindi sapat na bilangin lamang ang mga tuyong pulo upang maunawaan ang teritoryo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Lupa tubig at himpapawid",
+        "explanation": "理解领土时，要考虑陆地、水域和空域，而不只是陆地。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Lupa tubig at himpapawid",
+        "explanation": "理解領土時，要考慮陸地、水域和空域，而不只是陸地。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c3.d3": {
+      "sourceReading": "Ang Saligang Batas ay opisyal na dokumentong maaaring basahin upang siyasatin ang paglalarawan sa pambansang teritoryo. Iba ito sa isang larawang walang pamagat, pinagmulan o paliwanag.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Saligang Batas bilang sanggunian",
+        "explanation": "研究国家领土的说明时，应查阅宪法中的有关内容，而不是没有来源的图片。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Saligang Batas bilang sanggunian",
+        "explanation": "研究國家領土的說明時，應查閱憲法中的有關內容，而不是沒有來源的圖片。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c3.d4": {
+      "sourceReading": "Ang mga pulo at tubig sa pagitan ng mga ito ay magkakaugnay na bahagi ng buhay sa kapuluan. Sa aralin, suriin ang paglalayag at ugnayan ng mga pamayanan nang hindi itinuturing na walang saysay ang pagitan ng mga pulo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kapuluang magkakaugnay",
+        "explanation": "群岛之间的水域连接各个社区，也是航行与交流的通道。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kapuluang magkakaugnay",
+        "explanation": "羣島之間的水域連接各個社區，也是航行與交流的通道。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c3.d5": {
+      "sourceReading": "May petsa at pinagmulan ang dalawang mapang sinusuri ng klase. Bago paghambingin ang mga guhit, kailangang alamin ang layunin, panahong kinakatawan at paliwanag ng bawat mapa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mapa at patunay",
+        "explanation": "比较地图前，先检查日期、来源和用途，不要只看颜色。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mapa at patunay",
+        "explanation": "比較地圖前，先檢查日期、來源和用途，不要只看顏色。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c4.d1": {
+      "sourceReading": "Malawak at karaniwang patag ang kapatagan; ang lambak naman ay mababang lupang nasa pagitan ng mga mataas na lupa. Nakaaapekto ang anyo ng lupain sa mga rutang maaaring daanan ng tao.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kapatagan at lambak",
+        "explanation": "山谷是位于较高地形之间的低地；地形会影响通行路线。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kapatagan at lambak",
+        "explanation": "山谷是位於較高地形之間的低地；地形會影響通行路線。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c4.d2": {
+      "sourceReading": "Umaagos ang ilog sa isang daluyan patungo sa ibang katubigan. Ang lawa ay katubigang napaliligiran ng lupa; hindi ibig sabihin na ligtas inumin ang tubig nito nang walang pagsusuri.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ilog at lawa",
+        "explanation": "河流沿河道流动；湖泊被陆地环绕，水质仍需检查。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ilog at lawa",
+        "explanation": "河流沿河道流動；湖泊被陸地環繞，水質仍需檢查。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c4.d3": {
+      "sourceReading": "Maaaring maaraw sa umaga at maulan sa hapon sa ating halimbawang bayan. Panahon ang tawag sa kalagayan ng atmospera sa isang pook sa maikling panahon, kaya kailangan ang napapanahong abiso.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Panahon sa isang araw",
+        "explanation": "天气描述某个地方短时间内的状况，例如今天下午下雨。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Panahon sa isang araw",
+        "explanation": "天氣描述某個地方短時間內的狀況，例如今天下午下雨。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c4.d4": {
+      "sourceReading": "Ang klima ay karaniwang padron ng panahon na pinag-aaralan sa mahabang panahon. Hindi sapat ang isang araw na pag-ulan upang sabihing nabago na ang klima ng isang buong rehiyon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Klima sa maraming taon",
+        "explanation": "气候需要长期天气资料，不能只凭一天的降雨来判断。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Klima sa maraming taon",
+        "explanation": "氣候需要長期天氣資料，不能只憑一天的降雨來判斷。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c4.d5": {
+      "sourceReading": "Magkakaiba ang dami at panahon ng pag-ulan sa mga lugar sa Pilipinas. Sa pagpaplano ng pagtatanim o paglalayag, mahalagang gumamit ng lokal na impormasyon at kasalukuyang abiso ng PAGASA.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ulan at kabuhayan",
+        "explanation": "菲律宾各地降雨不同；规划活动时应参考当地资料和官方预报。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ulan at kabuhayan",
+        "explanation": "菲律賓各地降雨不同；規劃活動時應參考當地資料和官方預報。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c5.d1": {
+      "sourceReading": "Sa kathang-isip na tala, mas maraming tao ang nasa bayan malapit sa mga trabaho kaysa sa liblib na pook. Ang distribusyon ay tumutukoy sa pagkakalat ng tao sa mga lugar, hindi sa halaga ng bawat tao.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Distribusyon ng populasyon",
+        "explanation": "人口分布说明人们住在哪里，不代表人的价值高低。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Distribusyon ng populasyon",
+        "explanation": "人口分佈說明人們住在哪裏，不代表人的價值高低。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c5.d2": {
+      "sourceReading": "Maraming wikang ginagamit sa mga pamayanan sa Pilipinas. Hindi makatarungang sukatin ang talino ng isang tao batay lamang sa kanyang unang wika; makinig at humingi ng paliwanag kung kinakailangan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Wika at pagkakaiba",
+        "explanation": "尊重不同语言；不理解时可以礼貌地请对方解释，不应嘲笑。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Wika at pagkakaiba",
+        "explanation": "尊重不同語言；不理解時可以禮貌地請對方解釋，不應嘲笑。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c5.d3": {
+      "sourceReading": "May mga pamayanang katutubo na may sariling kaalaman sa lupain, sining at pamamahala. Sa pag-aaral ng kanilang kultura, mahalagang makinig sa mismong pamayanan at huwag ituring na magkakatulad ang lahat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Katutubong kaalaman",
+        "explanation": "研究原住民族文化时，应倾听社区的声音，并承认不同群体之间的差异。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Katutubong kaalaman",
+        "explanation": "研究原住民族文化時，應傾聽社區的聲音，並承認不同羣體之間的差異。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c5.d4": {
+      "sourceReading": "Sa ating halimbawa, may mga bahay na malapit sa ilog na binabaha. Ang lokasyon ay isang salik sa panganib, ngunit mahalaga rin ang maayos na babala, ligtas na ruta at tulong sa mga taong nangangailangan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Heograpiya at panganib",
+        "explanation": "地点与准备工作都会影响灾害风险；社区需要预警和安全路线。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Heograpiya at panganib",
+        "explanation": "地點與準備工作都會影響災害風險；社區需要預警和安全路線。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q1.c5.d5": {
+      "sourceReading": "Gumagawa ang klase ng poster tungkol sa heograpiya ng pamayanan. Mas malinaw ang ulat kung may mapa, paliwanag ng simbolo, pinagkunan ng datos at paggalang sa mga taong inilalarawan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Presentasyong may batayan",
+        "explanation": "地理报告应有地图、图例和资料来源，不应编造数字。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Presentasyong may batayan",
+        "explanation": "地理報告應有地圖、圖例和資料來源，不應編造數字。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c2.d1": {
+      "sourceReading": "Ang lupang mataba at angkop sa pagtatanim ay isang pinagkukunan ng pagkain at kabuhayan. Sa halimbawang bukid, pinangangalagaan ang lupa upang patuloy na mapakinabangan ng pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Yamang lupa sa bukirin",
+        "explanation": "适合耕作的土地提供食物与生计，应受到保护。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Yamang lupa sa bukirin",
+        "explanation": "適合耕作的土地提供食物與生計，應受到保護。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c2.d2": {
+      "sourceReading": "Tumutulong ang kagubatan sa pagprotekta sa lupa at mga daluyan ng tubig. Hindi lamang troso ang dapat isaalang-alang sa pagpapasya tungkol sa gamit ng isang gubat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Gubat at daluyan ng tubig",
+        "explanation": "森林的作用不只是提供木材，也包括保护土地与水域。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Gubat at daluyan ng tubig",
+        "explanation": "森林的作用不只是提供木材，也包括保護土地與水域。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c2.d3": {
+      "sourceReading": "May pakinabang sa paggawa ng kagamitan ang mga mineral. Kailangang isaalang-alang din ang epekto ng pagkuha nito sa tubig, lupa at mga tao, sa halip na kita lamang ang pagbatayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mineral at pananagutan",
+        "explanation": "评估矿产开发时，既要考虑用途，也要考虑对人和环境的影响。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mineral at pananagutan",
+        "explanation": "評估礦產開發時，既要考慮用途，也要考慮對人和環境的影響。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c2.d4": {
+      "sourceReading": "Gumagamit ng enerhiya ang ilaw, makinarya at transportasyon. Sa ating paaralan, pinapatay ang ilaw kapag walang gumagamit upang mabawasan ang di-kailangang konsumo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Enerhiya sa gawain",
+        "explanation": "不用照明时关灯，可以减少不必要的能源消耗。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Enerhiya sa gawain",
+        "explanation": "不用照明時關燈，可以減少不必要的能源消耗。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c2.d5": {
+      "sourceReading": "Kabilang sa yamang tao ang kaalaman, kalusugan at kasanayan ng mga manggagawa. Ang ligtas na lugar at pagkakataong matuto ay mahalaga, hindi lamang ang dami ng produktong nagagawa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Yamang tao at kasanayan",
+        "explanation": "人才的发展需要技能、健康和安全工作条件，而不只是增加产量。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Yamang tao at kasanayan",
+        "explanation": "人才的發展需要技能、健康和安全工作條件，而不只是增加產量。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c3.d1": {
+      "sourceReading": "Kailangan ng pamilya ang sapat na pagkain at ligtas na tirahan. Sa limitadong halimbawang badyet, inuuna ang mahalagang pangangailangan bago ang dagdag na palamuting maaari pang ipagpaliban.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pangangailangan at kagustuhan",
+        "explanation": "预算有限时，先满足基本需要，再考虑可以延后的愿望。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pangangailangan at kagustuhan",
+        "explanation": "預算有限時，先滿足基本需要，再考慮可以延後的願望。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c3.d2": {
+      "sourceReading": "Ginagawang mesa ng pagawaan ang naprosesong kahoy mula sa legal na pinagkunan. Ang paglikha o pagproseso ng produkto ay halimbawa ng gawaing pang-industriya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Sektor ng industriya",
+        "explanation": "工业活动把材料加工成产品，例如制造桌子。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Sektor ng industriya",
+        "explanation": "工業活動把材料加工成產品，例如製造桌子。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c3.d3": {
+      "sourceReading": "Nag-aayos ng sirang bisikleta ang mekaniko sa ating halimbawa. Nagbibigay siya ng serbisyo na tumutulong sa paglalakbay ng mamimili; hindi kailangang bagong produkto ang bawat ambag sa ekonomiya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Serbisyong may ambag",
+        "explanation": "修理服务也对经济有贡献，不是所有贡献都必须是新产品。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Serbisyong may ambag",
+        "explanation": "修理服務也對經濟有貢獻，不是所有貢獻都必須是新產品。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c3.d4": {
+      "sourceReading": "Sa halimbawang ruta, inaani ang gulay, dinadala sa pamilihan at saka binibili ng pamilya. Kailangan ang ugnayan ng produksyon, pamamahagi at pagkonsumo upang makarating ang pagkain.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mula produkto hanggang mamimili",
+        "explanation": "蔬菜先收获，再运送到市场，最后由家庭购买。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mula produkto hanggang mamimili",
+        "explanation": "蔬菜先收穫，再運送到市場，最後由家庭購買。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c3.d5": {
+      "sourceReading": "Kapag nasira ang tulay sa ating halimbawa, naaantala ang paghahatid ng ani at pagpunta ng mamimili. Ipinakikita nitong magkakaugnay ang imprastraktura at iba't ibang gawaing pangkabuhayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Magkakaugnay na manggagawa",
+        "explanation": "桥梁等基础设施把生产者、市场和消费者连接起来。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Magkakaugnay na manggagawa",
+        "explanation": "橋樑等基礎設施把生產者、市場和消費者連接起來。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c4.d1": {
+      "sourceReading": "Maaaring maantala ng bagyo ang ani at paghahatid. Sa halimbawang kooperatiba, may ligtas na imbakan at planong nakabatay sa opisyal na babala upang mabawasan ang pinsala.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paghahanda sa sakuna",
+        "explanation": "依照官方预警准备安全储存和应急计划，可减少生计受到的冲击。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paghahanda sa sakuna",
+        "explanation": "依照官方預警準備安全儲存和應急計劃，可減少生計受到的衝擊。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c4.d2": {
+      "sourceReading": "Nakasalalay sa malinis na tubig ang ilang pangisdaan at mga pamayanang nasa paligid nito. Sa kathang-isip na ilog, sinusuri ang pinagmulan ng dumi bago pumili ng pangmatagalang solusyon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Epekto ng maruming tubig",
+        "explanation": "提出污染解决方案前，先调查污染来源及其影响。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Epekto ng maruming tubig",
+        "explanation": "提出污染解決方案前，先調查污染來源及其影響。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c4.d3": {
+      "sourceReading": "May husay ang mga mananahi sa ating halimbawa ngunit kulang sa ligtas na kagamitan. Maaaring makatulong ang angkop na kagamitan at pagsasanay; hindi makatarungang sisihin agad ang kanilang sipag.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kakulangan sa kagamitan",
+        "explanation": "帮助应针对实际障碍；缺少设备时，设备和培训比责备更有用。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kakulangan sa kagamitan",
+        "explanation": "幫助應針對實際障礙；缺少設備時，設備和培訓比責備更有用。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c4.d4": {
+      "sourceReading": "Sa halimbawang tala, may 100 pisong benta at 70 pisong gastos sa materyal. Ang natitirang 30 piso ay bago pa isaalang-alang ang iba pang gastos; hindi katumbas ng benta ang buong kinita.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsuri sa kita at gastos",
+        "explanation": "销售额减去材料成本后剩三十比索；销售额不等于全部利润。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsuri sa kita at gastos",
+        "explanation": "銷售額減去材料成本後剩三十比索；銷售額不等於全部利潤。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c4.d5": {
+      "sourceReading": "Iminumungkahi ng samahan ang pagsasanay na may angkop na tulong para sa kalahok na may kapansanan. Mas makabuluhan ang pag-unlad kung nababawasan ang hadlang sa pakikilahok.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Makatarungang pakikilahok",
+        "explanation": "包容性发展应减少参与障碍，并提供合适的协助。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Makatarungang pakikilahok",
+        "explanation": "包容性發展應減少參與障礙，並提供合適的協助。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c5.d1": {
+      "sourceReading": "Sa ating gawaing pamayanan, pinangangalagaan ang bakawan kasama ang mga taong umaasa sa baybayin. Hindi dapat ituring na kita lamang sa kasalukuyan ang sukatan ng gamit ng isang likas na yaman.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pangangalaga sa bakawan",
+        "explanation": "管理自然资源时，也要考虑社区与后代的需要。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pangangalaga sa bakawan",
+        "explanation": "管理自然資源時，也要考慮社區與後代的需要。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c5.d2": {
+      "sourceReading": "Bago bumili ng bagong lalagyan, sinusuri ng klase kung ligtas at maaari pang gamitin ang mayroon. Ang muling paggamit ay maaaring makabawas sa basura at di-kailangang pagbili.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Muling paggamit ng kagamitan",
+        "explanation": "检查旧容器能否安全再用，可以减少浪费和不必要的购买。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Muling paggamit ng kagamitan",
+        "explanation": "檢查舊容器能否安全再用，可以減少浪費和不必要的購買。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c5.d3": {
+      "sourceReading": "May panukalang kabuhayan sa tabi ng ilog sa ating halimbawa. Kinakausap ang mga residente at manggagawa upang malaman ang pakinabang, panganib at mga paraang makabawas sa pinsala.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagpaplano kasama ang komunidad",
+        "explanation": "规划社区项目时，应听取受到影响的人们的意见。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagpaplano kasama ang komunidad",
+        "explanation": "規劃社區項目時，應聽取受到影響的人們的意見。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c5.d4": {
+      "sourceReading": "Nagtala ang klase ng dami ng basurang nakokolekta bago at matapos ang proyekto. Mas kapaki-pakinabang ito sa pagsusuri kaysa sabihing matagumpay agad nang walang batayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsukat ng pagbabago",
+        "explanation": "评估项目成效，应比较实施前后的记录，而不是编造数据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsukat ng pagbabago",
+        "explanation": "評估項目成效，應比較實施前後的記錄，而不是編造數據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q2.c5.d5": {
+      "sourceReading": "Pipili ang klase sa mga mungkahing may magkakaibang gastos, pakinabang at epekto sa kapaligiran. Ang makatuwirang panukala ay nagpapaliwanag ng datos, pananagutan at paraan ng pagsubaybay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Panukalang pangkabuhayan",
+        "explanation": "生计项目建议应说明证据、责任和监测方式。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Panukalang pangkabuhayan",
+        "explanation": "生計項目建議應說明證據、責任和監測方式。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c2.d1": {
+      "sourceReading": "May mga taong naninirahan sa teritoryong pinamamahalaan ng isang estado. Mahalaga ang kanilang mga pangangailangan at pakikilahok; hindi maipapaliwanag ang estado sa pamamagitan lamang ng mga gusali.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mamamayan sa estado",
+        "explanation": "理解国家不能只看建筑物，也要看生活其中的人民。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mamamayan sa estado",
+        "explanation": "理解國家不能只看建築物，也要看生活其中的人民。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c2.d2": {
+      "sourceReading": "May mga tungkuling pangangalaga sa mga taong naninirahan sa teritoryo. Sa halimbawang pag-aaral, hindi sapat na iguhit ang hangganan kung hindi rin tatalakayin ang serbisyo at kapakanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Hangganan at pananagutan",
+        "explanation": "讨论领土时，也应考虑其中居民的福祉与公共服务。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Hangganan at pananagutan",
+        "explanation": "討論領土時，也應考慮其中居民的福祉與公共服務。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c2.d3": {
+      "sourceReading": "Ang pamahalaan ay may mga institusyong gumaganap ng itinakdang tungkulin. Hindi ito personal na pag-aari ng isang opisyal; may mga tuntunin at pananagutan ang mga nanunungkulan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Institusyong nangangasiwa",
+        "explanation": "政府机构有公共职责和责任，不是个人的私有财产。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Institusyong nangangasiwa",
+        "explanation": "政府機構有公共職責和責任，不是個人的私有財產。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c2.d4": {
+      "sourceReading": "Ang soberanya ay kaugnay ng pinakamataas na kapangyarihang mamahala ng estado. Sa demokratikong pananaw ng Saligang Batas, nagmumula sa mamamayan ang awtoridad ng pamahalaan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kahulugan ng soberanya",
+        "explanation": "在民主制度中，政府的权力来源于人民。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kahulugan ng soberanya",
+        "explanation": "在民主制度中，政府的權力來源於人民。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c2.d5": {
+      "sourceReading": "Sinusuri ng klase ang tao, teritoryo, pamahalaan at soberanya bilang magkakaugnay na elemento. Hindi dapat ihiwalay ang kapangyarihan sa mga taong pinaglilingkuran at sa lugar na pinamamahalaan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-uugnay ng apat",
+        "explanation": "应把人民、领土、政府与主权联系起来理解。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-uugnay ng apat",
+        "explanation": "應把人民、領土、政府與主權聯繫起來理解。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c3.d1": {
+      "sourceReading": "Inilalarawan ng Saligang Batas ang Pilipinas bilang demokratiko at republikang estado. May mga kinatawang pinipili sa pamamagitan ng halalan, kasabay ng mga tuntuning naglilimita sa paggamit ng kapangyarihan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Demokratikong republika",
+        "explanation": "民主共和国既有代表制度，也有对权力的限制。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Demokratikong republika",
+        "explanation": "民主共和國既有代表制度，也有對權力的限制。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c3.d2": {
+      "sourceReading": "Pangunahing tungkulin ng Kongreso ang paglikha ng batas sa ilalim ng Saligang Batas. Hindi katumbas ng isang pahayag sa entablado ang kumpletong proseso ng paggawa ng batas.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Batas at lehislatura",
+        "explanation": "国会承担国家立法职责；演讲本身不等于完成立法。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Batas at lehislatura",
+        "explanation": "國會承擔國家立法職責；演講本身不等於完成立法。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c3.d3": {
+      "sourceReading": "Kaugnay ng ehekutibo ang pagpapatupad ng batas at pangangasiwa ng mga programa. Sa halimbawang serbisyo, kailangang sumunod ang mga nagpapatupad sa itinakdang batas at proseso.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagpapatupad at ehekutibo",
+        "explanation": "行政部门执行法律与公共项目，也必须遵守法律程序。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagpapatupad at ehekutibo",
+        "explanation": "行政部門執行法律與公共項目，也必須遵守法律程序。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c3.d4": {
+      "sourceReading": "Gumaganap ang mga hukuman sa paglutas ng mga kasong inihaharap ayon sa batas. Kailangan ang makatarungang proseso at ebidensiya; hindi dapat palitan ng lakas ng boses ang pagsusuri.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Hukuman at pagtatalo",
+        "explanation": "法院应依据法律、证据和正当程序处理案件。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Hukuman at pagtatalo",
+        "explanation": "法院應依據法律、證據和正當程序處理案件。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c3.d5": {
+      "sourceReading": "May magkakaibang tungkulin ang mga sangay ng pamahalaan. Ang paghahati ng kapangyarihan ay tumutulong upang hindi mapunta sa iisang sangay ang lahat ng gawain at pagsusuri.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagbabalanse ng kapangyarihan",
+        "explanation": "分权有助于限制和审查权力，而不是免除责任。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagbabalanse ng kapangyarihan",
+        "explanation": "分權有助於限制和審查權力，而不是免除責任。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c4.d1": {
+      "sourceReading": "Sa halimbawa, sa barangay nagtatanong ang pamilya tungkol sa lokal na gawaing paglilinis. Mahalagang alamin kung aling tanggapan ang may saklaw sa problema sa halip na magpadala sa sinumang tao lamang.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Serbisyong malapit sa bahay",
+        "explanation": "寻求公共服务时，先确认哪个部门负责该事项。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Serbisyong malapit sa bahay",
+        "explanation": "尋求公共服務時，先確認哪個部門負責該事項。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c4.d2": {
+      "sourceReading": "May halimbawang proyektong kailangang pag-usapan ng paaralan at lokal na pamahalaan. Nakatutulong ang malinaw na tungkulin at maayos na koordinasyon upang maiwasan ang pagdodoble o pagpapabaya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Koordinasyon ng tanggapan",
+        "explanation": "明确协调有助于避免重复工作和遗漏职责。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Koordinasyon ng tanggapan",
+        "explanation": "明確協調有助於避免重複工作和遺漏職責。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c4.d3": {
+      "sourceReading": "Maaaring may pambansang patakarang sinusunod sa iba't ibang lugar. Sa ating halimbawa, kailangang ipaliwanag ng lokal na tanggapan kung paano ito isasagawa nang angkop sa pangangailangan ng pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pambansang patakaran",
+        "explanation": "在地方落实国家政策时，应明确实施方式与责任。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pambansang patakaran",
+        "explanation": "在地方落實國家政策時，應明確實施方式與責任。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c4.d4": {
+      "sourceReading": "May liham ang klase tungkol sa sirang pasilidad. Inilalahad nito ang lugar, problema at paraan ng pakikipag-ugnayan, saka ipinadadala sa tanggapang may pananagutan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paglapit sa tamang opisina",
+        "explanation": "有效的服务请求应写清地点、问题和联系方式。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paglapit sa tamang opisina",
+        "explanation": "有效的服務請求應寫清地點、問題和聯繫方式。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c4.d5": {
+      "sourceReading": "Matapos magpasa ng kahilingan, itinatala ng klase ang petsa at natanggap na tugon. Ang magalang na follow-up na may tala ay mas malinaw kaysa paulit-ulit na paratang na walang batayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsubaybay sa tugon",
+        "explanation": "跟进公共请求时，应保留日期、申请副本和回复记录。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsubaybay sa tugon",
+        "explanation": "跟進公共請求時，應保留日期、申請副本和回覆記錄。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c5.d1": {
+      "sourceReading": "Naglalaan ng pagkakataong matuto ang pampublikong paaralan. Sa ating halimbawa, sinusuri ang mga hadlang sa pagpasok at pagkatuto upang mas maraming bata ang makinabang.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paaralang pampubliko",
+        "explanation": "教育服务应减少学习障碍，让更多儿童能够参与。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paaralang pampubliko",
+        "explanation": "教育服務應減少學習障礙，讓更多兒童能夠參與。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c5.d2": {
+      "sourceReading": "Nagbibigay ng impormasyong pangkalusugan at kaugnay na serbisyo ang health center. Sa halimbawang gawain, nagtatanong sa kwalipikadong kawani sa halip na umasa sa payong walang pinagmulan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kalusugan sa pamayanan",
+        "explanation": "健康问题应向合资格的医疗服务人员咨询，而不是依赖无来源的信息。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kalusugan sa pamayanan",
+        "explanation": "健康問題應向合資格的醫療服務人員諮詢，而不是依賴無來源的信息。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c5.d3": {
+      "sourceReading": "May mga pamilyang nangangailangan ng tulong matapos ang sakuna. Sa ating halimbawa, malinaw ang pamantayan at proseso upang maihatid ang tulong nang may paggalang at walang di-makatarungang pabor.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tulong sa nangangailangan",
+        "explanation": "援助分配应有清楚公平的标准，并尊重接受帮助的人。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tulong sa nangangailangan",
+        "explanation": "援助分配應有清楚公平的標準，並尊重接受幫助的人。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c5.d4": {
+      "sourceReading": "May planong pasukan na may angkop na daan para sa taong gumagamit ng wheelchair. Ang pagsusuri sa aksesibilidad ay bahagi ng pagtiyak na mapakikinabangan ng iba't ibang mamamayan ang serbisyo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pasilidad na naaabot",
+        "explanation": "无障碍设施能让不同需要的人使用公共服务。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pasilidad na naaabot",
+        "explanation": "無障礙設施能讓不同需要的人使用公共服務。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c5.d5": {
+      "sourceReading": "Nagsagawa ng survey ang klase tungkol sa oras ng paghihintay sa isang kathang-isip na serbisyo. May pahintulot at walang sensitibong pangalan ang tala; ginagamit ito upang magmungkahi ng maayos na pagbabago.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Serbisyo at ebidensiya",
+        "explanation": "使用调查证据时，也要保护个人资料。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Serbisyo at ebidensiya",
+        "explanation": "使用調查證據時，也要保護個人資料。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c6.d1": {
+      "sourceReading": "Limitado ang halimbawang pondong pangkomunidad. Kailangang piliin ang paggagamitan ayon sa malinaw na pangangailangan, inaasahang pakinabang at makatwirang gastos.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Badyet at prayoridad",
+        "explanation": "预算分配应依据需要、效益与成本，说明优先次序。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Badyet at prayoridad",
+        "explanation": "預算分配應依據需要、效益與成本，說明優先次序。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c6.d2": {
+      "sourceReading": "Nakatutulong ang buwis sa pagpopondo ng mga gawaing pampubliko. May kaakibat itong pananagutang gamitin at ipaliwanag nang wasto ang pondong ipinagkatiwala para sa mamamayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Buwis at serbisyo",
+        "explanation": "公共资金必须负责任地使用，并说明用途。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Buwis at serbisyo",
+        "explanation": "公共資金必須負責任地使用，並說明用途。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c6.d3": {
+      "sourceReading": "Sa halimbawang proyekto, may listahan ng biniling materyal at resibo. Nakatutulong ang malinaw na ulat upang maihambing ang plano, gastos at aktuwal na nagawa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ulat ng paggasta",
+        "explanation": "支出报告应比较计划、费用与实际完成的工作。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ulat ng paggasta",
+        "explanation": "支出報告應比較計劃、費用與實際完成的工作。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c6.d4": {
+      "sourceReading": "May hindi malinaw na bahagi ng halimbawang ulat. Humihingi ang klase ng paliwanag batay sa dokumento sa halip na magparatang agad sa isang taong wala pang pagkakataong sumagot.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagtatanong nang responsable",
+        "explanation": "下结论前，应根据具体资料提出问题并听取解释。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagtatanong nang responsable",
+        "explanation": "下結論前，應根據具體資料提出問題並聽取解釋。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c6.d5": {
+      "sourceReading": "Natapos ang halimbawang daan ngunit sinusuri pa kung ligtas at nagagamit ito ng mamamayan. Hindi sapat na may seremonya; mahalaga ang aktuwal na pakinabang at pangangalaga.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsusuri ng proyekto",
+        "explanation": "评价项目应看安全使用和实际公共利益，而不只是典礼照片。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsusuri ng proyekto",
+        "explanation": "評價項目應看安全使用和實際公共利益，而不只是典禮照片。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c7.d1": {
+      "sourceReading": "May magkaibang mungkahi sa pulong ng ating kathang-isip na barangay. Ang pakikinig at paghingi ng batayan ay tumutulong upang maunawaan ang pangangailangan ng magkakaibang grupo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pakikinig sa pulong",
+        "explanation": "公共讨论需要倾听与询问理由，不应只听最响亮的声音。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pakikinig sa pulong",
+        "explanation": "公共討論需要傾聽與詢問理由，不應只聽最響亮的聲音。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c7.d2": {
+      "sourceReading": "Napansin ng klase ang kakulangan ng basurahan sa isang lugar. Nagtala sila ng obserbasyon at nagmungkahi ng lokasyon at paraan ng pag-aalaga sa halip na humiling lamang nang walang detalye.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mungkahing may datos",
+        "explanation": "建议应有观察记录、具体地点和维护办法。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mungkahing may datos",
+        "explanation": "建議應有觀察記錄、具體地點和維護辦法。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c7.d3": {
+      "sourceReading": "May mungkahing hindi pinili ng pulong matapos ang maayos na talakayan. Maaaring magpatuloy ang magalang na pagtatanong at paggamit ng wastong proseso; hindi kailangan ang pananakot.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paggalang sa pagkakaiba",
+        "explanation": "意见不同时，仍应通过尊重他人的程序继续讨论。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paggalang sa pagkakaiba",
+        "explanation": "意見不同時，仍應通過尊重他人的程序繼續討論。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c7.d4": {
+      "sourceReading": "Maaaring makilahok ang bata sa angkop at ligtas na gawaing pansibiko kasama ang guro o magulang. Hindi kailangang ilantad ang sarili sa panganib upang makatulong sa pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kabataan sa gawain",
+        "explanation": "儿童可以在适当指导下安全参与社区活动，不必冒险。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kabataan sa gawain",
+        "explanation": "兒童可以在適當指導下安全參與社區活動，不必冒險。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q3.c7.d5": {
+      "sourceReading": "Pinagsama ng klase ang obserbasyon, mungkahi, tamang tanggapan at paraan ng pagsubaybay sa iisang plano. May paggalang ito sa mamamayan at pananagutan sa inaasahang resulta.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Plano para sa serbisyo",
+        "explanation": "公民行动计划应结合证据、责任和后续跟进。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Plano para sa serbisyo",
+        "explanation": "公民行動計劃應結合證據、責任和後續跟進。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c2.d1": {
+      "sourceReading": "May mga tuntuning nakasaad sa Saligang Batas tungkol sa pagkamamamayan. Hindi sapat na hulaan ito mula sa anyo, pangalan o wikang ginagamit ng isang tao.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagkamamamayan at batas",
+        "explanation": "公民身份应依据法律与有关文件，不能单凭外貌判断。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagkamamamayan at batas",
+        "explanation": "公民身份應依據法律與有關文件，不能單憑外貌判斷。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c2.d2": {
+      "sourceReading": "Kabilang sa nakasaad sa Saligang Batas ang mga taong ang ama o ina ay mamamayan ng Pilipinas. Mahalaga ang eksaktong tuntunin; hindi ang apelyido lamang ang batayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Magulang at pagkamamamayan",
+        "explanation": "宪法列明父亲或母亲为菲律宾公民的有关情形；姓氏长短不是依据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Magulang at pagkamamamayan",
+        "explanation": "憲法列明父親或母親爲菲律賓公民的有關情形；姓氏長短不是依據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c2.d3": {
+      "sourceReading": "Maaaring magkakaiba ang wika, paniniwala at kaugalian ng mga Pilipino. Ang pambansang pagkakakilanlan ay hindi nangangahulugang kailangang magkapareho ang lahat ng karanasan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pinag-isang pagkakakilanlan",
+        "explanation": "国家认同可以包含不同语言、信仰和生活经验。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pinag-isang pagkakakilanlan",
+        "explanation": "國家認同可以包含不同語言、信仰和生活經驗。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c2.d4": {
+      "sourceReading": "Sinusuri ng klase ang kathang-isip na dokumento upang maunawaan ang kaugnayan ng pamilya at pagkakakilanlan. Hindi inilalathala ang tunay na sensitibong impormasyon ng mga kamag-aral.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Talaan ng pamilya",
+        "explanation": "课堂活动应保护个人文件，可以使用虚构资料进行练习。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Talaan ng pamilya",
+        "explanation": "課堂活動應保護個人文件，可以使用虛構資料進行練習。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c2.d5": {
+      "sourceReading": "May tanong ang kathang-isip na pamilya tungkol sa isang dokumento. Sa halip na magbigay ng tiyak na hatol mula sa kulang na impormasyon, itinuturo ng guro ang wastong tanggapang mapagtatanungan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Batas at maingat na paliwanag",
+        "explanation": "具体证件问题应向适当部门咨询，不应凭片面资料作判断。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Batas at maingat na paliwanag",
+        "explanation": "具體證件問題應向適當部門諮詢，不應憑片面資料作判斷。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c3.d1": {
+      "sourceReading": "May likas na dignidad ang bawat tao anuman ang kakayahan o katayuan. Sa ating halimbawa, hindi tinatanggap ang panlalait bilang normal na paraan ng pakikipag-usap.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Dignidad ng bawat tao",
+        "explanation": "每个人都有尊严，不应因能力或财富而受到羞辱。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Dignidad ng bawat tao",
+        "explanation": "每個人都有尊嚴，不應因能力或財富而受到羞辱。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c3.d2": {
+      "sourceReading": "Mahalaga ang pagkakataong matuto at makilahok sa pag-aaral. Sa kathang-isip na klase, pinag-uusapan ang angkop na tulong para sa batang nahihirapan sa materyal.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Karapatang mag-aral",
+        "explanation": "应提供适当帮助，让学习有困难的儿童也能参与。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Karapatang mag-aral",
+        "explanation": "應提供適當幫助，讓學習有困難的兒童也能參與。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c3.d3": {
+      "sourceReading": "Hindi dapat saktan o takutin ang isang bata upang mapasunod. Sa halimbawang pangyayari, humihingi ng tulong sa mapagkakatiwalaang nakatatanda kapag may pananakot.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Proteksiyon laban sa pananakit",
+        "explanation": "儿童受到威胁时，应向可信赖的成年人求助。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Proteksiyon laban sa pananakit",
+        "explanation": "兒童受到威脅時，應向可信賴的成年人求助。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c3.d4": {
+      "sourceReading": "May magkaibang pangangailangan ang mga kalahok sa paligsahan. Ang angkop na tulong ay maaaring kailangan upang maging tunay na makalahok ang lahat, hindi upang maliitin ang sinuman.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Patas na pagkakataon",
+        "explanation": "适当协助能减少参与障碍，让机会更公平。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Patas na pagkakataon",
+        "explanation": "適當協助能減少參與障礙，讓機會更公平。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c3.d5": {
+      "sourceReading": "May karapatan tayong magsalita nang may paggalang sa iba. Sa halimbawang pagtatalo, hindi makatarungang gumamit ng banta o ilantad ang pribadong impormasyon ng kapuwa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Karapatan ng kapuwa",
+        "explanation": "表达意见时应尊重他人，不应威胁或公开私人资料。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Karapatan ng kapuwa",
+        "explanation": "表達意見時應尊重他人，不應威脅或公開私人資料。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c4.d1": {
+      "sourceReading": "Sa paaralan, ipinaliliwanag kung bakit may ligtas na ruta sa paglabas. Mas makabuluhan ang pagsunod kung nauunawaan ang layunin at maaaring magtanong nang maayos.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsunod na may pag-unawa",
+        "explanation": "理解安全路线的目的，有助于有秩序地离开场所。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsunod na may pag-unawa",
+        "explanation": "理解安全路線的目的，有助於有秩序地離開場所。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c4.d2": {
+      "sourceReading": "Pinaghahatian ng klase ang mga aklat at kagamitan. Ang maingat na paggamit at pag-uulat ng sira ay paraan upang mapakinabangan din ng susunod na gagamit.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-aalaga sa gamit",
+        "explanation": "爱护公共物品并报告损坏，让后来的使用者也能受益。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-aalaga sa gamit",
+        "explanation": "愛護公共物品並報告損壞，讓後來的使用者也能受益。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c4.d3": {
+      "sourceReading": "May nawawalang detalye sa halimbawang ulat ng pangkat. Sa halip na mag-imbento, nilalagyan ito ng malinaw na tala at muling sinusuri ang pinagkunan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Katapatan sa tala",
+        "explanation": "资料不足时应说明并寻找依据，不应编造。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Katapatan sa tala",
+        "explanation": "資料不足時應說明並尋找依據，不應編造。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c4.d4": {
+      "sourceReading": "Nabasag ng isang tauhan sa ating kuwento ang hiniram na gamit. Inaamin niya ang nangyari at nakikipag-usap tungkol sa ligtas at makatarungang paraan ng pag-aayos.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pananagutan sa pagkakamali",
+        "explanation": "犯错后应承认事实，并协助以公平方式解决问题。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pananagutan sa pagkakamali",
+        "explanation": "犯錯後應承認事實，並協助以公平方式解決問題。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c4.d5": {
+      "sourceReading": "May takdang oras ang gawaing pangkat sa ating halimbawa. Nagbibigay ng abiso ang kasaping maaantala at nakikipag-usap tungkol sa patas na paghahati ng trabaho.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paggalang sa oras ng iba",
+        "explanation": "职责有变化时应清楚沟通，并公平分工。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paggalang sa oras ng iba",
+        "explanation": "職責有變化時應清楚溝通，並公平分工。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c5.d1": {
+      "sourceReading": "Ang watawat ay pambansang sagisag na may makasaysayang kahulugan. Sa ating gawain, pinag-aaralan ang kahulugan nito at ang angkop na paggalang sa halip na gawing panlalait sa ibang bansa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Watawat at paggalang",
+        "explanation": "尊重国家象征，并不意味着贬低其他国家或人民。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Watawat at paggalang",
+        "explanation": "尊重國家象徵，並不意味着貶低其他國家或人民。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c5.d2": {
+      "sourceReading": "May magkakaibang tradisyon ang mga pamilyang nasa ating halimbawa. Maaaring magtanong nang may pahintulot at paggalang; hindi dapat gawing katatawanan ang hindi pamilyar na kaugalian.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagkakaiba ng kaugalian",
+        "explanation": "了解陌生传统时，应礼貌询问并尊重对方的意愿。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagkakaiba ng kaugalian",
+        "explanation": "瞭解陌生傳統時，應禮貌詢問並尊重對方的意願。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c5.d3": {
+      "sourceReading": "May lumang gusaling ginagamit ng pamayanan sa ating kuwento. Bago magmungkahi ng pagbabago, inaalam ang kasaysayan, kaligtasan at kahalagahan nito sa mga taong gumagamit.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pamanang binabantayan",
+        "explanation": "决定历史建筑的用途时，应考虑历史、安全与社区价值。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pamanang binabantayan",
+        "explanation": "決定歷史建築的用途時，應考慮歷史、安全與社區價值。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c5.d4": {
+      "sourceReading": "May naghahabi sa halimbawang pamayanan na nagpapaliwanag ng kanilang disenyo. Kinikilala ng klase ang gumawa at hindi inaangking sila ang may-akda ng sining ng iba.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Sining ng pamayanan",
+        "explanation": "应承认并尊重文化作品的创作者，不可冒称为自己的作品。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Sining ng pamayanan",
+        "explanation": "應承認並尊重文化作品的創作者，不可冒稱爲自己的作品。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c5.d5": {
+      "sourceReading": "Naghahanda ang klase ng presentasyon na may kuwento mula sa iba't ibang pamilya. Ang pagkakaisa ay mas malalim kapag may puwang ang mga tinig na madalas hindi naririnig.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagkakaisang may puwang",
+        "explanation": "让不同群体都有表达机会，有助于建立真正的团结。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagkakaisang may puwang",
+        "explanation": "讓不同羣體都有表達機會，有助於建立真正的團結。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c6.d1": {
+      "sourceReading": "May alitan sa paggamit ng laruan sa ating halimbawa. Pinakikinggan muna ang magkabilang panig upang maunawaan ang nangyari bago magmungkahi ng solusyon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pakikinig bago sumagot",
+        "explanation": "处理争执时，应先听取双方说法，再提出解决办法。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pakikinig bago sumagot",
+        "explanation": "處理爭執時，應先聽取雙方說法，再提出解決辦法。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c6.d2": {
+      "sourceReading": "May ipinasa sa pangkat na balitang walang petsa at pinagmulan. Bago ibahagi, hinahanap ang orihinal na ulat at ikinukumpara sa mapagkakatiwalaang sanggunian.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsusuri ng mensahe",
+        "explanation": "转发消息前，应核查来源、日期与证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsusuri ng mensahe",
+        "explanation": "轉發消息前，應覈查來源、日期與證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c6.d3": {
+      "sourceReading": "May kuhang larawan ang klase sa gawain. Humihingi muna sila ng angkop na pahintulot at iniiwasan ang paglalathala ng sensitibong detalye ng mga bata.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Larawan at pahintulot",
+        "explanation": "使用照片时应尊重同意与隐私，尤其是儿童的资料。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Larawan at pahintulot",
+        "explanation": "使用照片時應尊重同意與隱私，尤其是兒童的資料。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c6.d4": {
+      "sourceReading": "May mali sa datos ng poster ng pangkat. Tinutukoy ng kaklase ang tiyak na bahagi at nagbibigay ng sanggunian sa halip na lait sa pagkatao ng gumawa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Magalang na puna",
+        "explanation": "有帮助的反馈应具体、有依据，并针对作品而非侮辱作者。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Magalang na puna",
+        "explanation": "有幫助的反饋應具體、有依據，並針對作品而非侮辱作者。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c6.d5": {
+      "sourceReading": "May problemang hindi kayang lutasin ng bata nang mag-isa sa ating kuwento. Ang paghingi ng tulong sa angkop na nakatatanda ay responsableng hakbang, hindi tanda ng kawalan ng halaga.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paghingi ng tulong",
+        "explanation": "遇到无法独自处理的问题时，寻求合适帮助是负责任的行动。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paghingi ng tulong",
+        "explanation": "遇到無法獨自處理的問題時，尋求合適幫助是負責任的行動。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c7.d1": {
+      "sourceReading": "Bago pumili ng proyekto, nagmamasid at nakikinig ang klase sa mga apektadong tao. Nakatutulong itong maiwasan ang proyektong maganda lamang sa larawan ngunit hindi kailangan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagtukoy sa pangangailangan",
+        "explanation": "公民项目应先了解真实需要，而不是先宣传成功。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagtukoy sa pangangailangan",
+        "explanation": "公民項目應先了解真實需要，而不是先宣傳成功。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c7.d2": {
+      "sourceReading": "Sa halimbawa, layunin ng klase na mabawasan ang kalat sa isang tiyak na lugar. May malinaw na lugar, panahon at paraan ng pagtingin sa resulta upang masuri ang pagbabago.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Layuning maaaring suriin",
+        "explanation": "设定目标时，应写清地点、时间和可检查的指标。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Layuning maaaring suriin",
+        "explanation": "設定目標時，應寫清地點、時間和可檢查的指標。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c7.d3": {
+      "sourceReading": "Ibinabahagi ng klase ang gawain ayon sa kakayahan at pangangailangan ng mga kasapi. May gabay at pag-iingat upang walang maipilit na mapanganib na tungkulin sa isang bata.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Patas na paghahati",
+        "explanation": "分工应公平、安全，并考虑成员的能力与需要。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Patas na paghahati",
+        "explanation": "分工應公平、安全，並考慮成員的能力與需要。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c7.d4": {
+      "sourceReading": "Matapos ang proyekto, may mabuting resulta ngunit may suliranin ding natira. Tapat na inilalahad ng klase ang dalawa upang makapagplano ng susunod na hakbang.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagkilala sa resulta",
+        "explanation": "报告应同时说明成果与尚未解决的问题。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagkilala sa resulta",
+        "explanation": "報告應同時說明成果與尚未解決的問題。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g4.q4.c7.d5": {
+      "sourceReading": "Hindi natatapos sa pagkuha ng larawan ang gawaing pansibiko. Nagpaplano ang klase kung sino ang mag-aalaga sa kagamitan at kailan muling susuriin ang resulta.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Susunod na pananagutan",
+        "explanation": "项目结束后，还需要维护、明确责任与后续评估。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Susunod na pananagutan",
+        "explanation": "項目結束後，還需要維護、明確責任與後續評估。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c2.d1": {
+      "sourceReading": "Ang talang ginawa ng isang saksi sa panahong pinag-aaralan ay maaaring pangunahing batis. Kailangang suriin pa rin ang may-akda, layunin at maaaring limitasyon nito; hindi awtomatikong walang pagkiling ang isang saksi.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pangunahing batis",
+        "explanation": "第一手资料仍需检查作者、目的与局限，不能自动视为完全准确。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pangunahing batis",
+        "explanation": "第一手資料仍需檢查作者、目的與侷限，不能自動視爲完全準確。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c2.d2": {
+      "sourceReading": "Sumulat ang isang mananaliksik ng aklat gamit ang mas matatandang dokumento. Pangalawang batis ito sa ating halimbawa; makatutulong itong magbigay ng konteksto kung malinaw ang mga ginamit na sanggunian.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pangalawang paliwanag",
+        "explanation": "研究著作应说明如何使用早期资料，封面设计不能代替证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pangalawang paliwanag",
+        "explanation": "研究著作應說明如何使用早期資料，封面設計不能代替證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c2.d3": {
+      "sourceReading": "Nasa halimbawang timeline ang 1521, 1565 at 1571. Ang pag-aayos ayon sa taon ay unang hakbang; hindi nito mag-isa naipapaliwanag ang sanhi at kahalagahan ng bawat pangyayari.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Petsa sa timeline",
+        "explanation": "年表先确定事件次序，但次序本身并不能解释所有因果关系。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Petsa sa timeline",
+        "explanation": "年表先確定事件次序，但次序本身並不能解釋所有因果關係。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c2.d4": {
+      "sourceReading": "May dalawang salaysay tungkol sa iisang palitan sa ating kathang-isip na daungan. Magkaiba ang karanasan ng mga nagsalaysay kaya dapat paghambingin ang detalye at suportang ebidensiya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Magkaibang pananaw",
+        "explanation": "两个叙述不同时，应比较各自的视角与证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Magkaibang pananaw",
+        "explanation": "兩個敘述不同時，應比較各自的視角與證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c2.d5": {
+      "sourceReading": "May bahaging sira ang lumang dokumento sa halimbawa. Tapat na ipinapakita ng mananaliksik kung alin ang mababasa at alin ang hindi pa matitiyak, sa halip na punan ang puwang ng imbentong salita.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Hangganan ng nalalaman",
+        "explanation": "史料不完整时，应说明已知与不确定之处，不可编造缺失内容。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Hangganan ng nalalaman",
+        "explanation": "史料不完整時，應說明已知與不確定之處，不可編造缺失內容。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c3.d1": {
+      "sourceReading": "Ipinaliliwanag ng plate tectonics ang paggalaw at ugnayan ng mga bahagi ng matigas na panlabas na Daigdig. Mahaba at masalimuot ang pagbuo ng kapuluan; hindi ito likha ng iisang pangyayaring nasaksihan lamang ng tao.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mga platong gumagalaw",
+        "explanation": "板块构造解释地球外层板块的移动及相互作用。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mga platong gumagalaw",
+        "explanation": "板塊構造解釋地球外層板塊的移動及相互作用。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c3.d2": {
+      "sourceReading": "Maaaring makabuo at makapagbago ng anyong lupa ang gawaing bulkaniko. Hindi ibig sabihin nito na lahat ng pulo ay may iisang pinagmulan o pare-parehong kasaysayang heolohikal.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Bulkaan at anyong lupa",
+        "explanation": "火山活动是塑造地形的过程之一，不代表所有岛屿都以同一种方式形成。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Bulkaan at anyong lupa",
+        "explanation": "火山活動是塑造地形的過程之一，不代表所有島嶼都以同一種方式形成。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c3.d3": {
+      "sourceReading": "Gumagamit ang pag-aaral ng agham ng mga obserbasyon, materyal na tala at nasusubok na paliwanag. Nagbabago ang paliwanag kapag may mas matibay na ebidensiya, hindi lamang dahil mas maganda ang kuwento.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Agham at ebidensiya",
+        "explanation": "科学解释应由证据检验；更好听的故事不能代替证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Agham at ebidensiya",
+        "explanation": "科學解釋應由證據檢驗；更好聽的故事不能代替證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c3.d4": {
+      "sourceReading": "Ang alamat ng pinagmulan ng isang pook ay maaaring magpahayag ng paniniwala at pagpapahalaga ng pamayanan. Iba ang layunin nito sa pagsusuring heolohikal; maaari itong igalang nang hindi ginagawang kapalit ng siyentipikong patunay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Alamat at kahulugan",
+        "explanation": "起源传说可以反映社区的信仰与价值，但不能代替地质证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Alamat at kahulugan",
+        "explanation": "起源傳說可以反映社區的信仰與價值，但不能代替地質證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c3.d5": {
+      "sourceReading": "May alamat at may ulat na heolohikal tungkol sa isang isla sa ating gawain. Inihahambing ang kanilang tanong, paraan at batayan upang hindi paghaluin ang magkaibang uri ng paliwanag.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paghahambing ng paliwanag",
+        "explanation": "比较不同解释时，应区分问题、方法与依据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paghahambing ng paliwanag",
+        "explanation": "比較不同解釋時，應區分問題、方法與依據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c4.d1": {
+      "sourceReading": "May mga fossil, kasangkapang bato at iba pang bakas na pinag-aaralan sa Tabon Caves sa Palawan. Ipinapakita ng mga ito ang sinaunang presensiya ng tao; hindi nito mag-isa ikinukuwento ang buong buhay ng bawat indibidwal.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mga bakas sa Tabon",
+        "explanation": "塔邦洞穴的发现提供早期人类活动的证据，但不是每个人的完整传记。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mga bakas sa Tabon",
+        "explanation": "塔邦洞穴的發現提供早期人類活動的證據，但不是每個人的完整傳記。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c4.d2": {
+      "sourceReading": "Itinatala ng arkeologo kung saan at saang patong nakita ang isang bagay. Kapag basta inalis at ibinenta ang bagay, maaaring mawala ang ugnayang mahalaga sa pag-unawa sa nakaraan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Konteksto ng paghukay",
+        "explanation": "考古发现的位置和地层关系很重要，随意挖取会破坏这些证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Konteksto ng paghukay",
+        "explanation": "考古發現的位置和地層關係很重要，隨意挖取會破壞這些證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c4.d3": {
+      "sourceReading": "May mga pamamaraang pang-agham sa pagtataya ng edad ng materyal na bakas. May kaakibat na paliwanag at limitasyon ang resulta; hindi hinuhulaan lamang mula sa kulay ng isang bagay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsukat at pagtataya ng edad",
+        "explanation": "年代估算应说明方法与局限，不能只凭颜色猜测。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsukat at pagtataya ng edad",
+        "explanation": "年代估算應說明方法與侷限，不能只憑顏色猜測。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c4.d4": {
+      "sourceReading": "Pinag-aaralan ang wika, bagay at iba pang ebidensiya upang ipaliwanag ang paggalaw at ugnayan ng mga sinaunang tao. Hindi dapat gawing iisang tiyak na kuwento ang lahat ng tanong na patuloy pang sinasaliksik.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Teorya ng paggalaw ng tao",
+        "explanation": "研究古代人口流动，应比较语言、器物等不同证据，并承认仍有疑问。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Teorya ng paggalaw ng tao",
+        "explanation": "研究古代人口流動，應比較語言、器物等不同證據，並承認仍有疑問。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c4.d5": {
+      "sourceReading": "May nakitang bagay na tila luma sa ating kathang-isip na pamayanan. Mas makatutulong ang hindi panggugulo sa pook at pag-uulat sa angkop na awtoridad kaysa palihim na paghuhukay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagprotekta sa pook",
+        "explanation": "遇到可能的考古遗址，应避免扰动并向适当机构报告。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagprotekta sa pook",
+        "explanation": "遇到可能的考古遺址，應避免擾動並向適當機構報告。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c5.d1": {
+      "sourceReading": "Ginagamit ang ilaya at ilawud sa pag-unawa sa ugnayan ng mga pamayanang nasa loobang bahagi at nasa direksiyon ng baybayin o bukana. Mahalagang alamin ang lokal na gamit ng mga katawagan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ilaya at ilawud",
+        "explanation": "理解上游与向海地区的关系时，应考虑当地地理与用词。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ilaya at ilawud",
+        "explanation": "理解上游與向海地區的關係時，應考慮當地地理與用詞。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c5.d2": {
+      "sourceReading": "Ang mga bangkang nahukay sa Butuan ay mahalagang materyal sa pag-aaral ng sinaunang kasanayan sa paggawa ng sasakyang pandagat. Hindi kailangan ang modernong makina upang magkaroon ng masusing kaalamang pandagat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Bangka bilang ebidensiya",
+        "explanation": "武端古船显示早期造船与航海知识；没有现代引擎不等于没有技术。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Bangka bilang ebidensiya",
+        "explanation": "武端古船顯示早期造船與航海知識；沒有現代引擎不等於沒有技術。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c5.d3": {
+      "sourceReading": "Sa halimbawang pamayanan, may palay mula sa loobang lupain at isda mula sa baybayin. Maaaring mag-ugnay ang palitan sa mga pangkat na may magkakaibang pinagkukunang-yaman.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagpapalitan ng produkto",
+        "explanation": "资源不同的社区可以通过交换建立联系。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagpapalitan ng produkto",
+        "explanation": "資源不同的社區可以通過交換建立聯繫。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c5.d4": {
+      "sourceReading": "Hindi iisa ang lahat ng sinaunang kaayusang pampolitika sa kapuluan. Kailangang gumamit ng tiyak na pook at panahon bago ipaliwanag ang tungkulin ng pinuno o ugnayan ng mga pangkat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pamumuno at lokal na pagkakaiba",
+        "explanation": "早期各社区的政治组织并不完全相同，解释时需要具体时空背景。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pamumuno at lokal na pagkakaiba",
+        "explanation": "早期各社區的政治組織並不完全相同，解釋時需要具體時空背景。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q1.c5.d5": {
+      "sourceReading": "May mga kababaihang nakilahok sa kabuhayan, kaalamang pangkomunidad at iba pang tungkulin sa mga sinaunang lipunan. Iba-iba ang karanasan, kaya dapat siyasatin ang mga ebidensiyang madalas naiiwan sa salaysay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kababaihan at kabuhayan",
+        "explanation": "历史研究应包括女性的经历与贡献，并注意不同社区的差异。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kababaihan at kabuhayan",
+        "explanation": "歷史研究應包括女性的經歷與貢獻，並注意不同社區的差異。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c2.d1": {
+      "sourceReading": "Materyal na kultura ang mga bagay na ginagawa at ginagamit ng tao, tulad ng palayok. Kabilang naman sa di-materyal na kultura ang mga paniniwala at kaugaliang nagbibigay ng kahulugan sa paggamit nito.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Bagay at kaugalian",
+        "explanation": "物质文化包括陶器等物件；习俗和信仰则赋予使用方式以意义。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Bagay at kaugalian",
+        "explanation": "物質文化包括陶器等物件；習俗和信仰則賦予使用方式以意義。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c2.d2": {
+      "sourceReading": "Maaaring maipasa sa awit ang alaala, kasanayan at pagpapahalaga ng pamayanan. Sa pakikinig, mahalagang alamin kung sino ang umaawit, kailan ito ginagamit at ano ang kahulugan para sa kanila.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Awit at pagpapasa ng kaalaman",
+        "explanation": "研究传统歌曲时，应了解演唱者、使用场合与社区意义。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Awit at pagpapasa ng kaalaman",
+        "explanation": "研究傳統歌曲時，應瞭解演唱者、使用場合與社區意義。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c2.d3": {
+      "sourceReading": "Ipinakikita ng eksibisyong Baybayin ng National Museum ang mga sinauna at tradisyonal na sistema ng pagsulat. Hindi dapat ipagpalagay na iisang sistema ang ginamit ng lahat ng pamayanan sa kapuluan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagsulat at mga sistema",
+        "explanation": "早期与传统文字系统具有多样性，不能假设所有社区都使用同一种文字。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagsulat at mga sistema",
+        "explanation": "早期與傳統文字系統具有多樣性，不能假設所有社區都使用同一種文字。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c2.d4": {
+      "sourceReading": "Ang paraan ng paglilibing at mga kasamang bagay ay maaaring magbigay ng palatandaan tungkol sa paniniwala. Kailangan ang paggalang at maingat na pagsusuri; hindi ito pahintulot na guluhin ang libingan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paglilibing bilang bakas",
+        "explanation": "研究墓葬证据需要尊重与谨慎，不能随意扰乱墓地。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paglilibing bilang bakas",
+        "explanation": "研究墓葬證據需要尊重與謹慎，不能隨意擾亂墓地。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c2.d5": {
+      "sourceReading": "May tradisyong patuloy na ginagawa ngunit may bagong materyal o paraan. Hindi awtomatikong nawawala ang kabuluhan nito dahil nagbabago; mahalagang pakinggan ang paliwanag ng mga gumagawa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagpapatuloy at pagbabago",
+        "explanation": "传统可能同时保留与改变某些部分，应听取实践者的解释。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagpapatuloy at pagbabago",
+        "explanation": "傳統可能同時保留與改變某些部分，應聽取實踐者的解釋。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c3.d1": {
+      "sourceReading": "May iba't ibang paniniwala at gawaing espiritwal ang mga sinaunang pamayanan. Ang pag-aaral ay naglalayong umunawa, hindi pumili ng pangkat na dapat hamakin o gawing katatawanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-aaral ng mga paniniwala",
+        "explanation": "研究信仰应理解其对信众的意义，而不是嘲笑不同群体。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-aaral ng mga paniniwala",
+        "explanation": "研究信仰應理解其對信衆的意義，而不是嘲笑不同羣體。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c3.d2": {
+      "sourceReading": "Lumaganap ang Islam sa ilang pamayanan sa kapuluan sa pamamagitan ng mga ugnayang pandagat at pakikipag-ugnayan ng mga tao. Hindi pare-pareho ang panahon at paraan ng pagtanggap sa lahat ng lugar.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ugnayan at paglaganap ng Islam",
+        "explanation": "伊斯兰教通过人与人的联系传播，各地的接受过程并不完全相同。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ugnayan at paglaganap ng Islam",
+        "explanation": "伊斯蘭教通過人與人的聯繫傳播，各地的接受過程並不完全相同。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c3.d3": {
+      "sourceReading": "Mahalaga sa pag-unawa sa relihiyon ang mga turo at kung paano ito isinasabuhay ng mga pamayanan. Dapat iwasang husgahan ang lahat ng kasapi mula sa isang pangyayari o sabi-sabi.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Katuruan at pamayanan",
+        "explanation": "认识宗教社区时应避免刻板印象，不可用一个传闻概括所有人。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Katuruan at pamayanan",
+        "explanation": "認識宗教社區時應避免刻板印象，不可用一個傳聞概括所有人。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c3.d4": {
+      "sourceReading": "May mga sultanatong nabuo sa ilang bahagi ng kapuluan bago lumawak ang kapangyarihang Espanyol. Isa itong kaayusang pampolitika na dapat pag-aralan sa sariling konteksto, hindi bilang kopya ng modernong munisipyo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pamamahalang sultanato",
+        "explanation": "苏丹国应放在其历史政治背景中理解，不能当成现代市政制度的复制品。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pamamahalang sultanato",
+        "explanation": "蘇丹國應放在其歷史政治背景中理解，不能當成現代市政制度的複製品。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c3.d5": {
+      "sourceReading": "May mga tanong ang klase tungkol sa ritwal na hindi nila pamilyar. Gumagamit sila ng angkop na sanggunian at magalang na tanong, sa halip na piliting katawanin ng isang kaklase ang lahat ng kasapi ng relihiyon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Relihiyon at patas na pag-uusap",
+        "explanation": "讨论宗教应有资料依据和礼貌，不应要求一个孩子代表全部信众。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Relihiyon at patas na pag-uusap",
+        "explanation": "討論宗教應有資料依據和禮貌，不應要求一個孩子代表全部信衆。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c4.d1": {
+      "sourceReading": "May masusing pagpili ng hibla, disenyo at paraan sa paghahabi. Ang natapos na tela ay bakas ng kaalaman at paggawa; hindi sapat na tawagin itong palamuti lamang.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Habi at kaalaman",
+        "explanation": "织物反映知识、劳动与文化，不能只看成装饰。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Habi at kaalaman",
+        "explanation": "織物反映知識、勞動與文化，不能只看成裝飾。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c4.d2": {
+      "sourceReading": "Maaaring may panlipunan o personal na kahulugan ang alahas at palamuti. Kailangang alamin ang pook, panahon at gumagamit bago sabihin kung ano ang kahulugan ng isang disenyo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Palamuti at konteksto",
+        "explanation": "解释饰物意义时，需要了解地点、时代与使用者。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Palamuti at konteksto",
+        "explanation": "解釋飾物意義時，需要了解地點、時代與使用者。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c4.d3": {
+      "sourceReading": "May mga bahay na gumagamit ng materyal at disenyong angkop sa lokal na kapaligiran. Iba-iba ang anyo ng tahanan; hindi dapat gawing pamantayan ng halaga ng tao ang laki o materyal ng bahay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tahanan at kapaligiran",
+        "explanation": "住宅设计回应环境与需要，不能用房屋大小衡量人的价值。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tahanan at kapaligiran",
+        "explanation": "住宅設計回應環境與需要，不能用房屋大小衡量人的價值。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c4.d4": {
+      "sourceReading": "Sa kathang-isip na tala ng pamayanan, ginagamit ang musika sa pagtitipon at pag-alala. Mas nauunawaan ang gawain kung kasama ang paliwanag ng mga kalahok, hindi lamang ang tunog na narinig ng bisita.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Musika at pagtitipon",
+        "explanation": "理解社区音乐，应了解用途并倾听参与者的解释。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Musika at pagtitipon",
+        "explanation": "理解社區音樂，應瞭解用途並傾聽參與者的解釋。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c4.d5": {
+      "sourceReading": "Gumagawa ng ulat ang klase tungkol sa sining ng isang pangkat. Kinikilala nila ang komunidad at lumikha, iniiwasan ang maling kopya, at nililinaw kung halimbawa lamang ang kanilang sariling guhit.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pamanang hindi inaangkin",
+        "explanation": "介绍文化作品时应注明来源，并区分自己的示意图。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pamanang hindi inaangkin",
+        "explanation": "介紹文化作品時應註明來源，並區分自己的示意圖。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c5.d1": {
+      "sourceReading": "May mga bagay na mula sa ibang pook sa isang pook-arkeolohiko. Maaari itong magpahiwatig ng palitan, ngunit kailangan pang siyasatin ang ruta at paraan ng pagdating sa halip na hulaan ang buong kuwento.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mga bagay mula sa malayo",
+        "explanation": "外来器物可能显示交流关系，但具体路线仍需调查。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mga bagay mula sa malayo",
+        "explanation": "外來器物可能顯示交流關係，但具體路線仍需調查。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c5.d2": {
+      "sourceReading": "Pinag-aaralan ang materyal at pagkakagawa ng mga bangkang Butuan upang maunawaan ang teknolohiyang pandagat. Ang kaalaman sa sasakyan ay bahagi ng pag-aaral sa ugnayan ng mga pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Bangkang pinag-aralan",
+        "explanation": "船的材料与建造方式提供海事技术的证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Bangkang pinag-aralan",
+        "explanation": "船的材料與建造方式提供海事技術的證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c5.d3": {
+      "sourceReading": "Sa halimbawang ugnayan, may bagong materyal na natutuhan at ginamit sa lokal na gawain. Hindi awtomatikong nawawala ang sariling kultura sa bawat palitan; maaaring may pag-angkop at bagong kahulugan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Palitan at pag-angkop",
+        "explanation": "文化交流可能带来调整，也可能保留原有意义，并非必然完全取代本地文化。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Palitan at pag-angkop",
+        "explanation": "文化交流可能帶來調整，也可能保留原有意義，並非必然完全取代本地文化。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c5.d4": {
+      "sourceReading": "Inihahambing ng klase ang tala ng dalawang pook sa Asya at kapuluan. Hinahanap nila ang pagkakatulad at pagkakaiba sa halip na ipalagay na lahat ng ugnayan ay iisang uri lamang.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pakikipag-ugnayang may paghahambing",
+        "explanation": "比较地区联系时，应根据资料寻找相同与不同之处。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pakikipag-ugnayang may paghahambing",
+        "explanation": "比較地區聯繫時，應根據資料尋找相同與不同之處。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q2.c5.d5": {
+      "sourceReading": "May bagay, kuwento, pinagmulan at paliwanag ng limitasyon ang presentasyon ng klase. Ipinakikita nito ang paggalang sa kulturang pinag-aaralan at ang pag-iingat sa pagbuo ng hinuha.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Presentasyon ng kalinangan",
+        "explanation": "文化报告应有证据、来源和局限说明，不可编造仪式。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Presentasyon ng kalinangan",
+        "explanation": "文化報告應有證據、來源和侷限說明，不可編造儀式。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c2.d1": {
+      "sourceReading": "Ang kolonisasyon ay paglalagay ng isang lipunan sa ilalim ng kapangyarihan ng dayuhang pamahalaan. Hindi ito katumbas lamang ng kusang palitan ng produkto sa pagitan ng magkapantay na pamayanan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kahulugan ng kolonisasyon",
+        "explanation": "殖民涉及外来政治控制，不只是平等社区之间的自愿交换。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kahulugan ng kolonisasyon",
+        "explanation": "殖民涉及外來政治控制，不只是平等社區之間的自願交換。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c2.d2": {
+      "sourceReading": "Kabilang sa pag-aaral ng pananakop ang pang-ekonomiya, pampolitika at panrelihiyong layunin. Hindi sapat ang iisang dahilan upang ipaliwanag ang lahat ng kilos ng mga kasangkot.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Magkakaibang layunin ng pananakop",
+        "explanation": "分析殖民扩张时，应考虑经济、权力与宗教等不同动机。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Magkakaibang layunin ng pananakop",
+        "explanation": "分析殖民擴張時，應考慮經濟、權力與宗教等不同動機。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c2.d3": {
+      "sourceReading": "Hindi magkapareho ang unang pagdating ng isang pangkat at ang tuluy-tuloy na pagtatatag ng kolonyal na pamahalaan. Kailangang suriin ang mga sumunod na pangyayari, pakikipag-ugnayan at pagtutol.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagdating at pagsasailalim",
+        "explanation": "初次接触不等于整个殖民过程；还要研究后续关系与抵抗。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagdating at pagsasailalim",
+        "explanation": "初次接觸不等於整個殖民過程；還要研究後續關係與抵抗。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c2.d4": {
+      "sourceReading": "May paggamit ng puwersa at may iba't ibang pakikipagkasundo sa kasaysayan ng pananakop. Mahalaga ang tanong kung sino ang may kapangyarihan at kung may tunay na kalayaang tumanggi ang mga tao.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Lakas at pakikipagkasundo",
+        "explanation": "解释殖民时期的协议时，应考虑权力差距与拒绝的自由。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Lakas at pakikipagkasundo",
+        "explanation": "解釋殖民時期的協議時，應考慮權力差距與拒絕的自由。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c2.d5": {
+      "sourceReading": "Maaaring iba ang salaysay ng kolonyal na opisyal sa karanasan ng mga taong pinamahalaan. Kailangang hanapin ang mga tinig at bakas ng pamayanan upang hindi iisang panig lamang ang maipakita.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagtingin mula sa pamayanan",
+        "explanation": "研究殖民史应包括被统治社区的经验，不能只有殖民官员的叙述。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagtingin mula sa pamayanan",
+        "explanation": "研究殖民史應包括被統治社區的經驗，不能只有殖民官員的敘述。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c3.d1": {
+      "sourceReading": "Kaugnay ng reduccion ang pagsasama-sama ng mga pamayanan sa mga sentrong mas madaling pangasiwaan. Maaaring mabago nito ang distansiya sa bukid, ugnayan at araw-araw na pamumuhay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Reduccion at paninirahan",
+        "explanation": "集中聚落政策会影响居住地点、生活方式与生计关系。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Reduccion at paninirahan",
+        "explanation": "集中聚落政策會影響居住地點、生活方式與生計關係。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c3.d2": {
+      "sourceReading": "May magkakaugnay na tanggapan sa kolonyal na pamahalaan mula sentral hanggang lokal. Ang pagsusuri sa kanilang tungkulin ay dapat isama sa epekto ng kautusan sa mga taong pinamamahalaan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Sentral at lokal na pamamahala",
+        "explanation": "研究殖民机构时，应分析职责与命令对居民的影响。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Sentral at lokal na pamamahala",
+        "explanation": "研究殖民機構時，應分析職責與命令對居民的影響。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c3.d3": {
+      "sourceReading": "May malapit na ugnayan ang simbahan at kolonyal na pamahalaan sa ilang patakaran. Hindi dapat ipagpalagay na katulad ito ng lahat ng modernong ugnayan ng relihiyon at estado.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Relihiyon at pamamahala noon",
+        "explanation": "教会与国家的关系应放在具体历史背景中分析。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Relihiyon at pamamahala noon",
+        "explanation": "教會與國家的關係應放在具體歷史背景中分析。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c3.d4": {
+      "sourceReading": "Maaaring magkaiba ang ipinahayag na tungkulin ng opisyal at ang aktuwal na nangyari sa pamayanan. Kailangang ihambing ang patakaran sa mga ulat ng pagpapatupad at karanasan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tala ng pananagutan",
+        "explanation": "应比较政策文字与实际执行情况，而不只读官方宣称。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tala ng pananagutan",
+        "explanation": "應比較政策文字與實際執行情況，而不只讀官方宣稱。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c3.d5": {
+      "sourceReading": "May simbahan, tanggapan at pamilihan sa halimbawang guhit ng bayan. Maaaring makatulong ang lokasyon sa pag-aaral ng kapangyarihan, ngunit kailangan pa rin ang mga tala at salaysay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mapa ng kolonyal na bayan",
+        "explanation": "城镇布局可提供线索，但应结合其他史料，不能只凭一幅图解释全部历史。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mapa ng kolonyal na bayan",
+        "explanation": "城鎮佈局可提供線索，但應結合其他史料，不能只憑一幅圖解釋全部歷史。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c4.d1": {
+      "sourceReading": "Bahagi ng mga patakarang kolonyal ang pangongolekta ng tributo. Sa pagsusuri, mahalaga kung paano ito kinuha at paano naapektuhan ang kabuhayan ng mga taong nagbayad.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tributo at pasanin",
+        "explanation": "研究贡赋应关注征收方式及其对生计的影响。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tributo at pasanin",
+        "explanation": "研究貢賦應關注徵收方式及其對生計的影響。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c4.d2": {
+      "sourceReading": "Ang sapilitang paggawa ay maaaring mag-alis ng oras ng manggagawa sa sariling kabuhayan at pamilya. Kailangang suriin ang mga tuntunin at aktuwal na karanasan sa tiyak na panahon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Polo at oras ng pamilya",
+        "explanation": "强制劳动会影响劳动者投入家庭与自身生计的时间。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Polo at oras ng pamilya",
+        "explanation": "強制勞動會影響勞動者投入家庭與自身生計的時間。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c4.d3": {
+      "sourceReading": "May mga karapatan at obligasyong kaugnay ng encomienda, kabilang ang pangongolekta ng tributo. Hindi sapat na ituring itong simpleng personal na pagmamay-ari ng lahat ng lupa at tao.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Encomienda at pangongolekta",
+        "explanation": "理解恩贡米恩达制度，应检查具体权利、义务与贡赋征收。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Encomienda at pangongolekta",
+        "explanation": "理解恩貢米恩達制度，應檢查具體權利、義務與貢賦徵收。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c4.d4": {
+      "sourceReading": "Nag-ugnay ang kalakalang galyon sa Maynila at Acapulco sa mas malawak na kalakalan. May mga manggagawa at pamayanang naapektuhan ng kalakalang ito, hindi lamang mga mangangalakal.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Galyon at mga ruta",
+        "explanation": "大帆船贸易连接港口，也影响商人之外的劳动者与社区。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Galyon at mga ruta",
+        "explanation": "大帆船貿易連接港口，也影響商人之外的勞動者與社區。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c4.d5": {
+      "sourceReading": "Sa monopolyo ng tabako, may kontrol ang pamahalaang kolonyal sa kaugnay na produksyon at kalakalan. Kailangang siyasatin kung paano nilimitahan ng patakaran ang pagpili at kabuhayan ng magsasaka.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Monopolyo at pagpili",
+        "explanation": "垄断政策会影响生产者的选择及生计，应结合具体经验分析。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Monopolyo at pagpili",
+        "explanation": "壟斷政策會影響生產者的選擇及生計，應結合具體經驗分析。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c5.d1": {
+      "sourceReading": "May mga pagbabago sa paraan at pagkakataon sa pag-aaral sa panahon ng Espanyol. Hindi pantay-pantay ang karanasan ng lahat, kaya dapat alamin kung sino ang nakaabot sa anong uri ng pag-aaral.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagbabago sa edukasyon",
+        "explanation": "研究历史教育时，应问哪些人能够接受何种教育。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagbabago sa edukasyon",
+        "explanation": "研究歷史教育時，應問哪些人能夠接受何種教育。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c5.d2": {
+      "sourceReading": "May mga bagong materyal at disenyong naiugnay sa lokal na pananamit. Ang pag-aangkop ay maaaring may pagpili at pagbabago; hindi laging tuwirang pagkopya lamang.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pananamit at pag-angkop",
+        "explanation": "文化适应可能包括选择、结合与改变，而不只是照搬。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pananamit at pag-angkop",
+        "explanation": "文化適應可能包括選擇、結合與改變，而不只是照搬。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c5.d3": {
+      "sourceReading": "Maaaring pagsamahin sa isang pagdiriwang ang iba't ibang tradisyon at bagong kahulugan. Sa pag-aaral, mahalaga ang pook, panahon at paliwanag ng mga kalahok.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagdiriwang at lokal na kahulugan",
+        "explanation": "理解庆典应关注当地意义和参与者的声音。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagdiriwang at lokal na kahulugan",
+        "explanation": "理解慶典應關注當地意義和參與者的聲音。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c5.d4": {
+      "sourceReading": "Maaaring magbago ang inaasahang tungkulin ng kababaihan sa ilalim ng mga patakaran at kaugaliang kolonyal. Mahalaga ring hanapin ang kanilang sariling pagkilos at hindi lamang ang ipinapataw sa kanila.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kababaihan sa pagbabagong lipunan",
+        "explanation": "研究女性历史时，既要看限制，也要看她们自身的行动。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kababaihan sa pagbabagong lipunan",
+        "explanation": "研究女性歷史時，既要看限制，也要看她們自身的行動。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c5.d5": {
+      "sourceReading": "May mga gusaling gumagamit ng lokal at dayuhang impluwensiya sa panahon ng kolonyalismo. Kasama sa kasaysayan ng gusali ang materyal, paggawa at mga taong gumamit, hindi lamang ang pangalan ng pinuno.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Arkitektura at paggawa",
+        "explanation": "建筑的历史也包括材料、劳动者与社区用途。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Arkitektura at paggawa",
+        "explanation": "建築的歷史也包括材料、勞動者與社區用途。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c6.d1": {
+      "sourceReading": "May mga pag-aalsang tumutugon sa pagmamalabis, pasaning pangkabuhayan o usaping panrelihiyon. Dapat siyasatin ang tiyak na dahilan at pangyayari sa halip na iisang paliwanag para sa lahat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-aalsang may sanhi",
+        "explanation": "不同起义有不同原因和背景，不宜全部套用同一种解释。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-aalsang may sanhi",
+        "explanation": "不同起義有不同原因和背景，不宜全部套用同一種解釋。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c6.d2": {
+      "sourceReading": "May mga pamayanang umiwas o lumayo sa mga sentrong kolonyal bilang tugon sa panghihimasok. Hindi lamang bukas na labanan ang anyo ng pagkilos upang mapanatili ang sariling kaayusan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paglayo sa sentro",
+        "explanation": "回应殖民控制的方式包括回避与迁离，并非只有公开战斗。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paglayo sa sentro",
+        "explanation": "回應殖民控制的方式包括迴避與遷離，並非只有公開戰鬥。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c6.d3": {
+      "sourceReading": "Maaaring tumanggap ng ilang bagong gawain ang isang pamayanan habang tumututol sa ibang patakaran. Kailangang alamin ang tiyak na pinili at tinutulan bago magbigay ng pangkalahatang hatol.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-angkop at pagtutol",
+        "explanation": "社区可能接受某些变化，同时反对另一些政策。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-angkop at pagtutol",
+        "explanation": "社區可能接受某些變化，同時反對另一些政策。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c6.d4": {
+      "sourceReading": "Sa kathang-isip na tala, nakipagkasundo ang pinuno upang mabawasan ang agarang panganib. Kailangang suriin ang pagpipilian, kapangyarihan at epekto bago husgahan ang pasiya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pakikipagkasundong sinusuri",
+        "explanation": "评价历史选择时，应考虑当时的选项、风险与权力条件。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pakikipagkasundong sinusuri",
+        "explanation": "評價歷史選擇時，應考慮當時的選項、風險與權力條件。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c6.d5": {
+      "sourceReading": "Hindi iisang bayani lamang ang sangkot sa tugon ng bayan. May pamilya, manggagawa, kababaihan at lokal na pamayanan na kailangang isama upang mas maunawaan ang epekto.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-alala sa mga karanasan",
+        "explanation": "抵抗史应包括不同参与者和受影响群体，而不只有著名领袖。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-alala sa mga karanasan",
+        "explanation": "抵抗史應包括不同參與者和受影響羣體，而不只有著名領袖。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c7.d1": {
+      "sourceReading": "May mga pamayanang nasa Cordillera na nagpursiging mapanatili ang sariling pamumuhay sa harap ng pagtatangkang kolonyal. Hindi dapat ipagpalagay na iisa ang karanasan ng lahat ng pangkat sa rehiyon.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Cordillera at pagpupunyagi",
+        "explanation": "科迪勒拉不同社区的经历并不一致，应尊重其历史差异。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Cordillera at pagpupunyagi",
+        "explanation": "科迪勒拉不同社區的經歷並不一致，應尊重其歷史差異。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c7.d2": {
+      "sourceReading": "Iba-iba ang kaayusan at tugon ng mga lipunan sa Mindanao sa mga tangkang kolonyal. Kailangang gumamit ng tiyak na pamayanan at panahon sa halip na gawing iisang kuwento ang buong pulo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mindanao at kasarinlan",
+        "explanation": "棉兰老岛历史多样，叙述时需要具体社区、时间与史料。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mindanao at kasarinlan",
+        "explanation": "棉蘭老島歷史多樣，敘述時需要具體社區、時間與史料。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c7.d3": {
+      "sourceReading": "May pangyayaring nagdulot ng agarang pagbabago ngunit may kaugaliang nagpatuloy. Sa pagsusuri, hiwalay na tinutukoy ang sanhi, bunga at bagay na nanatili.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Sanhi bunga at pagpapatuloy",
+        "explanation": "分析历史时，应区分原因、后果与延续的部分。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Sanhi bunga at pagpapatuloy",
+        "explanation": "分析歷史時，應區分原因、後果與延續的部分。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c7.d4": {
+      "sourceReading": "May pahayag ang pangkat na may isang patakarang nakaapekto sa kabuhayan. Sinusuportahan nila ito ng tiyak na tala at nililinaw ang saklaw, sa halip na sabihing pare-pareho ang lahat ng lugar.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pahayag na may sanggunian",
+        "explanation": "历史主张应有具体证据，并说明适用范围与限制。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pahayag na may sanggunian",
+        "explanation": "歷史主張應有具體證據，並說明適用範圍與限制。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q3.c7.d5": {
+      "sourceReading": "Pinagsasama ng ulat ang patakaran, karanasan, paraan ng pagtugon at resulta. May paggalang ito sa mga taong pinag-aaralan at malinaw kung alin ang ebidensiya at alin ang hinuha.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paglalahad ng pagpupunyagi",
+        "explanation": "历史报告应区分证据与推论，并说明政策、经历和回应之间的关系。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paglalahad ng pagpupunyagi",
+        "explanation": "歷史報告應區分證據與推論，並說明政策、經歷和回應之間的關係。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c2.d1": {
+      "sourceReading": "Kaugnay ng nasyonalismo ang pagkilala sa ugnayan at kapakanan ng isang sambayanan. Hindi ito nangangahulugang paghamak sa ibang lahi o pagbura sa pagkakaiba ng mga taong bumubuo ng bansa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kamalayang pambansa",
+        "explanation": "关心民族与国家，并不意味着贬低其他民族或抹除内部差异。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kamalayang pambansa",
+        "explanation": "關心民族與國家，並不意味着貶低其他民族或抹除內部差異。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c2.d2": {
+      "sourceReading": "Sa paglaganap ng kaisipang liberal, naging mahalaga ang mga usapin ng karapatan, representasyon at limitasyon ng kapangyarihan. Dapat suriin ang kahulugan nito sa panahong pinag-aaralan, hindi lamang gamitin bilang etiketa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kaisipang sinusuri",
+        "explanation": "讨论历史上的自由思想，应关注权利、代表与权力限制。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kaisipang sinusuri",
+        "explanation": "討論歷史上的自由思想，應關注權利、代表與權力限制。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c2.d3": {
+      "sourceReading": "Maaaring makita ng iba't ibang pamayanan ang pagkakatulad ng mga pasaning nararanasan nila. Ang pag-uugnay sa mga ito ay bahagi ng paghubog ng mas malawak na kamalayang pambansa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-uugnay ng mga karanasan",
+        "explanation": "认识不同社区经历之间的联系，有助于形成更广泛的民族意识。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-uugnay ng mga karanasan",
+        "explanation": "認識不同社區經歷之間的聯繫，有助於形成更廣泛的民族意識。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c2.d4": {
+      "sourceReading": "Hindi nabuo sa iisang araw o iisang tao lamang ang nasyonalismong Pilipino. May mga pagbabago sa lipunan, paglalakbay, edukasyon at karanasang pampolitika na dapat iugnay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pagbabagong hindi biglaan",
+        "explanation": "民族主义由多种历史因素相互作用而发展，不是一天或一个人的全部成果。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pagbabagong hindi biglaan",
+        "explanation": "民族主義由多種歷史因素相互作用而發展，不是一天或一個人的全部成果。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c2.d5": {
+      "sourceReading": "Nagsusulat ang pangkat tungkol sa isang salik sa nasyonalismo. Kailangan nilang ipakita ang ugnayan nito sa tao at pangyayari gamit ang batis, hindi lamang maglista ng pamagat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Salik at patunay",
+        "explanation": "说明某项因素的作用时，应展示联系与证据，而不只是罗列名称。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Salik at patunay",
+        "explanation": "說明某項因素的作用時，應展示聯繫與證據，而不只是羅列名稱。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c3.d1": {
+      "sourceReading": "Iniuugnay ng Suez Canal ang Mediterranean at Red Sea. Sa pag-aaral ng ika-19 na siglo, sinusuri ang epekto ng mas maikling ruta sa paglalakbay at daloy ng mga ideya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ruta sa Suez",
+        "explanation": "苏伊士运河连接地中海与红海，航路变化可影响人员和思想交流。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ruta sa Suez",
+        "explanation": "蘇伊士運河連接地中海與紅海，航路變化可影響人員和思想交流。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c3.d2": {
+      "sourceReading": "Ang pagbubukas ng mga pantalan sa mas malawak na kalakalan ay maaaring magbago sa produkto, trabaho at ugnayan ng tao. Hindi pare-pareho ang pakinabang at pasanin ng lahat ng pangkat.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pantalan at kalakalan",
+        "explanation": "港口贸易变化会对商品、工作与不同群体产生不同影响。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pantalan at kalakalan",
+        "explanation": "港口貿易變化會對商品、工作與不同羣體產生不同影響。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c3.d3": {
+      "sourceReading": "May mga naglakbay at nag-aral sa ibang lugar na nakatagpo ng bagong talakayan. Hindi awtomatikong tinanggap ang lahat; may pagsusuri, pag-angkop at pagbabalik sa karanasan ng sariling bayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paglalakbay at ideya",
+        "explanation": "旅行可让人接触新思想，但人们仍会判断与调整。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paglalakbay at ideya",
+        "explanation": "旅行可讓人接觸新思想，但人們仍會判斷與調整。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c3.d4": {
+      "sourceReading": "May mga pangkat na lumawak ang kabuhayan sa mga pagbabago ng kalakalan. Sa pag-aaral, mahalaga rin kung sino ang hindi nakinabang at anong bagong di-pagkakapantay ang nabuo.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Kalakalan at pagbabago ng lipunan",
+        "explanation": "分析经济变化时，应考虑谁受益、谁未受益以及新的不平等。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Kalakalan at pagbabago ng lipunan",
+        "explanation": "分析經濟變化時，應考慮誰受益、誰未受益以及新的不平等。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c3.d5": {
+      "sourceReading": "Inihahambing ng klase ang pagbabagong pandaigdigan sa isang lokal na karanasan. Kailangang ipakita ang posibleng daan ng impluwensiya sa halip na ipalagay na magkaugnay ang lahat dahil sabay sa timeline.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pandaigdigan at lokal",
+        "explanation": "时间相近并不自动证明影响关系，还需要联系的证据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pandaigdigan at lokal",
+        "explanation": "時間相近並不自動證明影響關係，還需要聯繫的證據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c4.d1": {
+      "sourceReading": "May mga pangkat na nagkaroon ng mas malawak na kabuhayan at pagkakataong mag-aral sa ika-19 na siglo. Dapat suriin kung paano ito nakaapekto sa pakikilahok nila sa talakayang pampolitika.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paglitaw ng panggitnang uri",
+        "explanation": "研究中间阶层时，应联系经济机会、教育与公共参与。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paglitaw ng panggitnang uri",
+        "explanation": "研究中間階層時，應聯繫經濟機會、教育與公共參與。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c4.d2": {
+      "sourceReading": "Maaaring magbigay ang pag-aaral ng mga kasangkapan sa pagsusulat at pagsusuri ng lipunan. Hindi ibig sabihin nito na ang walang pormal na edukasyon ay walang kaalaman o ambag.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Edukasyon at pagtatanong",
+        "explanation": "正式教育与生活经验都可能贡献知识，不能贬低未受正式教育的人。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Edukasyon at pagtatanong",
+        "explanation": "正式教育與生活經驗都可能貢獻知識，不能貶低未受正式教育的人。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c4.d3": {
+      "sourceReading": "Nakatutulong ang limbag sa pagpapalaganap ng mga pahayag sa mas maraming mambabasa. Kailangan pa ring alamin ang may-akda, layunin at sino ang naaabot ng babasahin.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Limbag at mambabasa",
+        "explanation": "研究政治出版物时，应检查作者、目的与读者群。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Limbag at mambabasa",
+        "explanation": "研究政治出版物時，應檢查作者、目的與讀者羣。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c4.d4": {
+      "sourceReading": "May mga ideyang hindi pare-parehong tinanggap ng lahat ng kasapi ng lipunan. Ang pag-aaral sa mga pagtutol at hindi pagkakasundo ay nakatutulong upang hindi gawing payak ang kasaysayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Talakayang may pagtutol",
+        "explanation": "研究分歧有助于了解不同历史观点与选择。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Talakayang may pagtutol",
+        "explanation": "研究分歧有助於瞭解不同歷史觀點與選擇。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c4.d5": {
+      "sourceReading": "Bukod sa kilalang manunulat, may mga mambabasa, tagapamahagi at iba pang tagasuporta. Mas malawak ang salaysay kung pinapansin ang mga ugnayang tumutulong makarating ang ideya.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ambag na lampas sa kilala",
+        "explanation": "思想传播依靠作者之外的读者、发行者与支持网络。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ambag na lampas sa kilala",
+        "explanation": "思想傳播依靠作者之外的讀者、發行者與支持網絡。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c5.d1": {
+      "sourceReading": "Kaugnay ng sekularisasyon ang usapin ng pamamahala sa mga parokya ng mga paring sekular. Hindi ito simpleng pag-aalis ng lahat ng paniniwala sa lipunan; kailangan ang tiyak na kontekstong pangsimbahan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Parokya at sekularisasyon",
+        "explanation": "本课的世俗化问题涉及教区管理，并非简单禁止所有宗教信仰。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Parokya at sekularisasyon",
+        "explanation": "本課的世俗化問題涉及教區管理，並非簡單禁止所有宗教信仰。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c5.d2": {
+      "sourceReading": "Kasama sa usapin ng Pilipinisasyon ang pagkakataon at pagkilala sa mga paring Pilipino. Ipinakikita nito kung paanong ang di-pantay na pagtrato ay maaaring maging paksa ng mas malawak na pagtatanong.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pilipinisasyon at pagkakapantay",
+        "explanation": "菲律宾化争论涉及机会、平等与对菲律宾神职人员的认可。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pilipinisasyon at pagkakapantay",
+        "explanation": "菲律賓化爭論涉及機會、平等與對菲律賓神職人員的認可。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c5.d3": {
+      "sourceReading": "Ang GOMBURZA ay tumutukoy kina Mariano Gomez, Jose Burgos at Jacinto Zamora. Mahalagang makilala ang mga pangalan bago siyasatin ang kanilang karanasan at ang pag-alala sa kanila.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Tatlong pangalang inaalala",
+        "explanation": "GOMBURZA指戈麦斯、布尔戈斯和萨莫拉三位神父。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Tatlong pangalang inaalala",
+        "explanation": "GOMBURZA指戈麥斯、布爾戈斯和薩莫拉三位神父。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c5.d4": {
+      "sourceReading": "Inaalala sa NHCP marker ang pagbitay sa tatlong pari noong 17 Pebrero 1872. Sa timeline, kailangang maiba ito sa iba pang pangyayari at huwag magdagdag ng detalyeng walang batayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Taong 1872",
+        "explanation": "历史标记记载三位神父于1872年2月17日被处决，应准确区分事件日期。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Taong 1872",
+        "explanation": "歷史標記記載三位神父於1872年2月17日被處決，應準確區分事件日期。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c5.d5": {
+      "sourceReading": "Maaaring magkaroon ng kahulugang lampas sa mismong pangyayari ang pag-alala sa GOMBURZA. Kailangang pag-ibahin ang ebidensiya ng naganap at mga sumunod na pagpapakahulugan sa kamalayang pambansa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pangyayari at pag-alala",
+        "explanation": "分析历史时，应区分事件本身与后来形成的纪念和意义。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pangyayari at pag-alala",
+        "explanation": "分析歷史時，應區分事件本身與後來形成的紀念和意義。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c6.d1": {
+      "sourceReading": "Nagpahayag ang mga repormista ng mga kahilingang pagbabago sa kolonyal na kaayusan. Hindi dapat ipagpalagay na bawat repormista ay magkapareho ang lahat ng layunin at paraan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Layunin ng reporma",
+        "explanation": "研究改革者应比较其具体目标与方法，不能假定完全一致。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Layunin ng reporma",
+        "explanation": "研究改革者應比較其具體目標與方法，不能假定完全一致。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c6.d2": {
+      "sourceReading": "Naging daluyan ng mga sulatin ng reporma ang La Solidaridad; may mga bolyum mula 1889 sa koleksiyon ng NHCP. Mahalaga ang artikulo at konteksto nito, hindi lamang ang pamagat ng pahayagan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pahayagang La Solidaridad",
+        "explanation": "《团结报》传播改革文章与讨论，研究时应阅读具体文章及其背景。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pahayagang La Solidaridad",
+        "explanation": "《團結報》傳播改革文章與討論，研究時應閱讀具體文章及其背景。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c6.d3": {
+      "sourceReading": "Kabilang sa mga kinikilalang repormista sina Jose Rizal, Marcelo H. del Pilar at Graciano Lopez Jaena. May magkakaibang sulatin at tungkulin sila na dapat siyasatin sa halip na pagpalitin ang kanilang gawa.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Repormistang may sariling tinig",
+        "explanation": "改革文献应准确归属作者，并结合背景解读。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Repormistang may sariling tinig",
+        "explanation": "改革文獻應準確歸屬作者，並結合背景解讀。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c6.d4": {
+      "sourceReading": "Maaaring gumamit ang nobela ng kathang tauhan upang maglahad ng puna sa lipunan. Hindi dapat ituring na literal na tala ng bawat totoong tao ang lahat ng pangyayari sa isang nobela.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Nobela bilang puna",
+        "explanation": "小说可以通过虚构人物批评社会，但不应把每个情节都当成直接史实。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Nobela bilang puna",
+        "explanation": "小說可以通過虛構人物批評社會，但不應把每個情節都當成直接史實。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c6.d5": {
+      "sourceReading": "May pahayag ng reporma sa halimbawang sipi na may dahilan at ebidensiya. Sinusuri ng klase kung paano hinihikayat ang mambabasa at kung aling bahagi ang nangangailangan pa ng patunay.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Mambabasa at pangangatwiran",
+        "explanation": "分析说服性文章时，应检查主张、理由、证据与受众。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Mambabasa at pangangatwiran",
+        "explanation": "分析說服性文章時，應檢查主張、理由、證據與受衆。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c7.d1": {
+      "sourceReading": "Iniuugnay ng pangkat ang kalakalan, edukasyon, di-pantay na pagtrato at mga sulatin sa paghubog ng kamalayan. Nililinaw nila ang patunay ng bawat ugnayan sa halip na gawing simpleng listahan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Pag-uugnay ng maraming salik",
+        "explanation": "历史综合应说明各因素的联系，并提供依据。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Pag-uugnay ng maraming salik",
+        "explanation": "歷史綜合應說明各因素的聯繫，並提供依據。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c7.d2": {
+      "sourceReading": "May opisyal na ulat at sulatin ng repormista tungkol sa usapin sa ating gawain. Inihahambing ang layunin, mambabasa at detalye upang maunawaan kung bakit maaaring magkaiba ang diin.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Paghahambing ng dalawang batis",
+        "explanation": "比较史料时，应分析目的、读者与强调的细节。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Paghahambing ng dalawang batis",
+        "explanation": "比較史料時，應分析目的、讀者與強調的細節。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c7.d3": {
+      "sourceReading": "Ang pagmamahal sa bayan ay maaaring ipakita sa paggalang sa karapatan at dignidad ng kapuwa. Hindi kailangang gawing kaaway ang bawat taong may ibang kultura upang pahalagahan ang sariling bayan.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Nasyonalismo at dignidad",
+        "explanation": "爱国可以与尊重人类尊严同行，不必仇视不同文化的人。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Nasyonalismo at dignidad",
+        "explanation": "愛國可以與尊重人類尊嚴同行，不必仇視不同文化的人。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c7.d4": {
+      "sourceReading": "Gumagawa ang klase ng munting adbokasiya tungkol sa pag-iingat ng mga lokal na batis. May paliwanag kung bakit mahalaga ang mga ito at may ligtas na paraan ng pakikilahok.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Adbokasiyang may kasaysayan",
+        "explanation": "历史倡议应有证据、明确目标与安全参与方式，不可伪造引文。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Adbokasiyang may kasaysayan",
+        "explanation": "歷史倡議應有證據、明確目標與安全參與方式，不可僞造引文。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
+    },
+    "g5.q4.c7.d5": {
+      "sourceReading": "Ipinakikita ng huling ulat ang ugnayan ng pinagmulan, kalinangan, kolonyal na karanasan at pag-usbong ng nasyonalismo. May mga sanggunian at pag-amin sa limitasyon ng nalalaman.",
+      "reviewStatus": "teacher-review-pending",
+      "zh-Hans": {
+        "title": "Ulat ng pagbuo ng nasyon",
+        "explanation": "课程总结应联系起源、文化、殖民经验与民族意识，并注明来源及局限。",
+        "hint": "对照本课资料，比较选项并说明依据。",
+        "reflection": "哪项资料支持你的解释？"
+      },
+      "zh-Hant": {
+        "title": "Ulat ng pagbuo ng nasyon",
+        "explanation": "課程總結應聯繫起源、文化、殖民經驗與民族意識，並註明來源及侷限。",
+        "hint": "對照本課資料，比較選項並說明依據。",
+        "reflection": "哪項資料支持你的解釋？"
+      }
     }
   }
 }

@@ -15,11 +15,12 @@ function requireState(condition, message) { if (!condition) throw new Error(mess
 function initial(name = '') {
   return { name, characterId: null, completed: [], claims: [], villageLevel: 1, explorationClues: [],
     ...(catalog.trackId ? {trackId:catalog.trackId,gradeLevel:catalog.gradeLevel} : {}),
-    journey: { version: 2, currentDayId: days[0].id, claims: [], completed: [], pending: null } };
+    journey: { version: 2, ...(catalog.courseExpansion?{catalogRevision:catalog.courseExpansion.revision}:{}), currentDayId: days[0].id, claims: [], completed: [], pending: null } };
 }
 function unlocked(j, day) {
   const vi = venues.findIndex(v => v.id === day.venue.id);
-  return (vi === 0 || venues[vi - 1].days.every(d => j.completed.includes(d.id))) &&
+  if(catalog.progressRetention?.completed.includes(day.id)&&j.completed.includes(day.id))return true;
+  return venues.slice(0,vi).every(v=>v.days.every(d => j.completed.includes(d.id))) &&
     (day.number === 1 || j.completed.includes(day.venue.days[day.number - 2].id));
 }
 function ready(j, d) { return d.interactions.length > 0 && d.interactions.every(i => j.claims.includes(i.id)); }

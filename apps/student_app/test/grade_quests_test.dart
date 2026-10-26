@@ -16,7 +16,7 @@ void main() {
       for (final data in tracks) {
         final c = Curriculum.fromJson(Map<String, dynamic>.from(data as Map));
         expect(c.gradeLevel, isIn([4, 5, 6]));
-        expect(c.days.length, c.gradeLevel == 6 ? 120 : 20);
+        expect(c.days.length, 120);
         var j = JourneyProgress(c);
         expect(() => j.select(c.days.elementAt(5).id), throwsStateError);
         for (final d in c.days) {

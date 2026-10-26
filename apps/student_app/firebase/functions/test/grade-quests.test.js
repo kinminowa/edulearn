@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {createEngine,initial}=require('../src/progress');
 const {tracks,catalogForGrade,applySchoolPlan,validateSchoolEdits,publicCatalog,migrateState}=require('../src/grade-quests');
-test('three distinct grades have four playable quarters and 160 unique days',()=>{
+test('three distinct grades have four playable quarters and 360 unique days',()=>{
  const ids=new Set();
  for(const c of tracks){
   assert.equal(new Set(c.markahan.venues.map(v=>v.quarter)).size,4);
@@ -10,7 +10,7 @@ test('three distinct grades have four playable quarters and 160 unique days',()=
    for(const d of v.days){assert(!ids.has(d.id));ids.add(d.id);assert.equal(d.gradeLevel,c.gradeLevel);assert(d.interactions.length>0);}
   }
  }
- assert.equal(ids.size,160);assert.throws(()=>catalogForGrade(3),/supports/);
+ assert.equal(ids.size,360);assert.throws(()=>catalogForGrade(3),/supports/);
 });
 test('each grade completes all four quarters with correct authoritative rewards and replay safety',()=>{
  for(const c of tracks){

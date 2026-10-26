@@ -49,8 +49,9 @@ function publicCatalog(catalog) {
  return result;
 }
 // Art-only layout refresh: retain pinned teacher edits, keys, rewards and IDs.
-function refreshSceneLayout(catalog,baseline) {
- const result=refreshLessonContent(catalog,baseline);
+function refreshSceneLayout(catalog,baseline,state) {
+ if(catalog.trackId!==baseline.trackId||catalog.gradeLevel!==baseline.gradeLevel)return structuredClone(catalog);
+ const result=refreshLessonContent(catalog,baseline,state);
  if(result.trackId!==baseline.trackId)return result;
  for(const venue of result.markahan.venues){
   const current=baseline.markahan.venues.find(v=>v.id===venue.id);
@@ -69,7 +70,18 @@ function refreshSceneLayout(catalog,baseline) {
  return withLessonGuides(withAdventures(result));
 }
 function migrateState(previous,catalog) {
- if(previous?.trackId===catalog.trackId)return structuredClone(previous);
+ if(previous?.trackId===catalog.trackId){
+  const next=structuredClone(previous),revision=catalog.courseExpansion?.revision;
+  if(revision&&next.journey?.catalogRevision!==revision){
+   const days=catalog.markahan.venues.flatMap(v=>v.days),done=new Set(next.journey.completed||[]);
+   const first=days.find(d=>!done.has(d.id));
+   // Added prerequisites must be learned; retained old rewards are never erased or duplicated.
+   const current=days.findIndex(d=>d.id===next.journey.currentDayId),firstIndex=first?days.indexOf(first):-1;
+   if(first&&(current<0||current>firstIndex||done.has(next.journey.currentDayId))){next.journey.currentDayId=first.id;next.journey.pending=null;}
+   next.journey.catalogRevision=revision;
+  }
+  return next;
+ }
  const next=createEngine(catalog).initial(previous?.name||'');
  next.characterId=previous?.characterId||null;
  // Archive is written as its own server-only document by the caller.
