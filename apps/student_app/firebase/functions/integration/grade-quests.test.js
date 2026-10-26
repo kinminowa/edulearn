@@ -36,7 +36,8 @@ test('server chooses grade, pins school revisions, protects keys, archives and r
  const enrollment=await enroll(student,'Q-001'),studentPath=`classes/${classId}/students/${enrollment.studentId}`;
  const track=await student.call('getStudentQuestTrack',{gradeLevel:6});
  assert.equal(track.curriculum.gradeLevel,5);assert.equal(track.state.trackId,'ap-g5-v1');
- assert.equal(track.curriculum.markahan.venues.length,4);
+ assert.equal(track.curriculum.markahan.venues.length,24);
+ assert.equal(track.curriculum.markahan.venues.flatMap(v=>v.days).length,120);
  const clue=track.curriculum.markahan.venues[0].days[0].adventure.clues[0];
  const collected=await student.call('studentAction',{actionId:randomUUID(),action:'collectEvidence',payload:{id:clue.id,_trackId:track.state.trackId}});
  assert.deepEqual(collected.state.journey,track.state.journey);
