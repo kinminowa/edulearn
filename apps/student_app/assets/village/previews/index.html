@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Quarter map preview</title>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Arial,sans-serif;touch-action:none}
+canvas{display:block;width:100%;height:100%;outline:none}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);width:34px;height:34px;border:2px solid #d7b653;border-radius:50%;background:#5f9d45;color:white;font-size:15px;font-weight:800;box-shadow:0 2px 3px #173d2240;display:grid;place-items:center;cursor:pointer;padding:0}
+.pin.locked{background:#536b4d}.pin:focus-visible{outline:3px solid white;outline-offset:3px}.pin svg{width:17px;height:17px}
+#avatar{position:absolute;left:0;top:0;pointer-events:none;width:0;height:0}
+#avatar img{position:absolute;bottom:12px;left:-29px;width:58px;height:88px;object-fit:contain;filter:drop-shadow(0 2px 1px #173d2240)}
+#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 18px;border-radius:22px;background:#ffffffdb;color:#173d22;font-weight:bold;font-size:13px;pointer-events:none}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="scene" tabindex="0" aria-label="Interactive quarter map. Drag to rotate the full island."></canvas>
+<div id="pins" aria-label="Chapter stops"></div><div id="avatar" hidden><img alt="Current chapter character"></div><div id="status" role="status">Opening your map…</div>
+<script type="module" src="view.mjs"></script></body></html>

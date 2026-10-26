@@ -1,5 +1,6 @@
 import java.io.FileInputStream
 import java.util.Properties
+import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -15,6 +16,13 @@ val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) load(FileInputStream(keystorePropertiesFile))
 }
+// Isolated acceptance installs can exercise the real release certificate
+// alongside an existing debug-signed app, preserving its private data.
+val acceptanceBuild = providers.gradleProperty("edulearnQa").orNull == "true" ||
+    providers.gradleProperty("dart-defines").orNull.orEmpty().split(',').any { encoded ->
+        runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) == "EDULEARN_QA=true" }
+            .getOrDefault(false)
+    }
 
 android {
     namespace = "ph.edulearn.edulearn"
@@ -32,7 +40,8 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "ph.edulearn.edulearn"
+        applicationId = if (acceptanceBuild) "ph.edulearn.edulearn.qa" else "ph.edulearn.edulearn"
+        manifestPlaceholders["appLabel"] = if (acceptanceBuild) "EduLearn QA" else "EduLearn"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/student_store.dart';
 import '../../core/theme.dart';
 import '../journey/explorer_journal.dart';
+import '../journey/lesson_library.dart';
 import 'gabay_context.dart';
 import 'gabay_screen.dart';
 import 'gabay_speech.dart';
@@ -19,10 +20,12 @@ class GabayHubScreen extends StatefulWidget {
     this.gameplay = false,
     this.interactionId,
     this.speech,
+    this.initialDayId,
   });
   final StudentStore store;
   final bool gameplay;
   final String? interactionId;
+  final String? initialDayId;
   final GabaySpeech? speech;
   @override
   State<GabayHubScreen> createState() => _GabayHubScreenState();
@@ -46,7 +49,7 @@ class _GabayHubScreenState extends State<GabayHubScreen>
   @override
   void initState() {
     super.initState();
-    dayId = widget.store.journey!.currentDayId;
+    dayId = widget.initialDayId ?? widget.store.journey!.currentDayId;
     WidgetsBinding.instance.addObserver(this);
     unawaited(loadPreference());
     unawaited(loadTranslations());
@@ -254,7 +257,9 @@ class _GabayHubScreenState extends State<GabayHubScreen>
             : Theme.of(context),
         child: Builder(
           builder: (context) => Scaffold(
+            backgroundColor: const Color(0xFFBFE3B4),
             appBar: AppBar(
+              backgroundColor: const Color(0xFFBFE3B4),
               title: Text(
                 tr(
                   'Gabay · Learning companion',
@@ -269,7 +274,7 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: forest,
+                    color: const Color(0xFF1E6B2E),
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Column(
@@ -328,6 +333,28 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                     ],
                   ),
                 ),
+                const SizedBox(height: 12),
+                Text(
+                  'Learning progress · ${store.journey!.completed.length}/${store.curriculum!.days.length} gameplay levels',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                LinearProgressIndicator(
+                  value:
+                      store.journey!.completed.length /
+                      store.curriculum!.days.length,
+                  color: const Color(0xFF1E6B2E),
+                  backgroundColor: Colors.white,
+                ),
+                if (dayId != store.journey!.currentDayId)
+                  TextButton.icon(
+                    onPressed: () {
+                      unawaited(speech.stop());
+                      setState(() => dayId = store.journey!.currentDayId);
+                    },
+                    icon: const Icon(Icons.my_location),
+                    label: const Text('Return to my current game level'),
+                  ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<GabayLanguage>(
                   key: ValueKey(selectedLanguage),
@@ -354,11 +381,12 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
+                  key: ValueKey('gabay-lesson-$dayId'),
                   initialValue: dayId,
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: tr(
-                      'Current lesson / Review another lesson',
+                      'Current game level / Review another level',
                       '当前课程 / 复习其他课程',
                       '目前課程 / 複習其他課程',
                     ),
@@ -433,13 +461,29 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                         ),
                       ),
                     ),
-                  if (!widget.gameplay)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: Text(
-                        'Open Play from Home to continue this mission. Reviewing here does not change your saved level.',
+                  if (!widget.gameplay) ...[
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      key: const ValueKey('gabay-play-lesson'),
+                      onPressed: canPlayLesson(store, day)
+                          ? () async {
+                              await speech.stop();
+                              if (context.mounted) {
+                                await openLessonGame(context, store, day);
+                              }
+                            }
+                          : null,
+                      icon: const Icon(Icons.play_arrow),
+                      label: Text(
+                        store.journey!.completed.contains(day.id)
+                            ? 'Replay this level'
+                            : 'Continue this level',
                       ),
                     ),
+                    const Text(
+                      'Reading the game brief keeps your saved progress. Play the level to complete its discoveries. Teacher manuscripts are in Classroom.',
+                    ),
+                  ],
                 ],
                 if (mode == 'explain') ...[
                   Text(
@@ -665,6 +709,20 @@ class _GabayHubScreenState extends State<GabayHubScreen>
                     ),
                   ),
                 const Divider(height: 32),
+                if (!widget.gameplay)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.library_books, color: forest),
+                    title: Text(
+                      'Browse ${store.curriculum!.days.length} gameplay levels',
+                    ),
+                    subtitle: const Text(
+                      'Lesson readings, chapter progress and playable activities',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => openPage(LessonLibraryScreen(store: store)),
+                  ),
+
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.translate, color: forest),

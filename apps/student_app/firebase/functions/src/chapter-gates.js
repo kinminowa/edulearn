@@ -7,7 +7,7 @@ const gradeVenues=tracks.flatMap(t=>t.markahan.venues);
 const allDays=[...days,...gradeVenues.flatMap(v=>v.days.map(d=>({...d,venue:v})))];
 const venueIds=[...new Set(allDays.map(d=>d.venue.id))];
 function gateForAction(state,action,payload){
- if(!['selectDay','answerLearning','useHint','completeDay','arriveDay'].includes(action))return null;
+ if(!['selectDay','answerLearning','collectEvidence','useHint','completeDay','arriveDay'].includes(action))return null;
  const dayId=['selectDay','arriveDay'].includes(action)?payload.id:state?.journey?.currentDayId;
  return allDays.find(d=>d.id===dayId)?.venue.id || null;
 }

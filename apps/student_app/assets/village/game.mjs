@@ -2,6 +2,8 @@ import { TerritoryWorld } from './territory_world.mjs';
 
 import { TouchController } from './touch_controller.mjs';
 
+import {nextGameAction} from './gameplay_progression.mjs';
+
 import { JourneyTransition } from './journey_transition.mjs';
 
 import {renderActivity,updateActivity} from './learning_activity.mjs';
@@ -40,7 +42,7 @@ async function initialize(data){
 
   const day=currentDay();world.setPosition(state.pending?day.destination:day.entry);sync(state);ready=true;clearTimeout(timeout);$('loading').hidden=true;
 
-  if(state.pending)startTransition();else toast([day.gabay?.activity||day.adventure?.brief,venue.environment.settingNote,day.objective].filter(Boolean).join(' '));
+  if(state.pending||state.completed.includes(state.currentDayId))showLevelComplete();else toast([day.gabay?.activity||day.adventure?.brief,venue.environment.settingNote,day.objective].filter(Boolean).join(' '));
 
 }
 
@@ -96,7 +98,7 @@ function openQuestion(data){
 
 }
 
-function finishDay(){if(finishing||transition||!state.readyToComplete)return;finishing=true;controls.reset();send({type:'finishDay',position:position()});}
+function finishDay(){if(finishing||transition||!state.readyToComplete||state.completed.includes(state.currentDayId))return;finishing=true;controls.reset();send({type:'finishDay',position:position()});}
 
 function closeQuestion(){
 
@@ -122,7 +124,7 @@ function sendArrival(){arrivalFailed=false;$('next').hidden=true;send({type:'arr
 
 function startTransition(){
 
-  controls.reset();const next=venue.days.find(d=>d.id===state.pending.to);
+  $('next').hidden=true;controls.reset();const next=venue.days.find(d=>d.id===state.pending.to);
 
   try {const route=world.nav.route(position(),next.entry,state.frontier);transition=new JourneyTransition(route,sendArrival);$('transition').textContent=`Day ${currentDay().number} complete → Day ${next.number}`;$('transition').hidden=false;$('interact').hidden=true;}
 
@@ -130,7 +132,18 @@ function startTransition(){
 
 }
 
-$('next').onclick=()=>{if(arrivalFailed)sendArrival();else if(state.pending)startTransition();else send({type:'map'});};
+function showLevelComplete(){
+  const action=nextGameAction(state);if(!action)return;
+  $('transition').textContent=`Level ${state.levelNumber} complete!`;
+  $('transition').hidden=false;$('next').textContent=action.label;$('next').hidden=false;
+}
+$('next').onclick=()=>{
+  if(arrivalFailed){sendArrival();return;}
+  if(transition&&transition.phase!=='error')return;
+  const action=nextGameAction(state);if(!action)return;
+  if(action.type==='walk')startTransition();
+  else {controls.reset();$('next').hidden=true;send({type:action.type});}
+};
 
 async function receive(data){
 
@@ -175,17 +188,20 @@ async function receive(data){
 
       finishing=false;sync(data.state);if(data.recap)toast(data.recap);
 
-      if(state.pending)startTransition();else{transition=new JourneyTransition([position()],()=>{transition=null;$('transition').hidden=true;$('next').textContent=state.yearComplete?'AP Explorer • Apat na markahan, natapos!':'Chapter complete · Journey map';$('next').hidden=false;});$('transition').textContent=state.yearComplete?'Apat na markahan, natapos!':`Chapter ${venue.code} complete!`; $('transition').hidden=false;toast(state.yearComplete?'AP Explorer badge unlocked. Ipagpatuloy ang pagkatuto at paglilingkod sa kapuwa.':state.nextVenue?(state.nextVenue.playable?`Chapter ${state.nextVenue.code} unlocked. Enter it from the journey map.`:`Chapter ${state.nextVenue.code} unlocked. Its world is coming soon.`):'Markahan complete!');}
+      showLevelComplete();
+
 
     } else if(data.type==='arrived'){
 
-      sync(data.state);transition=null;arrivalFailed=false;controls.reset();$('transition').hidden=true;$('next').hidden=true;toast(currentDay().gabay?.activity||currentDay().objective);
+      sync(data.state);transition=null;arrivalFailed=false;controls.reset();$('transition').hidden=true;$('next').hidden=true;if(state.completed.includes(state.currentDayId))showLevelComplete();toast(currentDay().gabay?.activity||currentDay().objective);
 
     } else if(data.type==='error'){
 
       pending=false;finishing=false;$('close').disabled=false;
 
       if(data.operation==='arrive'){arrivalFailed=true;$('next').textContent='Retry saving arrival';$('next').hidden=false;}
+
+      else if(data.operation==='nextLevel'){showLevelComplete();toast(data.message);}
 
       else if(question){$('feedback').textContent=data.message;refreshHints();}
 

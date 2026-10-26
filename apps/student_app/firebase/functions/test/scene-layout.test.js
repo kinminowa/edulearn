@@ -15,7 +15,7 @@ test('Q2 setting refresh preserves pinned teaching content, rewards, keys and sa
  for(const [n,v] of result.markahan.venues.entries()){
   const original=old.markahan.venues[n];
   if(v.quarter!==2){assert.deepEqual(v,original);continue;}
-  assert.equal(v.environment.layoutRevision,'q2-full-background-five-levels-v004');
+  assert.equal(v.environment.layoutRevision,'q2-gameplay-setting-20261024-v2');
   for(const [dayIndex,d] of v.days.entries())for(const [iIndex,i] of d.interactions.entries()){
    const prior=original.days[dayIndex].interactions[iIndex];
    assert.equal(i.id,prior.id);assert.deepEqual(i.question,prior.question);assert.deepEqual(i.grants,prior.grants);assert.equal(i.context,prior.context);
@@ -39,7 +39,7 @@ test('Q3 setting refresh preserves pinned teaching content, rewards, keys and sa
  for(const [n,v] of result.markahan.venues.entries()){
   const original=old.markahan.venues[n];
   if(v.quarter!==3){assert.deepEqual(v,original);continue;}
-  assert.equal(v.environment.layoutRevision,'q3-full-background-five-levels-v003');
+  assert.equal(v.environment.layoutRevision,'q3-gameplay-setting-20261024-v2');
   for(const [dayIndex,d] of v.days.entries())for(const [iIndex,i] of d.interactions.entries()){
    const prior=original.days[dayIndex].interactions[iIndex];
    assert.equal(i.id,prior.id);assert.deepEqual(i.question,prior.question);assert.deepEqual(i.grants,prior.grants);assert.equal(i.context,prior.context);
@@ -63,7 +63,7 @@ test('Q4 setting refresh preserves pinned teaching content, rewards, keys and sa
  for(const [n,v] of result.markahan.venues.entries()){
   const original=old.markahan.venues[n];
   if(v.quarter!==4){assert.deepEqual(v,original);continue;}
-  assert.equal(v.environment.layoutRevision,'q4-full-background-five-levels-v003');
+  assert.equal(v.environment.layoutRevision,'q4-gameplay-setting-20261024-v2');
   for(const [dayIndex,d] of v.days.entries())for(const [iIndex,i] of d.interactions.entries()){
    const prior=original.days[dayIndex].interactions[iIndex];
    assert.equal(i.id,prior.id);assert.deepEqual(i.question,prior.question);assert.deepEqual(i.grants,prior.grants);assert.equal(i.context,prior.context);

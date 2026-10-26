@@ -6,7 +6,11 @@ const curriculum = catalog.markahan;
 const venues = curriculum.venues;
 const days = venues.flatMap(v => v.days.map(d => ({ ...d, venue: v })));
 const interactions = days.flatMap(d => d.interactions.map(i => ({ ...i, dayId: d.id })));
-const characters = ['rizal', 'gabriela', 'andres', 'melchora'];
+const characters = ['rizal', 'gabriela', 'andres', 'melchora',
+  'emilio_jacinto', 'emilio_aguinaldo', 'apolinario_mabini', 'antonio_luna',
+  'gregorio_del_pilar', 'manuel_quezon', 'sergio_osmena', 'josefa_llanes_escoda',
+  'jose_abad_santos', 'manuel_roxas', 'elpidio_quirino', 'ramon_magsaysay',
+  'carlos_garcia', 'diosdado_macapagal'];
 function requireState(condition, message) { if (!condition) throw new Error(message); }
 function initial(name = '') {
   return { name, characterId: null, completed: [], claims: [], villageLevel: 1, explorationClues: [],

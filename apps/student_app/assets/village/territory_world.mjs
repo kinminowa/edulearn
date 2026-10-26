@@ -28,6 +28,10 @@ export class TerritoryWorld {
     this.nav=new Navigation(n,venue.days.flatMap(d=>d.interactions));this.scene.add(v.scene);v.scene.updateMatrixWorld(true);
     const occluderPattern=new RegExp(venue.environment.occluderPattern||'(Tree|Palm|House|Pavilion_Roof|Warehouse|Watchtower)');
     v.scene.traverse(o=>{if(o.isMesh&&occluderPattern.test(o.name)){o.material=o.material.clone();this.occluders.push(o);}});
+    // Larger-roster characters share their Home stage GLB. Keep the matching
+    // skinned hero and its rig, excluding the stage before measuring/centering.
+    const stageMeshes=[];p.scene.traverse(o=>{if(/^(ENV_|ContactShadow)/.test(o.name))stageMeshes.push(o);});
+    for(const object of stageMeshes)object.removeFromParent();
     this.player=new THREE.Group();const model=p.scene,bounds=new THREE.Box3().setFromObject(model),scale=1.65/(bounds.max.y-bounds.min.y);
     model.scale.setScalar(scale);model.position.set(-(bounds.max.x+bounds.min.x)*scale/2,-bounds.min.y*scale,-(bounds.max.z+bounds.min.z)*scale/2);
     this.player.add(model);this.scene.add(this.player);this.player.rotation.y=Math.PI;
@@ -43,6 +47,24 @@ export class TerritoryWorld {
       this.characterMixer=new THREE.AnimationMixer(model);
       this.characterActions=Object.fromEntries(p.animations.map(clip=>[clip.name,this.characterMixer.clipAction(clip)]));
       this.characterMotion='Idle';this.characterActions.Idle.play();
+      const walk=p.animations.find(clip=>clip.name==='Walk');
+      this.characterActions.Walk.setLoop(THREE.LoopRepeat,Infinity);
+      // Calibrate clip cadence from its authored leg swing and the displayed leg length.
+      const legTrack=walk.tracks.find(track=>/leg_l.*quaternion/i.test(track.name));
+      if(legTrack){
+        const rest=new THREE.Quaternion().fromArray(legTrack.values,0);let swing=0;
+        for(let i=0;i<legTrack.values.length;i+=4)swing=Math.max(swing,rest.angleTo(new THREE.Quaternion().fromArray(legTrack.values,i)));
+        const leg=this.bones.find(b=>b.name==='leg_l');
+        const legLength=leg?Math.abs(leg.o.position.y)*scale:(bounds.max.y-bounds.min.y)*scale*.25;
+        this.characterWalkSpeed=Math.max(.01,2*Math.PI*legLength*Math.sin(swing)/walk.duration);
+      }
+      // Authored gameplay variants include their stride or wheel circumference.
+      // Drive the clip by actual travel, including wheelchair rolling.
+      model.traverse(o=>{
+        const distance=o.userData?.locomotionDistancePerCycle;
+        if(Number.isFinite(distance)&&distance>0)this.characterWalkSpeed=distance*scale/walk.duration;
+      });
+      this.characterAnimationPosition=new THREE.Vector2();
     }
     const shadow=new THREE.Mesh(new THREE.CircleGeometry(.43,32),new THREE.MeshBasicMaterial({color:0x243b29,transparent:true,opacity:.2,depthWrite:false}));shadow.rotation.x=-Math.PI/2;this.shadow=shadow;this.scene.add(shadow);
     for(const day of venue.days){for(const i of day.interactions)this.objects.push(this.createInteraction(i));this.nodes.push(this.createNode(day));}
@@ -75,6 +97,7 @@ export class TerritoryWorld {
   setPosition(position) {
     const id=this.nav.nearest(position.x,position.z);if(id<0)throw Error('No valid spawn');
     const p=this.nav.point(id);this.player.position.set(p.x,p.y+.025,p.z);this.camera.position.set(p.x,p.y+9,p.z+11);
+    this.characterAnimationPosition?.set(p.x,p.z);
   }
   createInteraction(data) {
     const group=new THREE.Group(),h=this.nav.height(data.position.x,data.position.z);group.position.set(data.position.x,(h??.3)+.05,data.position.z);
@@ -126,6 +149,11 @@ export class TerritoryWorld {
       if(this.characterMixer){
         const next=moving?'Walk':'Idle';
         if(next!==this.characterMotion){const previous=this.characterActions[this.characterMotion],action=this.characterActions[next];action.reset().play();previous.crossFadeTo(action,.18,false);this.characterMotion=next;}
+        if(moving&&dt>0&&this.characterWalkSpeed&&this.characterAnimationPosition){
+          const distance=Math.hypot(p.x-this.characterAnimationPosition.x,p.z-this.characterAnimationPosition.y);
+          this.characterActions.Walk.setEffectiveTimeScale(distance/(dt*this.characterWalkSpeed));
+        }
+        this.characterAnimationPosition?.set(p.x,p.z);
         this.characterMixer.update(dt);
       }else for(const b of this.bones){b.o.quaternion.copy(b.q);if(moving){const sign=b.name.endsWith('_l')?1:-1;const amount=b.name.includes('leg')?.38:b.name.includes('arm')?-.15:0;b.o.rotateX(Math.sin(this.phase)*amount*sign);}}
       const pitch=this.pitch??.65,distance=cinematic?15:13,radius=Math.cos(pitch)*distance,desired=new THREE.Vector3(p.x+Math.sin(this.yaw)*radius,base+.8+Math.sin(pitch)*distance,p.z+Math.cos(this.yaw)*radius);

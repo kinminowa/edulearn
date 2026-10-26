@@ -5,6 +5,8 @@ param([switch]$Integration)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $studentFunctions = Join-Path $root 'apps/student_app/firebase/functions'
+$nodeMajor = node -p 'process.versions.node.split(".")[0]'
+if ($LASTEXITCODE -ne 0 -or $nodeMajor -ne '22') { throw 'Verification requires Node 22. Select that runtime before running this script.' }
 New-Item -ItemType Directory -Force -Path (Join-Path $root 'work') | Out-Null
 $results = @()
 
@@ -25,13 +27,16 @@ function Step([string]$name, [string]$dir, [scriptblock]$command) {
 Step 'rules generated' '.' { python tools/merge-rules.py --check }
 # Errors fail the step; existing warnings/infos are reported in the log only.
 Step 'flutter analyze' '.' { flutter analyze --no-pub --no-fatal-warnings --no-fatal-infos }
-foreach ($package in 'packages/edulearn_core', 'packages/edulearn_ui', 'apps/admin_web', 'apps/teacher_web', 'apps/student_app') {
+foreach ($package in 'packages/edulearn_backend', 'packages/edulearn_core', 'packages/edulearn_ui', 'apps/admin_web', 'apps/teacher_web', 'apps/student_app') {
   Step "flutter test $package" $package { flutter test --no-pub }
 }
 Step 'student web logic tests' 'apps/student_app' { node --test test/*_test.mjs }
+Step 'supabase backend' 'supabase' { npm test }
 Step 'teacher-portal functions' 'firebase/functions' { npm test }
 Step 'edulearn functions' 'apps/student_app/firebase/functions' { npm test }
 Step 'edulearn typecheck' 'apps/student_app/firebase/functions' { npm run typecheck }
+Step 'Firebase dependency compatibility' '.' { node --test tools/test-firebase-dependencies.cjs }
+Step 'release manifest validation' '.' { node --test tools/release-version.test.mjs }
 Step 'firestore rules' 'apps/student_app/firebase/functions' { npm run test:rules }
 
 if ($Integration) {
@@ -41,12 +46,18 @@ if ($Integration) {
   $cli = Join-Path $studentFunctions 'node_modules/firebase-tools/lib/bin/firebase.js'
   Step 'integration (emulators)' '.' {
     node $cli emulators:exec --project demo-edulearn --only auth,firestore,functions,storage `
-      'node --test --test-concurrency=1 apps/student_app/firebase/functions/integration/*.test.js firebase/functions/integration/*.test.mjs'
+      'node --test --test-timeout=240000 --test-concurrency=1 apps/student_app/firebase/functions/integration/*.test.js firebase/functions/integration/*.test.mjs'
+  }
+  Step 'PubSub dependency compatibility (emulator)' '.' {
+    node $cli emulators:exec --config tools/firebase-pubsub.json --project demo-edulearn --only pubsub `
+      'node --test tools/test-firebase-dependencies.cjs'
   }
   # On Windows the CLI can leave the Java Firestore emulator running after exec.
-  foreach ($port in 8080, 9099, 5001, 9199, 4400, 4500) {
-    Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue |
-      ForEach-Object { taskkill /PID $_.OwningProcess /T /F | Out-Null }
+  foreach ($listener in (Get-NetTCPConnection -State Listen -LocalPort 8080 -ErrorAction SilentlyContinue)) {
+    $process = Get-CimInstance Win32_Process -Filter "ProcessId=$($listener.OwningProcess)"
+    if ($process.CommandLine -match 'cloud-firestore-emulator.*--project_id demo-edulearn') {
+      Stop-Process -Id $listener.OwningProcess
+    }
   }
 }
 

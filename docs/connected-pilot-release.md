@@ -1,5 +1,11 @@
 # Connected classroom pilot — 24 October 2026
 
+This is the historical pilot release note. Read the live `release.json` manifest
+for the published version; local QA builds are separate. Current acceptance and
+unreleased fixes are tracked in [the 26 October audit](audits/2026-10-26-system-audit.md).
+The release checker now resolves the GitHub release tag from that manifest rather
+than assuming this milestone's build number.
+
 This release uses Supabase project `lxehcxtccgjlhzovsuzz` for Auth, Postgres, private lesson files, authenticated Edge Functions, and classroom change notifications. Existing Firebase Spark Hosting serves static web builds only. Signed APK downloads are hosted in the separate public binary-only GitHub repository `kinminowa/edulearn-downloads`; the source repository remains private. Firebase Cloud Functions and paid billing are not required. Spark Hosting rejects APK uploads, so its download paths redirect to GitHub Releases.
 
 Public entry points:

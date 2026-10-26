@@ -109,6 +109,7 @@ class EdulearnBackend {
       onListen: () {
         channel = client.channel(
           'edulearn.${++_channelCount}.${DateTime.now().microsecondsSinceEpoch}',
+          opts: const RealtimeChannelConfig(replicationReady: true),
         );
         for (final table in tables.toSet()) {
           channel!.onPostgresChanges(
@@ -120,6 +121,18 @@ class EdulearnBackend {
             },
           );
         }
+        // Joining the channel can precede Postgres replication readiness. A
+        // Refresh at both connection and table subscription readiness; either
+        // can arrive after the channel join, including after reconnecting.
+        channel!.onSystemEvents((payload) {
+          if (payload is Map &&
+              (payload['extension'] == 'system' ||
+                  payload['extension'] == 'postgres_changes') &&
+              payload['status'] == 'ok' &&
+              !controller.isClosed) {
+            controller.add(null);
+          }
+        });
         channel!.subscribe((status, error) {
           if (status == RealtimeSubscribeStatus.subscribed &&
               !controller.isClosed) {

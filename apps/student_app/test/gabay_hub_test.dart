@@ -179,6 +179,11 @@ void main() {
       expect(find.text(c.days.first.title), findsOneWidget);
       await tester.tap(find.text('Explain this lesson'));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text(GabayContext(store, c.days.first).reading),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.text(GabayContext(store, c.days.first).reading),
         findsOneWidget,

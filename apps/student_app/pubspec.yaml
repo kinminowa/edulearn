@@ -2,7 +2,7 @@ name: edulearn
 description: Interactive Araling Panlipunan student application.
 publish_to: none
 resolution: workspace
-version: 0.1.0+1
+version: 0.1.0+4
 environment:
   sdk: ^3.11.0
 dependencies:
@@ -67,6 +67,20 @@ flutter:
     - assets/models/gabriela_updated_v1.glb
     - assets/models/andres_updated_v1.glb
     - assets/models/melchora_updated_v1.glb
+    - assets/models/emilio_jacinto_gameplay_v1.glb
+    - assets/models/emilio_aguinaldo_gameplay_v1.glb
+    - assets/models/apolinario_mabini_gameplay_v1.glb
+    - assets/models/antonio_luna_gameplay_v1.glb
+    - assets/models/gregorio_del_pilar_gameplay_v1.glb
+    - assets/models/manuel_quezon_gameplay_v1.glb
+    - assets/models/sergio_osmena_gameplay_v1.glb
+    - assets/models/josefa_llanes_escoda_gameplay_v1.glb
+    - assets/models/jose_abad_santos_gameplay_v1.glb
+    - assets/models/manuel_roxas_gameplay_v1.glb
+    - assets/models/elpidio_quirino_gameplay_v1.glb
+    - assets/models/ramon_magsaysay_gameplay_v1.glb
+    - assets/models/carlos_garcia_gameplay_v1.glb
+    - assets/models/diosdado_macapagal_gameplay_v1.glb
     - assets/models/rizal_updated_home_v1.glb
     - assets/models/gabriela_updated_home_v1.glb
     - assets/models/andres_updated_home_v1.glb
@@ -85,11 +99,15 @@ flutter:
 
     - assets/village/
     - assets/village/vendor/
+    - assets/village/previews/
 
-    - assets/village/venues/a/
-    - assets/village/quarters/q2/v002/
-    - assets/village/quarters/q2/place_v001/
-    - assets/village/quarters/q3/v002/
-    - assets/village/quarters/q3/place_v001/
-    - assets/village/quarters/q4/v002/
-    - assets/village/quarters/q4/place_v001/
+    - assets/village/quarters/q1/
+    - assets/village/quarters/q2/
+    - assets/village/quarters/q3/
+    - assets/village/quarters/q4/
+
+    - assets/backgrounds/
+    - assets/backgrounds/3d/
+    - assets/images/home_characters/
+
+    - assets/images/home_characters/portraits/

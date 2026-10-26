@@ -11,10 +11,11 @@
         "title": "Ang Kahalagahan ng Teritoryo ng Pilipinas",
         "playable": true,
         "environment": {
-          "model": "venues/a/world.glb",
-          "navigation": "venues/a/navigation.json",
+          "model": "quarters/q1/q1_gameplay_setting.glb",
+          "navigation": "quarters/q1/q1_gameplay_setting.navigation.json",
           "mapImage": "assets/images/territory-map.png",
-          "source": "Level1_Teritoryo_ng_Pilipinas.blend"
+          "source": "Level1_Teritoryo_ng_Pilipinas.blend",
+          "layoutRevision": "q1-gameplay-setting-20261024-v2"
         },
         "days": [
           {
@@ -24,22 +25,22 @@
             "objective": "Makilala ang lupa at tubig bilang bahagi ng kapaligiran ng Pilipinas.",
             "location": "Baybaying pamayanan",
             "entry": {
-              "x": -4.9,
-              "z": -1
+              "x": 20.6,
+              "z": 17.0
             },
             "destination": {
-              "x": -1,
-              "z": -6.4
+              "x": 23.0,
+              "z": 21.2
             },
-            "frontierZ": -18,
+            "frontierZ": -70,
             "interactions": [
               {
                 "id": "m1.a.d1.fisher",
                 "kind": "npc",
                 "label": "Kausapin ang mangingisda",
                 "position": {
-                  "x": 5.9,
-                  "z": -7.9
+                  "x": 22.4,
+                  "z": 18.2
                 },
                 "radius": 2.1,
                 "context": "Dito sa baybayin, makikita ang mga bangka at lambat. Umaasa ang pamayanan sa malinis na katubigan.",
@@ -66,8 +67,8 @@
                 "kind": "chest",
                 "label": "Kayamanan sa baybayin",
                 "position": {
-                  "x": -1,
-                  "z": -6.4
+                  "x": 24.2,
+                  "z": 19.4
                 },
                 "radius": 2.1,
                 "context": "Tingnan ang lupang tinatayuan mo at ang dagat sa silangan ng pamayanan.",
@@ -98,22 +99,22 @@
             "objective": "Maipaliwanag ang kahulugan ng kapuluan.",
             "location": "Tanaw sa kapuluan",
             "entry": {
-              "x": -0.1,
-              "z": -22
+              "x": 24.2,
+              "z": 23.0
             },
             "destination": {
-              "x": -0.1,
-              "z": -29.5
+              "x": 29.0,
+              "z": 21.2
             },
-            "frontierZ": -36,
+            "frontierZ": -70,
             "interactions": [
               {
                 "id": "m1.a.d2.guide",
                 "kind": "npc",
                 "label": "Kausapin ang gabay",
                 "position": {
-                  "x": -1.6,
-                  "z": -31
+                  "x": 25.4,
+                  "z": 21.2
                 },
                 "radius": 2.1,
                 "context": "Mula sa tanawan, makikita ang mga hugis-pulo sa dagat. Ang mga ito ay estilong panturo lamang, hindi opisyal na mapa.",
@@ -140,8 +141,8 @@
                 "kind": "chest",
                 "label": "Kayamanan ng kapuluan",
                 "position": {
-                  "x": -0.1,
-                  "z": -29.5
+                  "x": 27.2,
+                  "z": 20.0
                 },
                 "radius": 2.1,
                 "context": "Pagmasdan kung paano magkakahiwalay ngunit magkakalapit ang mga pulo.",
@@ -172,22 +173,22 @@
             "objective": "Maiugnay ang mga pulo, dagat, at kabuhayan.",
             "location": "Pulo at katubigan",
             "entry": {
-              "x": 4.1,
-              "z": -37.9
+              "x": 30.2,
+              "z": 19.4
             },
             "destination": {
-              "x": 13.1,
-              "z": -42.1
+              "x": 32.0,
+              "z": 24.2
             },
-            "frontierZ": -45,
+            "frontierZ": -70,
             "interactions": [
               {
                 "id": "m1.a.d3.island",
                 "kind": "object",
                 "label": "Pagmasdan ang maliit na pulo",
                 "position": {
-                  "x": 11,
-                  "z": -43
+                  "x": 31.4,
+                  "z": 21.2
                 },
                 "radius": 2.1,
                 "context": "Tumawid ka sa boardwalk upang marating ang pulong napapaligiran ng tubig.",
@@ -214,8 +215,8 @@
                 "kind": "chest",
                 "label": "Kayamanan sa pulo",
                 "position": {
-                  "x": 13.1,
-                  "z": -42.1
+                  "x": 30.2,
+                  "z": 23.0
                 },
                 "radius": 2.1,
                 "context": "Ang dagat ay daanan at tirahan ng mga yamang-dagat na mahalaga sa mga pamayanan.",
@@ -246,22 +247,22 @@
             "objective": "Makilala ang lupa, katubigan, at himpapawid sa pag-aaral ng teritoryo.",
             "location": "Mapa at teritoryo",
             "entry": {
-              "x": 2.9,
-              "z": -44.8
+              "x": 33.8,
+              "z": 23.0
             },
             "destination": {
-              "x": 4.4,
-              "z": -49.9
+              "x": 35.0,
+              "z": 17.0
             },
-            "frontierZ": -56,
+            "frontierZ": -70,
             "interactions": [
               {
                 "id": "m1.a.d4.watcher",
                 "kind": "npc",
                 "label": "Kausapin ang tagapagbantay",
                 "position": {
-                  "x": 6.8,
-                  "z": -46.9
+                  "x": 35.0,
+                  "z": 21.2
                 },
                 "radius": 2.1,
                 "context": "Mula sa bantayan, tanaw ang lupa at katubigan. May saklaw din na himpapawid ang teritoryo ng bansa.",
@@ -288,8 +289,8 @@
                 "kind": "object",
                 "label": "Suriin ang monumentong mapa",
                 "position": {
-                  "x": -1,
-                  "z": -51.7
+                  "x": 33.2,
+                  "z": 20.0
                 },
                 "radius": 2.1,
                 "context": "Ang pisikal na mapa ay representasyon na nakatutulong upang makita ang ayos at lokasyon ng mga lugar.",
@@ -316,8 +317,8 @@
                 "kind": "chest",
                 "label": "Kayamanan ng teritoryo",
                 "position": {
-                  "x": 4.4,
-                  "z": -49.9
+                  "x": 36.2,
+                  "z": 19.4
                 },
                 "radius": 2.1,
                 "context": "Iugnay ang nakita sa bantayan at monumentong mapa sa konsepto ng teritoryo.",
@@ -348,22 +349,22 @@
             "objective": "Maipaliwanag ang kahalagahan ng teritoryo at pangangalaga rito.",
             "location": "Daungan at huling paglalakbay",
             "entry": {
-              "x": -0.1,
-              "z": -56.2
+              "x": 36.2,
+              "z": 15.2
             },
             "destination": {
-              "x": -1.9,
-              "z": -74.2
+              "x": 42.8,
+              "z": 18.2
             },
-            "frontierZ": -84,
+            "frontierZ": -70,
             "interactions": [
               {
                 "id": "m1.a.d5.trader",
                 "kind": "npc",
                 "label": "Kausapin ang mangangalakal",
                 "position": {
-                  "x": -1.6,
-                  "z": -60.4
+                  "x": 38.0,
+                  "z": 14.0
                 },
                 "radius": 2.1,
                 "context": "Sa daungan, may mga bangka at kalakal na nag-uugnay sa mga pamayanan.",
@@ -390,8 +391,8 @@
                 "kind": "npc",
                 "label": "Makipag-usap sa guro",
                 "position": {
-                  "x": 0.8,
-                  "z": -75.1
+                  "x": 39.8,
+                  "z": 15.2
                 },
                 "radius": 2.1,
                 "context": "Balikan ang mga natuklasan: pamayanan, kapuluan, katubigan, mapa, at daungan.",
@@ -418,8 +419,8 @@
                 "kind": "chest",
                 "label": "Huling kayamanan ng Venue A",
                 "position": {
-                  "x": -1.9,
-                  "z": -74.2
+                  "x": 41.0,
+                  "z": 17.0
                 },
                 "radius": 2.1,
                 "context": "Nakarating ka na sa pavilion. Gamitin ang kabuuan ng iyong mga natuklasan.",

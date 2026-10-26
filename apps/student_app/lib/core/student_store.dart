@@ -273,7 +273,7 @@ class StudentStore extends ChangeNotifier {
   String name = '';
   String? characterId;
   LearningCharacter get character =>
-      LearningCharacter.find(characterId) ?? LearningCharacter.all.first;
+      LearningCharacter.find(characterId) ?? LearningCharacter.find('andres')!;
   final Set<int> _completed = {};
   Set<int> get completed => Set.unmodifiable(_completed);
   int get xp =>

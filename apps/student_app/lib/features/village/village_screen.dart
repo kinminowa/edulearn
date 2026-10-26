@@ -9,6 +9,7 @@ import '../gabay/gabay_hub.dart';
 import '../gabay/gabay_context.dart';
 import '../gabay/gabay_content.dart';
 import '../journey/explorer_journal.dart';
+import '../journey/gameplay_paths.dart';
 
 class VillageScreen extends StatefulWidget {
   const VillageScreen({super.key, required this.store});
@@ -19,7 +20,7 @@ class VillageScreen extends StatefulWidget {
 
 class _VillageScreenState extends State<VillageScreen>
     with WidgetsBindingObserver {
-  final bridge = GameBridge();
+  GameBridge bridge = GameBridge();
   String? activeInteraction;
   bool busy = false;
   bool gabayOpen = false;
@@ -106,6 +107,7 @@ class _VillageScreenState extends State<VillageScreen>
       'readyToComplete': j.readyToComplete(j.currentDayId),
       'venueComplete': j.venueComplete(venue.id),
       'yearComplete': j.yearComplete,
+      'nextLevel': nextQuarterGameLevel(j)?.id,
       'nextVenue': next == null
           ? null
           : {
@@ -121,8 +123,7 @@ class _VillageScreenState extends State<VillageScreen>
     'type': 'init',
     'venue': widget.store.journey!.currentVenue.publicData,
     'state': progress,
-    'modelUrl':
-        '../models/${widget.store.character.modelAsset.split('/').last}',
+    'modelUrl': widget.store.character.gameplayModelUrl,
     'character': widget.store.character.name,
   });
   bool nearby(
@@ -266,6 +267,12 @@ class _VillageScreenState extends State<VillageScreen>
                 'Gabay: Natapos mo ang ${day.title}. Balikan ang ebidensiya at ipaliwanag ang natutuhan mo.',
           });
         }
+      } else if (type == 'nextLevel') {
+        final next = nextQuarterGameLevel(j);
+        if (next == null) throw StateError('No next level in this Markahan');
+        await widget.store.selectDay(next.id);
+        activeInteraction = null;
+        if (mounted) setState(() => bridge = GameBridge());
       } else if (type == 'arrive') {
         final day = widget.store.curriculum!.day(data['dayId'] as String);
         if (!nearby(data, Map<String, dynamic>.from(day.data['entry']), 1)) {
@@ -331,7 +338,11 @@ class _VillageScreenState extends State<VillageScreen>
       ],
     ),
     body: SafeArea(
-      child: VillageSurface(bridge: bridge, onMessage: receive),
+      child: VillageSurface(
+        key: ObjectKey(bridge),
+        bridge: bridge,
+        onMessage: receive,
+      ),
     ),
   );
 }

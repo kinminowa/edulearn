@@ -12,7 +12,18 @@ A role-based learning platform for Grade 4–6 students at Philippine Cultural C
 
 ---
 
-## Status (23 October 2026)
+Latest device evidence: [QA17 passed physical acceptance on TECNO Android14](docs/audits/2026-10-26-android-device-acceptance.md), including all18 characters, four worlds, audio, progression and recovery.
+
+## Current backend and acceptance status
+
+The active classroom pilot uses Supabase; Firebase Hosting serves its web assets.
+The Firebase backend remains a separately tested legacy implementation, not the
+pilot's database or Auth service. Run verification with Node **22**.
+See [final 26 October audit](docs/audits/2026-10-26-final-system-audit.md) for current evidence
+and unresolved acceptance gates. Local QA fixes are not automatically deployed
+to the production pilot.
+
+## Historical implementation status (23 October 2026)
 
 | Part | Folder | State |
 |---|---|---|

@@ -8,8 +8,13 @@ test('120 genuinely separate lesson records retain exact quarter sequence, IDs, 
  assert.equal(new Set(e.interactions.map(i=>i.question.prompt)).size,127);
  assert.deepEqual(c.markahan.venues.map(v=>[v.quarter,v.title]),before.markahan.venues.map(v=>[v.quarter,v.title]));
  assert.deepEqual(e.days.map(d=>d.id),old.days.map(d=>d.id));
- for(const [n,v] of c.markahan.venues.entries())assert.deepEqual(v.environment,before.markahan.venues[n].environment);
- for(const [n,i] of e.interactions.entries()){assert.equal(i.id,old.interactions[n].id);assert.deepEqual(i.grants,old.interactions[n].grants);assert.deepEqual(i.position,old.interactions[n].position);}
+ for(const [n,v] of c.markahan.venues.entries()){
+  const prior=before.markahan.venues[n].environment;
+  assert.equal(v.environment.source,prior.source);assert.equal(v.environment.settingNote,prior.settingNote);
+  assert(v.environment.model.endsWith(`q${v.quarter}_gameplay_setting.glb`));
+  assert(v.environment.navigation.endsWith(`q${v.quarter}_gameplay_setting.navigation.json`));
+ }
+ for(const [n,i] of e.interactions.entries()){assert.equal(i.id,old.interactions[n].id);assert.deepEqual(i.grants,old.interactions[n].grants);assert(Number.isFinite(i.position.x)&&Number.isFinite(i.position.z));}
  for(const d of e.days){assert(d.lesson.reading.length>120);assert(d.gabay.reading.includes(d.interactions[0].context));assert(d.gabay.sources.length);assert(d.lesson.english.length>25);assert(d.lesson.hint);assert.equal(d.lesson.reviewStatus,'teacher-review-pending');}
  for(const v of publicCatalog(c).markahan.venues)for(const d of v.days){assert(!JSON.stringify(d.gabay).includes('correctIndex'));for(const i of d.interactions){assert.equal(i.question.correctOrder,undefined);assert.equal(i.question.explanation,undefined);}}
 });

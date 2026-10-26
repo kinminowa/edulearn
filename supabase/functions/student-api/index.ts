@@ -14,7 +14,12 @@ Deno.serve(async request=>{
   try {
     const {data:{user},error:authError}=await server.auth.getUser(bearer.slice(7));
     if(authError||!user)return response({error:'unauthenticated'},401);
-    const body=await request.json(),{action:method,data={}}=body;
+    let body;
+    try { body=await request.json(); } catch { return response({error:'invalid_request'},400); }
+    if(!body||typeof body!=='object'||Array.isArray(body))return response({error:'invalid_request'},400);
+    const {action:method,data={}}=body;
+    if(!data||typeof data!=='object'||Array.isArray(data))return response({error:'invalid_request'},400);
+    if(method==='getStudentQuestTrack'&&Object.keys(data).length>0)return response({error:'invalid_request'},400);
     if(!['getStudentQuestTrack','studentAction'].includes(method))return response({error:'migration_pending'},400);
     if(method==='studentAction'&&(typeof data.actionId!=='string'||!/^[\w-]{1,128}$/.test(data.actionId)
       ||typeof data.action!=='string'||data.action.length>40||!data.payload||Array.isArray(data.payload)
@@ -46,7 +51,7 @@ Deno.serve(async request=>{
         const engine=createEngine(catalog);
         const dayId=['selectDay','arriveDay'].includes(data.action)?data.payload.id:state.journey?.currentDayId;
         const day=engine.days.find((d:{id:string})=>d.id===dayId);
-        if(['selectDay','answerLearning','useHint','completeDay','arriveDay'].includes(data.action)
+        if(['selectDay','answerLearning','collectEvidence','useHint','completeDay','arriveDay'].includes(data.action)
           &&context.gates?.[day?.venue?.id]===true)return response({error:'chapter_locked'},403);
         try {
           result=engine.applyAction(state,data.action,data.payload);

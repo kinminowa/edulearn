@@ -2,6 +2,9 @@
 
 #world:focus{outline:none}
 
+/* A swipe beginning on an answer must still scroll a long discovery dialog. */
+.card button{touch-action:pan-y}
+
 #toast{position:absolute;top:116px;left:18px;right:18px;border-radius:14px;padding:12px 16px;background:#fff9e8ed;font-size:12px;line-height:1.5;pointer-events:none;box-shadow:0 3px 14px #163c2820;z-index:2}
 #transition{position:absolute;left:18px;right:18px;bottom:170px;background:#155d39eb;border:2px solid #e9c466;color:white;text-align:center;border-radius:22px;padding:18px;font-weight:800;z-index:3;pointer-events:none}
 #next{top:auto;bottom:180px;z-index:4}#interact{max-width:90%;white-space:normal;font-size:13px}#rewardLabel{display:block;padding-right:26px;font-size:12px}#feedback{font-size:13px}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
+import {releaseTag} from './release-version.mjs';
 const site='https://edulearn-students-6f82.web.app';
 const checks=[];
 for(const app of ['', '/teacher/','/admin/']){
@@ -20,8 +21,8 @@ for(const app of ['', '/teacher/','/admin/']){
   checks.push({page:app||'/',http:response.status});
 }
 const manifestResponse=await fetch(site+'/release.json');assert.equal(manifestResponse.status,200);
-const manifest=await manifestResponse.json();assert.equal(manifest.version,'0.1.0+2');
-const releaseResponse=await fetch('https://api.github.com/repos/kinminowa/edulearn-downloads/releases/tags/classroom-pilot-v0.1.0-2',{headers:{Accept:'application/vnd.github+json'}});
+const manifest=await manifestResponse.json(),tag=releaseTag(manifest.version);
+const releaseResponse=await fetch('https://api.github.com/repos/kinminowa/edulearn-downloads/releases/tags/'+tag,{headers:{Accept:'application/vnd.github+json'}});
 assert.equal(releaseResponse.status,200);const release=await releaseResponse.json();assert.equal(release.draft,false);
 for(const artifact of manifest.artifacts){
   const asset=release.assets.find(asset=>asset.name===artifact.file);assert.ok(asset);

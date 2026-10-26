@@ -1,4 +1,24 @@
-# Supabase connection milestone (in progress)
+# Supabase connected classroom pilot
+
+Supabase is the active backend for the connected pilot. See
+[release scope](../docs/connected-pilot-release.md) and the
+[current audit](../docs/audits/2026-10-26-system-audit.md).
+Teacher classroom work, private Storage, Realtime and staff administration are
+implemented; broader portal parity remains explicitly out of scope for this pilot.
+
+Use Node 22. Run `npm ci && npm test` here for the real engine, Edge-handler
+and embedded PostgreSQL suites. For hosted synthetic tests, set
+`EDULEARN_TEST_WORKDIR`, `EDULEARN_TEST_CONFIG` and
+`EDULEARN_TEST_PROJECT_REF` to a disposable linked staging project before
+running `node scripts/test-connected.mjs`. It refuses to run without that
+explicit scope. Never target production school data.
+
+Build client apps with `--dart-define-from-file=../../supabase/client.local.json`
+from their app directories. Keep server keys out of that client file. Apply
+versioned migrations and deploy the three Edge handlers to disposable staging
+first; successful local tests do not authorize a production rollout.
+
+## Historical migration milestone (superseded)
 
 This branch is not a complete migration or a production release. Firebase builds
 remain the default. Supabase builds explicitly use `--dart-define=BACKEND=supabase`

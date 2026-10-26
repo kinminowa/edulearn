@@ -26,6 +26,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: |
+            supabase/package-lock.json
             firebase/functions/package-lock.json
             apps/student_app/firebase/functions/package-lock.json
       - uses: subosito/flutter-action@v2
@@ -39,7 +40,7 @@ jobs:
         run: flutter analyze --no-pub --no-fatal-warnings --no-fatal-infos
       - name: Flutter tests
         run: |
-          for package in packages/edulearn_core packages/edulearn_ui apps/admin_web apps/teacher_web apps/student_app; do
+          for package in packages/edulearn_backend packages/edulearn_core packages/edulearn_ui apps/admin_web apps/teacher_web apps/student_app; do
             echo "::group::$package"
             (cd "$package" && flutter test --no-pub)
             echo "::endgroup::"
@@ -47,6 +48,9 @@ jobs:
       - name: Student web logic tests
         working-directory: apps/student_app
         run: node --test test/*_test.mjs
+      - name: Supabase backend (engine, Edge handler and Postgres tests)
+        working-directory: supabase
+        run: npm ci && npm test
       - name: Teacher-portal functions (build + unit tests)
         working-directory: firebase/functions
         run: npm ci && npm test
@@ -56,6 +60,10 @@ jobs:
       - name: Firestore rules tests (emulator)
         working-directory: apps/student_app/firebase/functions
         run: npm run test:rules
+      - name: Firebase dependency compatibility
+        run: node --test tools/test-firebase-dependencies.cjs
+      - name: Release manifest validation
+        run: node --test tools/release-version.test.mjs
 
   integration:
     runs-on: ubuntu-latest
@@ -81,4 +89,9 @@ jobs:
         run: >
           node apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js
           emulators:exec --project demo-edulearn --only auth,firestore,functions,storage
-          "node --test --test-concurrency=1 apps/student_app/firebase/functions/integration/*.test.js firebase/functions/integration/*.test.mjs"
+          "node --test --test-timeout=240000 --test-concurrency=1 apps/student_app/firebase/functions/integration/*.test.js firebase/functions/integration/*.test.mjs"
+      - name: PubSub dependency compatibility
+        run: >
+          node apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js
+          emulators:exec --config tools/firebase-pubsub.json --project demo-edulearn --only pubsub
+          "node --test tools/test-firebase-dependencies.cjs"

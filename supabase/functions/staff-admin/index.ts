@@ -15,7 +15,11 @@ Deno.serve(async request=>{
     return data.properties.action_link;
   };
   try {
-    const body=await request.json();
+    let body;
+    try {body=await request.json();} catch {return reply({message:'Invalid staff request.'},400);}
+    if(!body||typeof body!=='object'||Array.isArray(body))return reply({message:'Invalid staff request.'},400);
+    if(body.action==='setTeacherStatus'&&typeof body.disabled!=='boolean')return reply({message:'Choose whether to disable this teacher.'},400);
+    if(body.action==='setAdminRole'&&typeof body.admin!=='boolean')return reply({message:'Choose whether to grant administrator access.'},400);
     if(body.action==='createTeacherAccount') {
       if(typeof body.displayName!=='string'||body.displayName.trim().length<1||body.displayName.trim().length>100||typeof body.email!=='string'
         ||body.email.length>254||!/^\S+@\S+\.\S+$/.test(body.email.trim()))return reply({message:'Enter a name and valid email.'},400);

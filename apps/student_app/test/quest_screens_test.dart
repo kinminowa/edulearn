@@ -2,80 +2,38 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/rendering.dart';
-import 'dart:ui' as ui;
-import 'package:edulearn/core/theme.dart';
 import 'package:edulearn/core/student_store.dart';
 import 'package:edulearn/features/home/quest_dashboard.dart';
 import 'package:edulearn/features/journey/curriculum.dart';
 import 'package:edulearn/features/journey/journey_map.dart';
 import 'progress_test.dart' show MemoryRepository;
+import 'quarter_map_checks.dart';
 
 void main() {
-  testWidgets('Q2 preview shows five spaced levels and the saved marker', (tester) async {
-    tester.view.physicalSize = const Size(360, 780);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    final data=jsonDecode(File('assets/village/grade_quests.json').readAsStringSync());
-    final curriculum=Curriculum.fromJson((data['tracks'] as List).firstWhere((t)=>t['gradeLevel']==6));
-    final store=StudentStore(MemoryRepository(),curriculum:curriculum);
-    final sequence=curriculum.days.toList();
-    for(final day in sequence.take(26)) {
-      store.journey!.completed.add(day.id);
-      store.journey!.claims.addAll(day.interactions.map((i)=>i.id));
-    }
-    store.journey!.currentDayId=sequence[26].id;
-    final boundary=GlobalKey();
-    await tester.runAsync(() async {
-      await ui.loadFontFromList(File('C:/flutter/bin/cache/artifacts/material_fonts/roboto-regular.ttf').readAsBytesSync(),fontFamily:'Roboto');
-      await ui.loadFontFromList(File('assets/fonts/Montserrat-Variable.ttf').readAsBytesSync(),fontFamily:'Montserrat');
-      await ui.loadFontFromList(File('assets/fonts/Baloo-Regular.ttf').readAsBytesSync(),fontFamily:'Baloo');
-      await ui.loadFontFromList(File('C:/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytesSync(),fontFamily:'MaterialIcons');
-    });
-    await tester.pumpWidget(RepaintBoundary(key:boundary,child:MaterialApp(debugShowCheckedModeBanner:false,theme:eduTheme().copyWith(textTheme:eduTheme().textTheme.apply(fontFamily:'Roboto')),home:JourneyMapScreen(store:store))));
-    await tester.runAsync(() async {
-      await precacheImage(const AssetImage('assets/images/q2-whole-map-v002.png'),boundary.currentContext!);
-      await precacheImage(AssetImage(store.character.markerAsset),boundary.currentContext!);
-    });
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Q2 · C1'),findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r'Quest \d+, Venue Q2')),findsNWidgets(5));
-    expect(find.textContaining('Levels 26–30'),findsOneWidget);
-    expect(tester.takeException(),isNull);
-    await tester.runAsync(() async {
-      final image=await (boundary.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage(pixelRatio:2);
-      final bytes=await image.toByteData(format:ui.ImageByteFormat.png);
-      File('../../../EduLearn-Q2-five-level-preview.png').writeAsBytesSync(bytes!.buffer.asUint8List());
-      image.dispose();
-    });
-    expect(store.journey!.currentDayId,sequence[26].id);
-  });
-  testWidgets('school course keeps Next and Previous on the winding map through Q4', (tester) async {
-    final data = jsonDecode(File('assets/village/grade_quests.json').readAsStringSync());
-    final curriculum = Curriculum.fromJson((data['tracks'] as List).firstWhere((t) => t['gradeLevel'] == 6));
-    final store = StudentStore(MemoryRepository(), curriculum: curriculum);
+  testWidgets(
+    'Q2 map preserves saved progress and shows every path stop',
+    (tester) => checkQuarterMap(tester, 2),
+  );
+  testWidgets('school course browses all quarters without changing progress', (
+    tester,
+  ) async {
+    final store = quarterStore();
+    addTearDown(store.dispose);
+    final before = jsonEncode(store.journey!.toJson());
     await tester.pumpWidget(MaterialApp(home: JourneyMapScreen(store: store)));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Q1 · C1'), findsOneWidget);
-    for (var i = 0; i < 5; i++) {
-      await tester.ensureVisible(find.byTooltip('Next levels'));
-      await tester.tap(find.byTooltip('Next levels'));
-      await tester.pumpAndSettle();
+    for (var q = 1; q <= 4; q++) {
+      expect(find.text('Markahan $q'), findsOneWidget);
+      if (q < 4) {
+        await tester.tap(find.byTooltip('Next quarter'));
+        await tester.pumpAndSettle();
+      }
     }
-    expect(find.textContaining('Q2 · C1'), findsOneWidget);
-    final backgrounds = tester.widgetList<Image>(find.byType(Image)).map((i) => i.image).whereType<AssetImage>().map((i) => i.assetName);
-    expect(backgrounds.any((s) => s.contains('q2-whole-map-v002')), isTrue);
-    for (var i = 0; i < 12; i++) {
-      await tester.tap(find.byTooltip('Next levels'));
-      await tester.pumpAndSettle();
-    }
-    expect(find.textContaining('Q4 · C1'), findsOneWidget);
-    expect(store.journey!.claims, isEmpty);
-    expect(store.journey!.currentDayId, curriculum.days.first.id);
-    await tester.tap(find.byTooltip('Previous levels'));
+    await tester.tap(find.byTooltip('Previous quarter'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Q3 · C7'), findsOneWidget);
+    expect(find.text('Markahan 3'), findsOneWidget);
+    expect(jsonEncode(store.journey!.toJson()), before);
+    expect(tester.takeException(), isNull);
   });
   StudentStore createStore() => StudentStore(
     MemoryRepository(),
@@ -149,4 +107,3 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 }
-

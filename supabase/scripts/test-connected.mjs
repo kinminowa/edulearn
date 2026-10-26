@@ -1,13 +1,18 @@
 // Hosted synthetic-only smoke test. Sessions stay in memory and are never logged.
 import assert from 'node:assert/strict';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {createClient} from '@supabase/supabase-js';
-const root=fileURLToPath(new URL('../../',import.meta.url));
-const config=JSON.parse(await readFile(new URL('../client.local.json',import.meta.url),'utf8'));
+// Privileged fixture creation/cleanup must be explicitly scoped to disposable staging.
+const root=process.env.EDULEARN_TEST_WORKDIR;
+const configPath=process.env.EDULEARN_TEST_CONFIG;
+const expectedProject=process.env.EDULEARN_TEST_PROJECT_REF;
+if(!root||!configPath||!expectedProject)throw Error('Set EDULEARN_TEST_WORKDIR, EDULEARN_TEST_CONFIG and EDULEARN_TEST_PROJECT_REF for a disposable staging project.');
+const config=JSON.parse(await readFile(configPath,'utf8'));
 const key=config.SUPABASE_PUBLISHABLE_KEY,url=config.SUPABASE_URL;
+if(new URL(url).hostname!==`${expectedProject}.supabase.co`)throw Error('Staging project does not match the explicit expected project.');
 const actors=[];let classId,liveClient;const filePaths=[];
 const uuid=value=>{assert.match(value,/^[0-9a-f-]{36}$/);return value;};
 async function http(path,{session,method='GET',body}={}) {
@@ -22,11 +27,12 @@ async function anon() {
 }
 async function sql(statement) {
   const folder=new URL('../../work/',import.meta.url);await mkdir(folder,{recursive:true});
-  const path=fileURLToPath(new URL('supabase-connected-probe.sql',folder));
+  const path=fileURLToPath(new URL(`supabase-connected-probe-${randomUUID()}.sql`,folder));
   await writeFile(path,statement);
   const cli=fileURLToPath(new URL('../node_modules/supabase/dist/supabase.js',import.meta.url));
   const r=spawnSync(process.execPath,[cli,'db','query','--linked','--file',path,'--workdir',root,'--output-format','json'],
     {cwd:root,encoding:'utf8',timeout:60000,windowsHide:true});
+  await unlink(path);
   if(r.status!==0)throw Error(`Database test setup failed: ${r.stderr||r.stdout}`);
 }
 async function rpc(session,name,body) {
@@ -38,8 +44,8 @@ async function game(session,action,data={}) {
   return http('/functions/v1/student-api',{session,method:'POST',body:{action,data}});
 }
 try {
-  const admin=await anon(),teacher=await anon(),student=await anon(),outsider=await anon();
-  for(const [session,role] of [[admin,'admin'],[teacher,'teacher']]) {
+  const admin=await anon(),teacher=await anon(),otherTeacher=await anon(),student=await anon(),outsider=await anon();
+  for(const [session,role] of [[admin,'admin'],[teacher,'teacher'],[otherTeacher,'teacher']]) {
     const id=uuid(session.user.id);
     await sql(`begin; insert into public.profiles(user_id,role,active,display_name)
       values('${id}','${role}',true,'Synthetic connected probe');
@@ -49,6 +55,10 @@ try {
   }
   const cls=await rpc(admin,'create_class',{teacher_id:teacher.user.id,grade_level:6,section:`Probe ${randomUUID().slice(0,6)}`,subject:'AP'});
   classId=uuid(cls.classId);
+  const otherClass=await rpc(admin,'create_class',{teacher_id:otherTeacher.user.id,grade_level:5,section:`Other probe ${randomUUID().slice(0,6)}`,subject:'AP'});
+  const otherNumber=`QA-${randomUUID().slice(0,8).toUpperCase()}`;
+  const otherProvision=await rpc(admin,'provision_student',{class_id:otherClass.classId,name:'Other class learner',student_number:otherNumber});
+  await rpc(outsider,'join_student',{student_number:otherNumber,code:otherProvision.code});
   const number=`QA-${randomUUID().slice(0,8).toUpperCase()}`;
   const provision=await rpc(admin,'provision_student',{class_id:classId,name:'Synthetic Learner',student_number:number});
   const enrollment=await rpc(student,'join_student',{student_number:number,code:provision.code});
@@ -60,25 +70,55 @@ try {
   const first=await game(student,'studentAction',action),again=await game(student,'studentAction',action);
   assert.equal(first.status,200,`Game action failed: ${JSON.stringify(first.data)}`);
   assert.equal(first.data.state.characterId,'rizal');assert.deepEqual(first.data,again.data);
+  const homeSource=await readFile(new URL('../../apps/student_app/lib/features/home/characters.dart',import.meta.url),'utf8');
+  const characterIds=[...homeSource.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
+  assert.equal(characterIds.length,18);
+  for(const id of characterIds){
+    const selected=await game(student,'studentAction',{actionId:randomUUID(),action:'chooseCharacter',
+      payload:{id,_trackId:track.data.curriculum.trackId}});
+    assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
+    assert.equal(selected.data.state.characterId,id);
+    const restored=await game(student,'getStudentQuestTrack');
+    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,id);
+  }
   liveClient=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
   await liveClient.auth.setSession({access_token:student.access_token,refresh_token:student.refresh_token});
   await liveClient.realtime.setAuth(student.access_token);
   const visibleEvents=await liveClient.from('classroom_events').select().eq('class_id',classId);
   assert.equal(visibleEvents.error,null);assert.equal(visibleEvents.data.length,1);
   let eventSeen=false;
-  const channel=liveClient.channel(`probe-${randomUUID()}`).on('postgres_changes',
+  const realtimeStatuses=[];
+  const channel=liveClient.channel(`probe-${randomUUID()}`,{config:{broadcast:{replication_ready:true}}}).on('postgres_changes',
     {event:'*',schema:'public',table:'classroom_events',filter:`class_id=eq.${classId}`},()=>{eventSeen=true;});
   await new Promise((resolve,reject)=>{
     const timeout=setTimeout(()=>reject(Error('Realtime subscription timed out')),20000);
-    channel.subscribe(status=>{if(status==='SUBSCRIBED'){clearTimeout(timeout);resolve();}
+    const ready=new Set();
+    channel.on('system',{},payload=>{
+      realtimeStatuses.push({extension:payload.extension,status:payload.status,message:payload.message});
+      if(['system','postgres_changes'].includes(payload.extension)&&payload.status==='ok')ready.add(payload.extension);
+      if(ready.size===2){clearTimeout(timeout);resolve();}
+      if(payload.status==='error'){clearTimeout(timeout);reject(Error('Realtime replication failed'));}
+    });
+    channel.subscribe((status,error)=>{realtimeStatuses.push({status,error:error?.message});
       if(['CHANNEL_ERROR','TIMED_OUT'].includes(status)){clearTimeout(timeout);reject(Error('Realtime subscription failed'));}});
   });
-  await new Promise(resolve=>setTimeout(resolve,1000));
   const lesson=await rpc(teacher,'publish_text_lesson',{class_id:classId,title:'Live synthetic lesson',body:'The Philippines is our country.'});
   const deadline=Date.now()+15000;while(!eventSeen&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,200));
+  if(!eventSeen){
+    const visible=await liveClient.from('classroom_events').select().eq('class_id',classId);
+    console.error(JSON.stringify({realtimeStatuses,eventRows:visible.data,eventError:visible.error,
+      postgresBindings:channel.bindings?.postgres_changes?.map(binding=>binding.filter)}));
+  }
   assert.equal(eventSeen,true,'Student did not receive the teacher change event');
   const overview=await rpc(student,'get_student_classroom',{});
   assert.ok(overview.materials.some(m=>m.id===lesson.lessonId));
+  const otherOverview=await rpc(outsider,'get_student_classroom',{});
+  assert.ok(!otherOverview.materials.some(m=>m.id===lesson.lessonId));
+  const otherWorkspace=await rpc(otherTeacher,'teacher_workspace',{});
+  assert.ok(!otherWorkspace.classes.some(c=>c.id===classId));
+  const crossClassWrite=await http('/rest/v1/rpc/publish_text_lesson',{session:otherTeacher,method:'POST',
+    body:{class_id:classId,title:'Forbidden cross-class write',body:'Must not be published'}});
+  assert.equal(crossClassWrite.status,403);
   const file=await http('/functions/v1/lesson-api',{session:teacher,method:'POST',body:{action:'upload',classId,title:'Private text file',contentType:'text/plain',base64:Buffer.from('Synthetic private lesson').toString('base64')}});
   assert.equal(file.status,200,`Lesson upload failed: ${file.data.error}`);
   filePaths.push(`${classId}/${uuid(file.data.lessonId)}/source`);
@@ -106,13 +146,27 @@ try {
   assert.ok([401,403].includes(forged.status));
   const hidden=await http('/rest/v1/student_progress?select=*',{session:outsider});
   assert.equal(hidden.status,200);assert.deepEqual(hidden.data,[]);
+  for(const [session,path] of [[outsider,'/rest/v1/rpc/get_student_classroom'],
+    [teacher,'/rest/v1/rpc/teacher_workspace'],[admin,'/rest/v1/profiles?select=user_id']]) {
+    const method=path.includes('/rpc/')?'POST':'GET';
+    assert.equal((await http(path,{session,method,...(method==='POST'?{body:{}}:{})})).status,200);
+    const logout=await fetch(url+'/auth/v1/logout?scope=global',{method:'POST',
+      headers:{apikey:key,Authorization:`Bearer ${session.access_token}`}});
+    assert.equal(logout.status,204);
+    assert.equal((await http('/auth/v1/token?grant_type=refresh_token',{method:'POST',
+      body:{refresh_token:session.refresh_token}})).status,400);
+    assert.equal((await http(path,{session,method,...(method==='POST'?{body:{}}:{})})).status,403);
+    assert.equal((await game(session,'getStudentQuestTrack')).status,401);
+  }
   await sql(`update public.profiles set active=false where user_id='${uuid(teacher.user.id)}';`);
   const revoked=await game(student,'getStudentQuestTrack');assert.equal(revoked.status,403);
   console.log(JSON.stringify({hostedAuth:true,classCreation:true,studentEnrollment:true,
+    all18CharacterSelectionsPersisted:true,
     grade6Track:true,serverValidatedAction:true,idempotentReplay:true,directProgressWritesDenied:true,
     otherStudentDataHidden:true,teacherDisablementRevokesStudent:true,liveClassroomEvents:true,
     teacherLessonToStudent:true,privateFileRoundTrip:true,outsiderFileDenied:true,invalidPdfDenied:true,
-    studentSubmissionToTeacher:true,teacherGradeToStudent:true},null,2));
+    studentSubmissionToTeacher:true,teacherGradeToStudent:true,crossClassStudentAndTeacherIsolation:true,
+    crossClassTeacherWriteDenied:true,revokedStudentTeacherAdminSessionsDenied:true},null,2));
 } finally {
   await liveClient?.removeAllChannels();
   if(filePaths.length){

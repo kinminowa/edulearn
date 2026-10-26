@@ -3,6 +3,8 @@ import '../../core/student_store.dart';
 import '../../core/theme.dart';
 import '../village/village_screen.dart';
 import '../journey/curriculum.dart';
+import 'chapter_preview_map.dart';
+import 'gameplay_paths.dart';
 
 // Projected platform centers from QuestMap_Teritoryo.blend's portrait camera.
 const trailPoints = [
@@ -15,9 +17,15 @@ const trailPoints = [
 ];
 
 class JourneyMapScreen extends StatefulWidget {
-  const JourneyMapScreen({super.key, required this.store, this.venueId});
+  const JourneyMapScreen({
+    super.key,
+    required this.store,
+    this.venueId,
+    this.initialDayId,
+  });
   final StudentStore store;
   final String? venueId;
+  final String? initialDayId;
   @override
   State<JourneyMapScreen> createState() => _JourneyMapScreenState();
 }
@@ -27,6 +35,16 @@ class _JourneyMapScreenState extends State<JourneyMapScreen> {
   bool opening = false;
   int? selectedPage;
   bool initialPageApplied = false;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialDayId != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) enter(store.curriculum!.day(widget.initialDayId!));
+      });
+    }
+  }
+
   Future<void> enter(LearningDay day) async {
     final j = store.journey!;
     final venue = store.curriculum!.venue(day.venueId);
@@ -54,17 +72,9 @@ class _JourneyMapScreenState extends State<JourneyMapScreen> {
         context,
         MaterialPageRoute(builder: (_) => VillageScreen(store: store)),
       );
-      // Continue into the next chapter after its final level was saved.
-      final progress = store.journey!;
-      final sequence = store.curriculum!.days.toList();
-      final nextIndex =
-          sequence.indexWhere((d) => d.id == progress.currentDayId) + 1;
-      if (mounted &&
-          progress.pending == null &&
-          progress.completed.contains(progress.currentDayId) &&
-          nextIndex < sequence.length &&
-          progress.unlocked(sequence[nextIndex].id)) {
-        await store.selectDay(sequence[nextIndex].id);
+      final next = nextQuarterGameLevel(store.journey!);
+      if (mounted && next != null) {
+        await store.selectDay(next.id);
         selectedPage = null;
       }
     } catch (_) {
@@ -83,348 +93,395 @@ class _JourneyMapScreenState extends State<JourneyMapScreen> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: store,
-    builder: (context, _) => Scaffold(
-      backgroundColor: const Color(0xFFA5CE96),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, viewport) {
-            final height = viewport.maxHeight < 720
-                ? 720.0
-                : viewport.maxHeight;
-            return SingleChildScrollView(
-              child: SizedBox(
-                height: height,
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final width = box.maxWidth;
-                    final radius = (width * .06).clamp(24.0, 32.0);
-                    final chapters = store.curriculum!.gradeLevel == null
-                        ? null
-                        : store.curriculum!.venues
-                              .where(
-                                (v) =>
-                                    v.data['environment']?['mapScope'] !=
-                                        'quarter' ||
-                                    v.id ==
-                                        store.curriculum!.venues
-                                            .firstWhere(
-                                              (n) =>
-                                                  n.data['quarter'] ==
-                                                  v.data['quarter'],
-                                            )
-                                            .id,
-                              )
-                              .toList();
-                    if (!initialPageApplied &&
-                        widget.venueId != null &&
-                        chapters != null) {
-                      selectedPage = chapters.indexWhere(
-                        (v) => v.id == widget.venueId,
-                      );
-                      initialPageApplied = true;
-                    }
-                    final initialVenue = store.journey!.currentVenue;
-                    final chapterPage = chapters == null
-                        ? 0
-                        : (selectedPage ??
-                                  chapters.indexWhere(
-                                    (v) =>
-                                        v.id == initialVenue.id ||
-                                        (v.data['environment']?['mapScope'] ==
-                                                'quarter' &&
-                                            v.data['quarter'] ==
-                                                initialVenue.data['quarter']),
-                                  ))
-                              .clamp(0, chapters.length - 1);
-                    final scoped =
-                        chapters?[chapterPage] ??
-                        (widget.venueId == null
-                            ? null
-                            : store.curriculum!.venue(widget.venueId!));
-                    final wholeMap =
-                        scoped?.data['environment']?['mapScope'] == 'quarter';
-                    final nodeRadius = wholeMap ? 11.0 : radius;
-                    final rawPoints =
-                        scoped?.data['environment']?['mapPoints'] as List?;
-                    final points = rawPoints == null
-                        ? trailPoints
-                        : [
-                            for (final p in rawPoints)
-                              Offset(
-                                (p['x'] as num).toDouble(),
-                                (p['y'] as num).toDouble(),
-                              ),
-                          ];
-                    final allDays = wholeMap
-                        ? store.curriculum!
-                              .quarterVenues(scoped!.data['quarter'] as int)
-                              .expand((v) => v.days)
-                              .toList()
-                        : scoped?.days ?? store.curriculum!.days.toList();
-                    final currentIndex = allDays.indexWhere(
-                      (d) => d.id == store.journey!.currentDayId,
-                    );
-                    final page = scoped != null
-                        ? 0
-                        : selectedPage ??
-                              (currentIndex < 0
-                                  ? 0
-                                  : currentIndex ~/ points.length);
-                    final start = page * points.length;
-                    final days = allDays
-                        .skip(start)
-                        .take(points.length)
-                        .toList();
-                    final j = store.journey!;
-                    final displayStart = scoped == null
-                        ? start
-                        : store.curriculum!.days.toList().indexWhere(
-                            (d) => d.id == allDays.first.id,
+    builder: (context, _) => store.curriculum!.gradeLevel == 6
+        ? ChapterPreviewMap(
+            store: store,
+            opening: opening,
+            initialVenueId: widget.venueId,
+            onEnter: enter,
+            onBack: () => Navigator.pop(context),
+          )
+        : Scaffold(
+            backgroundColor: const Color(0xFFA5CE96),
+            body: SafeArea(
+              child: LayoutBuilder(
+                builder: (context, viewport) {
+                  final height = viewport.maxHeight < 720
+                      ? 720.0
+                      : viewport.maxHeight;
+                  return SingleChildScrollView(
+                    child: SizedBox(
+                      height: height,
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          final width = box.maxWidth;
+                          final radius = (width * .06).clamp(24.0, 32.0);
+                          final chapters = store.curriculum!.gradeLevel == null
+                              ? null
+                              : store.curriculum!.venues
+                                    .where(
+                                      (v) =>
+                                          v.data['environment']?['mapScope'] !=
+                                              'quarter' ||
+                                          v.id ==
+                                              store.curriculum!.venues
+                                                  .firstWhere(
+                                                    (n) =>
+                                                        n.data['quarter'] ==
+                                                        v.data['quarter'],
+                                                  )
+                                                  .id,
+                                    )
+                                    .toList();
+                          if (!initialPageApplied &&
+                              widget.venueId != null &&
+                              chapters != null) {
+                            selectedPage = chapters.indexWhere(
+                              (v) => v.id == widget.venueId,
+                            );
+                            initialPageApplied = true;
+                          }
+                          final initialVenue = store.journey!.currentVenue;
+                          final chapterPage = chapters == null
+                              ? 0
+                              : (selectedPage ??
+                                        chapters.indexWhere(
+                                          (v) =>
+                                              v.id == initialVenue.id ||
+                                              (v.data['environment']?['mapScope'] ==
+                                                      'quarter' &&
+                                                  v.data['quarter'] ==
+                                                      initialVenue
+                                                          .data['quarter']),
+                                        ))
+                                    .clamp(0, chapters.length - 1);
+                          final scoped =
+                              chapters?[chapterPage] ??
+                              (widget.venueId == null
+                                  ? null
+                                  : store.curriculum!.venue(widget.venueId!));
+                          final wholeMap =
+                              scoped?.data['environment']?['mapScope'] ==
+                              'quarter';
+                          final nodeRadius = wholeMap ? 11.0 : radius;
+                          final rawPoints =
+                              scoped?.data['environment']?['mapPoints']
+                                  as List?;
+                          final points = rawPoints == null
+                              ? trailPoints
+                              : [
+                                  for (final p in rawPoints)
+                                    Offset(
+                                      (p['x'] as num).toDouble(),
+                                      (p['y'] as num).toDouble(),
+                                    ),
+                                ];
+                          final allDays = wholeMap
+                              ? store.curriculum!
+                                    .quarterVenues(
+                                      scoped!.data['quarter'] as int,
+                                    )
+                                    .expand((v) => v.days)
+                                    .toList()
+                              : scoped?.days ?? store.curriculum!.days.toList();
+                          final currentIndex = allDays.indexWhere(
+                            (d) => d.id == store.journey!.currentDayId,
                           );
-                    final markerVisible =
-                        currentIndex >= start &&
-                        currentIndex < start + days.length;
-                    final marker =
-                        points[(currentIndex - start).clamp(
-                          0,
-                          days.length - 1,
-                        )];
-                    return Stack(
-                      children: [
-                        Positioned.fill(
-                          child: InteractiveViewer(
-                            panEnabled: wholeMap,
-                            scaleEnabled: wholeMap,
-                            minScale: 1,
-                            maxScale: wholeMap ? 4 : 1,
-                            child: Stack(
-                              children: [
-                                Positioned.fill(
-                                  child: Image.asset(
-                                    rawPoints == null
-                                        ? 'assets/images/quest_territory_background.png'
-                                        : scoped!.data['environment']['mapImage']
-                                              as String,
-                                    fit: BoxFit.fill,
+                          final page = scoped != null
+                              ? 0
+                              : selectedPage ??
+                                    (currentIndex < 0
+                                        ? 0
+                                        : currentIndex ~/ points.length);
+                          final start = page * points.length;
+                          final days = allDays
+                              .skip(start)
+                              .take(points.length)
+                              .toList();
+                          final j = store.journey!;
+                          final displayStart = scoped == null
+                              ? start
+                              : store.curriculum!.days.toList().indexWhere(
+                                  (d) => d.id == allDays.first.id,
+                                );
+                          final markerVisible =
+                              currentIndex >= start &&
+                              currentIndex < start + days.length;
+                          final marker =
+                              points[(currentIndex - start).clamp(
+                                0,
+                                days.length - 1,
+                              )];
+                          return Stack(
+                            children: [
+                              Positioned.fill(
+                                child: InteractiveViewer(
+                                  panEnabled: wholeMap,
+                                  scaleEnabled: wholeMap,
+                                  minScale: 1,
+                                  maxScale: wholeMap ? 4 : 1,
+                                  child: Stack(
+                                    children: [
+                                      Positioned.fill(
+                                        child: Image.asset(
+                                          rawPoints == null
+                                              ? 'assets/images/quest_territory_background.png'
+                                              : scoped!.data['environment']['mapImage']
+                                                    as String,
+                                          fit: BoxFit.fill,
+                                        ),
+                                      ),
+
+                                      for (int i = 0; i < days.length; i++)
+                                        Positioned(
+                                          left:
+                                              width * points[i].dx - nodeRadius,
+                                          top:
+                                              height * points[i].dy -
+                                              nodeRadius,
+                                          child: Semantics(
+                                            label:
+                                                'Quest ${displayStart + i + 1}, Venue ${store.curriculum!.venue(days[i].venueId).code}, Day ${days[i].number}, ${j.status(days[i].id)}',
+                                            child: SizedBox(
+                                              width: nodeRadius * 2,
+                                              height: nodeRadius * 2,
+                                              child: DecoratedBox(
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  boxShadow: const [
+                                                    BoxShadow(
+                                                      color: Color(0x66514A20),
+                                                      offset: Offset(1, 4),
+                                                      blurRadius: 1,
+                                                    ),
+                                                  ],
+                                                  gradient: LinearGradient(
+                                                    begin: Alignment.topLeft,
+                                                    end: Alignment.bottomRight,
+                                                    colors:
+                                                        !j.unlocked(days[i].id)
+                                                        ? [
+                                                            const Color(
+                                                              0xFF758763,
+                                                            ),
+                                                            const Color(
+                                                              0xFF536B4D,
+                                                            ),
+                                                          ]
+                                                        : [
+                                                            const Color(
+                                                              0xFF9BCC68,
+                                                            ),
+                                                            const Color(
+                                                              0xFF5F9D45,
+                                                            ),
+                                                          ],
+                                                  ),
+                                                ),
+                                                child: OutlinedButton(
+                                                  style:
+                                                      OutlinedButton.styleFrom(
+                                                        padding:
+                                                            EdgeInsets.zero,
+                                                        shape:
+                                                            const CircleBorder(),
+                                                        side: const BorderSide(
+                                                          color: Color(
+                                                            0xFFD7B653,
+                                                          ),
+                                                          width: 3,
+                                                        ),
+                                                      ),
+                                                  onPressed: opening
+                                                      ? null
+                                                      : () => enter(days[i]),
+                                                  child: !j.unlocked(days[i].id)
+                                                      ? Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.min,
+                                                          children: [
+                                                            Icon(
+                                                              Icons
+                                                                  .lock_outline_rounded,
+                                                              color: Color(
+                                                                0xFF233C24,
+                                                              ),
+                                                              size: wholeMap
+                                                                  ? 7
+                                                                  : 16,
+                                                            ),
+                                                            Text(
+                                                              '${displayStart + i + 1}',
+                                                              style: TextStyle(
+                                                                fontSize:
+                                                                    wholeMap
+                                                                    ? 8
+                                                                    : 14,
+                                                                color: Colors
+                                                                    .white,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        )
+                                                      : j.completed.contains(
+                                                          days[i].id,
+                                                        )
+                                                      ? Icon(
+                                                          Icons.check_rounded,
+                                                          size: wholeMap
+                                                              ? 12
+                                                              : 24,
+                                                          color: Colors.white,
+                                                        )
+                                                      : Text(
+                                                          '${displayStart + i + 1}',
+                                                          style:
+                                                              const TextStyle(
+                                                                fontSize: 11,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w900,
+                                                                color: Colors
+                                                                    .white,
+                                                              ),
+                                                        ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      if (markerVisible)
+                                        AnimatedPositioned(
+                                          duration: const Duration(
+                                            milliseconds: 600,
+                                          ),
+                                          left:
+                                              width * marker.dx -
+                                              (wholeMap ? 20 : 35),
+                                          top:
+                                              height * marker.dy -
+                                              (wholeMap ? 58 : 110),
+                                          child: IgnorePointer(
+                                            child: Image.asset(
+                                              store.character.markerAsset,
+                                              width: wholeMap ? 40 : 70,
+                                              height: wholeMap ? 60 : 108,
+                                              fit: BoxFit.contain,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
                                   ),
                                 ),
-
-                                for (int i = 0; i < days.length; i++)
-                                  Positioned(
-                                    left: width * points[i].dx - nodeRadius,
-                                    top: height * points[i].dy - nodeRadius,
-                                    child: Semantics(
-                                      label:
-                                          'Quest ${displayStart + i + 1}, Venue ${store.curriculum!.venue(days[i].venueId).code}, Day ${days[i].number}, ${j.status(days[i].id)}',
-                                      child: SizedBox(
-                                        width: nodeRadius * 2,
-                                        height: nodeRadius * 2,
-                                        child: DecoratedBox(
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            boxShadow: const [
-                                              BoxShadow(
-                                                color: Color(0x66514A20),
-                                                offset: Offset(1, 4),
-                                                blurRadius: 1,
-                                              ),
-                                            ],
-                                            gradient: LinearGradient(
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                              colors: !j.unlocked(days[i].id)
-                                                  ? [
-                                                      const Color(0xFF758763),
-                                                      const Color(0xFF536B4D),
-                                                    ]
-                                                  : [
-                                                      const Color(0xFF9BCC68),
-                                                      const Color(0xFF5F9D45),
-                                                    ],
-                                            ),
-                                          ),
-                                          child: OutlinedButton(
-                                            style: OutlinedButton.styleFrom(
-                                              padding: EdgeInsets.zero,
-                                              shape: const CircleBorder(),
-                                              side: const BorderSide(
-                                                color: Color(0xFFD7B653),
-                                                width: 3,
-                                              ),
-                                            ),
-                                            onPressed: opening
-                                                ? null
-                                                : () => enter(days[i]),
-                                            child: !j.unlocked(days[i].id)
-                                                ? Column(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      Icon(
-                                                        Icons
-                                                            .lock_outline_rounded,
-                                                        color: Color(
-                                                          0xFF233C24,
-                                                        ),
-                                                        size: wholeMap ? 7 : 16,
-                                                      ),
-                                                      Text(
-                                                        '${displayStart + i + 1}',
-                                                        style: TextStyle(
-                                                          fontSize: wholeMap
-                                                              ? 8
-                                                              : 14,
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                : j.completed.contains(
-                                                    days[i].id,
-                                                  )
-                                                ? Icon(
-                                                    Icons.check_rounded,
-                                                    size: wholeMap ? 12 : 24,
-                                                    color: Colors.white,
-                                                  )
-                                                : Text(
-                                                    '${displayStart + i + 1}',
-                                                    style: const TextStyle(
-                                                      fontSize: 11,
-                                                      fontWeight:
-                                                          FontWeight.w900,
-                                                      color: Colors.white,
-                                                    ),
-                                                  ),
-                                          ),
+                              ),
+                              Positioned(
+                                bottom: 12,
+                                right: 12,
+                                child: Row(
+                                  children: [
+                                    IconButton.filled(
+                                      tooltip: 'Previous levels',
+                                      onPressed:
+                                          (chapters != null
+                                              ? chapterPage > 0
+                                              : page > 0)
+                                          ? () => setState(
+                                              () => selectedPage =
+                                                  chapters != null
+                                                  ? chapterPage - 1
+                                                  : page - 1,
+                                            )
+                                          : null,
+                                      icon: const Icon(Icons.chevron_left),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    IconButton.filled(
+                                      tooltip: 'Next levels',
+                                      onPressed:
+                                          (chapters != null
+                                              ? chapterPage + 1 <
+                                                    chapters.length
+                                              : start + points.length <
+                                                    allDays.length)
+                                          ? () => setState(
+                                              () => selectedPage =
+                                                  chapters != null
+                                                  ? chapterPage + 1
+                                                  : page + 1,
+                                            )
+                                          : null,
+                                      icon: const Icon(Icons.chevron_right),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                left: 12,
+                                top: 10,
+                                child: IconButton.filled(
+                                  tooltip: 'Back to Quest dashboard',
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: const Color(0xFF438653),
+                                    foregroundColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                  onPressed: () => Navigator.pop(context),
+                                  icon: const Icon(Icons.arrow_back),
+                                ),
+                              ),
+                              if (store.curriculum!.gradeLevel != null)
+                                Positioned(
+                                  left: 76,
+                                  right: 16,
+                                  top: 12,
+                                  child: Card(
+                                    color: const Color(0xFFFFF8DC),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(12),
+                                      child: Text(
+                                        wholeMap
+                                            ? 'Grade ${store.curriculum!.gradeLevel} • Q${scoped!.data['quarter']} · Whole map\n${allDays.length} levels · Pinch to zoom'
+                                            : 'Grade ${store.curriculum!.gradeLevel} • ${(scoped ?? j.currentVenue).code}\n${(scoped ?? j.currentVenue).title}',
+                                        maxLines: 3,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: forest,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                     ),
                                   ),
-                                if (markerVisible)
-                                  AnimatedPositioned(
-                                    duration: const Duration(milliseconds: 600),
-                                    left:
-                                        width * marker.dx -
-                                        (wholeMap ? 20 : 35),
-                                    top:
-                                        height * marker.dy -
-                                        (wholeMap ? 58 : 110),
-                                    child: IgnorePointer(
-                                      child: Image.asset(
-                                        store.character.markerAsset,
-                                        width: wholeMap ? 40 : 70,
-                                        height: wholeMap ? 60 : 108,
-                                        fit: BoxFit.contain,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 12,
-                          right: 12,
-                          child: Row(
-                            children: [
-                              IconButton.filled(
-                                tooltip: 'Previous levels',
-                                onPressed:
-                                    (chapters != null
-                                        ? chapterPage > 0
-                                        : page > 0)
-                                    ? () => setState(
-                                        () => selectedPage = chapters != null
-                                            ? chapterPage - 1
-                                            : page - 1,
-                                      )
-                                    : null,
-                                icon: const Icon(Icons.chevron_left),
-                              ),
-                              const SizedBox(width: 8),
-                              IconButton.filled(
-                                tooltip: 'Next levels',
-                                onPressed:
-                                    (chapters != null
-                                        ? chapterPage + 1 < chapters.length
-                                        : start + points.length <
-                                              allDays.length)
-                                    ? () => setState(
-                                        () => selectedPage = chapters != null
-                                            ? chapterPage + 1
-                                            : page + 1,
-                                      )
-                                    : null,
-                                icon: const Icon(Icons.chevron_right),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Positioned(
-                          left: 12,
-                          top: 10,
-                          child: IconButton.filled(
-                            tooltip: 'Back to Quest dashboard',
-                            style: IconButton.styleFrom(
-                              backgroundColor: const Color(0xFF438653),
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                            ),
-                            onPressed: () => Navigator.pop(context),
-                            icon: const Icon(Icons.arrow_back),
-                          ),
-                        ),
-                        if (store.curriculum!.gradeLevel != null)
-                          Positioned(
-                            left: 76,
-                            right: 16,
-                            top: 12,
-                            child: Card(
-                              color: const Color(0xFFFFF8DC),
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
+                                ),
+                              Positioned(
+                                left: 16,
+                                top: height * .945,
                                 child: Text(
-                                  wholeMap
-                                      ? 'Grade ${store.curriculum!.gradeLevel} • Q${scoped!.data['quarter']} · Whole map\n${allDays.length} levels · Pinch to zoom'
-                                      : 'Grade ${store.curriculum!.gradeLevel} • ${(scoped ?? j.currentVenue).code}\n${(scoped ?? j.currentVenue).title}',
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
+                                  'Levels ${displayStart + 1}–${displayStart + days.length}',
                                   style: const TextStyle(
-                                    color: forest,
-                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 12,
+                                    shadows: [
+                                      Shadow(color: forest, blurRadius: 3),
+                                    ],
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
-                        Positioned(
-                          left: 16,
-                          top: height * .945,
-                          child: Text(
-                            'Levels ${displayStart + 1}–${displayStart + days.length}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 12,
-                              shadows: [Shadow(color: forest, blurRadius: 3)],
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
               ),
-            );
-          },
-        ),
-      ),
-    ),
+            ),
+          ),
   );
 }
 

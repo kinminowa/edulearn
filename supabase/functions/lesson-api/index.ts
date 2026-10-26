@@ -11,7 +11,9 @@ Deno.serve(async request=>{
   const {data:{user},error}=await server.auth.getUser(bearer.slice(7));if(error||!user)return reply({error:'unauthenticated'},401);
   const scoped=createClient(url,Deno.env.get('SUPABASE_ANON_KEY')!,{global:{headers:{Authorization:bearer}},auth:{persistSession:false,autoRefreshToken:false}});
   try {
-    const body=await request.json();
+    let body;
+    try {body=await request.json();} catch {return reply({error:'invalid_request'},400);}
+    if(!body||typeof body!=='object'||Array.isArray(body))return reply({error:'invalid_request'},400);
     if(body.action==='read') {
       const {data:lesson,error}=await scoped.rpc('get_lesson_for_read',{lesson_id:body.lessonId});
       if(error)return reply({error:'permission_denied'},403);

@@ -17,7 +17,8 @@ async function rpc(name, args) {
   return (await query(`select public.${name}(${placeholders}) as value`, args))[0].value;
 }
 async function asUser(name, body, role = 'authenticated', claimRole) {
-  const claims = name ? {sub: ids[name], app_metadata: {role: claimRole ??
+  if(name)await query('insert into auth.sessions(id,user_id) values($1,$1) on conflict do nothing',[ids[name]]);
+  const claims = name ? {sub: ids[name], session_id: ids[name], role, app_metadata: {role: claimRole ??
     (name === 'admin' ? 'admin' : name.includes('Teacher') || name === 'teacher' ? 'teacher' : 'student')}} : {};
   await query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
   await db.exec(`set role ${role}`);
@@ -33,8 +34,10 @@ before(async () => {
     create role anon;
     create role authenticated;
     create role service_role bypassrls;
+    create role authenticator;
     create schema auth;
     create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}', email text);
+    create table auth.sessions(id uuid primary key,user_id uuid references auth.users(id) on delete cascade,not_after timestamptz);
     create function auth.jwt() returns jsonb language sql stable as
       $$select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb$$;
     create function auth.uid() returns uuid language sql stable as
@@ -70,6 +73,32 @@ test('staff administration is server-only and live admin/profile records govern 
   await assert.rejects(asUser(null,()=>rpc('server_set_admin_role',[ids.admin,ids.admin,false]),'service_role'),e=>e.code==='22023');
 });
 after(async () => { await db.close(); });
+
+test('ended, mismatched and expired Auth sessions lose Data API and RLS access',async()=>{
+  for(const role of ['anon','service_role']) {
+    await asUser(null,()=>query('select private.enforce_active_session()'),role);
+  }
+  for(const actor of ['admin','teacher']) {
+    await asUser(actor,async()=>{
+      await query('select private.enforce_active_session()');
+      assert.equal((await query('select * from public.profiles where user_id=$1',[ids[actor]])).length,1);
+      await db.exec('reset role');
+      await query('delete from auth.sessions where id=$1',[ids[actor]]);
+      await db.exec('set role authenticated');
+      await denied(query('select private.enforce_active_session()'));
+      assert.deepEqual(await query('select * from public.profiles'),[]);
+    });
+  }
+  await asUser('teacher',async()=>{
+    await db.exec('reset role');
+    await query("update auth.sessions set not_after=now()-interval '1 minute' where id=$1",[ids.teacher]);
+    await db.exec('set role authenticated');
+    await denied(query('select private.enforce_active_session()'));
+    await query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:ids.admin,session_id:ids.teacher,role:'authenticated'})]);
+    await denied(query('select private.enforce_active_session()'));
+  });
+  await query('delete from auth.sessions');
+});
 
 test('every migration table enables RLS; clients have no private table or helper access', async () => {
   const tables = await query(`select n.nspname, c.relname, c.relrowsecurity from pg_class c

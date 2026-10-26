@@ -9,10 +9,35 @@ class CompanionView extends StatelessWidget {
     required this.character,
     this.celebrating = false,
     this.showPlatform = false,
+    this.homePresentation = false,
+    this.onTap,
   });
   final bool celebrating;
   final bool showPlatform;
+  final bool homePresentation;
+  final VoidCallback? onTap;
   final LearningCharacter character;
+  static const _homeTapJs = """
+
+          const companion = document.querySelector('model-viewer');
+
+          let down;
+
+          companion.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+
+          companion.addEventListener('pointerup', e => {
+
+            if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) {
+
+              window.CompanionTap?.postMessage('hello');
+
+            }
+
+            down = null;
+
+          });
+
+        """;
   @override
   Widget build(BuildContext context) => ModelViewer(
     key: ValueKey('${character.id}-$celebrating-$showPlatform'),
@@ -23,17 +48,32 @@ class CompanionView extends StatelessWidget {
     ar: false,
     cameraControls: true,
     disableZoom: true,
+    disablePan: homePresentation ? true : null,
+    minCameraOrbit: homePresentation ? '-45deg 72deg 105%' : null,
+    maxCameraOrbit: homePresentation ? '45deg 72deg 105%' : null,
     autoPlay: !MediaQuery.of(context).disableAnimations,
     animationName: celebrating ? 'Greeting' : 'Idle',
     interactionPrompt: InteractionPrompt.none,
-    cameraOrbit: showPlatform ? '0deg 72deg 85%' : '0deg 80deg 105%',
+    cameraOrbit: homePresentation
+        ? '0deg 72deg 105%'
+        : showPlatform
+        ? '0deg 72deg 85%'
+        : '0deg 80deg 105%',
     fieldOfView: '32deg',
     shadowIntensity: 1,
     backgroundColor: Colors.transparent,
     loading: Loading.eager,
     exposure: 1,
+    javascriptChannels: onTap == null
+        ? null
+        : {
+            JavascriptChannel(
+              'CompanionTap',
+              onMessageReceived: (_) => onTap?.call(),
+            ),
+          },
     relatedJs:
-        "document.querySelector('model-viewer').setAttribute('tone-mapping', 'neutral');",
+        "document.querySelector('model-viewer').setAttribute('tone-mapping', 'neutral');${homePresentation ? _homeTapJs : ''}",
     relatedCss: 'model-viewer { --progress-bar-height: 0px; }',
   );
 }

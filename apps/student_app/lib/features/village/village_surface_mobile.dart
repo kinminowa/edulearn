@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'game_bridge.dart';
+import 'game_asset_paths.dart';
 
 class VillageSurface extends StatefulWidget {
   const VillageSurface({
@@ -38,10 +39,7 @@ class _VillageSurfaceState extends State<VillageSurface> {
       host.listen((request) async {
         final path = request.uri.path;
         if ((request.method != 'GET' && request.method != 'HEAD') ||
-            path.contains('..') ||
-            !(path.startsWith('/assets/village/') ||
-                (path.startsWith('/assets/models/') &&
-                    path.endsWith('.glb')))) {
+            !isVillageAssetPath(path)) {
           request.response.statusCode = 403;
           await request.response.close();
           return;

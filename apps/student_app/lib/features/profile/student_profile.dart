@@ -9,13 +9,20 @@ const _cream = Color(0xFFFFF8DC);
 const _leaf = Color(0xFFD6EBC6);
 
 class ProfileButton extends StatelessWidget {
-  const ProfileButton({super.key, required this.store});
+  const ProfileButton({
+    super.key,
+    required this.store,
+    this.backgroundColor,
+    this.foregroundColor,
+  });
   final StudentStore store;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
   @override
   Widget build(BuildContext context) => IconButton.filledTonal(
     style: IconButton.styleFrom(
-      backgroundColor: _cream,
-      foregroundColor: forest,
+      backgroundColor: backgroundColor ?? _cream,
+      foregroundColor: foregroundColor ?? forest,
     ),
     tooltip: 'Open profile',
     onPressed: () => Navigator.push(

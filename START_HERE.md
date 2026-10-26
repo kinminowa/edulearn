@@ -11,7 +11,7 @@ The instructions below run the legacy Firebase version locally. Use synthetic st
 | Program | Version | Check it works |
 |---|---|---|
 | Flutter | **3.41 or newer** (Dart 3.11; the student app needs it) | `flutter --version` |
-| Node.js | 22 LTS (24 also works) | `node --version` |
+| Node.js | **22 LTS** (required by Cloud Functions, CI and integration verification) | `node --version` |
 | Java (JDK) | **21 or newer**, used by the Firebase emulators | `java -version` |
 | Google Chrome | any | |
 | Python | 3.x, only to regenerate security rules | `python --version` |
