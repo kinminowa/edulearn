@@ -46,6 +46,14 @@ test('surfaces right beside the player are ignored',()=>{
   assert.equal(scene(ground,eave).clearFraction(0,1.2,0,0,1.6,1),1);
 });
 
+test('a rock pressed against the player never leaves the camera inside it',()=>{
+  // Slab 1 m behind the player, inside the zone the first check skips.
+  const rock=quad([-5,0,1],[5,0,1],[5,12,1],[-5,12,1]),grid=scene(ground,rock);
+  const clear=grid.clearFraction(0,1.2,0,0,9,10),length=Math.hypot(7.8,10);
+  assert.ok(clear*length<1.5);
+  assert.ok(!grid.occupied(0,1.2+7.8*clear,10*clear),'camera left inside the rock');
+});
+
 for(let quarter=1;quarter<=4;quarter++) {
   test(`Q${quarter}: occupancy matches the walkable ground and leaves head room`,()=>{
     const root=new URL(`../assets/village/quarters/q${quarter}/q${quarter}_gameplay_setting`,import.meta.url);
