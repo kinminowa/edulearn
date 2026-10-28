@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/route_cover.dart';
 import '../../core/student_store.dart';
 import '../../core/theme.dart';
 import 'running_dashboard_background.dart';
@@ -128,9 +129,6 @@ class QuestDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The map and village are pushed above this route. Release the video
-    // decoder and its texture until the dashboard is visible again.
-    final routeVisible = ModalRoute.of(context)?.isCurrent ?? true;
     return Scaffold(
       backgroundColor: const Color(0xFF92D1DF),
       body: DecoratedBox(
@@ -143,10 +141,12 @@ class QuestDashboard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
+            // The map and village are pushed above this route. Release the
+            // video decoder and its texture until the dashboard shows again.
             Positioned.fill(
-              child: routeVisible
-                  ? background ?? const RunningDashboardBackground()
-                  : const SizedBox.expand(),
+              child: BuiltWhileUncovered(
+                child: background ?? const RunningDashboardBackground(),
+              ),
             ),
             SafeArea(
               child: LayoutBuilder(
