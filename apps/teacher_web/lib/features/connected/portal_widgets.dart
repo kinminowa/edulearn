@@ -114,30 +114,41 @@ class ItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final info = Row(
-      children: [
-        leading ?? ToneIcon(icon ?? Icons.article_outlined, tone: tone),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.itemTitle.copyWith(fontSize: 13.5),
+    final pill = status.isEmpty
+        ? null
+        : Pill(statusLabel(status), tone: statusTone(status), dot: true);
+    // On narrow rows, and when text is enlarged, the status moves under the text.
+    final info = LayoutBuilder(
+      builder: (context, box) {
+        final stacked =
+            box.maxWidth < MediaQuery.textScalerOf(context).scale(320);
+        return Row(
+          children: [
+            leading ?? ToneIcon(icon ?? Icons.article_outlined, tone: tone),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.itemTitle.copyWith(fontSize: 13.5),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: AppText.meta),
+                  if (pill != null && stacked) ...[
+                    const SizedBox(height: 6),
+                    pill,
+                  ],
+                ],
               ),
-              const SizedBox(height: 2),
-              Text(subtitle, style: AppText.meta),
-            ],
-          ),
-        ),
-        if (status.isNotEmpty) ...[
-          const SizedBox(width: 12),
-          Pill(statusLabel(status), tone: statusTone(status), dot: true),
-        ],
-      ],
+            ),
+            if (pill != null && !stacked) ...[const SizedBox(width: 12), pill],
+          ],
+        );
+      },
     );
     if (actions.isEmpty) {
       return Padding(
