@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Palette from the EduLearn Teacher Dashboard design canvas.
 abstract final class AppColors {
@@ -104,12 +103,23 @@ abstract final class Breakpoints {
 }
 
 abstract final class AppTheme {
-  static TextStyle font({double? size, FontWeight? weight, Color? color}) =>
-      GoogleFonts.poppins(fontSize: size, fontWeight: weight, color: color);
+  /// Poppins, bundled with this package in every weight the design uses.
+  static const fontFamily = 'Poppins';
+  static const fontPackage = 'edulearn_ui';
+
+  static TextStyle font({double? size, FontWeight? weight, Color? color}) => TextStyle(
+        fontFamily: fontFamily,
+        package: fontPackage,
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+      );
 
   static ThemeData light() {
     final base = ThemeData(
       useMaterial3: true,
+      fontFamily: fontFamily,
+      package: fontPackage,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         primary: AppColors.primary,
@@ -125,8 +135,7 @@ abstract final class AppTheme {
         );
 
     return base.copyWith(
-      textTheme: GoogleFonts.poppinsTextTheme(base.textTheme)
-          .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
+      textTheme: base.textTheme.apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
       dividerColor: AppColors.divider,
       dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
       inputDecorationTheme: InputDecorationTheme(

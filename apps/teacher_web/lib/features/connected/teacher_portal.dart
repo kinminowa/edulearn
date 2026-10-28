@@ -4,6 +4,7 @@ import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
 /// Connected classroom workspace. The original Firebase portal remains available
 /// separately until the rest of its feature migrations pass their acceptance gates.
@@ -435,24 +436,26 @@ class _WorkspaceState extends State<_Workspace> {
         padding: const EdgeInsets.all(24),
         child: SizedBox(
           width: 420,
-          child: Card(
+          child: DecoratedBox(
+            decoration: AppDecorations.card,
             child: Padding(
-              padding: const EdgeInsets.all(28),
+              padding: const EdgeInsets.all(32),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.school, size: 52, color: AppColors.primary),
-                  const SizedBox(height: 16),
+                  const Center(child: _Brand(onDark: false)),
+                  const SizedBox(height: 24),
                   Text(
                     recovery ? 'Set your password' : 'EduLearn Teacher',
-                    style: Theme.of(context).textTheme.headlineSmall,
+                    style: AppText.greeting.copyWith(fontSize: 22),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   Text(
                     recovery
                         ? 'Choose a password with at least 8 characters.'
                         : 'Sign in with your school-approved teacher account.',
+                    style: AppText.meta.copyWith(fontSize: 13),
                   ),
                   const SizedBox(height: 24),
                   if (!recovery)
@@ -460,10 +463,7 @@ class _WorkspaceState extends State<_Workspace> {
                       controller: email,
                       keyboardType: TextInputType.emailAddress,
                       autofillHints: const [AutofillHints.username],
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        border: OutlineInputBorder(),
-                      ),
+                      decoration: const InputDecoration(labelText: 'Email'),
                     ),
                   const SizedBox(height: 14),
                   TextField(
@@ -473,7 +473,6 @@ class _WorkspaceState extends State<_Workspace> {
                     onSubmitted: (_) => signIn(),
                     decoration: InputDecoration(
                       labelText: recovery ? 'New password' : 'Password',
-                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -531,107 +530,176 @@ class _WorkspaceState extends State<_Workspace> {
     }
   }
 
-  Widget empty(String text) =>
-      Padding(padding: const EdgeInsets.all(28), child: Text(text));
-  Widget dashboard() => Column(
+  Widget empty(String text) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 20),
+    child: Text(text, style: AppText.meta.copyWith(fontSize: 13)),
+  );
+
+  /// Rows separated by thin dividers, as in the design's card lists.
+  Widget listOf(List<Widget> items) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Wrap(
-        spacing: 16,
-        runSpacing: 16,
-        children: [
-          _Metric('Students', selected('students').length),
-          _Metric(
-            'Lessons',
-            selected('lessons').where((l) => l['status'] == 'published').length,
-          ),
-          _Metric(
-            'Published work',
-            selected(
-              'classwork',
-            ).where((w) => w['status'] == 'published').length,
-          ),
-          _Metric(
-            'To review',
-            selected(
-              'submissions',
-            ).where((s) => s['status'] == 'pending').length,
-          ),
-        ],
-      ),
-      const SizedBox(height: 24),
-      Row(
-        children: [
-          Text(
-            'Class communication',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const Spacer(),
-          OutlinedButton.icon(
-            onPressed: busy || classId == null ? null : announcement,
-            icon: const Icon(Icons.campaign_outlined),
-            label: const Text('Post announcement'),
-          ),
-        ],
-      ),
-      const SizedBox(height: 12),
-      const Text(
-        'Lessons, assignments, returned grades and chapter settings use the same class as the student mobile app.',
-      ),
-      const SizedBox(height: 24),
-      Text('Learning progress', style: Theme.of(context).textTheme.titleLarge),
-      const SizedBox(height: 12),
-      students(),
+      for (var i = 0; i < items.length; i++) ...[
+        if (i > 0) const Divider(),
+        items[i],
+      ],
     ],
   );
-  Widget students() {
+
+  Widget dashboard() {
+    final pending = selected(
+      'submissions',
+    ).where((s) => s['status'] == 'pending').length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ResponsiveGrid(
+          children: [
+            StatCard(
+              icon: Icons.groups_rounded,
+              tone: Tone.green,
+              label: 'Students',
+              value: AsyncValue.data('${selected('students').length}'),
+              caption: 'Enrolled in this class',
+              watermark: Icons.groups_outlined,
+              onTap: () => setState(() => page = 3),
+            ),
+            StatCard(
+              icon: Icons.menu_book_rounded,
+              tone: Tone.blue,
+              label: 'Lessons',
+              value: AsyncValue.data(
+                '${selected('lessons').where((l) => l['status'] == 'published').length}',
+              ),
+              caption: 'Published to students',
+              watermark: Icons.menu_book_outlined,
+              onTap: () => setState(() => page = 1),
+            ),
+            StatCard(
+              icon: Icons.assignment_turned_in_rounded,
+              tone: Tone.purple,
+              label: 'Published work',
+              value: AsyncValue.data(
+                '${selected('classwork').where((w) => w['status'] == 'published').length}',
+              ),
+              caption: 'Quizzes and activities',
+              watermark: Icons.assignment_outlined,
+              onTap: () => setState(() => page = 2),
+            ),
+            StatCard(
+              icon: Icons.description_outlined,
+              tone: Tone.amber,
+              label: 'To review',
+              value: AsyncValue.data('$pending'),
+              caption: 'Student submissions',
+              watermark: Icons.description_outlined,
+              onTap: () => setState(() => page = 4),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        SectionCard(
+          title: 'Class Communication',
+          icon: Icons.campaign_outlined,
+          trailing: FilledButton.icon(
+            onPressed: busy || classId == null ? null : announcement,
+            icon: const Icon(Icons.campaign_outlined, size: 18),
+            label: const Text('Post announcement'),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Text(
+              'Lessons, assignments, returned grades and chapter settings use the same class as the student mobile app.',
+              style: AppText.meta.copyWith(fontSize: 13),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+        SectionCard(
+          title: 'Learning Progress',
+          icon: Icons.insights_rounded,
+          trailing: LinkButton(
+            label: 'View all students',
+            onTap: () => setState(() => page = 3),
+          ),
+          child: studentTable(),
+        ),
+      ],
+    );
+  }
+
+  Widget students() => SectionCard(
+    title: 'Class Roster',
+    icon: Icons.people_outline,
+    child: studentTable(),
+  );
+
+  Widget studentTable() {
     final students = selected('students');
     if (students.isEmpty) {
       return empty(
         'Students appear after your administrator adds them to this class.',
       );
     }
-    return Card(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: DataTable(
-          columns: const [
-            DataColumn(label: Text('Student')),
-            DataColumn(label: Text('Number')),
-            DataColumn(label: Text('Game progress')),
-            DataColumn(label: Text('XP')),
-            DataColumn(label: Text('Lessons read')),
-            DataColumn(label: Text('Access')),
-          ],
-          rows: [
-            for (final s in students)
-              DataRow(
-                cells: [
-                  DataCell(Text('${s['name']}')),
-                  DataCell(Text('${s['student_number']}')),
-                  DataCell(
-                    Text(
-                      (s['summary'] as Map?)?.isNotEmpty == true
-                          ? '${s['summary']['completedDays']}/${s['summary']['totalDays']} days'
-                          : 'Not started',
-                    ),
-                  ),
-                  DataCell(Text('${(s['summary'] as Map?)?['xp'] ?? 0}')),
-                  DataCell(Text('${s['lessonReads'] ?? 0}')),
-                  DataCell(
-                    TextButton(
-                      onPressed: busy ? null : () => showCode(s),
-                      child: Text(
-                        s['auth_user_id'] == null
-                            ? 'Issue join code'
-                            : 'Recover access',
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        headingRowHeight: 44,
+        dataRowMinHeight: 56,
+        dataRowMaxHeight: 60,
+        horizontalMargin: 0,
+        columnSpacing: 32,
+        dividerThickness: 1,
+        headingTextStyle: AppText.meta.copyWith(fontWeight: FontWeight.w600),
+        dataTextStyle: AppText.body,
+        columns: const [
+          DataColumn(label: Text('Student')),
+          DataColumn(label: Text('Number')),
+          DataColumn(label: Text('Game progress')),
+          DataColumn(label: Text('XP')),
+          DataColumn(label: Text('Lessons read')),
+          DataColumn(label: Text('Access')),
+        ],
+        rows: [
+          for (final s in students)
+            DataRow(
+              cells: [
+                DataCell(
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      InitialsAvatar(
+                        initials: _initials('${s['name']}'),
+                        tone: toneForName('${s['name']}'),
+                        size: 34,
                       ),
+                      const SizedBox(width: 12),
+                      Text(
+                        '${s['name']}',
+                        style: AppText.body.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                DataCell(Text('${s['student_number']}')),
+                DataCell(_GameProgress(s['summary'] as Map?)),
+                DataCell(Text('${(s['summary'] as Map?)?['xp'] ?? 0}')),
+                DataCell(Text('${s['lessonReads'] ?? 0}')),
+                DataCell(
+                  TextButton(
+                    onPressed: busy ? null : () => showCode(s),
+                    child: Text(
+                      s['auth_user_id'] == null
+                          ? 'Issue join code'
+                          : 'Recover access',
                     ),
                   ),
-                ],
-              ),
-          ],
-        ),
+                ),
+              ],
+            ),
+        ],
       ),
     );
   }
@@ -645,56 +713,61 @@ class _WorkspaceState extends State<_Workspace> {
         children: [
           FilledButton.icon(
             onPressed: busy || classId == null ? null : () => textLesson(),
-            icon: const Icon(Icons.edit_note),
+            icon: const Icon(Icons.edit_note, size: 18),
             label: const Text('Write lesson'),
           ),
           OutlinedButton.icon(
             onPressed: busy || classId == null ? null : uploadLesson,
-            icon: const Icon(Icons.upload_file),
+            icon: const Icon(Icons.upload_file, size: 18),
             label: const Text('Upload PDF / TXT'),
           ),
         ],
       ),
-      const SizedBox(height: 16),
-      if (selected('lessons').isEmpty)
-        empty('Publish lesson text or a PDF/TXT manuscript for your students.'),
-      for (final l in selected('lessons'))
-        Card(
-          child: ListTile(
-            leading: Icon(
-              l['content_type'] == 'application/pdf'
-                  ? Icons.picture_as_pdf_outlined
-                  : Icons.menu_book_outlined,
-            ),
-            title: Text('${l['title']}'),
-            subtitle: Text('${l['status']} · ${l['content_type']}'),
-            trailing: Wrap(
-              spacing: 8,
-              children: [
-                if (l['storage_path'] == null)
-                  TextButton(
-                    onPressed: busy ? null : () => textLesson(l),
-                    child: const Text('Edit'),
+      const SizedBox(height: 20),
+      SectionCard(
+        title: 'Lessons',
+        icon: Icons.menu_book_outlined,
+        child: selected('lessons').isEmpty
+            ? empty(
+                'Publish lesson text or a PDF/TXT manuscript for your students.',
+              )
+            : listOf([
+                for (final l in selected('lessons'))
+                  _ItemRow(
+                    icon: l['content_type'] == 'application/pdf'
+                        ? Icons.picture_as_pdf_outlined
+                        : Icons.menu_book_outlined,
+                    tone: l['content_type'] == 'application/pdf'
+                        ? Tone.red
+                        : Tone.green,
+                    title: '${l['title']}',
+                    subtitle: '${l['content_type']}',
+                    status: '${l['status']}',
+                    actions: [
+                      if (l['storage_path'] == null)
+                        TextButton(
+                          onPressed: busy ? null : () => textLesson(l),
+                          child: const Text('Edit'),
+                        ),
+                      TextButton(
+                        onPressed: busy
+                            ? null
+                            : () => act(() async {
+                                await EdulearnBackend.rpc('set_lesson_status', {
+                                  'lesson_id': l['id'],
+                                  'status': l['status'] == 'published'
+                                      ? 'draft'
+                                      : 'published',
+                                });
+                              }),
+                        child: Text(
+                          l['status'] == 'published' ? 'Unpublish' : 'Publish',
+                        ),
+                      ),
+                    ],
                   ),
-                TextButton(
-                  onPressed: busy
-                      ? null
-                      : () => act(() async {
-                          await EdulearnBackend.rpc('set_lesson_status', {
-                            'lesson_id': l['id'],
-                            'status': l['status'] == 'published'
-                                ? 'draft'
-                                : 'published',
-                          });
-                        }),
-                  child: Text(
-                    l['status'] == 'published' ? 'Unpublish' : 'Publish',
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+              ]),
+      ),
     ],
   );
   Widget classwork() => Column(
@@ -706,7 +779,7 @@ class _WorkspaceState extends State<_Workspace> {
         children: [
           FilledButton.icon(
             onPressed: busy || classId == null ? null : () => editWork('quiz'),
-            icon: const Icon(Icons.quiz_outlined),
+            icon: const Icon(Icons.quiz_outlined, size: 18),
             label: const Text('Create quiz'),
           ),
           OutlinedButton(
@@ -717,67 +790,92 @@ class _WorkspaceState extends State<_Workspace> {
           ),
         ],
       ),
-      const SizedBox(height: 16),
-      if (selected('classwork').isEmpty)
-        empty(
-          'Create an assessment. Published work appears in the mobile Classroom.',
-        ),
-      for (final w in selected('classwork'))
-        Card(
-          child: ListTile(
-            title: Text('${w['title']}'),
-            subtitle: Text(
-              '${w['status']} · ${w['type']} · ${w['points']} points',
-            ),
-            trailing: Wrap(
-              spacing: 8,
-              children: [
-                TextButton(
-                  onPressed: busy ? null : () => editWork('${w['type']}', w),
-                  child: const Text('Edit'),
-                ),
-                TextButton(
-                  onPressed: busy ? null : () => reopen(w),
-                  child: const Text('Reopen attempt'),
-                ),
-              ],
-            ),
-          ),
-        ),
+      const SizedBox(height: 20),
+      SectionCard(
+        title: 'Classwork',
+        icon: Icons.assignment_outlined,
+        child: selected('classwork').isEmpty
+            ? empty(
+                'Create an assessment. Published work appears in the mobile Classroom.',
+              )
+            : listOf([
+                for (final w in selected('classwork'))
+                  _ItemRow(
+                    icon: w['type'] == 'quiz'
+                        ? Icons.quiz_outlined
+                        : Icons.edit_note,
+                    tone: w['type'] == 'quiz' ? Tone.blue : Tone.purple,
+                    title: '${w['title']}',
+                    subtitle: '${w['type']} · ${w['points']} points',
+                    status: '${w['status']}',
+                    actions: [
+                      TextButton(
+                        onPressed: busy
+                            ? null
+                            : () => editWork('${w['type']}', w),
+                        child: const Text('Edit'),
+                      ),
+                      TextButton(
+                        onPressed: busy ? null : () => reopen(w),
+                        child: const Text('Reopen attempt'),
+                      ),
+                    ],
+                  ),
+              ]),
+      ),
     ],
   );
-  Widget submissions() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      if (selected('submissions').isEmpty)
-        empty('Student submissions appear here automatically.'),
-      for (final s in selected('submissions'))
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text('${s['student_name']} · ${s['title']}'),
-                  subtitle: Text(
-                    '${s['status']} · ${s['score'] ?? 'Ungraded'}/${s['max_score']} · ${s['attempt_count']} attempt(s)',
+  Widget submissions() => SectionCard(
+    title: 'Submissions',
+    icon: Icons.grading_outlined,
+    child: selected('submissions').isEmpty
+        ? empty('Student submissions appear here automatically.')
+        : listOf([
+            for (final s in selected('submissions'))
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _ItemRow(
+                    leading: InitialsAvatar(
+                      initials: _initials('${s['student_name']}'),
+                      tone: toneForName('${s['student_name']}'),
+                      size: 40,
+                    ),
+                    title: '${s['student_name']} · ${s['title']}',
+                    subtitle:
+                        '${s['score'] ?? 'Ungraded'}/${s['max_score']} · ${s['attempt_count']} attempt(s)',
+                    status: '${s['status']}',
+                    actions: [
+                      FilledButton(
+                        onPressed: busy ? null : () => review(s),
+                        child: const Text('Review / return'),
+                      ),
+                    ],
                   ),
-                  trailing: FilledButton(
-                    onPressed: busy ? null : () => review(s),
-                    child: const Text('Review / return'),
-                  ),
-                ),
-                if ((s['text_response'] as String?)?.isNotEmpty == true)
-                  SelectableText('${s['text_response']}'),
-                if ((s['feedback'] as String?)?.isNotEmpty == true)
-                  Text('Feedback: ${s['feedback']}'),
-              ],
-            ),
-          ),
-        ),
-    ],
+                  if ((s['text_response'] as String?)?.isNotEmpty == true)
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(54, 0, 0, 12),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.chip,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: SelectableText(
+                        '${s['text_response']}',
+                        style: AppText.body,
+                      ),
+                    ),
+                  if ((s['feedback'] as String?)?.isNotEmpty == true)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(54, 0, 0, 12),
+                      child: Text(
+                        'Feedback: ${s['feedback']}',
+                        style: AppText.meta.copyWith(fontSize: 13),
+                      ),
+                    ),
+                ],
+              ),
+          ]),
   );
   @override
   Widget build(BuildContext context) {
@@ -785,150 +883,493 @@ class _WorkspaceState extends State<_Workspace> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (data == null || recovery) return login();
+    final name = '${data!['profile']['display_name']}';
+    final active = rows('classes').where((c) => c['status'] == 'active');
+    final classNames = {
+      for (final c in active)
+        c['id'] as String: 'Grade ${c['grade_level']} – ${c['section']}',
+    };
+    final controls = Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (classNames.isNotEmpty)
+          Tooltip(
+            message: 'Changes every page to the selected class',
+            child: FilterDropdown<String?>(
+              value: classNames.containsKey(classId) ? classId : null,
+              options: [
+                if (!classNames.containsKey(classId)) null,
+                ...classNames.keys,
+              ],
+              icon: Icons.groups_outlined,
+              minWidth: 220,
+              labelOf: (id) => classNames[id] ?? 'Choose a class',
+              onChanged: (id) {
+                if (id != null) setState(() => classId = id);
+              },
+            ),
+          ),
+        OutlinedButton.icon(
+          onPressed: busy ? null : refresh,
+          icon: const Icon(Icons.refresh, size: 18),
+          label: const Text('Refresh'),
+        ),
+        TextButton(
+          onPressed: busy ? null : requestClass,
+          child: const Text('Request a class'),
+        ),
+      ],
+    );
     return DashboardShell(
       workspace: 'EduLearn Teacher',
       section: pages[page],
+      initiallyExpanded: true,
       preferenceKey:
           'edulearn.supabase.teacher.${EdulearnBackend.account?.uid}.navigation',
-      navigationBuilder: (context, close) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              'EduLearn',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          for (var i = 0; i < pages.length; i++)
-            ListTile(
-              selected: page == i,
-              selectedTileColor: Colors.white.withValues(alpha: .14),
-              leading: Icon(icons[i], color: Colors.white),
-              title: Text(
-                pages[i],
-                style: const TextStyle(color: Colors.white),
-              ),
-              onTap: () {
-                setState(() => page = i);
-                close();
-              },
-            ),
-          const Spacer(),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              '${data!['profile']['display_name']}',
-              style: const TextStyle(color: Colors.white),
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.white),
-            title: const Text(
-              'Sign out',
-              style: TextStyle(color: Colors.white),
-            ),
-            onTap: () => EdulearnBackend.client.auth.signOut(),
-          ),
-        ],
+      navigationBuilder: (context, close) => _Sidebar(
+        pages: pages,
+        icons: icons,
+        current: page,
+        teacherName: name,
+        onSelect: (i) {
+          setState(() => page = i);
+          close();
+        },
+        onSignOut: () => EdulearnBackend.client.auth.signOut(),
       ),
-      child: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          Wrap(
-            spacing: 16,
-            runSpacing: 12,
-            crossAxisAlignment: WrapCrossAlignment.center,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final pad = box.maxWidth < 600 ? 16.0 : 32.0;
+          final header = _PageHeader(
+            title: page == 0
+                ? '${_greeting(DateTime.now())}, $name'
+                : pages[page],
+            subtitle: _subtitles[page],
+            greeting: page == 0,
+          );
+          return ListView(
+            padding: EdgeInsets.fromLTRB(pad, 24, pad, 40),
             children: [
-              SizedBox(
-                width: 320,
-                child: DropdownButtonFormField<String>(
-                  key: ValueKey(classId),
-                  initialValue: classId,
-                  decoration: const InputDecoration(
-                    labelText: 'Class',
-                    border: OutlineInputBorder(),
-                  ),
-                  items: [
-                    for (final c in rows(
-                      'classes',
-                    ).where((c) => c['status'] == 'active'))
-                      DropdownMenuItem(
-                        value: c['id'] as String,
-                        child: Text(
-                          'Grade ${c['grade_level']} – ${c['section']}',
-                        ),
-                      ),
+              if (box.maxWidth < 900) ...[
+                header,
+                const SizedBox(height: 16),
+                controls,
+              ] else
+                Row(
+                  children: [
+                    Expanded(child: header),
+                    const SizedBox(width: 16),
+                    controls,
                   ],
-                  onChanged: (id) => setState(() => classId = id),
+                ),
+              const SizedBox(height: 20),
+              if (busy) ...[
+                const LinearProgressIndicator(),
+                const SizedBox(height: 12),
+              ],
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text(
+                    error!,
+                    style: const TextStyle(color: AppColors.red),
+                  ),
+                ),
+              if (classId == null)
+                DecoratedBox(
+                  decoration: AppDecorations.card,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: empty(
+                      'No active class has been assigned. Request one or ask your administrator.',
+                    ),
+                  ),
+                )
+              else
+                switch (page) {
+                  0 => dashboard(),
+                  1 => lessons(),
+                  2 => classwork(),
+                  3 => students(),
+                  _ => submissions(),
+                },
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  static const _subtitles = [
+    "Here's what's happening in your class today.",
+    'Write lessons or upload manuscripts for your students.',
+    'Create quizzes and activities for the mobile Classroom.',
+    'Track game progress and manage student access.',
+    'Review work, then return grades and feedback.',
+  ];
+}
+
+String _greeting(DateTime now) => now.hour < 12
+    ? 'Good morning'
+    : now.hour < 18
+    ? 'Good afternoon'
+    : 'Good evening';
+
+String _initials(String name) {
+  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
+  final letters = parts.take(2).map((p) => p[0].toUpperCase()).join();
+  return letters.isEmpty ? '?' : letters;
+}
+
+Tone _statusTone(String status) => switch (status) {
+  'published' || 'graded' || 'returned' => Tone.green,
+  'pending' || 'submitted' => Tone.amber,
+  'scheduled' => Tone.blue,
+  _ => Tone.neutral,
+};
+
+String _statusLabel(String status) => status.isEmpty
+    ? status
+    : '${status[0].toUpperCase()}${status.substring(1).replaceAll('_', ' ')}';
+
+/// EduLearn logo: gold cap with the wordmark beneath it.
+class _Brand extends StatelessWidget {
+  const _Brand({this.onDark = true});
+  final bool onDark;
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (onDark)
+        const Icon(Icons.school_rounded, color: AppColors.gold, size: 56)
+      else
+        Container(
+          width: 76,
+          height: 76,
+          decoration: const BoxDecoration(
+            color: AppColors.sidebar,
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.school_rounded,
+            color: AppColors.gold,
+            size: 44,
+          ),
+        ),
+      const SizedBox(height: 6),
+      Text(
+        'EDULEARN',
+        style: AppTheme.font(
+          size: 21,
+          weight: FontWeight.w700,
+          color: onDark ? AppColors.gold : AppColors.sidebar,
+        ).copyWith(letterSpacing: 0.5, height: 1.1),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        'TEACHER DASHBOARD',
+        style: AppTheme.font(
+          size: 10,
+          weight: FontWeight.w600,
+          color: onDark ? AppColors.gold : AppColors.amber,
+        ).copyWith(letterSpacing: 1),
+      ),
+    ],
+  );
+}
+
+class _Sidebar extends StatelessWidget {
+  const _Sidebar({
+    required this.pages,
+    required this.icons,
+    required this.current,
+    required this.teacherName,
+    required this.onSelect,
+    required this.onSignOut,
+  });
+  final List<String> pages;
+  final List<IconData> icons;
+  final int current;
+  final String teacherName;
+  final ValueChanged<int> onSelect;
+  final VoidCallback onSignOut;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    color: AppColors.sidebar,
+    padding: const EdgeInsets.fromLTRB(12, 24, 12, 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const _Brand(),
+        const SizedBox(height: 22),
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              for (var i = 0; i < pages.length; i++)
+                _NavItem(
+                  icon: icons[i],
+                  label: pages[i],
+                  selected: i == current,
+                  onTap: () => onSelect(i),
+                ),
+            ],
+          ),
+        ),
+        const Divider(color: Color(0x29FFFFFF), height: 1),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: AppColors.background,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  _initials(teacherName),
+                  style: const TextStyle(
+                    color: AppColors.sidebar,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-              OutlinedButton.icon(
-                onPressed: busy ? null : refresh,
-                icon: const Icon(Icons.refresh),
-                label: const Text('Refresh'),
-              ),
-              TextButton(
-                onPressed: busy ? null : requestClass,
-                child: const Text('Request a class'),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      teacherName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const Text(
+                      'Teacher',
+                      style: TextStyle(
+                        color: AppColors.sidebarMuted,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          if (busy) const LinearProgressIndicator(),
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(error!, style: const TextStyle(color: AppColors.red)),
+        ),
+        const SizedBox(height: 4),
+        _NavItem(
+          icon: Icons.logout_rounded,
+          label: 'Sign out',
+          selected: false,
+          onTap: onSignOut,
+        ),
+      ],
+    ),
+  );
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? Colors.white : AppColors.sidebarText;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 1),
+        child: Material(
+          color: selected ? AppColors.sidebarActive : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(8),
+            hoverColor: Colors.white.withValues(alpha: 0.06),
+            focusColor: AppColors.gold.withValues(alpha: .35),
+            child: SizedBox(
+              height: 40,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  children: [
+                    Icon(icon, size: 18, color: color),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          color: color,
+                          fontSize: 13,
+                          fontWeight: selected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          if (classId == null)
-            empty(
-              'No active class has been assigned. Request one or ask your administrator.',
-            )
-          else
-            switch (page) {
-              0 => dashboard(),
-              1 => lessons(),
-              2 => classwork(),
-              3 => students(),
-              _ => submissions(),
-            },
-        ],
+          ),
+        ),
       ),
     );
   }
 }
 
-class _Metric extends StatelessWidget {
-  const _Metric(this.label, this.value);
-  final String label;
-  final int value;
+class _PageHeader extends StatelessWidget {
+  const _PageHeader({
+    required this.title,
+    required this.subtitle,
+    this.greeting = false,
+  });
+  final String title, subtitle;
+  final bool greeting;
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 200,
-    child: Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
+  Widget build(BuildContext context) => Row(
+    children: [
+      if (greeting) ...[
+        Icon(
+          DateTime.now().hour < 18
+              ? Icons.wb_sunny_rounded
+              : Icons.nights_stay_rounded,
+          color: AppColors.gold,
+          size: 44,
+        ),
+        const SizedBox(width: 14),
+      ],
+      Flexible(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              '$value',
-              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Text(label),
+            Text(title, style: AppText.greeting),
+            const SizedBox(height: 2),
+            Text(subtitle, style: AppText.meta.copyWith(fontSize: 13)),
           ],
         ),
       ),
-    ),
+    ],
   );
+}
+
+/// One row in a card list: icon, title, details, status pill and actions.
+class _ItemRow extends StatelessWidget {
+  const _ItemRow({
+    required this.title,
+    required this.subtitle,
+    required this.status,
+    required this.actions,
+    this.icon,
+    this.tone = Tone.green,
+    this.leading,
+  });
+  final IconData? icon;
+  final Tone tone;
+  final Widget? leading;
+  final String title, subtitle, status;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final info = Row(
+      children: [
+        leading ?? ToneIcon(icon ?? Icons.article_outlined, tone: tone),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.itemTitle.copyWith(fontSize: 13.5),
+              ),
+              const SizedBox(height: 2),
+              Text(subtitle, style: AppText.meta),
+            ],
+          ),
+        ),
+        if (status.isNotEmpty) ...[
+          const SizedBox(width: 12),
+          Pill(_statusLabel(status), tone: _statusTone(status), dot: true),
+        ],
+      ],
+    );
+    final buttons = Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: actions,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: LayoutBuilder(
+        builder: (context, box) => box.maxWidth < 620
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [info, const SizedBox(height: 8), buttons],
+              )
+            : Row(
+                children: [
+                  Expanded(child: info),
+                  const SizedBox(width: 16),
+                  buttons,
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// "12/40 days" with a small completion bar.
+class _GameProgress extends StatelessWidget {
+  const _GameProgress(this.summary);
+  final Map? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    if (summary?.isNotEmpty != true) {
+      return Text('Not started', style: AppText.meta.copyWith(fontSize: 13));
+    }
+    final done = summary!['completedDays'], total = summary!['totalDays'];
+    final ratio = done is num && total is num && total > 0
+        ? (done / total).toDouble()
+        : 0.0;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(width: 90, child: ProgressBar(value: ratio)),
+        const SizedBox(width: 10),
+        Text('$done/$total days'),
+      ],
+    );
+  }
 }
 
 class _Question {
