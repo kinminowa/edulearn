@@ -469,3 +469,44 @@ test('reminders reach only the chosen student as pinned posts and refresh their 
   const later=await asUser('classroom',()=>rpc('get_student_classroom',[]));
   assert.ok(!later.announcements.some(a=>a.reminder),'reminders older than 14 days drop off');
 });
+
+test('attendance and reminders stay private to their class, student, active teacher and live session',async()=>{
+  const today=(await query("select private.school_today()::text as d"))[0].d;
+  // A classmate in the same class never sees another student's reminder.
+  const mate=await asUser('admin',()=>rpc('provision_student',[classroomClass,'Synthetic Classmate','CLASSROOM-2']));
+  ids.classmate=randomUUID();await query('insert into auth.users(id) values ($1)',[ids.classmate]);
+  await asUser('classmate',()=>rpc('join_student',['CLASSROOM-2',mate.code]));
+  await asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Only for the first student.',null]));
+  const own=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.ok(own.announcements.some(a=>a.body==='Only for the first student.'));
+  const other=await asUser('classmate',()=>rpc('get_student_classroom',[]));
+  assert.ok(!other.announcements.some(a=>a.reminder),'a classmate sees no reminder meant for someone else');
+  // Students cannot open the attendance sheet; signed-out callers cannot call any of the three.
+  await asUser('classroom',()=>denied(rpc('attendance_sheet',[classroomClass,today])));
+  await asUser(null,()=>denied(rpc('attendance_sheet',[classroomClass,today])),'anon');
+  await asUser(null,()=>denied(rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'present'}]])),'anon');
+  await asUser(null,()=>denied(rpc('send_reminder',[classroomClass,[classroomStudent],'x',null])),'anon');
+  // A deactivated teacher loses access to their own class.
+  await query('update public.profiles set active=false where user_id=$1',[ids.teacher]);
+  try{
+    await asUser('teacher',()=>denied(rpc('attendance_sheet',[classroomClass,today])));
+    await asUser('teacher',()=>denied(rpc('send_reminder',[classroomClass,[classroomStudent],'Still here?',null])));
+  }finally{await query('update public.profiles set active=true where user_id=$1',[ids.teacher]);}
+  // A reminder may only cite published work the chosen students can see, or its title would leak.
+  const draft=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Unreleased draft','quiz','draft',{},classroomQuestions,null,null]));
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Coming soon',draft.workId])),e=>e.code==='22023');
+  // save_classwork rejects per-student assignment today (its class_id reference is
+  // ambiguous), so assign the published work to one student directly.
+  const onlyFirst=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Just for one student','quiz','published',{},classroomQuestions,null,null]));
+  await query("update public.classwork set config=config||jsonb_build_object('assignedStudentIds',jsonb_build_array($1::text)) where id=$2",[classroomStudent,onlyFirst.workId]);
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[mate.studentId],'Do this',onlyFirst.workId])),e=>e.code==='22023');
+  assert.equal((await asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Do this',onlyFirst.workId]))).sent,1);
+  // A revoked teacher session reads nothing from either table, even with direct queries.
+  await asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'present'}]]));
+  await query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:ids.teacher,session_id:randomUUID(),role:'authenticated',app_metadata:{role:'teacher'}})]);
+  await db.exec('set role authenticated');
+  try{
+    assert.equal((await query('select * from public.attendance')).length,0,'revoked session reads no attendance');
+    assert.equal((await query('select * from public.reminders')).length,0,'revoked session reads no reminders');
+  }finally{await db.exec('reset role');}
+});
