@@ -7,6 +7,7 @@ import 'home_focus_scene.dart';
 import 'home_character_tap.dart'
     if (dart.library.js_interop) 'home_character_tap_web.dart'
     as character_taps;
+import '../../core/route_cover.dart';
 import '../../core/student_store.dart';
 import '../character/rizal_view.dart';
 import 'quest_dashboard.dart';
@@ -243,10 +244,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Full-screen destinations keep Home in the navigator. Unmount its 3D
-    // WebView while covered so it cannot keep a GPU context/render loop alive
-    // underneath the village or other routes.
-    final routeVisible = ModalRoute.of(context)?.isCurrent ?? true;
     return ListenableBuilder(
       listenable: widget.store,
       builder: (context, _) => PopScope(
@@ -290,26 +287,29 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const ColoredBox(color: _homeMint),
               SafeArea(
-                child: !routeVisible
-                    ? const SizedBox.expand()
-                    : AnimatedSwitcher(
-                        duration: MediaQuery.of(context).disableAnimations
-                            ? Duration.zero
-                            : const Duration(milliseconds: 420),
-                        transitionBuilder: (child, animation) => FadeTransition(
-                          opacity: animation,
-                          child: ScaleTransition(
-                            scale: Tween<double>(begin: .86, end: 1).animate(
-                              CurvedAnimation(
-                                parent: animation,
-                                curve: Curves.easeOutCubic,
-                              ),
-                            ),
-                            child: child,
+                // Full-screen destinations keep Home in the navigator. Unmount
+                // its 3D WebView while one covers it so no GPU context or
+                // render loop stays alive underneath; sheets keep it shown.
+                child: BuiltWhileUncovered(
+                  child: AnimatedSwitcher(
+                    duration: MediaQuery.of(context).disableAnimations
+                        ? Duration.zero
+                        : const Duration(milliseconds: 420),
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: ScaleTransition(
+                        scale: Tween<double>(begin: .86, end: 1).animate(
+                          CurvedAnimation(
+                            parent: animation,
+                            curve: Curves.easeOutCubic,
                           ),
                         ),
-                        child: _focused ? _focusView() : home(context),
+                        child: child,
                       ),
+                    ),
+                    child: _focused ? _focusView() : home(context),
+                  ),
+                ),
               ),
             ],
           ),

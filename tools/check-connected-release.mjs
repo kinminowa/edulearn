@@ -9,13 +9,20 @@ for(const app of ['', '/teacher/','/admin/']){
   const html=await response.text();
   if(app){assert.ok(html.includes(`<base href="${app}">`));
     const js=await fetch(site+app+'main.dart.js',{signal:AbortSignal.timeout(60000)});
-    assert.equal(js.status,200);const code=await js.text();
-    assert.ok(code.includes('lxehcxtccgjlhzovsuzz.supabase.co'),'Build points to a different backend');
-    // The client's key validator contains the literal prefix as a rejection rule.
-    assert.ok(!/sb_secret_[A-Za-z0-9_-]{20,}/.test(code),'Build contains a secret key');
-    for(const match of code.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g)){
-      let payload;try{payload=JSON.parse(Buffer.from(match[0].split('.')[1],'base64url').toString());}catch{continue;}
-      assert.notEqual(payload.role,'service_role','Build contains an administrative JWT');
+    assert.equal(js.status,200);const builds=[['main.dart.js',await js.text()]];
+    // A --wasm build also ships main.dart.wasm, which most browsers run instead.
+    // Missing files are rewritten to index.html, so recognize wasm by its magic bytes.
+    const wasm=await fetch(site+app+'main.dart.wasm',{signal:AbortSignal.timeout(60000)});
+    const bytes=Buffer.from(await wasm.arrayBuffer());
+    if(wasm.status===200&&bytes.subarray(0,4).equals(Buffer.from([0,0x61,0x73,0x6d])))builds.push(['main.dart.wasm',bytes.toString('latin1')]);
+    for(const [file,code] of builds){
+      assert.ok(code.includes('lxehcxtccgjlhzovsuzz.supabase.co'),`${app}${file} points to a different backend`);
+      // The client's key validator contains the literal prefix as a rejection rule.
+      assert.ok(!/sb_secret_[A-Za-z0-9_-]{20,}/.test(code),`${app}${file} contains a secret key`);
+      for(const match of code.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g)){
+        let payload;try{payload=JSON.parse(Buffer.from(match[0].split('.')[1],'base64url').toString());}catch{continue;}
+        assert.notEqual(payload.role,'service_role',`${app}${file} contains an administrative JWT`);
+      }
     }
   }else{assert.ok(html.includes('Download Android app'));}
   checks.push({page:app||'/',http:response.status});
