@@ -60,8 +60,10 @@ class CodeChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(code.isEmpty ? '—' : code,
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, letterSpacing: 0.4)),
+              Flexible(
+                child: Text(code.isEmpty ? '—' : code,
+                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, letterSpacing: 0.4)),
+              ),
               const SizedBox(width: 6),
               const Icon(Icons.content_copy_outlined, size: 15, color: AppColors.inkSoft),
             ],

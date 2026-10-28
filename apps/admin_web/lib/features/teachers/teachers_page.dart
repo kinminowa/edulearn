@@ -194,11 +194,13 @@ class _TeacherActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = teacher;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // Wraps the menu under the button when the table cell is narrow.
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         OutlinedButton(onPressed: () => showTeacherPanel(context, t), child: const Text('View')),
-        const SizedBox(width: 6),
         MoreMenu<String>(
           items: [
             menuItem('class', Icons.add_rounded, 'Create class for teacher'),
