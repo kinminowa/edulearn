@@ -29,7 +29,8 @@ abstract final class AppColors {
   static const amberSoft = Color(0xFFFBF1D9);
   static const blue = Color(0xFF2F63C9);
   static const blueSoft = Color(0xFFE6EEFD);
-  static const red = Color(0xFFC23B35);
+  // Darker than the canvas red so text keeps 4.5:1 on redSoft (WCAG AA).
+  static const red = Color(0xFFB3342E);
   static const redSoft = Color(0xFFFBE3E2);
   static const link = Color(0xFF2F63C9);
   static const purple = Color(0xFF7B4FD8); // attendance (reports)

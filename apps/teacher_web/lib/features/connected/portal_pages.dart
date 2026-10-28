@@ -86,7 +86,7 @@ class _ClassCard extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: AppColors.inkSoft),
         const SizedBox(width: 6),
-        Text(text, style: AppText.meta),
+        Flexible(child: Text(text, style: AppText.meta)),
       ],
     );
     return Container(
@@ -151,7 +151,7 @@ class _ClassCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Text('Class code', style: AppText.meta),
+                Flexible(child: Text('Class code', style: AppText.meta)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: SelectableText(
@@ -629,7 +629,9 @@ class _GradebookPageState extends State<GradebookPage> {
               : SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: DataTable(
-                    headingRowHeight: 56,
+                    headingRowHeight: MediaQuery.textScalerOf(
+                      context,
+                    ).scale(56),
                     dataRowMinHeight: 52,
                     dataRowMaxHeight: 56,
                     horizontalMargin: 0,
@@ -841,13 +843,11 @@ class AnalyticsPage extends StatelessWidget {
         color: bg,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(text, style: AppText.body.copyWith(height: 1.5)),
-          ),
-          const SizedBox(width: 12),
-          OutlinedButton(
+      // On phones, and when text is enlarged, the button goes under the text.
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final message = Text(text, style: AppText.body.copyWith(height: 1.5));
+          final button = OutlinedButton(
             style: OutlinedButton.styleFrom(
               foregroundColor: fg,
               side: BorderSide.none,
@@ -855,8 +855,21 @@ class AnalyticsPage extends StatelessWidget {
             ),
             onPressed: () => onNavigate(page),
             child: Text(action),
-          ),
-        ],
+          );
+          if (box.maxWidth < MediaQuery.textScalerOf(context).scale(420)) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [message, const SizedBox(height: 8), button],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: message),
+              const SizedBox(width: 12),
+              button,
+            ],
+          );
+        },
       ),
     );
 
