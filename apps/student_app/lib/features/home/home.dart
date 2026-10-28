@@ -242,71 +242,82 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: widget.store,
-    builder: (context, _) => PopScope(
-      canPop: !_focused,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) {
-          if (_scaffoldKey.currentState?.isEndDrawerOpen ?? false) {
-            _scaffoldKey.currentState?.closeEndDrawer();
-          } else if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
-            _scaffoldKey.currentState?.closeDrawer();
-          } else if (_focused) {
-            _closeFocus();
-          }
-        }
-      },
-      child: Scaffold(
-        key: _scaffoldKey,
-        backgroundColor: _homeMint,
-        endDrawerEnableOpenDragGesture: false,
-        drawerEnableOpenDragGesture: false,
-        onDrawerChanged: (open) {
-          if (!open && _introRequested) setState(() => _introRequested = false);
-        },
-        onEndDrawerChanged: (open) {
-          if (!open && _pickerRequested) {
-            setState(() => _pickerRequested = false);
+  Widget build(BuildContext context) {
+    // Full-screen destinations keep Home in the navigator. Unmount its 3D
+    // WebView while covered so it cannot keep a GPU context/render loop alive
+    // underneath the village or other routes.
+    final routeVisible = ModalRoute.of(context)?.isCurrent ?? true;
+    return ListenableBuilder(
+      listenable: widget.store,
+      builder: (context, _) => PopScope(
+        canPop: !_focused,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) {
+            if (_scaffoldKey.currentState?.isEndDrawerOpen ?? false) {
+              _scaffoldKey.currentState?.closeEndDrawer();
+            } else if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+              _scaffoldKey.currentState?.closeDrawer();
+            } else if (_focused) {
+              _closeFocus();
+            }
           }
         },
-        drawer: !_introRequested
-            ? null
-            : CharacterIntroductionSidebar(
-                character: _inspected ?? _selected,
-                onClose: () => _scaffoldKey.currentState?.closeDrawer(),
-                onBrowse: _browseCharacters,
-              ),
-        endDrawer: _pickerRequested ? _characterSidebar() : null,
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            const ColoredBox(color: _homeMint),
-            SafeArea(
-              child: AnimatedSwitcher(
-                duration: MediaQuery.of(context).disableAnimations
-                    ? Duration.zero
-                    : const Duration(milliseconds: 420),
-                transitionBuilder: (child, animation) => FadeTransition(
-                  opacity: animation,
-                  child: ScaleTransition(
-                    scale: Tween<double>(begin: .86, end: 1).animate(
-                      CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.easeOutCubic,
-                      ),
-                    ),
-                    child: child,
-                  ),
+        child: Scaffold(
+          key: _scaffoldKey,
+          backgroundColor: _homeMint,
+          endDrawerEnableOpenDragGesture: false,
+          drawerEnableOpenDragGesture: false,
+          onDrawerChanged: (open) {
+            if (!open && _introRequested) {
+              setState(() => _introRequested = false);
+            }
+          },
+          onEndDrawerChanged: (open) {
+            if (!open && _pickerRequested) {
+              setState(() => _pickerRequested = false);
+            }
+          },
+          drawer: !_introRequested
+              ? null
+              : CharacterIntroductionSidebar(
+                  character: _inspected ?? _selected,
+                  onClose: () => _scaffoldKey.currentState?.closeDrawer(),
+                  onBrowse: _browseCharacters,
                 ),
-                child: _focused ? _focusView() : home(context),
+          endDrawer: _pickerRequested ? _characterSidebar() : null,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: _homeMint),
+              SafeArea(
+                child: !routeVisible
+                    ? const SizedBox.expand()
+                    : AnimatedSwitcher(
+                        duration: MediaQuery.of(context).disableAnimations
+                            ? Duration.zero
+                            : const Duration(milliseconds: 420),
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: ScaleTransition(
+                            scale: Tween<double>(begin: .86, end: 1).animate(
+                              CurvedAnimation(
+                                parent: animation,
+                                curve: Curves.easeOutCubic,
+                              ),
+                            ),
+                            child: child,
+                          ),
+                        ),
+                        child: _focused ? _focusView() : home(context),
+                      ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
+
   Widget home(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
     child: Column(

@@ -127,172 +127,180 @@ class QuestDashboard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF92D1DF),
-    body: DecoratedBox(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/images/dashboard_running_poster.png'),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned.fill(
-            child: background ?? const RunningDashboardBackground(),
+  Widget build(BuildContext context) {
+    // The map and village are pushed above this route. Release the video
+    // decoder and its texture until the dashboard is visible again.
+    final routeVisible = ModalRoute.of(context)?.isCurrent ?? true;
+    return Scaffold(
+      backgroundColor: const Color(0xFF92D1DF),
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/dashboard_running_poster.png'),
+            fit: BoxFit.cover,
           ),
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  child: SizedBox(
-                    height: constraints.maxHeight < 540
-                        ? 540
-                        : constraints.maxHeight,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
-                      child: Column(
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Material(
-                                color: const Color(0xFFFFF8DC),
-                                shape: const CircleBorder(),
-                                elevation: 3,
-                                child: IconButton(
-                                  tooltip: 'Back to home',
-                                  onPressed: () => Navigator.maybePop(context),
-                                  icon: const Icon(
-                                    Icons.arrow_back_rounded,
-                                    color: forest,
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Positioned.fill(
+              child: routeVisible
+                  ? background ?? const RunningDashboardBackground()
+                  : const SizedBox.expand(),
+            ),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    child: SizedBox(
+                      height: constraints.maxHeight < 540
+                          ? 540
+                          : constraints.maxHeight,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 12, 18, 20),
+                        child: Column(
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Material(
+                                  color: const Color(0xFFFFF8DC),
+                                  shape: const CircleBorder(),
+                                  elevation: 3,
+                                  child: IconButton(
+                                    tooltip: 'Back to home',
+                                    onPressed: () =>
+                                        Navigator.maybePop(context),
+                                    icon: const Icon(
+                                      Icons.arrow_back_rounded,
+                                      color: forest,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top: 40),
-                                  child: Column(
-                                    children: [
-                                      FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: Text(
-                                          'EduLearn',
-                                          style: TextStyle(
-                                            fontFamily: 'Baloo',
-                                            fontSize: 46,
-                                            fontWeight: FontWeight.w900,
-                                            color: forest,
-                                            shadows: [
-                                              Shadow(
-                                                color: Colors.white.withValues(
-                                                  alpha: .95,
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top: 40),
+                                    child: Column(
+                                      children: [
+                                        FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            'EduLearn',
+                                            style: TextStyle(
+                                              fontFamily: 'Baloo',
+                                              fontSize: 46,
+                                              fontWeight: FontWeight.w900,
+                                              color: forest,
+                                              shadows: [
+                                                Shadow(
+                                                  color: Colors.white
+                                                      .withValues(alpha: .95),
+                                                  offset: const Offset(2, 3),
+                                                  blurRadius: 0,
                                                 ),
-                                                offset: const Offset(2, 3),
-                                                blurRadius: 0,
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      const Text(
-                                        'QUEST',
-                                        style: TextStyle(
-                                          fontFamily: 'Baloo',
-                                          fontSize: 30,
-                                          fontWeight: FontWeight.w900,
-                                          color: Color(0xFF785327),
-                                          letterSpacing: 2,
+                                        const Text(
+                                          'QUEST',
+                                          style: TextStyle(
+                                            fontFamily: 'Baloo',
+                                            fontSize: 30,
+                                            fontWeight: FontWeight.w900,
+                                            color: Color(0xFF785327),
+                                            letterSpacing: 2,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Column(
+                                  children: [
+                                    ProfileButton(store: store),
+                                    const SizedBox(height: 10),
+                                    _Shortcut(
+                                      label: 'Classroom',
+                                      icon: Icons.menu_book_rounded,
+                                      onTap: () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) =>
+                                              ClassroomScreen(store: store),
                                         ),
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    _Shortcut(
+                                      label: 'Achievements',
+                                      icon: Icons.emoji_events_rounded,
+                                      onTap: () => _achievements(context),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              const SizedBox(width: 10),
-                              Column(
-                                children: [
-                                  ProfileButton(store: store),
-                                  const SizedBox(height: 10),
-                                  _Shortcut(
-                                    label: 'Classroom',
-                                    icon: Icons.menu_book_rounded,
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            ClassroomScreen(store: store),
+                              ],
+                            ),
+                            const Spacer(),
+                            const Spacer(flex: 5),
+                            const SizedBox(height: 12),
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 420),
+                              child: SizedBox(
+                                width: double.infinity,
+                                height: 76,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: forest,
+                                    foregroundColor: const Color(0xFFFFF8DC),
+                                    elevation: 6,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(42),
+                                      side: const BorderSide(
+                                        color: Color(0xFFFFF8DC),
+                                        width: 3,
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(height: 10),
-                                  _Shortcut(
-                                    label: 'Achievements',
-                                    icon: Icons.emoji_events_rounded,
-                                    onTap: () => _achievements(context),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          const Spacer(),
-                          const Spacer(flex: 5),
-                          const SizedBox(height: 12),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 420),
-                            child: SizedBox(
-                              width: double.infinity,
-                              height: 76,
-                              child: ElevatedButton.icon(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: forest,
-                                  foregroundColor: const Color(0xFFFFF8DC),
-                                  elevation: 6,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(42),
-                                    side: const BorderSide(
-                                      color: Color(0xFFFFF8DC),
-                                      width: 3,
+                                  onPressed: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          JourneyMapScreen(store: store),
                                     ),
                                   ),
-                                ),
-                                onPressed: () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => JourneyMapScreen(store: store),
+                                  icon: const Icon(
+                                    Icons.play_arrow_rounded,
+                                    size: 40,
                                   ),
-                                ),
-                                icon: const Icon(
-                                  Icons.play_arrow_rounded,
-                                  size: 40,
-                                ),
-                                label: const FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    'Play the Game',
-                                    style: TextStyle(
-                                      fontFamily: 'Baloo',
-                                      fontSize: 28,
+                                  label: const FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      'Play the Game',
+                                      style: TextStyle(
+                                        fontFamily: 'Baloo',
+                                        fontSize: 28,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Shortcut extends StatelessWidget {

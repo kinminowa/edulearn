@@ -15,11 +15,35 @@ export class TerritoryWorld {
   constructor(canvas) {
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0xa6d5dd);this.scene.fog=new THREE.Fog(0xa6d5dd,44,110);
     this.camera=new THREE.PerspectiveCamera(48,1,.1,160);
+    const mobile=this.mobile=matchMedia('(pointer: coarse)').matches;
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.outputColorSpace=THREE.SRGBColorSpace;
+    // Full device resolution can multiply the fragment work on mobile screens.
+    // Start conservatively and adjust only after sustained frame timing changes.
+    this.maxPixelRatio=Math.min(devicePixelRatio||1,mobile ? .85 : 1.5);
+    this.pixelRatio=Math.min(this.maxPixelRatio,1);
+    this.renderer.setPixelRatio(this.pixelRatio);this.renderer.outputColorSpace=THREE.SRGBColorSpace;
     this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;
     this.scene.add(new THREE.HemisphereLight(0xfff5df,0x547646,2.3));const sun=new THREE.DirectionalLight(0xfff4d9,2.4);sun.position.set(-10,22,12);this.scene.add(sun);
     this.ray=new THREE.Raycaster();this.occluders=[];this.faded=new Set();this.bones=[];this.objects=[];this.nodes=[];this.phase=0;this.yaw=0;this.frames=0;
+    this.frameTime=0;this.frameSamples=0;this.qualityCooldown=0;
+  }
+  updateResolution(dt) {
+    // Do not react to a single delayed frame (loading, app switching, GC).
+    if(dt<=0)return;
+    this.frameTime+=dt;this.frameSamples++;
+    if(this.frameSamples<60)return;
+    const average=this.frameTime/this.frameSamples;
+    this.frameTime=0;this.frameSamples=0;
+    if(this.qualityCooldown>0){this.qualityCooldown--;return;}
+    // Touch devices render at a 30 fps cap, so judge them against 33 ms.
+    const target=this.mobile?1/30:1/60;
+    const next=average>target*1.3?Math.max(.75,this.pixelRatio-.15)
+      :average<target*1.04?Math.min(this.maxPixelRatio,this.pixelRatio+.05)
+      :this.pixelRatio;
+    if(Math.abs(next-this.pixelRatio)>.001){
+      this.pixelRatio=next;this.renderer.setPixelRatio(next);
+      this.qualityCooldown=3;
+    }
   }
   async load(venue,modelUrl) {
     if(venue.environment.background){const color=new THREE.Color(venue.environment.background);this.scene.background=color;this.scene.fog=new THREE.Fog(color,venue.environment.fogNear??44,venue.environment.fogFar??110);}
@@ -137,7 +161,8 @@ export class TerritoryWorld {
       const id=this.nav.nearest(0,state.frontier+.3);if(id>=0){const p=this.nav.point(id),g=new THREE.Group();g.position.set(p.x,p.y,p.z);const m=new THREE.MeshBasicMaterial({color:0xf2d780,transparent:true,opacity:.28,side:THREE.DoubleSide});const pane=new THREE.Mesh(new THREE.PlaneGeometry(5,1.8),m);pane.position.y=.9;g.add(pane);const text=label('🔒 NEXT DAY');text.position.y=2.3;g.add(text);this.gate=g;this.scene.add(g);}
     }
   }
-  render(dt,{moving=false,jump=0,cinematic=false}={}) {
+  render(dt,{moving=false,jump=0,cinematic=false}={},sampleQuality=true) {
+    if(sampleQuality)this.updateResolution(dt);
     for(const o of this.evidenceObjects||[])if(o.group.visible){o.group.rotation.y+=dt*.4;o.group.position.y=o.position.y+.65+Math.sin(performance.now()*.002)*.12;}
       this.frames++;const w=innerWidth,h=innerHeight;
     if(this.width!==w||this.height!==h){this.width=w;this.height=h;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}

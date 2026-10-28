@@ -54,7 +54,12 @@ void main() {
               'Grade 6 Demo 6',
             ),
             signOut: () async {},
-            child: HomeScreen(store: store, companion: const SizedBox.expand()),
+            child: HomeScreen(
+              store: store,
+              companion: const SizedBox.expand(
+                key: ValueKey('mock-companion'),
+              ),
+            ),
           ),
         ),
       );
@@ -103,6 +108,20 @@ void main() {
       await tester.tap(find.text('Back'));
       await tester.pumpAndSettle();
       expect(find.byType(HomeFocusScene), findsNothing);
+      final navigator = Navigator.of(tester.element(find.byType(HomeScreen)));
+      navigator.push<void>(
+        MaterialPageRoute(
+          builder: (_) => const Scaffold(body: Text('Other route')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('mock-companion'), skipOffstage: false),
+        findsNothing,
+      );
+      navigator.pop();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('mock-companion')), findsOneWidget);
       expect(tester.takeException(), isNull);
       debugDefaultTargetPlatformOverride = null;
     });
