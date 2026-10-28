@@ -307,18 +307,31 @@ class _NeedsAttention extends ConsumerWidget {
             }
           }
           if (flagged.isEmpty) return const EmptyNote('All classes are on track.');
-          return Column(
-            children: [
-              for (final f in flagged.take(5))
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  onTap: () => context.go(AdminRoutes.students(classId: f.c.id)),
-                  title: Text(f.c.name, style: AppText.itemTitle),
-                  subtitle: Text(teachers[f.c.teacherId]?.displayName ?? 'Unassigned', style: AppText.meta),
-                  trailing: Pill(f.reason, tone: f.tone),
-                ),
-            ],
-          );
+          return LayoutBuilder(builder: (context, box) {
+            // On narrow cards (or with enlarged text) the reason goes under the class.
+            final narrow = box.maxWidth < MediaQuery.textScalerOf(context).scale(360);
+            return Column(
+              children: [
+                for (final f in flagged.take(5))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    onTap: () => context.go(AdminRoutes.students(classId: f.c.id)),
+                    title: Text(f.c.name, style: AppText.itemTitle),
+                    subtitle: narrow
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(teachers[f.c.teacherId]?.displayName ?? 'Unassigned', style: AppText.meta),
+                              const SizedBox(height: 4),
+                              Pill(f.reason, tone: f.tone),
+                            ],
+                          )
+                        : Text(teachers[f.c.teacherId]?.displayName ?? 'Unassigned', style: AppText.meta),
+                    trailing: narrow ? null : Pill(f.reason, tone: f.tone),
+                  ),
+              ],
+            );
+          });
         },
       ),
     );
@@ -349,10 +362,11 @@ class _TeachersCard extends ConsumerWidget {
                     child: Row(
                       children: [
                         Expanded(child: PersonCell(name: t.displayName, subtitle: t.email ?? '', size: 36)),
-                        if (t.isDisabled)
-                          const Pill('Disabled', tone: Tone.red)
-                        else
-                          Pill('${classesBy[t.uid]?.length ?? 0} classes', tone: Tone.blue),
+                        Flexible(
+                          child: t.isDisabled
+                              ? const Pill('Disabled', tone: Tone.red)
+                              : Pill('${classesBy[t.uid]?.length ?? 0} classes', tone: Tone.blue),
+                        ),
                       ],
                     ),
                   ),

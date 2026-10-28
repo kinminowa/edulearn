@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_core/edulearn_core.dart' show prepareLocalAuthEmulator;
+import 'package:edulearn_ui/edulearn_ui.dart' show TextSize;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -22,6 +23,7 @@ const _forceEmulators = bool.fromEnvironment('USE_EMULATORS');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
+  await TextSize.restore();
   if (EdulearnBackend.enabled) {
     await EdulearnBackend.initialize();
     final session = AdminSession.supabase();

@@ -10,3 +10,4 @@ export 'src/widgets/page_scaffold.dart';
 export 'src/widgets/trend_chart.dart';
 export 'src/widgets/visuals.dart';
 export 'src/widgets/dashboard_shell.dart';
+export 'src/widgets/text_size.dart';

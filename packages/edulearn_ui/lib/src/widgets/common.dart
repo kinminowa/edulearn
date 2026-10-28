@@ -35,9 +35,13 @@ class SectionCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            height: 40,
-            child: Row(
+          // The header grows with the text size, and on narrow cards (or with
+          // enlarged text) the action moves under the title.
+          LayoutBuilder(builder: (context, box) {
+            final action = trailing ??
+                (actionLabel == null ? null : LinkButton(label: actionLabel!, onTap: onAction));
+            final inline = box.maxWidth >= MediaQuery.textScalerOf(context).scale(360);
+            final heading = Row(
               children: [
                 if (icon != null) ...[
                   Icon(icon, size: 20, color: AppColors.ink),
@@ -47,13 +51,19 @@ class SectionCard extends StatelessWidget {
                   child: Text(title,
                       style: AppText.sectionTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
-                if (trailing != null)
-                  trailing!
-                else if (actionLabel != null)
-                  LinkButton(label: actionLabel!, onTap: onAction),
+                if (action != null && inline) action,
               ],
-            ),
-          ),
+            );
+            return ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 40),
+              child: action == null || inline
+                  ? heading
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [heading, const SizedBox(height: 6), action],
+                    ),
+            );
+          }),
           if (showDivider) const Padding(padding: EdgeInsets.only(top: 8), child: Divider()),
           child,
         ],
@@ -80,9 +90,11 @@ class LinkButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label,
-                style: const TextStyle(
-                    color: AppColors.link, fontWeight: FontWeight.w500, fontSize: 12)),
+            Flexible(
+              child: Text(label,
+                  style: const TextStyle(
+                      color: AppColors.link, fontWeight: FontWeight.w500, fontSize: 12)),
+            ),
             if (showArrow) ...[
               const SizedBox(width: 4),
               const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.link),
