@@ -195,7 +195,7 @@ export class TerritoryWorld {
     // view from the usual distance. Keep the previous adjustment while it is
     // still clear so the camera does not flip between angles.
     const head=base+1.2,clearAt=angle=>{const r=Math.cos(angle)*distance;return this.surfaces.clearFraction(x,head,z,x+Math.sin(this.yaw)*r,base+.8+Math.sin(angle)*distance,z+Math.cos(this.yaw)*r);};
-    const usable=.7,low=.15,high=1.35;
+    const usable=.7,low=.15,high=1.5;
     if(clearAt(pitch)>=usable){this.pitchShift=0;return pitch;}
     const kept=pitch+(this.pitchShift??0);
     if(this.pitchShift&&kept>=low&&kept<=high&&clearAt(kept)>=usable)return kept;
