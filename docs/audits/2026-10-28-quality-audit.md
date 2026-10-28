@@ -138,7 +138,7 @@ This section supersedes the time-sensitive statements above. It does not change 
 ### Remaining work and branch sequence
 
 1. PRs #8 and #9 are merged and their approved production changes are complete. A signed-in production Students and selected-student quiz check remains optional if safe synthetic production accounts are available.
-2. Review [PR #7](https://github.com/kinminowa/edulearn/pull/7), which merges `teacher-portal-pages` into `supabase-migration`. It remains open and needs its fresh CI to finish after PRs #8 and #9 changed its head branch. Since `main` and `supabase-migration` have diverged, follow #7 with a separate PR from `supabase-migration` into `main`, resolve any conflicts there, and rerun the full checks. This keeps `main` aligned with the deployed portal and backend work.
+2. [PR #7](https://github.com/kinminowa/edulearn/pull/7) merged `teacher-portal-pages` into `supabase-migration` after all four fresh CI jobs passed. [PR #11](https://github.com/kinminowa/edulearn/pull/11) integrates that branch into `main` without merge conflicts; its CI must pass before merging. This keeps `main` aligned with the deployed portal and backend work.
 3. Correct the seven Q2 coordinate pairs shared by Grades 4–6 (21 lesson references) that overlap scenery or lack visible ground. Keep the reachability checks and do an on-device playthrough of affected days before accepting new positions.
 4. Run screen-reader walkthroughs and test on another Android device. All current phone performance measurements came from one TECNO KL5. The sign-out accessibility grouping deserves particular attention.
 
