@@ -1,5 +1,7 @@
 # EduLearn quality audit — 28 October 2026
 
+> **Later status:** This report records the audit at the time it was written. Section 14 updates the deployment, accessibility, signed-in QA, and merge status later on 28 October. Its earlier "open" and "not deployed" statements are historical.
+
 Follow-up to the [26 October final system audit](2026-10-26-final-system-audit.md). That audit's defect register (AUD-001 … AUD-015, CHAR-001, REG-001/002), dependency audits and hosted access-control checks stand; this round did not repeat them. It targeted the gaps that audit left open and everything changed since: 3D performance, the follow camera and walkable areas, the teacher-portal restyle and new pages, and the web portals' load performance, layout and accessibility.
 
 This is an engineering assessment, not ISO certification or a WCAG conformance claim.
@@ -118,3 +120,26 @@ Committed and pushed to GitHub; PR #1 merged to `main`. Nothing from PRs #2–#4
 ## 13. Readiness recommendation
 
 **READY WITH CONDITIONS.** The student-app changes are verified on device and by CI. The portal changes are verified at widget and lab level. Conditions: merge #2–#4 after their CI passes; deploy the portals with `--wasm` and run the release checker; run a signed-in browser smoke test of the teacher and admin portals on a staging or production synthetic account; decide on a pinch-zoom workaround.
+
+## 14. Later status update — 28 October 2026
+
+This section supersedes the time-sensitive statements above. It does not change the original measurements or claim a full accessibility or device certification.
+
+### Completed since the audit
+
+- PRs #2–#6 merged into their intended branches. PR #3 brought this report to `main`; PRs #4–#6 are on `teacher-portal-pages`.
+- The teacher and admin portals were rebuilt and deployed as WebAssembly. The live wasm responses had the correct `application/wasm` type and valid header, and the release checker passed against the live site after deployment.
+- Both portals now offer a saved 100–200% text-size control, including on their sign-in screens. The admin and teacher layout sweeps passed at 200% text. This provides a text-resizing path, but screen-reader walkthroughs and a formal WCAG conformance assessment remain open.
+- The attendance and reminders migration and its access-rule hardening were applied to QA and production. The hardening review found and fixed the active-session backup rule and draft or unassigned work titles in reminders. The backend suite passed 61/61 after the change.
+- With synthetic accounts on the disposable QA project, a signed-in teacher browser run verified quiz submission and a 100% grade in Submissions and Gradebook, attendance save, a reminder visible only to its chosen student, and a stream post visible to another student. A focused follow-up verified sign-out returns to the sign-in form. The sign-out control is visually present, but Flutter exposes it inside one combined navigation accessibility node; label-based automation could not select it directly. Neither run reported console errors or failed browser requests.
+- A signed-in admin browser run loaded the dashboard, Classes and Teachers with QA records. The Students page failed to load. QA's roster request returned HTTP 300 (`PGRST201`) because the attendance table introduced a second relationship between `roster` and `classes`. An explicit roster class foreign-key embed returned HTTP 200 with all 12 QA students. The one-line portal fix is in [PR #8](https://github.com/kinminowa/edulearn/pull/8); analyzer and 90 admin tests pass. The UI fix is not deployed, and a signed-in browser retest is still required. The same query is in the deployed build, so production may be affected; this was not tested with a production sign-in.
+- The selected-student quiz save bug (BUG-01) has a forward migration and regression test in [PR #9](https://github.com/kinminowa/edulearn/pull/9). The backend suite passes 61/61. That migration has not been applied to QA or production.
+
+### Remaining work and branch sequence
+
+1. Review and merge PR #8, rebuild and deploy the admin portal, then repeat the signed-in QA Students check. Review and merge PR #9, apply its migration to QA first, then verify selected-student quiz saving there before considering production.
+2. Review [PR #7](https://github.com/kinminowa/edulearn/pull/7), which merges `teacher-portal-pages` into `supabase-migration`. At this update, it is open, mergeable, and its four reported CI checks have passed. Since `main` and `supabase-migration` have diverged, follow #7 with a separate PR from `supabase-migration` into `main`, resolve any conflicts there, and rerun the full checks. This keeps `main` aligned with the deployed portal and backend work.
+3. Correct the seven Q2 Grade 6 lesson spots (21 reused points across lessons) that overlap scenery or lack visible ground. Keep the reachability checks and do an on-device playthrough of affected days before accepting new positions.
+4. Run screen-reader walkthroughs and test on another Android device. All current phone performance measurements came from one TECNO KL5. The sign-out accessibility grouping deserves particular attention.
+
+**Readiness:** The signed-in QA check found an admin Students failure, so the portals are not fully verified until PR #8 is deployed and retested. No production deployment or database change is authorized by this status update.
