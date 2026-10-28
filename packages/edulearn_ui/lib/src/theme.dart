@@ -25,7 +25,7 @@ abstract final class AppColors {
   static const buttonBorder = Color(0xFFD5D9D2);
 
   static const gold = Color(0xFFE9B949); // logo
-  static const amber = Color(0xFFA26B00);
+  static const amber = Color(0xFF8A5A00); // 5.3:1 on amberSoft
   static const amberSoft = Color(0xFFFBF1D9);
   static const blue = Color(0xFF2F63C9);
   static const blueSoft = Color(0xFFE6EEFD);

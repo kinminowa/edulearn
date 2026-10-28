@@ -6,6 +6,9 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
+import 'portal_pages.dart';
+import 'portal_widgets.dart';
+
 /// Connected classroom workspace. The original Firebase portal remains available
 /// separately until the rest of its feature migrations pass their acceptance gates.
 class ConnectedTeacherPortal extends StatelessWidget {
@@ -34,20 +37,42 @@ class _WorkspaceState extends State<_Workspace> {
   Timer? poll;
   StreamSubscription<dynamic>? auth;
   StreamSubscription<void>? updates;
+  // Same order as the design canvas sidebar. Indexes are used below.
   static const pages = [
-    'Dashboard',
-    'Lessons',
-    'Classwork',
-    'Students',
-    'Submissions',
+    'Dashboard', // 0
+    'Classes', // 1
+    'Stream', // 2
+    'Classwork', // 3
+    'Calendar', // 4
+    'Submissions', // 5
+    'Gradebook', // 6
+    'Students', // 7
+    'Analytics', // 8
+    'Attendance', // 9
+    'Rewards', // 10
+    'Reminders', // 11
+    'Reports', // 12
+    'Settings', // 13
   ];
   static const icons = [
-    Icons.dashboard_outlined,
-    Icons.menu_book_outlined,
+    Icons.home_outlined,
+    Icons.class_outlined,
+    Icons.dynamic_feed_outlined,
     Icons.assignment_outlined,
+    Icons.calendar_month_outlined,
+    Icons.inbox_outlined,
+    Icons.grid_on_rounded,
     Icons.people_outline,
-    Icons.grading_outlined,
+    Icons.trending_up_rounded,
+    Icons.fact_check_outlined,
+    Icons.star_outline_rounded,
+    Icons.notifications_none_rounded,
+    Icons.bar_chart_rounded,
+    Icons.tune_rounded,
   ];
+
+  /// Pages that work without a selected class.
+  static const _classFree = {1, 9, 11, 13};
   @override
   void initState() {
     super.initState();
@@ -562,7 +587,7 @@ class _WorkspaceState extends State<_Workspace> {
               value: AsyncValue.data('${selected('students').length}'),
               caption: 'Enrolled in this class',
               watermark: Icons.groups_outlined,
-              onTap: () => setState(() => page = 3),
+              onTap: () => setState(() => page = 7),
             ),
             StatCard(
               icon: Icons.menu_book_rounded,
@@ -573,7 +598,7 @@ class _WorkspaceState extends State<_Workspace> {
               ),
               caption: 'Published to students',
               watermark: Icons.menu_book_outlined,
-              onTap: () => setState(() => page = 1),
+              onTap: () => setState(() => page = 3),
             ),
             StatCard(
               icon: Icons.assignment_turned_in_rounded,
@@ -584,7 +609,7 @@ class _WorkspaceState extends State<_Workspace> {
               ),
               caption: 'Quizzes and activities',
               watermark: Icons.assignment_outlined,
-              onTap: () => setState(() => page = 2),
+              onTap: () => setState(() => page = 3),
             ),
             StatCard(
               icon: Icons.description_outlined,
@@ -593,7 +618,7 @@ class _WorkspaceState extends State<_Workspace> {
               value: AsyncValue.data('$pending'),
               caption: 'Student submissions',
               watermark: Icons.description_outlined,
-              onTap: () => setState(() => page = 4),
+              onTap: () => setState(() => page = 5),
             ),
           ],
         ),
@@ -620,7 +645,7 @@ class _WorkspaceState extends State<_Workspace> {
           icon: Icons.insights_rounded,
           trailing: LinkButton(
             label: 'View all students',
-            onTap: () => setState(() => page = 3),
+            onTap: () => setState(() => page = 7),
           ),
           child: studentTable(),
         ),
@@ -669,7 +694,7 @@ class _WorkspaceState extends State<_Workspace> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       InitialsAvatar(
-                        initials: _initials('${s['name']}'),
+                        initials: initialsOf('${s['name']}'),
                         tone: toneForName('${s['name']}'),
                         size: 34,
                       ),
@@ -684,7 +709,7 @@ class _WorkspaceState extends State<_Workspace> {
                   ),
                 ),
                 DataCell(Text('${s['student_number']}')),
-                DataCell(_GameProgress(s['summary'] as Map?)),
+                DataCell(GameProgress(s['summary'] as Map?)),
                 DataCell(Text('${(s['summary'] as Map?)?['xp'] ?? 0}')),
                 DataCell(Text('${s['lessonReads'] ?? 0}')),
                 DataCell(
@@ -704,72 +729,53 @@ class _WorkspaceState extends State<_Workspace> {
     );
   }
 
-  Widget lessons() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Wrap(
-        spacing: 12,
-        runSpacing: 12,
-        children: [
-          FilledButton.icon(
-            onPressed: busy || classId == null ? null : () => textLesson(),
-            icon: const Icon(Icons.edit_note, size: 18),
-            label: const Text('Write lesson'),
-          ),
-          OutlinedButton.icon(
-            onPressed: busy || classId == null ? null : uploadLesson,
-            icon: const Icon(Icons.upload_file, size: 18),
-            label: const Text('Upload PDF / TXT'),
-          ),
-        ],
-      ),
-      const SizedBox(height: 20),
-      SectionCard(
-        title: 'Lessons',
-        icon: Icons.menu_book_outlined,
-        child: selected('lessons').isEmpty
-            ? empty(
-                'Publish lesson text or a PDF/TXT manuscript for your students.',
-              )
-            : listOf([
-                for (final l in selected('lessons'))
-                  _ItemRow(
-                    icon: l['content_type'] == 'application/pdf'
-                        ? Icons.picture_as_pdf_outlined
-                        : Icons.menu_book_outlined,
-                    tone: l['content_type'] == 'application/pdf'
-                        ? Tone.red
-                        : Tone.green,
-                    title: '${l['title']}',
-                    subtitle: '${l['content_type']}',
-                    status: '${l['status']}',
-                    actions: [
-                      if (l['storage_path'] == null)
-                        TextButton(
-                          onPressed: busy ? null : () => textLesson(l),
-                          child: const Text('Edit'),
-                        ),
-                      TextButton(
-                        onPressed: busy
-                            ? null
-                            : () => act(() async {
-                                await EdulearnBackend.rpc('set_lesson_status', {
-                                  'lesson_id': l['id'],
-                                  'status': l['status'] == 'published'
-                                      ? 'draft'
-                                      : 'published',
-                                });
-                              }),
-                        child: Text(
-                          l['status'] == 'published' ? 'Unpublish' : 'Publish',
-                        ),
-                      ),
-                    ],
+  /// Lesson manuscripts card, shown on the Classwork page.
+  Widget lessons() => SectionCard(
+    title: 'Lesson manuscripts',
+    icon: Icons.menu_book_outlined,
+    child: selected('lessons').isEmpty
+        ? empty(
+            'Publish lesson text or a PDF/TXT manuscript for your students.',
+          )
+        : listOf([
+            for (final l in selected('lessons'))
+              ItemRow(
+                icon: l['content_type'] == 'application/pdf'
+                    ? Icons.picture_as_pdf_outlined
+                    : Icons.menu_book_outlined,
+                tone: l['content_type'] == 'application/pdf'
+                    ? Tone.red
+                    : Tone.green,
+                title: '${l['title']}',
+                subtitle: '${l['content_type']}',
+                status: '${l['status']}',
+                actions: [
+                  if (l['storage_path'] == null)
+                    TextButton(
+                      onPressed: busy ? null : () => textLesson(l),
+                      child: const Text('Edit'),
+                    ),
+                  TextButton(
+                    onPressed: busy
+                        ? null
+                        : () => act(() async {
+                            await EdulearnBackend.rpc('set_lesson_status', {
+                              'lesson_id': l['id'],
+                              'status': l['status'] == 'published'
+                                  ? 'draft'
+                                  : 'published',
+                            });
+                          }),
+                    child: Text(
+                      l['status'] == 'published' ? 'Unpublish' : 'Publish',
+                    ),
                   ),
-              ]),
-      ),
-    ],
+                ],
+              ),
+          ]),
   );
+
+  /// Lessons and assessments together, as in the design's Classwork page.
   Widget classwork() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -788,11 +794,21 @@ class _WorkspaceState extends State<_Workspace> {
                 : () => editWork('activity'),
             child: const Text('Create text activity'),
           ),
+          OutlinedButton.icon(
+            onPressed: busy || classId == null ? null : () => textLesson(),
+            icon: const Icon(Icons.edit_note, size: 18),
+            label: const Text('Write lesson'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy || classId == null ? null : uploadLesson,
+            icon: const Icon(Icons.upload_file, size: 18),
+            label: const Text('Upload PDF / TXT'),
+          ),
         ],
       ),
       const SizedBox(height: 20),
       SectionCard(
-        title: 'Classwork',
+        title: 'Assessments',
         icon: Icons.assignment_outlined,
         child: selected('classwork').isEmpty
             ? empty(
@@ -800,7 +816,7 @@ class _WorkspaceState extends State<_Workspace> {
               )
             : listOf([
                 for (final w in selected('classwork'))
-                  _ItemRow(
+                  ItemRow(
                     icon: w['type'] == 'quiz'
                         ? Icons.quiz_outlined
                         : Icons.edit_note,
@@ -823,6 +839,8 @@ class _WorkspaceState extends State<_Workspace> {
                   ),
               ]),
       ),
+      const SizedBox(height: 20),
+      lessons(),
     ],
   );
   Widget submissions() => SectionCard(
@@ -835,9 +853,9 @@ class _WorkspaceState extends State<_Workspace> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _ItemRow(
+                  ItemRow(
                     leading: InitialsAvatar(
-                      initials: _initials('${s['student_name']}'),
+                      initials: initialsOf('${s['student_name']}'),
                       tone: toneForName('${s['student_name']}'),
                       size: 40,
                     ),
@@ -933,6 +951,11 @@ class _WorkspaceState extends State<_Workspace> {
         icons: icons,
         current: page,
         teacherName: name,
+        badges: {
+          5: selected(
+            'submissions',
+          ).where((s) => s['status'] == 'pending').length,
+        },
         onSelect: (i) {
           setState(() => page = i);
           close();
@@ -977,7 +1000,7 @@ class _WorkspaceState extends State<_Workspace> {
                     style: const TextStyle(color: AppColors.red),
                   ),
                 ),
-              if (classId == null)
+              if (classId == null && !_classFree.contains(page))
                 DecoratedBox(
                   decoration: AppDecorations.card,
                   child: Padding(
@@ -988,13 +1011,7 @@ class _WorkspaceState extends State<_Workspace> {
                   ),
                 )
               else
-                switch (page) {
-                  0 => dashboard(),
-                  1 => lessons(),
-                  2 => classwork(),
-                  3 => students(),
-                  _ => submissions(),
-                },
+                currentPage(name),
             ],
           );
         },
@@ -1002,12 +1019,103 @@ class _WorkspaceState extends State<_Workspace> {
     );
   }
 
+  Widget currentPage(String name) {
+    final current = rows(
+      'classes',
+    ).firstWhere((c) => c['id'] == classId, orElse: () => <String, dynamic>{});
+    final className = current.isEmpty ? '' : classNameOf(current);
+    return switch (page) {
+      0 => dashboard(),
+      1 => ClassesPage(
+        classes: rows('classes'),
+        students: rows('students'),
+        lessons: rows('lessons'),
+        classwork: rows('classwork'),
+        selectedId: classId,
+        busy: busy,
+        onRequest: requestClass,
+        onOpen: (id) => setState(() {
+          classId = id;
+          page = 0;
+        }),
+      ),
+      2 => StreamPage(
+        classData: current,
+        classwork: selected('classwork'),
+        revision: data,
+        busy: busy,
+        onPost: announcement,
+      ),
+      3 => classwork(),
+      4 => CalendarPage(classwork: selected('classwork')),
+      5 => submissions(),
+      6 => GradebookPage(
+        className: className,
+        students: selected('students'),
+        classwork: selected('classwork'),
+        submissions: selected('submissions'),
+      ),
+      7 => students(),
+      8 => AnalyticsPage(
+        students: selected('students'),
+        classwork: selected('classwork'),
+        submissions: selected('submissions'),
+        onNavigate: (i) => setState(() => page = i),
+      ),
+      9 => const NotAvailableCard(
+        icon: Icons.fact_check_outlined,
+        title: 'Attendance is not available yet',
+        message:
+            'The connected classroom does not record attendance yet. It is planned for a later release. Nothing on this page is saved.',
+      ),
+      10 => RewardsPage(students: selected('students')),
+      11 => NotAvailableCard(
+        icon: Icons.notifications_none_rounded,
+        title: 'Reminders are not available yet',
+        message:
+            'Sending reminders to students and guardians is planned for a later release. For now, post an announcement in Stream; students see it in the app.',
+        actionLabel: 'Go to Stream',
+        onAction: () => setState(() => page = 2),
+      ),
+      12 => ReportsPage(
+        className: className,
+        students: selected('students'),
+        lessons: selected('lessons'),
+        classwork: selected('classwork'),
+        submissions: selected('submissions'),
+      ),
+      _ => SettingsPage(
+        displayName: name,
+        email: EdulearnBackend.account?.email,
+        busy: busy,
+        onSignOut: () => EdulearnBackend.client.auth.signOut(),
+        onChangePassword: (password) async {
+          var ok = false;
+          await act(() async {
+            await EdulearnBackend.updatePassword(password);
+            ok = true;
+          });
+          return ok;
+        },
+      ),
+    };
+  }
+
   static const _subtitles = [
     "Here's what's happening in your class today.",
-    'Write lessons or upload manuscripts for your students.',
-    'Create quizzes and activities for the mobile Classroom.',
-    'Track game progress and manage student access.',
+    'Your Araling Panlipunan sections for this school year.',
+    'Announcements your students see in the app.',
+    'Lesson manuscripts, quizzes and activities.',
+    'Due dates for quizzes and activities.',
     'Review work, then return grades and feedback.',
+    'Scores per assessment with DepEd descriptors.',
+    'Track game progress and manage student access.',
+    'How your class is learning in the game and on assessments.',
+    'Daily attendance for your class.',
+    'XP, coins and collectibles students earned in the app.',
+    'Reminders to students and guardians.',
+    'Class progress reports to share with school heads and parents.',
+    'Your account and password.',
   ];
 }
 
@@ -1016,23 +1124,6 @@ String _greeting(DateTime now) => now.hour < 12
     : now.hour < 18
     ? 'Good afternoon'
     : 'Good evening';
-
-String _initials(String name) {
-  final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
-  final letters = parts.take(2).map((p) => p[0].toUpperCase()).join();
-  return letters.isEmpty ? '?' : letters;
-}
-
-Tone _statusTone(String status) => switch (status) {
-  'published' || 'graded' || 'returned' => Tone.green,
-  'pending' || 'submitted' => Tone.amber,
-  'scheduled' => Tone.blue,
-  _ => Tone.neutral,
-};
-
-String _statusLabel(String status) => status.isEmpty
-    ? status
-    : '${status[0].toUpperCase()}${status.substring(1).replaceAll('_', ' ')}';
 
 /// EduLearn logo: gold cap with the wordmark beneath it.
 class _Brand extends StatelessWidget {
@@ -1088,6 +1179,7 @@ class _Sidebar extends StatelessWidget {
     required this.teacherName,
     required this.onSelect,
     required this.onSignOut,
+    this.badges = const {},
   });
   final List<String> pages;
   final List<IconData> icons;
@@ -1095,6 +1187,9 @@ class _Sidebar extends StatelessWidget {
   final String teacherName;
   final ValueChanged<int> onSelect;
   final VoidCallback onSignOut;
+
+  /// Counts shown beside a page, e.g. submissions waiting for review.
+  final Map<int, int> badges;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -1114,6 +1209,7 @@ class _Sidebar extends StatelessWidget {
                   icon: icons[i],
                   label: pages[i],
                   selected: i == current,
+                  badge: badges[i] ?? 0,
                   onTap: () => onSelect(i),
                 ),
             ],
@@ -1133,7 +1229,7 @@ class _Sidebar extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Text(
-                  _initials(teacherName),
+                  initialsOf(teacherName),
                   style: const TextStyle(
                     color: AppColors.sidebar,
                     fontSize: 13,
@@ -1187,11 +1283,13 @@ class _NavItem extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.badge = 0,
   });
   final IconData icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final int badge;
 
   @override
   Widget build(BuildContext context) {
@@ -1229,6 +1327,26 @@ class _NavItem extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (badge > 0)
+                      Container(
+                        constraints: const BoxConstraints(minWidth: 20),
+                        height: 20,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: AppColors.gold,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          '$badge',
+                          semanticsLabel: '$badge waiting',
+                          style: const TextStyle(
+                            color: AppColors.ink,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -1275,101 +1393,6 @@ class _PageHeader extends StatelessWidget {
       ),
     ],
   );
-}
-
-/// One row in a card list: icon, title, details, status pill and actions.
-class _ItemRow extends StatelessWidget {
-  const _ItemRow({
-    required this.title,
-    required this.subtitle,
-    required this.status,
-    required this.actions,
-    this.icon,
-    this.tone = Tone.green,
-    this.leading,
-  });
-  final IconData? icon;
-  final Tone tone;
-  final Widget? leading;
-  final String title, subtitle, status;
-  final List<Widget> actions;
-
-  @override
-  Widget build(BuildContext context) {
-    final info = Row(
-      children: [
-        leading ?? ToneIcon(icon ?? Icons.article_outlined, tone: tone),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.itemTitle.copyWith(fontSize: 13.5),
-              ),
-              const SizedBox(height: 2),
-              Text(subtitle, style: AppText.meta),
-            ],
-          ),
-        ),
-        if (status.isNotEmpty) ...[
-          const SizedBox(width: 12),
-          Pill(_statusLabel(status), tone: _statusTone(status), dot: true),
-        ],
-      ],
-    );
-    final buttons = Wrap(
-      spacing: 4,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: actions,
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: LayoutBuilder(
-        builder: (context, box) => box.maxWidth < 620
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [info, const SizedBox(height: 8), buttons],
-              )
-            : Row(
-                children: [
-                  Expanded(child: info),
-                  const SizedBox(width: 16),
-                  buttons,
-                ],
-              ),
-      ),
-    );
-  }
-}
-
-/// "12/40 days" with a small completion bar.
-class _GameProgress extends StatelessWidget {
-  const _GameProgress(this.summary);
-  final Map? summary;
-
-  @override
-  Widget build(BuildContext context) {
-    if (summary?.isNotEmpty != true) {
-      return Text('Not started', style: AppText.meta.copyWith(fontSize: 13));
-    }
-    final done = summary!['completedDays'], total = summary!['totalDays'];
-    final ratio = done is num && total is num && total > 0
-        ? (done / total).toDouble()
-        : 0.0;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(width: 90, child: ProgressBar(value: ratio)),
-        const SizedBox(width: 10),
-        Text('$done/$total days'),
-      ],
-    );
-  }
 }
 
 class _Question {
