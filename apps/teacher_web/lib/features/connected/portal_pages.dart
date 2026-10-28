@@ -866,8 +866,8 @@ class AnalyticsPage extends StatelessWidget {
           '$notStarted ${notStarted == 1 ? 'student has' : 'students have'} not started the game yet.',
           AppColors.redSoft,
           AppColors.red,
-          'View students',
-          7,
+          'Send reminder',
+          11,
         ),
       if (pending > 0)
         suggestion(

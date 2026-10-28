@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
+import 'portal_live_pages.dart';
 import 'portal_pages.dart';
 import 'portal_widgets.dart';
 
@@ -72,7 +73,7 @@ class _WorkspaceState extends State<_Workspace> {
   ];
 
   /// Pages that work without a selected class.
-  static const _classFree = {1, 9, 11, 13};
+  static const _classFree = {1, 13};
   @override
   void initState() {
     super.initState();
@@ -1062,20 +1063,48 @@ class _WorkspaceState extends State<_Workspace> {
         submissions: selected('submissions'),
         onNavigate: (i) => setState(() => page = i),
       ),
-      9 => const NotAvailableCard(
-        icon: Icons.fact_check_outlined,
-        title: 'Attendance is not available yet',
-        message:
-            'The connected classroom does not record attendance yet. It is planned for a later release. Nothing on this page is saved.',
+      9 => AttendancePage(
+        key: ValueKey('attendance-$classId'),
+        className: className,
+        errorText: message,
+        loadSheet: (day) => EdulearnBackend.rpc('attendance_sheet', {
+          'target_class': classId,
+          'target_day': day,
+        }),
+        saveSheet: (day, records) => EdulearnBackend.rpc('save_attendance', {
+          'target_class': classId,
+          'target_day': day,
+          'records': records,
+        }),
       ),
       10 => RewardsPage(students: selected('students')),
-      11 => NotAvailableCard(
-        icon: Icons.notifications_none_rounded,
-        title: 'Reminders are not available yet',
-        message:
-            'Sending reminders to students and guardians is planned for a later release. For now, post an announcement in Stream; students see it in the app.',
-        actionLabel: 'Go to Stream',
-        onAction: () => setState(() => page = 2),
+      11 => RemindersPage(
+        key: ValueKey('reminders-$classId'),
+        students: selected('students'),
+        classwork: selected('classwork'),
+        submissions: selected('submissions'),
+        revision: data,
+        errorText: message,
+        loadHistory: () async => [
+          for (final r
+              in await EdulearnBackend.client
+                  .from('reminders')
+                  .select('id,student_id,work_id,message,created_at')
+                  .eq('class_id', classId!)
+                  .order('created_at', ascending: false)
+                  .limit(100))
+            Map<String, dynamic>.from(r),
+        ],
+        send: (ids, text, work) async {
+          final result = await EdulearnBackend.rpc('send_reminder', {
+            'target_class': classId,
+            'students': ids,
+            'message': text,
+            'work': work,
+          });
+          await refresh();
+          return (result['sent'] as num).toInt();
+        },
       ),
       12 => ReportsPage(
         className: className,
@@ -1111,9 +1140,9 @@ class _WorkspaceState extends State<_Workspace> {
     'Scores per assessment with DepEd descriptors.',
     'Track game progress and manage student access.',
     'How your class is learning in the game and on assessments.',
-    'Daily attendance for your class.',
+    'Pre-filled from students’ app activity. Review, adjust and save.',
     'XP, coins and collectibles students earned in the app.',
-    'Reminders to students and guardians.',
+    'One-way reminders students see pinned in their app Classroom.',
     'Class progress reports to share with school heads and parents.',
     'Your account and password.',
   ];

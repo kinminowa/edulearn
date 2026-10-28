@@ -1,6 +1,7 @@
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:teacher_web/features/connected/portal_live_pages.dart';
 import 'package:teacher_web/features/connected/portal_pages.dart';
 import 'package:teacher_web/features/connected/portal_widgets.dart';
 
@@ -210,9 +211,7 @@ void main() {
     expect(find.textContaining('Draft boss battle'), findsNothing);
   });
 
-  testWidgets('settings rejects short or mismatched passwords', (
-    tester,
-  ) async {
+  testWidgets('settings rejects short or mismatched passwords', (tester) async {
     var saved = '';
     await pumpPage(
       tester,
@@ -252,4 +251,151 @@ void main() {
       '"a,b","say ""hi""","x\ny",3',
     );
   });
+
+  Map<String, dynamic> sheetFor(String day) => {
+    'day': day,
+    'today': day,
+    'savedAt': null,
+    'students': [
+      {
+        'id': 's1',
+        'name': 'Andrea Santos',
+        'studentNumber': '2026-001',
+        'status': 'late',
+        'remark': 'Bus',
+        'activeThatDay': true,
+        'week': [
+          for (var i = 0; i < 5; i++) {'day': day, 'status': null},
+        ],
+      },
+      {
+        'id': 's2',
+        'name': 'Junia Rey',
+        'studentNumber': '2026-002',
+        'status': null,
+        'remark': '',
+        'activeThatDay': true,
+        'week': const [],
+      },
+      {
+        'id': 's3',
+        'name': 'Miguel Reyes',
+        'studentNumber': '2026-003',
+        'status': null,
+        'remark': '',
+        'activeThatDay': false,
+        'week': const [],
+      },
+    ],
+  };
+
+  for (final size in const [Size(1280, 900), Size(390, 844)]) {
+    testWidgets('Attendance lays out at ${size.width.toInt()}px', (
+      tester,
+    ) async {
+      await pumpPage(
+        tester,
+        size,
+        AttendancePage(
+          className: 'Grade 4 – Rizal',
+          initialDay: DateTime(2026, 10, 28),
+          loadSheet: (d) async => sheetFor(d),
+          saveSheet: (_, _) async {},
+          errorText: (e) => '$e',
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Wednesday, Oct 28'), findsOneWidget);
+    });
+    testWidgets('Reminders lays out at ${size.width.toInt()}px', (
+      tester,
+    ) async {
+      await pumpPage(
+        tester,
+        size,
+        RemindersPage(
+          students: students,
+          classwork: classwork,
+          submissions: submissions,
+          loadHistory: () async => [
+            {
+              'id': 'r1',
+              'student_id': 's2',
+              'work_id': 'w1',
+              'message': 'Please finish the quiz.',
+              'created_at': '2026-10-27T01:00:00Z',
+            },
+          ],
+          send: (_, _, _) async => 1,
+          errorText: (e) => '$e',
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Please finish the quiz.'), findsOneWidget);
+    });
+  }
+
+  testWidgets(
+    'attendance pre-fills app activity and saves only marked students',
+    (tester) async {
+      List<Map<String, dynamic>>? saved;
+      await pumpPage(
+        tester,
+        const Size(1280, 900),
+        AttendancePage(
+          className: 'Grade 4 – Rizal',
+          initialDay: DateTime(2026, 10, 31), // Saturday → Friday
+          loadSheet: (d) async => sheetFor(d),
+          saveSheet: (_, records) async => saved = records,
+          errorText: (e) => '$e',
+        ),
+      );
+      expect(find.text('Friday, Oct 30'), findsOneWidget);
+      // Saved "late" wins, active Junia is suggested present, Miguel unmarked.
+      expect(find.text('Unsaved changes'), findsOneWidget);
+      await tester.tap(find.text('Save attendance'));
+      await tester.pumpAndSettle();
+      expect(saved, [
+        {'studentId': 's1', 'status': 'late', 'remark': 'Bus'},
+        {'studentId': 's2', 'status': 'present', 'remark': ''},
+      ]);
+    },
+  );
+
+  testWidgets(
+    'reminders need students and a message, then send to the chosen group',
+    (tester) async {
+      (List<String>, String, String?)? sent;
+      await pumpPage(
+        tester,
+        const Size(1280, 1400),
+        RemindersPage(
+          students: students,
+          classwork: classwork,
+          submissions: submissions,
+          loadHistory: () async => [],
+          send: (ids, text, work) async {
+            sent = (ids, text, work);
+            return ids.length;
+          },
+          errorText: (e) => '$e',
+        ),
+      );
+      await tester.tap(find.text('Send reminder'));
+      await tester.pump();
+      expect(find.text('Choose at least one student.'), findsOneWidget);
+      // Andrea turned in both published items; Junia and Miguel did not.
+      await tester.tap(find.text('Missing work (2)'));
+      await tester.pump();
+      await tester.enterText(
+        find.byType(TextField),
+        'Please open EduLearn today.',
+      );
+      await tester.tap(find.text('Send to 2 students'));
+      await tester.pumpAndSettle();
+      expect(sent!.$1.toSet(), {'s2', 's3'});
+      expect(sent!.$2, 'Please open EduLearn today.');
+      expect(sent!.$3, isNull);
+    },
+  );
 }
