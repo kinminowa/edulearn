@@ -139,7 +139,19 @@ This section supersedes the time-sensitive statements above. It does not change 
 
 1. Review and merge PR #8, rebuild and deploy the admin portal, then repeat the signed-in QA Students check. Review and merge PR #9, apply its migration to QA first, then verify selected-student quiz saving there before considering production.
 2. Review [PR #7](https://github.com/kinminowa/edulearn/pull/7), which merges `teacher-portal-pages` into `supabase-migration`. At this update, it is open, mergeable, and its four reported CI checks have passed. Since `main` and `supabase-migration` have diverged, follow #7 with a separate PR from `supabase-migration` into `main`, resolve any conflicts there, and rerun the full checks. This keeps `main` aligned with the deployed portal and backend work.
-3. Correct the seven Q2 Grade 6 lesson spots (21 reused points across lessons) that overlap scenery or lack visible ground. Keep the reachability checks and do an on-device playthrough of affected days before accepting new positions.
+3. Correct the seven Q2 coordinate pairs shared by Grades 4–6 (21 lesson references) that overlap scenery or lack visible ground. Keep the reachability checks and do an on-device playthrough of affected days before accepting new positions.
 4. Run screen-reader walkthroughs and test on another Android device. All current phone performance measurements came from one TECNO KL5. The sign-out accessibility grouping deserves particular attention.
 
 **Readiness:** The signed-in QA check found an admin Students failure, so the portals are not fully verified until PR #8 is deployed and retested. No production deployment or database change is authorized by this status update.
+
+The Q2 geometry probe found these candidate walkable positions with visible ground and no body-height obstruction. They are proposals only: lesson routes, staging visuals and a device playthrough have not yet been checked after a move. Coordinates are `(x, z)` in the gameplay world.
+
+| Current | Problem | Nearby candidate | Distance |
+|---|---|---|---:|
+| `(-12.2, -1.0)` | Inside scenery | `(-11.6, -1.0)` | 0.6 m |
+| `(-12.2, 1.4)` | No visible ground | `(-11.0, 1.4)` | 1.2 m |
+| `(2.8, -29.8)` | Inside scenery | `(2.8, -29.2)` | 0.6 m |
+| `(1.0, -28.6)` | Inside scenery | `(1.6, -28.6)` | 0.6 m |
+| `(-20.0, -22.6)` | Inside scenery | `(-19.4, -22.6)` | 0.6 m |
+| `(-35.0, -17.2)` | Inside scenery | `(-34.4, -17.2)` | 0.6 m |
+| `(-39.8, -17.8)` | No visible ground | `(-39.2, -17.8)` | 0.6 m |
