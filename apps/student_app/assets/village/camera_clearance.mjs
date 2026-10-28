@@ -41,16 +41,19 @@ export class OccupancyGrid {
   /**
    * Fraction of the way from the player's head (h) to the camera (c) that is
    * free of surfaces. The first `start` metres are ignored so the ground and
-   * walls right beside the player do not collapse the camera onto them.
+   * walls right beside the player do not collapse the camera onto them. If
+   * that leaves the camera inside a surface, it moves nearer until it is not.
    */
-  clearFraction(hx,hy,hz,cx,cy,cz,{start=1.5,spacing=.2}={}) {
+  clearFraction(hx,hy,hz,cx,cy,cz,{start=1.5,spacing=.2,nearest=.5}={}) {
     const length=Math.hypot(cx-hx,cy-hy,cz-hz);if(length<=start)return 1;
-    let clear=start/length;
+    const free=d=>{const t=d/length;return !this.occupied(hx+(cx-hx)*t,hy+(cy-hy)*t,hz+(cz-hz)*t);};
+    let clear=-1;
     for(let d=start;d<length+spacing;d+=spacing){
-      const t=Math.min(1,d/length);
-      if(this.occupied(hx+(cx-hx)*t,hy+(cy-hy)*t,hz+(cz-hz)*t))return clear;
-      clear=t;
+      if(!free(Math.min(d,length)))break;
+      clear=Math.min(d,length)/length;
     }
-    return 1;
+    if(clear>=0)return clear;
+    for(let d=start-spacing;d>nearest;d-=spacing)if(free(d))return d/length;
+    return nearest/length;
   }
 }
