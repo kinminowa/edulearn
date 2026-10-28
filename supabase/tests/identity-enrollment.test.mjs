@@ -495,10 +495,8 @@ test('attendance and reminders stay private to their class, student, active teac
   // A reminder may only cite published work the chosen students can see, or its title would leak.
   const draft=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Unreleased draft','quiz','draft',{},classroomQuestions,null,null]));
   await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Coming soon',draft.workId])),e=>e.code==='22023');
-  // save_classwork rejects per-student assignment today (its class_id reference is
-  // ambiguous), so assign the published work to one student directly.
-  const onlyFirst=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Just for one student','quiz','published',{},classroomQuestions,null,null]));
-  await query("update public.classwork set config=config||jsonb_build_object('assignedStudentIds',jsonb_build_array($1::text)) where id=$2",[classroomStudent,onlyFirst.workId]);
+  const onlyFirst=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Just for one student','quiz','published',
+    {assignedStudentIds:[classroomStudent]},classroomQuestions,null,null]));
   await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[mate.studentId],'Do this',onlyFirst.workId])),e=>e.code==='22023');
   assert.equal((await asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Do this',onlyFirst.workId]))).sent,1);
   // A revoked teacher session reads nothing from either table, even with direct queries.
