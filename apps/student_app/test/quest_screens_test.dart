@@ -68,7 +68,10 @@ void main() {
       final store = createStore();
       await tester.pumpWidget(
         MaterialApp(
-          home: QuestDashboard(store: store, background: const SizedBox()),
+          home: QuestDashboard(
+            store: store,
+            background: const SizedBox(key: ValueKey('dashboard-video')),
+          ),
         ),
       );
       expect(find.text('Discoveries'), findsNothing);
@@ -81,6 +84,10 @@ void main() {
       await tester.ensureVisible(find.text('Play the Game'));
       await tester.tap(find.text('Play the Game'));
       await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('dashboard-video'), skipOffstage: false),
+        findsNothing,
+      );
       expect(find.text('Levels 1–6'), findsOneWidget);
       expect(store.journey!.completed, isEmpty);
       expect(tester.takeException(), isNull);

@@ -2,9 +2,33 @@ import { evidencePositions } from './evidence.mjs';
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { Navigation } from './navigation.mjs';
+import { OccupancyGrid } from './camera_clearance.mjs';
 
 function mesh(geometry,color) { return new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color,roughness:.8})); }
 function box(w,h,d,color,x=0,y=0,z=0) { const m=mesh(new THREE.BoxGeometry(w,h,d),color);m.position.set(x,y,z);return m; }
+function worldSurfaces(root) {
+  // Building the grid takes ~1 s on a phone, so only gather world-space
+  // triangles here and let a worker do the rest while the world is playable.
+  // The worker path resolves against index.html, which shares this folder.
+  const meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o);});
+  let vertexCount=0,indexCount=0;
+  for(const m of meshes){const count=m.geometry.attributes.position.count;vertexCount+=count;indexCount+=m.geometry.index?.count??count;}
+  const positions=new Float32Array(vertexCount*3),index=new Uint32Array(indexCount),v=new THREE.Vector3();
+  let p=0,n=0;
+  for(const m of meshes){
+    const pos=m.geometry.attributes.position,offset=p/3;
+    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld);positions[p++]=v.x;positions[p++]=v.y;positions[p++]=v.z;}
+    const source=m.geometry.index;
+    if(source)for(let i=0;i<source.count;i++)index[n++]=source.getX(i)+offset;
+    else for(let i=0;i<pos.count;i++)index[n++]=offset+i;
+  }
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker('camera_clearance_worker.mjs',{type:'module'});
+    worker.onmessage=e=>{worker.terminate();resolve(OccupancyGrid.from(e.data));};
+    worker.onerror=e=>{worker.terminate();reject(e);};
+    worker.postMessage({positions,index},[positions.buffer,index.buffer]);
+  });
+}
 function label(text,color='#ffffff') {
   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=96;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#214c36dc';ctx.beginPath();ctx.roundRect(0,8,256,78,24);ctx.fill();ctx.font='bold 32px sans-serif';ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(text,128,59);
@@ -15,11 +39,35 @@ export class TerritoryWorld {
   constructor(canvas) {
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0xa6d5dd);this.scene.fog=new THREE.Fog(0xa6d5dd,44,110);
     this.camera=new THREE.PerspectiveCamera(48,1,.1,160);
+    const mobile=this.mobile=matchMedia('(pointer: coarse)').matches;
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.outputColorSpace=THREE.SRGBColorSpace;
+    // Full device resolution can multiply the fragment work on mobile screens.
+    // Start conservatively and adjust only after sustained frame timing changes.
+    this.maxPixelRatio=Math.min(devicePixelRatio||1,mobile ? .85 : 1.5);
+    this.pixelRatio=Math.min(this.maxPixelRatio,1);
+    this.renderer.setPixelRatio(this.pixelRatio);this.renderer.outputColorSpace=THREE.SRGBColorSpace;
     this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;
     this.scene.add(new THREE.HemisphereLight(0xfff5df,0x547646,2.3));const sun=new THREE.DirectionalLight(0xfff4d9,2.4);sun.position.set(-10,22,12);this.scene.add(sun);
     this.ray=new THREE.Raycaster();this.occluders=[];this.faded=new Set();this.bones=[];this.objects=[];this.nodes=[];this.phase=0;this.yaw=0;this.frames=0;
+    this.frameTime=0;this.frameSamples=0;this.qualityCooldown=0;
+  }
+  updateResolution(dt) {
+    // Do not react to a single delayed frame (loading, app switching, GC).
+    if(dt<=0)return;
+    this.frameTime+=dt;this.frameSamples++;
+    if(this.frameSamples<60)return;
+    const average=this.frameTime/this.frameSamples;
+    this.frameTime=0;this.frameSamples=0;
+    if(this.qualityCooldown>0){this.qualityCooldown--;return;}
+    // Touch devices render at a 30 fps cap, so judge them against 33 ms.
+    const target=this.mobile?1/30:1/60;
+    const next=average>target*1.3?Math.max(.75,this.pixelRatio-.15)
+      :average<target*1.04?Math.min(this.maxPixelRatio,this.pixelRatio+.05)
+      :this.pixelRatio;
+    if(Math.abs(next-this.pixelRatio)>.001){
+      this.pixelRatio=next;this.renderer.setPixelRatio(next);
+      this.qualityCooldown=3;
+    }
   }
   async load(venue,modelUrl) {
     if(venue.environment.background){const color=new THREE.Color(venue.environment.background);this.scene.background=color;this.scene.fog=new THREE.Fog(color,venue.environment.fogNear??44,venue.environment.fogFar??110);}
@@ -28,6 +76,11 @@ export class TerritoryWorld {
     this.nav=new Navigation(n,venue.days.flatMap(d=>d.interactions));this.scene.add(v.scene);v.scene.updateMatrixWorld(true);
     const occluderPattern=new RegExp(venue.environment.occluderPattern||'(Tree|Palm|House|Pavilion_Roof|Warehouse|Watchtower)');
     v.scene.traverse(o=>{if(o.isMesh&&occluderPattern.test(o.name)){o.material=o.material.clone();this.occluders.push(o);}});
+    // Merged worlds (the quarter GLBs) have no named parts to fade, so keep the
+    // camera itself in front of anything between it and the player. Until the
+    // grid arrives the camera behaves as before; a failed build is harmless.
+    this.surfaces=null;
+    if(!this.occluders.length){const scene=v.scene;worldSurfaces(scene).then(grid=>{if(scene.parent===this.scene)this.surfaces=grid;},()=>{});}
     // Larger-roster characters share their Home stage GLB. Keep the matching
     // skinned hero and its rig, excluding the stage before measuring/centering.
     const stageMeshes=[];p.scene.traverse(o=>{if(/^(ENV_|ContactShadow)/.test(o.name))stageMeshes.push(o);});
@@ -137,7 +190,26 @@ export class TerritoryWorld {
       const id=this.nav.nearest(0,state.frontier+.3);if(id>=0){const p=this.nav.point(id),g=new THREE.Group();g.position.set(p.x,p.y,p.z);const m=new THREE.MeshBasicMaterial({color:0xf2d780,transparent:true,opacity:.28,side:THREE.DoubleSide});const pane=new THREE.Mesh(new THREE.PlaneGeometry(5,1.8),m);pane.position.y=.9;g.add(pane);const text=label('🔒 NEXT DAY');text.position.y=2.3;g.add(text);this.gate=g;this.scene.add(g);}
     }
   }
-  render(dt,{moving=false,jump=0,cinematic=false}={}) {
+  viewPitch(x,base,z,pitch,distance) {
+    // Before pulling the camera in, raise or lower it so the player stays in
+    // view from the usual distance. Keep the previous adjustment while it is
+    // still clear so the camera does not flip between angles.
+    const head=base+1.2,clearAt=angle=>{const r=Math.cos(angle)*distance;return this.surfaces.clearFraction(x,head,z,x+Math.sin(this.yaw)*r,base+.8+Math.sin(angle)*distance,z+Math.cos(this.yaw)*r);};
+    const usable=.7,low=.15,high=1.35;
+    if(clearAt(pitch)>=usable){this.pitchShift=0;return pitch;}
+    const kept=pitch+(this.pitchShift??0);
+    if(this.pitchShift&&kept>=low&&kept<=high&&clearAt(kept)>=usable)return kept;
+    let best=pitch,bestClear=-1;
+    for(let step=1;step<=12;step++)for(const angle of [pitch+step*.1,pitch-step*.1]){
+      if(angle<low||angle>high)continue;
+      const clear=clearAt(angle);
+      if(clear>=usable){this.pitchShift=angle-pitch;return angle;}
+      if(clear>bestClear){bestClear=clear;best=angle;}
+    }
+    this.pitchShift=best-pitch;return best;
+  }
+  render(dt,{moving=false,jump=0,cinematic=false}={},sampleQuality=true) {
+    if(sampleQuality)this.updateResolution(dt);
     for(const o of this.evidenceObjects||[])if(o.group.visible){o.group.rotation.y+=dt*.4;o.group.position.y=o.position.y+.65+Math.sin(performance.now()*.002)*.12;}
       this.frames++;const w=innerWidth,h=innerHeight;
     if(this.width!==w||this.height!==h){this.width=w;this.height=h;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();}
@@ -156,9 +228,16 @@ export class TerritoryWorld {
         this.characterAnimationPosition?.set(p.x,p.z);
         this.characterMixer.update(dt);
       }else for(const b of this.bones){b.o.quaternion.copy(b.q);if(moving){const sign=b.name.endsWith('_l')?1:-1;const amount=b.name.includes('leg')?.38:b.name.includes('arm')?-.15:0;b.o.rotateX(Math.sin(this.phase)*amount*sign);}}
-      const pitch=this.pitch??.65,distance=cinematic?15:13,radius=Math.cos(pitch)*distance,desired=new THREE.Vector3(p.x+Math.sin(this.yaw)*radius,base+.8+Math.sin(pitch)*distance,p.z+Math.cos(this.yaw)*radius);
+      const distance=cinematic?15:13,pitch=this.surfaces?this.viewPitch(p.x,base,p.z,this.pitch??.65,distance):this.pitch??.65,radius=Math.cos(pitch)*distance,desired=new THREE.Vector3(p.x+Math.sin(this.yaw)*radius,base+.8+Math.sin(pitch)*distance,p.z+Math.cos(this.yaw)*radius);
       if(this.venue.environment.cameraGroundClearance){desired.y=Math.max(desired.y,(this.nav.height(desired.x,desired.z)??-Infinity)+this.venue.environment.cameraGroundClearance);}
-      this.camera.position.lerp(desired,1-Math.exp(-dt*6));if(this.venue.environment.cameraGroundClearance)this.camera.position.y=Math.max(this.camera.position.y,(this.nav.height(this.camera.position.x,this.camera.position.z)??-Infinity)+this.venue.environment.cameraGroundClearance);const target=new THREE.Vector3(p.x-Math.sin(this.yaw)*1.2,base+.8,p.z-Math.cos(this.yaw)*1.2);this.camera.lookAt(target);
+      this.camera.position.lerp(desired,1-Math.exp(-dt*6));if(this.venue.environment.cameraGroundClearance)this.camera.position.y=Math.max(this.camera.position.y,(this.nav.height(this.camera.position.x,this.camera.position.z)??-Infinity)+this.venue.environment.cameraGroundClearance);const target=new THREE.Vector3(p.x-Math.sin(this.yaw)*1.2,base+.8,p.z-Math.cos(this.yaw)*1.2);
+      if(this.surfaces){
+        // Last resort when no camera angle sees the player: snap in front of the
+        // blocking surface at once; the lerp above eases back out.
+        const c=this.camera.position,head=base+1.2,clear=this.surfaces.clearFraction(p.x,head,p.z,c.x,c.y,c.z);
+        if(clear<1)c.set(p.x+(c.x-p.x)*clear,head+(c.y-head)*clear,p.z+(c.z-p.z)*clear);
+      }
+      this.camera.lookAt(target);
       const direction=target.clone().sub(this.camera.position);this.ray.set(target,direction.clone().normalize().negate());this.ray.far=direction.length()-.4;const covered=new Set(this.ray.intersectObjects(this.occluders,false).map(h=>h.object));
       for(const o of this.faded)if(!covered.has(o)){o.material.opacity=1;o.material.transparent=false;o.material.depthWrite=true;}
       for(const o of covered){o.material.transparent=true;o.material.opacity=.22;o.material.depthWrite=false;}this.faded=covered;this.ray.far=Infinity;

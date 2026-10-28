@@ -14,7 +14,8 @@ const send=data=>{const text=JSON.stringify(data);if(window.EduBridge)window.Edu
 
 let evidenceOpen=false;
 
-let world,venue,state,ready=false,paused=false,question=null,pending=false,near=null,transition=null,arrivalFailed=false,finishing=false;
+let world,venue,state,ready=false,paused=false,appPaused=false,pageHidden=document.hidden,contextLost=false,question=null,pending=false,near=null,transition=null,arrivalFailed=false,finishing=false;
+function syncPause(){paused=appPaused||pageHidden||contextLost;controls.reset();}
 
 const controls=new TouchController($('world'),$('stick'),$('knob'),interact,closeQuestion);
 
@@ -151,7 +152,7 @@ async function receive(data){
 
     if(data.type==='init')await initialize(data);
 
-    else if(data.type==='pause'){paused=data.value;controls.reset();}
+    else if(data.type==='pause'){appPaused=data.value===true;syncPause();}
 
     else if(data.type==='evidenceResult'){
 
@@ -217,15 +218,16 @@ window.eduVillage={receive,snapshot:()=>({ready,position:world?.player?.position
 
 window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&typeof e.data==='string'){try{receive(JSON.parse(e.data));}catch{}}});
 
-document.addEventListener('visibilitychange',()=>{paused=document.hidden;controls.reset();});
+document.addEventListener('visibilitychange',()=>{pageHidden=document.hidden;syncPause();});
 
-$('world').addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;fail('3D graphics paused. Retry to resume your saved journey.');});
+$('world').addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;syncPause();fail('3D graphics paused. Retry to resume your saved journey.');});
 
-let last=performance.now();
+const touchDevice=matchMedia('(pointer: coarse)').matches;
+let last=performance.now(),lastSceneFrame=0,lastSceneActivity=last,previousYaw=0,previousPitch=0;
 
 function frame(now){
 
-  requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(!ready)return;
+  requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(!ready||paused)return;
 
   controls.locked=paused||evidenceOpen||!!question||!!transition||pending||finishing;
 
@@ -259,7 +261,19 @@ function frame(now){
 
   $('interact').hidden=!near;if(near)$('interact').textContent=near.destination?near.label:near.label;
 
-  world.render(paused?0:dt,animation);
+  const cameraMoving=Math.abs(world.yaw-previousYaw)+Math.abs(world.pitch-previousPitch)>.0001;
+  previousYaw=world.yaw;previousPitch=world.pitch;
+  if(animation.moving||transition||cameraMoving)lastSceneActivity=now;
+  // Keep the scene still behind lesson overlays and spend fewer GPU frames on
+  // the idle animation. Phone GPUs cannot hold 60 fps on the quarter worlds and
+  // queued frames then stall for ~100 ms, so touch devices also cap movement at
+  // a steady 30 fps. The 4 ms slack keeps vsync jitter from dropping to 20 fps.
+  if(question||evidenceOpen)return;
+  const activeScene=now-lastSceneActivity<500;
+  if((!activeScene||touchDevice)&&now-lastSceneFrame<1000/30-4)return;
+  const sceneDt=Math.min((now-lastSceneFrame)/1000,.05);
+  lastSceneFrame=now;
+  world.render(sceneDt,animation,activeScene);
 
 }
 

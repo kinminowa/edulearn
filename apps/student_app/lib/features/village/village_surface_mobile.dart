@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'game_bridge.dart';
 import 'game_asset_paths.dart';
 
@@ -120,5 +121,16 @@ class _VillageSurfaceState extends State<VillageSurface> {
       ? Center(child: Text(error!))
       : controller == null
       ? const Center(child: CircularProgressIndicator())
-      : WebViewWidget(controller: controller!);
+      // The village redraws WebGL continuously. Hybrid composition shows the
+      // WebView natively instead of copying every frame through a texture.
+      : WebViewWidget.fromPlatformCreationParams(
+          params: Platform.isAndroid
+              ? AndroidWebViewWidgetCreationParams(
+                  controller: controller!.platform,
+                  displayWithHybridComposition: true,
+                )
+              : PlatformWebViewWidgetCreationParams(
+                  controller: controller!.platform,
+                ),
+        );
 }

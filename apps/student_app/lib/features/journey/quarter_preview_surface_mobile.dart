@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'quarter_preview_bridge.dart';
 
 class QuarterPreviewSurface extends StatefulWidget {
@@ -135,5 +136,16 @@ class _QuarterPreviewSurfaceState extends State<QuarterPreviewSurface> {
       ? _reportError()
       : controller == null
       ? const Center(child: CircularProgressIndicator())
-      : WebViewWidget(controller: controller!);
+      // Hybrid composition shows the WebGL preview natively instead of
+      // copying every frame through a texture.
+      : WebViewWidget.fromPlatformCreationParams(
+          params: Platform.isAndroid
+              ? AndroidWebViewWidgetCreationParams(
+                  controller: controller!.platform,
+                  displayWithHybridComposition: true,
+                )
+              : PlatformWebViewWidgetCreationParams(
+                  controller: controller!.platform,
+                ),
+        );
 }

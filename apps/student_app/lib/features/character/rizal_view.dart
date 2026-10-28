@@ -3,6 +3,40 @@ import '../../core/characters.dart';
 import 'package:flutter/foundation.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 
+/// model-viewer redraws at the display rate (90 Hz on many phones) for as long
+/// as an animation plays, which kept Home near two busy CPU cores while idle.
+/// Its renderer asks for every frame through window.requestAnimationFrame, so
+/// hold those callbacks to ~30 fps. Callbacks for the same display frame share
+/// a timestamp and run together; cancelAnimationFrame still works on deferred
+/// requests. Mobile only: on web, relatedJs runs in the Flutter page itself.
+const frameCapJs = '''
+(() => {
+  const raf = window.requestAnimationFrame.bind(window);
+  const caf = window.cancelAnimationFrame.bind(window);
+  const pending = new Map();
+  let last = -Infinity, nextId = 1;
+  window.requestAnimationFrame = callback => {
+    const id = nextId++;
+    const tick = time => {
+      if (!pending.has(id)) return;
+      if (time !== last && time - last < 1000 / 30 - 4) {
+        pending.set(id, raf(tick));
+        return;
+      }
+      pending.delete(id);
+      last = time;
+      callback(time);
+    };
+    pending.set(id, raf(tick));
+    return id;
+  };
+  window.cancelAnimationFrame = id => {
+    if (pending.has(id)) caf(pending.get(id));
+    pending.delete(id);
+  };
+})();
+''';
+
 class CompanionView extends StatelessWidget {
   const CompanionView({
     super.key,
@@ -73,7 +107,7 @@ class CompanionView extends StatelessWidget {
             ),
           },
     relatedJs:
-        "document.querySelector('model-viewer').setAttribute('tone-mapping', 'neutral');${homePresentation ? _homeTapJs : ''}",
+        "${kIsWeb ? '' : frameCapJs} document.querySelector('model-viewer').setAttribute('tone-mapping', 'neutral');${homePresentation ? _homeTapJs : ''}",
     relatedCss: 'model-viewer { --progress-bar-height: 0px; }',
   );
 }
@@ -101,6 +135,7 @@ class DashboardLineupView extends StatelessWidget {
     shadowIntensity: 1,
     backgroundColor: Colors.transparent,
     loading: Loading.eager,
+    relatedJs: kIsWeb ? null : frameCapJs,
     relatedCss: 'model-viewer { --progress-bar-height: 0px; }',
   );
 }

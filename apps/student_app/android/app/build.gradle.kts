@@ -23,6 +23,10 @@ val acceptanceBuild = providers.gradleProperty("edulearnQa").orNull == "true" ||
         runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) == "EDULEARN_QA=true" }
             .getOrDefault(false)
     }
+val performanceBuild = providers.gradleProperty("dart-defines").orNull.orEmpty().split(',').any { encoded ->
+    runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) == "EDULEARN_PERF=true" }
+        .getOrDefault(false)
+}
 
 android {
     namespace = "ph.edulearn.edulearn"
@@ -40,8 +44,16 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = if (acceptanceBuild) "ph.edulearn.edulearn.qa" else "ph.edulearn.edulearn"
-        manifestPlaceholders["appLabel"] = if (acceptanceBuild) "EduLearn QA" else "EduLearn"
+        applicationId = when {
+            performanceBuild -> "ph.edulearn.edulearn.perf"
+            acceptanceBuild -> "ph.edulearn.edulearn.qa"
+            else -> "ph.edulearn.edulearn"
+        }
+        manifestPlaceholders["appLabel"] = when {
+            performanceBuild -> "EduLearn Perf"
+            acceptanceBuild -> "EduLearn QA"
+            else -> "EduLearn"
+        }
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24
