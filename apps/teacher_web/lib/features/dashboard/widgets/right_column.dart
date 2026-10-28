@@ -18,40 +18,47 @@ class QuickCreateBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.primaryDeep,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => showQuickCreate(context, classId: classId),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.14), shape: BoxShape.circle),
-                child: const Icon(Icons.add_rounded, color: Colors.white),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Quick Create',
-                        style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17)),
-                    const SizedBox(height: 2),
-                    Text('Add a lesson, activity, quiz or announcement',
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.82), fontSize: 12.5)),
-                  ],
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: const [
+          BoxShadow(color: Color(0x402F6B45), blurRadius: 16, offset: Offset(0, 6)),
+        ],
+      ),
+      child: Material(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => showQuickCreate(context, classId: classId),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16), shape: BoxShape.circle),
+                  child: const Icon(Icons.add_rounded, color: Colors.white),
                 ),
-              ),
-              const Icon(Icons.arrow_forward_rounded, color: Colors.white),
-            ],
+                const SizedBox(width: 16),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Quick Create',
+                          style: TextStyle(
+                              color: Colors.white, fontWeight: FontWeight.w600, fontSize: 16)),
+                      SizedBox(height: 2),
+                      Text('Add a lesson, activity, quiz or announcement',
+                          style: TextStyle(color: AppColors.sidebarText, fontSize: 12)),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: Colors.white),
+              ],
+            ),
           ),
         ),
       ),
@@ -83,13 +90,14 @@ class _RowShell extends StatelessWidget {
       duration: const Duration(milliseconds: 150),
       margin: const EdgeInsets.symmetric(vertical: 3),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: active ? AppColors.link : Colors.transparent, width: 1.4),
+        borderRadius: BorderRadius.circular(10),
+        color: active ? const Color(0xFFF7FAFF) : null,
+        border: Border.all(color: active ? const Color(0xFF9DBBF5) : Colors.transparent),
       ),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           onTap: onTap,
           child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8), child: child),
         ),
@@ -106,15 +114,20 @@ class DateChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 46,
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      decoration: BoxDecoration(color: AppColors.chip, borderRadius: BorderRadius.circular(8)),
+      width: 42,
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.border),
+      ),
       child: Column(
         children: [
           Text(monthAbbr(date).toUpperCase(),
               style: const TextStyle(
-                  fontSize: 10.5, fontWeight: FontWeight.w700, color: AppColors.muted)),
-          Text('${date.day}', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.muted, height: 1.3)),
+          Text('${date.day}',
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.3)),
         ],
       ),
     );

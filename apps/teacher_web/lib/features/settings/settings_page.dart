@@ -711,7 +711,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text.rich(TextSpan(children: [
-                  TextSpan(text: '${g.letter}  ', style: const TextStyle(fontWeight: FontWeight.w800)),
+                  TextSpan(text: '${g.letter}  ', style: const TextStyle(fontWeight: FontWeight.w700)),
                   TextSpan(
                     text: g.min == 0 ? 'Below ${g.max + 1}' : '${g.min}–${g.max}',
                     style: const TextStyle(color: AppColors.inkSoft),
