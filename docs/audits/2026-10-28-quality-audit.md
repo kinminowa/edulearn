@@ -1,5 +1,7 @@
 # EduLearn quality audit — 28 October 2026
 
+> **Later status:** This report records the audit at the time it was written. Section 14 updates the deployment, accessibility, signed-in QA, and merge status later on 28 October. Its earlier "open" and "not deployed" statements are historical.
+
 Follow-up to the [26 October final system audit](2026-10-26-final-system-audit.md). That audit's defect register (AUD-001 … AUD-015, CHAR-001, REG-001/002), dependency audits and hosted access-control checks stand; this round did not repeat them. It targeted the gaps that audit left open and everything changed since: 3D performance, the follow camera and walkable areas, the teacher-portal restyle and new pages, and the web portals' load performance, layout and accessibility.
 
 This is an engineering assessment, not ISO certification or a WCAG conformance claim.
@@ -118,3 +120,38 @@ Committed and pushed to GitHub; PR #1 merged to `main`. Nothing from PRs #2–#4
 ## 13. Readiness recommendation
 
 **READY WITH CONDITIONS.** The student-app changes are verified on device and by CI. The portal changes are verified at widget and lab level. Conditions: merge #2–#4 after their CI passes; deploy the portals with `--wasm` and run the release checker; run a signed-in browser smoke test of the teacher and admin portals on a staging or production synthetic account; decide on a pinch-zoom workaround.
+
+## 14. Later status update — 28 October 2026
+
+This section supersedes the time-sensitive statements above. It does not change the original measurements or claim a full accessibility or device certification.
+
+### Completed since the audit
+
+- PRs #2–#6 merged into their intended branches. PR #3 brought this report to `main`; PRs #4–#6 are on `teacher-portal-pages`.
+- The teacher and admin portals were rebuilt and deployed as WebAssembly. The live wasm responses had the correct `application/wasm` type and valid header, and the release checker passed against the live site after deployment.
+- Both portals now offer a saved 100–200% text-size control, including on their sign-in screens. The admin and teacher layout sweeps passed at 200% text. This provides a text-resizing path, but screen-reader walkthroughs and a formal WCAG conformance assessment remain open.
+- The attendance and reminders migration and its access-rule hardening were applied to QA and production. The hardening review found and fixed the active-session backup rule and draft or unassigned work titles in reminders. The backend suite passed 61/61 after the change.
+- With synthetic accounts on the disposable QA project, a signed-in teacher browser run verified quiz submission and a 100% grade in Submissions and Gradebook, attendance save, a reminder visible only to its chosen student, and a stream post visible to another student. A focused follow-up verified sign-out returns to the sign-in form. The sign-out control is visually present, but Flutter exposes it inside one combined navigation accessibility node; label-based automation could not select it directly. Neither run reported console errors or failed browser requests.
+- A signed-in admin browser run loaded the dashboard, Classes and Teachers with QA records, but the Students page failed. QA's roster request returned HTTP 300 (`PGRST201`) because the attendance table introduced a second relationship between `roster` and `classes`. An explicit roster class foreign-key embed returned HTTP 200 with all 12 QA students. The one-line portal fix is in [PR #8](https://github.com/kinminowa/edulearn/pull/8); analyzer and 90 admin tests pass. A signed-in QA retest of a local WebAssembly build showed all 12 students on the Students page with no console errors or failed requests. PR #8 was then merged and the admin portal was rebuilt and deployed to production with the user's approval. The unchanged entry, teacher, release and download files matched the prior live bundle byte for byte. The live admin wasm matched the staged build, served as `application/wasm`, and the release checker and public Chrome sign-in smoke passed. A signed-in production Students check was not run.
+- The selected-student quiz save bug (BUG-01) was fixed by the forward migration and regression test in [PR #9](https://github.com/kinminowa/edulearn/pull/9), now merged into `teacher-portal-pages`. The backend suite passed 61/61. The migration was applied to QA, where a hosted browser test saved a published quiz for one synthetic student: that student saw it and a classmate did not. With the user's approval, the same migration was applied to production. Production migration history lists it and a post-apply dry run reports no pending migrations, seeds, or roles. A direct production function-body dump was unavailable because Docker or Podman is not installed; no signed-in production quiz write was attempted.
+
+### Remaining work and branch sequence
+
+1. PRs #8 and #9 are merged and their approved production changes are complete. A signed-in production Students and selected-student quiz check remains optional if safe synthetic production accounts are available.
+2. Review [PR #7](https://github.com/kinminowa/edulearn/pull/7), which merges `teacher-portal-pages` into `supabase-migration`. It remains open and needs its fresh CI to finish after PRs #8 and #9 changed its head branch. Since `main` and `supabase-migration` have diverged, follow #7 with a separate PR from `supabase-migration` into `main`, resolve any conflicts there, and rerun the full checks. This keeps `main` aligned with the deployed portal and backend work.
+3. Correct the seven Q2 coordinate pairs shared by Grades 4–6 (21 lesson references) that overlap scenery or lack visible ground. Keep the reachability checks and do an on-device playthrough of affected days before accepting new positions.
+4. Run screen-reader walkthroughs and test on another Android device. All current phone performance measurements came from one TECNO KL5. The sign-out accessibility grouping deserves particular attention.
+
+**Readiness:** The QA Students and selected-student quiz browser checks, live public portal smoke, release checker, and production quiz migration history check pass. Signed-in production and screen-reader checks, Q2 placement corrections, broader device coverage, and branch integration remain open.
+
+The Q2 geometry probe found these candidate walkable positions with visible ground and no body-height obstruction. They are proposals only: lesson routes, staging visuals and a device playthrough have not yet been checked after a move. Coordinates are `(x, z)` in the gameplay world.
+
+| Current | Problem | Nearby candidate | Distance |
+|---|---|---|---:|
+| `(-12.2, -1.0)` | Inside scenery | `(-11.6, -1.0)` | 0.6 m |
+| `(-12.2, 1.4)` | No visible ground | `(-11.0, 1.4)` | 1.2 m |
+| `(2.8, -29.8)` | Inside scenery | `(2.8, -29.2)` | 0.6 m |
+| `(1.0, -28.6)` | Inside scenery | `(1.6, -28.6)` | 0.6 m |
+| `(-20.0, -22.6)` | Inside scenery | `(-19.4, -22.6)` | 0.6 m |
+| `(-35.0, -17.2)` | Inside scenery | `(-34.4, -17.2)` | 0.6 m |
+| `(-39.8, -17.8)` | No visible ground | `(-39.2, -17.8)` | 0.6 m |
