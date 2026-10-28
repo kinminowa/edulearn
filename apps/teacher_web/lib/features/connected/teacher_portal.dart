@@ -19,6 +19,7 @@ class ConnectedTeacherPortal extends StatelessWidget {
     title: 'EduLearn Teacher',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light(),
+    builder: TextSize.apply,
     home: const _Workspace(),
   );
 }
@@ -470,6 +471,10 @@ class _WorkspaceState extends State<_Workspace> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const Align(
+                    alignment: Alignment.centerRight,
+                    child: TextSizeButton(),
+                  ),
                   const Center(child: _Brand(onDark: false)),
                   const SizedBox(height: 24),
                   Text(
@@ -930,6 +935,7 @@ class _WorkspaceState extends State<_Workspace> {
               },
             ),
           ),
+        const TextSizeButton(),
         OutlinedButton.icon(
           onPressed: busy ? null : refresh,
           icon: const Icon(Icons.refresh, size: 18),

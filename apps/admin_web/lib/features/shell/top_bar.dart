@@ -38,7 +38,8 @@ class AdminPageHeader extends StatelessWidget {
       ],
     );
     return LayoutBuilder(builder: (context, c) {
-      if (c.maxWidth < 560) return titleBlock;
+      // Narrow screens drop the other controls but keep text size reachable.
+      if (c.maxWidth < 560) return Row(children: [Expanded(child: titleBlock), const TextSizeButton()]);
       return Row(children: [Expanded(child: titleBlock), const AdminTopBarControls()]);
     });
   }
@@ -54,6 +55,7 @@ class AdminTopBarControls extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        const TextSizeButton(),
         IconButton(
           tooltip: pending == 0 ? 'No pending class requests' : '$pending pending class requests',
           onPressed: () => context.go(AdminRoutes.requests),
