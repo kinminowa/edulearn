@@ -302,7 +302,7 @@ class GradeDistributionCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(7),
                     ),
                     child: Text(r.level.letter,
-                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: AppColors.ink)),
+                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppColors.ink)),
                   ),
                   const SizedBox(width: 10),
                   SizedBox(

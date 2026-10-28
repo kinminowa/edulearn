@@ -210,7 +210,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const Icon(Icons.school_rounded, color: AppColors.gold, size: 64),
                     const SizedBox(height: 12),
                     Text('EDULEARN',
-                        style: AppTheme.font(size: 40, weight: FontWeight.w800, color: AppColors.gold)),
+                        style: AppTheme.font(size: 40, weight: FontWeight.w700, color: AppColors.gold)),
                     Text('TEACHER DASHBOARD',
                         style: AppTheme.font(size: 14, weight: FontWeight.w700, color: AppColors.gold)
                             .copyWith(letterSpacing: 1.4)),

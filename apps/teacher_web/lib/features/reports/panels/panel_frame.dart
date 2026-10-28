@@ -195,7 +195,7 @@ class CountBox extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('$count', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+                    Text('$count', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
                     Text(label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

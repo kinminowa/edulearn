@@ -363,7 +363,7 @@ class _ConversationTile extends StatelessWidget {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(10)),
                               child: Text('${c.unread}',
-                                  style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w800)),
+                                  style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w700)),
                             ),
                         ],
                       ),

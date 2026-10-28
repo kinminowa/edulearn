@@ -76,7 +76,7 @@ class _ClassRow extends StatelessWidget {
         Text.rich(TextSpan(children: [
           TextSpan(
               text: percent(c.completionRate),
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
           const TextSpan(text: ' completion', style: AppText.meta),
         ])),
         const SizedBox(height: 8),

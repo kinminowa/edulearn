@@ -141,7 +141,7 @@ class _Metric extends StatelessWidget {
       children: [
         Text.rich(TextSpan(children: [
           TextSpan(
-              text: percent(value), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+              text: percent(value), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
           TextSpan(text: ' $label', style: AppText.meta.copyWith(fontSize: 13)),
         ])),
         const SizedBox(height: 6),
@@ -216,7 +216,7 @@ class ClassListTile extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        Text(c.classCode, style: const TextStyle(fontWeight: FontWeight.w800)),
+                        Text(c.classCode, style: const TextStyle(fontWeight: FontWeight.w700)),
                         const SizedBox(width: 16),
                         actions,
                       ],

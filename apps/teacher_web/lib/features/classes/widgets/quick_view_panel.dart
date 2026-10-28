@@ -213,7 +213,7 @@ class _MiniStat extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(value, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                Text(value, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
                 Text(label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

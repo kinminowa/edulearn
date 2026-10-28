@@ -47,7 +47,7 @@ class TrendLineChart extends StatelessWidget {
                   height: 10,
                   decoration: BoxDecoration(color: l.color, shape: BoxShape.circle)),
               const SizedBox(width: 6),
-              Text(l.name, style: AppText.meta),
+              Flexible(child: Text(l.name, style: AppText.meta)),
             ],
           ),
       ],

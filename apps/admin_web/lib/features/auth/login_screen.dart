@@ -105,6 +105,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const Align(alignment: Alignment.centerRight, child: TextSizeButton()),
                 Text('Administrator sign in', style: AppText.greeting),
                 const SizedBox(height: 6),
                 Text(
@@ -198,42 +199,47 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                 child: Container(
                   color: AppColors.sidebar,
                   padding: const EdgeInsets.all(56),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.school_rounded,
-                        color: AppColors.gold,
-                        size: 64,
+                  // Scrolls instead of overflowing when text is enlarged.
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.school_rounded,
+                            color: AppColors.gold,
+                            size: 64,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'EDULEARN',
+                            style: AppTheme.font(
+                              size: 40,
+                              weight: FontWeight.w800,
+                              color: AppColors.gold,
+                            ),
+                          ),
+                          Text(
+                            'ADMIN DASHBOARD',
+                            style: AppTheme.font(
+                              size: 14,
+                              weight: FontWeight.w700,
+                              color: AppColors.gold,
+                            ).copyWith(letterSpacing: 1.4),
+                          ),
+                          const SizedBox(height: 28),
+                          Text(
+                            'Create classes and official class codes, manage teacher accounts and '
+                            'class rosters, and follow school-wide progress.',
+                            style: AppTheme.font(
+                              size: 18,
+                              color: Colors.white.withValues(alpha: 0.9),
+                            ).copyWith(height: 1.5),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'EDULEARN',
-                        style: AppTheme.font(
-                          size: 40,
-                          weight: FontWeight.w800,
-                          color: AppColors.gold,
-                        ),
-                      ),
-                      Text(
-                        'ADMIN DASHBOARD',
-                        style: AppTheme.font(
-                          size: 14,
-                          weight: FontWeight.w700,
-                          color: AppColors.gold,
-                        ).copyWith(letterSpacing: 1.4),
-                      ),
-                      const SizedBox(height: 28),
-                      Text(
-                        'Create classes and official class codes, manage teacher accounts and '
-                        'class rosters, and follow school-wide progress.',
-                        style: AppTheme.font(
-                          size: 18,
-                          color: Colors.white.withValues(alpha: 0.9),
-                        ).copyWith(height: 1.5),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
