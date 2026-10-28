@@ -14,6 +14,7 @@ class AdminApp extends ConsumerWidget {
       title: 'EduLearn Admin',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
+      builder: TextSize.apply,
       scaffoldMessengerKey: rootMessengerKey,
       routerConfig: ref.watch(routerProvider),
     );

@@ -293,7 +293,7 @@ class _ScaleDialogState extends ConsumerState<_ScaleDialog> {
                   controller: _rows[i].$1,
                   textAlign: TextAlign.center,
                   maxLength: 3,
-                  style: TextStyle(fontWeight: FontWeight.w800, color: Color(_rows[i].$4)),
+                  style: TextStyle(fontWeight: FontWeight.w700, color: Color(_rows[i].$4)),
                   decoration: InputDecoration(
                     counterText: '',
                     isDense: true,

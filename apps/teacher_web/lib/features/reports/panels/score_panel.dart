@@ -112,7 +112,7 @@ class _BandBox extends StatelessWidget {
           const SizedBox(height: 6),
           ProgressBar(value: share, color: tone.fg, height: 6),
           const SizedBox(height: 6),
-          Text(percent(share), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+          Text(percent(share), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
           Text('$count ${count == 1 ? 'student' : 'students'}',
               style: AppText.meta.copyWith(fontSize: 11)),
         ],

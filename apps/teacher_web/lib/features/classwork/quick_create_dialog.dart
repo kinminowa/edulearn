@@ -129,7 +129,7 @@ class _Tile extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(option.title,
-                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                       const SizedBox(height: 4),
                       Text(option.description, style: AppText.meta.copyWith(fontSize: 13)),
                     ],

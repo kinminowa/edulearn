@@ -18,7 +18,7 @@ class DashboardHeader extends ConsumerWidget {
     final greeting = Row(
       children: [
         Icon(now.hour < 18 ? Icons.wb_sunny_rounded : Icons.nights_stay_rounded,
-            color: const Color(0xFFF6B524), size: 36),
+            color: AppColors.gold, size: 44),
         const SizedBox(width: 14),
         Flexible(
           child: Column(
@@ -28,7 +28,7 @@ class DashboardHeader extends ConsumerWidget {
               Text('${greetingFor(now)}, ${teacher?.title ?? 'Teacher'}', style: AppText.greeting),
               const SizedBox(height: 2),
               Text("Here's what's happening in your classes today.",
-                  style: AppText.meta.copyWith(fontSize: 13.5)),
+                  style: AppText.meta.copyWith(fontSize: 13)),
             ],
           ),
         ),

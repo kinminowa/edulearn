@@ -14,7 +14,7 @@ class SectionCard extends StatelessWidget {
     this.onAction,
     this.trailing,
     this.showDivider = true,
-    this.padding = const EdgeInsets.fromLTRB(20, 16, 20, 12),
+    this.padding = const EdgeInsets.fromLTRB(24, 18, 24, 12),
   });
 
   final String title;
@@ -35,25 +35,35 @@ class SectionCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            height: 40,
-            child: Row(
+          // The header grows with the text size, and on narrow cards (or with
+          // enlarged text) the action moves under the title.
+          LayoutBuilder(builder: (context, box) {
+            final action = trailing ??
+                (actionLabel == null ? null : LinkButton(label: actionLabel!, onTap: onAction));
+            final inline = box.maxWidth >= MediaQuery.textScalerOf(context).scale(360);
+            final heading = Row(
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 22, color: AppColors.ink),
+                  Icon(icon, size: 20, color: AppColors.ink),
                   const SizedBox(width: 10),
                 ],
                 Expanded(
                   child: Text(title,
                       style: AppText.sectionTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
-                if (trailing != null)
-                  trailing!
-                else if (actionLabel != null)
-                  LinkButton(label: actionLabel!, onTap: onAction),
+                if (action != null && inline) action,
               ],
-            ),
-          ),
+            );
+            return ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 40),
+              child: action == null || inline
+                  ? heading
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [heading, const SizedBox(height: 6), action],
+                    ),
+            );
+          }),
           if (showDivider) const Padding(padding: EdgeInsets.only(top: 8), child: Divider()),
           child,
         ],
@@ -80,12 +90,14 @@ class LinkButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label,
-                style: const TextStyle(
-                    color: AppColors.link, fontWeight: FontWeight.w600, fontSize: 13)),
+            Flexible(
+              child: Text(label,
+                  style: const TextStyle(
+                      color: AppColors.link, fontWeight: FontWeight.w500, fontSize: 12)),
+            ),
             if (showArrow) ...[
               const SizedBox(width: 4),
-              const Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.link),
+              const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.link),
             ],
           ],
         ),
@@ -189,7 +201,7 @@ class InitialsAvatar extends StatelessWidget {
       decoration: BoxDecoration(color: tone.bg, shape: BoxShape.circle),
       child: Text(
         initials,
-        style: TextStyle(color: tone.fg, fontWeight: FontWeight.w800, fontSize: size * 0.34),
+        style: TextStyle(color: tone.fg, fontWeight: FontWeight.w700, fontSize: size * 0.34),
       ),
     );
   }
@@ -208,7 +220,7 @@ Tone toneForName(String name) {
 /// Rounded progress bar (drawn by hand so it looks the same on every
 /// Flutter version).
 class ProgressBar extends StatelessWidget {
-  const ProgressBar({super.key, required this.value, this.color = AppColors.primary, this.height = 9});
+  const ProgressBar({super.key, required this.value, this.color = AppColors.primary, this.height = 8});
 
   final double value;
   final Color color;
@@ -282,7 +294,7 @@ class StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, c) {
       final compact = c.maxWidth < 230;
-      final circle = compact ? 44.0 : 58.0;
+      final circle = compact ? 44.0 : 56.0;
       return Container(
         decoration: AppDecorations.card.copyWith(
           border: Border.all(
@@ -292,9 +304,9 @@ class StatCard extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(12),
             child: Padding(
-              padding: EdgeInsets.all(compact ? 14 : 18),
+              padding: EdgeInsets.all(compact ? 14 : 20),
               child: Row(
                 children: [
                   Container(
@@ -303,7 +315,7 @@ class StatCard extends StatelessWidget {
                     decoration: BoxDecoration(color: tone.bg, shape: BoxShape.circle),
                     child: Icon(icon, color: tone.fg, size: circle * 0.45),
                   ),
-                  SizedBox(width: compact ? 10 : 14),
+                  SizedBox(width: compact ? 10 : 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -312,7 +324,7 @@ class StatCard extends StatelessWidget {
                         Text(label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 2),
                         value.when(
                           data: (v) => Text(v, style: AppText.statValue),
@@ -329,7 +341,7 @@ class StatCard extends StatelessWidget {
                     ),
                   ),
                   if (watermark != null && !compact)
-                    Icon(watermark, size: 30, color: AppColors.muted.withValues(alpha: 0.3)),
+                    Icon(watermark, size: 28, color: AppColors.muted.withValues(alpha: 0.25)),
                 ],
               ),
             ),
@@ -359,7 +371,7 @@ class ResponsiveGrid extends StatelessWidget {
     required this.children,
     this.minItemWidth = 220,
     this.maxColumns = 4,
-    this.spacing = 16,
+    this.spacing = 20,
   });
 
   final List<Widget> children;
@@ -559,17 +571,17 @@ class FilterDropdown<T> extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 18, color: AppColors.inkSoft),
-                const SizedBox(width: 8),
+                Icon(icon, size: 18, color: AppColors.ink),
+                const SizedBox(width: 10),
               ],
               Flexible(
                 child: Text('$prefix${labelOf(value)}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                    style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
               ),
-              const SizedBox(width: 8),
-              const Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: AppColors.inkSoft),
+              const SizedBox(width: 10),
+              const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: AppColors.ink),
             ],
           ),
         ),
