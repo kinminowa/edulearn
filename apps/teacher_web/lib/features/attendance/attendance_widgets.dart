@@ -75,7 +75,7 @@ class _LetterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
           border: Border.all(color: mark.tone.fg, width: 1.5),
         ),
-        child: Text(mark.letter, style: TextStyle(fontSize: size * 0.5, fontWeight: FontWeight.w800, color: mark.tone.fg)),
+        child: Text(mark.letter, style: TextStyle(fontSize: size * 0.5, fontWeight: FontWeight.w700, color: mark.tone.fg)),
       );
 }
 
@@ -261,7 +261,7 @@ class _MarkButton extends StatelessWidget {
                 child: Text(
                   mark.letter,
                   style: TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: selected ? mark.tone.fg : AppColors.muted,
                   ),

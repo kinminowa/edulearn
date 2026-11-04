@@ -292,7 +292,7 @@ class _LeaderRow extends StatelessWidget {
               height: 30,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-              child: Text('$rank', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: fg)),
+              child: Text('$rank', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: fg)),
             ),
             const SizedBox(width: 12),
             InkWell(
@@ -330,7 +330,7 @@ class _LeaderRow extends StatelessWidget {
             SizedBox(
               width: 72,
               child: Text('${_fmt(points)} pts',
-                  textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                  textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
             ),
             const SizedBox(width: 6),
             IconButton(
@@ -704,7 +704,7 @@ class _RulesCard extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(child: Text(r.label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5))),
                   Text('+${settings.pointsFor(r)}',
-                      style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+                      style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.primary)),
                 ],
               ),
             ),

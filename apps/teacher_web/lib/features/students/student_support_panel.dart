@@ -199,7 +199,7 @@ class _Metric extends StatelessWidget {
                   SizedBox(
                     width: 56,
                     child: Text(percent(value),
-                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: ProgressBar(value: value ?? 0, color: barColor)),

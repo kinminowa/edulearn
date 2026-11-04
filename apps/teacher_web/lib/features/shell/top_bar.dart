@@ -47,7 +47,7 @@ class PageHeader extends StatelessWidget {
               Text(title, style: AppText.greeting, maxLines: 1, overflow: TextOverflow.ellipsis),
               if (subtitle != null)
                 Text(subtitle!,
-                    style: AppText.meta.copyWith(fontSize: 13.5),
+                    style: AppText.meta.copyWith(fontSize: 13),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
             ],
@@ -91,16 +91,18 @@ class _ProfileChip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final teacher = ref.watch(teacherProvider).valueOrNull;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+    return Container(
+      height: 48,
+      padding: const EdgeInsets.fromLTRB(4, 0, 10, 0),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           TeacherAvatar(teacher: teacher, size: 40),
           const SizedBox(width: 10),
           Text(teacher?.title ?? 'Teacher',
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
-          const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.inkSoft),
+              style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
+          const SizedBox(width: 10),
+          const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: AppColors.ink),
         ],
       ),
     );
@@ -125,15 +127,15 @@ class TeacherAvatar extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: light ? Colors.white : AppColors.amberSoft,
+        color: light ? AppColors.background : AppColors.primary,
         shape: BoxShape.circle,
       ),
       child: Text(
         teacher?.initials ?? 'T',
         style: TextStyle(
-          fontWeight: FontWeight.w800,
+          fontWeight: light ? FontWeight.w700 : FontWeight.w600,
           fontSize: size * 0.36,
-          color: light ? AppColors.sidebar : AppColors.amber,
+          color: light ? AppColors.sidebar : Colors.white,
         ),
       ),
     );
@@ -253,7 +255,7 @@ class _NotificationsPanelState extends ConsumerState<NotificationsPanel> {
             children: [
               const Expanded(
                 child: Text('Notifications',
-                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               ),
               TextButton(
                 onPressed: () => repo.markAllNotificationsRead(items.valueOrNull ?? const []),

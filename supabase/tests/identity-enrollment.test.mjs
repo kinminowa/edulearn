@@ -417,3 +417,94 @@ test('per-attempt shuffling maps answers back to the private key, and question e
   await asUser('teacher',()=>rpc('reopen_student_attempt',[edit.workId,classroomStudent]));
   assert.equal((await asUser('classroom',()=>rpc('begin_student_activity',[edit.workId,false]))).questions[0].text,'Changed question');
 });
+
+test('attendance is owner-only, roster-checked, never in the future, and upserts one mark per day',async()=>{
+  const today=(await query("select private.school_today()::text as d"))[0].d;
+  const tomorrow=(await query("select (private.school_today()+1)::text as d"))[0].d;
+  const mark=[{studentId:classroomStudent,status:'late',remark:'Bus delay'}];
+  await asUser('otherTeacher',()=>denied(rpc('attendance_sheet',[classroomClass,today])));
+  await asUser('otherTeacher',()=>denied(rpc('save_attendance',[classroomClass,today,mark])));
+  await asUser('classroom',()=>denied(rpc('save_attendance',[classroomClass,today,mark])));
+  await assert.rejects(asUser('teacher',()=>rpc('save_attendance',[classroomClass,tomorrow,mark])),e=>e.code==='22023');
+  await assert.rejects(asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'asleep'}]])),e=>e.code==='22023');
+  await assert.rejects(asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[{studentId:studentId,status:'present'}]])),e=>e.code==='22023');
+  await assert.rejects(asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[]])),e=>e.code==='22023');
+  assert.equal((await asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,mark]))).saved,1);
+  await asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'present',remark:''}]]));
+  const sheet=await asUser('teacher',()=>rpc('attendance_sheet',[classroomClass,today]));
+  const row=sheet.students.find(s=>s.id===classroomStudent);
+  assert.equal(row.status,'present');assert.equal(row.remark,'');assert.equal(row.week.length,5);
+  assert.equal(row.activeThatDay,true,'lesson reads and submissions today count as app activity');
+  assert.ok(sheet.savedAt);
+  assert.equal((await query('select count(*)::int as n from public.attendance where student_id=$1',[classroomStudent]))[0].n,1);
+  await asUser('teacher',()=>denied(query("insert into public.attendance(class_id,student_id,day,status,recorded_by) values($1,$2,current_date,'present',$3)",[classroomClass,classroomStudent,ids.teacher])));
+  await asUser('teacher',async()=>assert.equal((await query('select * from public.attendance')).length,1));
+  await asUser('otherTeacher',async()=>assert.equal((await query('select * from public.attendance')).length,0));
+  await asUser('classroom',async()=>assert.equal((await query('select * from public.attendance')).length,0));
+});
+
+test('reminders reach only the chosen student as pinned posts and refresh their classroom',async()=>{
+  const revision=async()=>(await query('select revision from public.classroom_events where class_id=$1',[classroomClass]))[0]?.revision??0;
+  await asUser('otherTeacher',()=>denied(rpc('send_reminder',[classroomClass,[classroomStudent],'Forged',null])));
+  await asUser('classroom',()=>denied(rpc('send_reminder',[classroomClass,[classroomStudent],'Self',null])));
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'   ',null])),e=>e.code==='22023');
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[],'Hello',null])),e=>e.code==='22023');
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[studentId],'Wrong class',null])),e=>e.code==='22023');
+  const foreignWork=(await query('select id from public.classwork where class_id<>$1 limit 1',[classroomClass]))[0]?.id;
+  if(foreignWork)await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Wrong work',foreignWork])),e=>e.code==='22023');
+  const before=await revision();
+  const sent=await asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent,classroomStudent],'Please finish your quiz today.',classroomWork]));
+  assert.equal(sent.sent,1,'duplicate student ids send once');
+  assert.ok(Number(await revision())>Number(before),'open student apps are told to refresh');
+  const classroom=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  const first=classroom.announcements[0];
+  assert.equal(first.pinned,true);assert.equal(first.title,'Reminder: Classroom quiz');
+  assert.equal(first.body,'Please finish your quiz today.');
+  assert.ok(classroom.items.length>0&&classroom.materials.length>0,'the rest of the classroom is unchanged');
+  await asUser('classroom',async()=>assert.equal((await query('select * from public.reminders')).length,0));
+  await asUser('otherTeacher',async()=>assert.equal((await query('select * from public.reminders')).length,0));
+  await asUser('teacher',async()=>assert.equal((await query('select * from public.reminders')).length,1));
+  await asUser('teacher',()=>denied(query("insert into public.reminders(class_id,student_id,message,sent_by) values($1,$2,'x',$3)",[classroomClass,classroomStudent,ids.teacher])));
+  await query("update public.reminders set created_at=now()-interval '15 days'");
+  const later=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.ok(!later.announcements.some(a=>a.reminder),'reminders older than 14 days drop off');
+});
+
+test('attendance and reminders stay private to their class, student, active teacher and live session',async()=>{
+  const today=(await query("select private.school_today()::text as d"))[0].d;
+  // A classmate in the same class never sees another student's reminder.
+  const mate=await asUser('admin',()=>rpc('provision_student',[classroomClass,'Synthetic Classmate','CLASSROOM-2']));
+  ids.classmate=randomUUID();await query('insert into auth.users(id) values ($1)',[ids.classmate]);
+  await asUser('classmate',()=>rpc('join_student',['CLASSROOM-2',mate.code]));
+  await asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Only for the first student.',null]));
+  const own=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.ok(own.announcements.some(a=>a.body==='Only for the first student.'));
+  const other=await asUser('classmate',()=>rpc('get_student_classroom',[]));
+  assert.ok(!other.announcements.some(a=>a.reminder),'a classmate sees no reminder meant for someone else');
+  // Students cannot open the attendance sheet; signed-out callers cannot call any of the three.
+  await asUser('classroom',()=>denied(rpc('attendance_sheet',[classroomClass,today])));
+  await asUser(null,()=>denied(rpc('attendance_sheet',[classroomClass,today])),'anon');
+  await asUser(null,()=>denied(rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'present'}]])),'anon');
+  await asUser(null,()=>denied(rpc('send_reminder',[classroomClass,[classroomStudent],'x',null])),'anon');
+  // A deactivated teacher loses access to their own class.
+  await query('update public.profiles set active=false where user_id=$1',[ids.teacher]);
+  try{
+    await asUser('teacher',()=>denied(rpc('attendance_sheet',[classroomClass,today])));
+    await asUser('teacher',()=>denied(rpc('send_reminder',[classroomClass,[classroomStudent],'Still here?',null])));
+  }finally{await query('update public.profiles set active=true where user_id=$1',[ids.teacher]);}
+  // A reminder may only cite published work the chosen students can see, or its title would leak.
+  const draft=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Unreleased draft','quiz','draft',{},classroomQuestions,null,null]));
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Coming soon',draft.workId])),e=>e.code==='22023');
+  const onlyFirst=await asUser('teacher',()=>rpc('save_classwork',[classroomClass,'Just for one student','quiz','published',
+    {assignedStudentIds:[classroomStudent]},classroomQuestions,null,null]));
+  await assert.rejects(asUser('teacher',()=>rpc('send_reminder',[classroomClass,[mate.studentId],'Do this',onlyFirst.workId])),e=>e.code==='22023');
+  assert.equal((await asUser('teacher',()=>rpc('send_reminder',[classroomClass,[classroomStudent],'Do this',onlyFirst.workId]))).sent,1);
+  // A revoked teacher session reads nothing from either table, even with direct queries.
+  await asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'present'}]]));
+  await query("select set_config('request.jwt.claims',$1,false)",[JSON.stringify({sub:ids.teacher,session_id:randomUUID(),role:'authenticated',app_metadata:{role:'teacher'}})]);
+  await db.exec('set role authenticated');
+  try{
+    assert.equal((await query('select * from public.attendance')).length,0,'revoked session reads no attendance');
+    assert.equal((await query('select * from public.reminders')).length,0,'revoked session reads no reminders');
+  }finally{await db.exec('reset role');}
+});
