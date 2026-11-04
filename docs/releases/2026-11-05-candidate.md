@@ -2,7 +2,7 @@
 
 ## Candidate
 
-- Source: the release branch based on `origin/main` at `85fbda0`, with the release tooling and version changes in this branch. Record the final full commit SHA before building.
+- Source: the release branch based on `origin/main` at `85fbda0`, with `origin/supabase-migration` merged for the current teacher/admin portals and Supabase fixes. Record the final full commit SHA before building.
 - Scope: the October 28 app and portal changes, the later admin roster and selected-student quiz fixes, and the connected Supabase classroom pilot. Q2 lesson placement proposals remain unchanged pending a device playthrough.
 - Android version: `0.1.0+22`, package `ph.edulearn.edulearn`. Expected split version codes: ARM64 `2022`, ARMv7 `1022`.
 - Tag: `classroom-pilot-v0.1.0-22`. The existing `0.1.0+4` release and live manifest are separate and must remain intact.
@@ -28,7 +28,7 @@ Expected public URLs after publication:
 ## Current evidence and blockers
 
 - The live `0.1.0+4` pages, manifest, GitHub asset metadata, and redirects passed the read-only checker on 5 November. The checker did not download and hash the full APKs.
-- Local Node suites passed: Supabase 58, student functions 37, teacher functions 7, student web logic 47, release-version 2, and Firebase compatibility 2. Firestore rules passed 11 emulator cases.
+- Local Node suites passed: Supabase 61 on the integrated source, student functions 37, teacher functions 7, student web logic 47, release-version 2, and Firebase compatibility 2. Firestore rules passed 11 emulator cases. The Firebase emulator integration suite passed 12 cases before the branch merge; the merge did not change either function codebase it exercised.
 - The full repository verification entry point requires Node 22; this terminal has Node 24. Flutter cannot write `C:\flutter\bin\cache\lockfile` under the current filesystem restrictions. No build 22 APK or portal bundle has been verified.
 - `claude -p` was invoked for an independent teacher/admin and release review but returned `ECONNREFUSED`; there is no Claude assessment.
 - GitHub Actions could not be queried through the CLI because its API connection was blocked. ADB could not start its daemon, so current phone availability is unknown.
