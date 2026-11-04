@@ -1,17 +1,61 @@
-import {cp,mkdir,readFile,writeFile,stat} from 'node:fs/promises';
+import {cp,mkdir,readFile,writeFile,stat,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {releaseTag} from './release-version.mjs';
 const root=new URL('../',import.meta.url),out=new URL('work/live-web/',root);
 const published=JSON.parse(await readFile(new URL('work/android-release.json',root),'utf8'));
+const candidate=JSON.parse(await readFile(new URL('work/release-candidate.json',root),'utf8'));
+const webBuild=JSON.parse(await readFile(new URL('work/web-build.json',root),'utf8'));
+const pubspec=await readFile(new URL('apps/student_app/pubspec.yaml',root),'utf8');
+const version=pubspec.match(/^version:\s*(\S+)/m)?.[1];
+assert.equal(candidate.version,version);
+assert.equal(published.version,version);
+assert.equal(published.tag,releaseTag(version));
+assert.equal(published.sourceCommit,candidate.sourceCommit);
+assert.equal(webBuild.sourceCommit,candidate.sourceCommit,'Portal bundles must come from the APK source commit');
+assert.equal(webBuild.version,version);
+const head=spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true});
+assert.equal(head.status,0);
+assert.equal(head.stdout.trim(),candidate.sourceCommit,'Source commit changed after the release builds');
+assert.equal(published.assets?.length,2,'Two matching release assets are required');
+for(const artifact of candidate.artifacts){
+  const asset=published.assets.find(item=>item.name===artifact.file);
+  assert.ok(asset,`Missing release asset: ${artifact.file}`);
+  assert.equal(asset.url,`https://github.com/kinminowa/edulearn-downloads/releases/download/${published.tag}/${artifact.file}`);
+}
+await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
-for(const app of ['teacher','admin'])await cp(new URL(`apps/${app}_web/build/web/`,root),new URL(`${app}/`,out),{recursive:true});
+for(const app of ['teacher','admin']){
+  const bundle=webBuild.bundles.find(item=>item.app===app);
+  assert.ok(bundle,`Missing ${app} build record`);
+  for(const name of ['main.dart.js','main.dart.wasm']){
+    const bytes=await readFile(new URL(`apps/${app}_web/build/web/${name}`,root));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),bundle.files[name],
+      `${app} ${name} changed after build`);
+  }
+  await cp(new URL(`apps/${app}_web/build/web/`,root),new URL(`${app}/`,out),{recursive:true});
+}
 await mkdir(new URL('downloads/',out),{recursive:true});
 const artifacts=[];
 for(const [abi,name] of [['arm64-v8a','edulearn-android.apk'],['armeabi-v7a','edulearn-android-32bit.apk']]){
   const source=new URL(`apps/student_app/build/app/outputs/flutter-apk/app-${abi}-release.apk`,root);
   const destination=new URL(`downloads/${name}`,out);await cp(source,destination);
-  artifacts.push({file:name,abi,bytes:(await stat(source)).size,sha256:createHash('sha256').update(await readFile(source)).digest('hex')});
+  const verified=candidate.artifacts.find(item=>item.file===name);
+  artifacts.push({file:name,abi,bytes:(await stat(source)).size,
+    sha256:createHash('sha256').update(await readFile(source)).digest('hex'),
+    versionCode:verified.versionCode,versionName:verified.versionName,
+    certificateSha256:verified.certificateSha256});
 }
-await writeFile(new URL('release.json',out),JSON.stringify({version:'0.1.0+4',backend:'Supabase',scope:'connected-classroom-pilot',builtAt:new Date().toISOString(),artifacts},null,2));
+for(const artifact of artifacts){
+  const verified=candidate.artifacts.find(item=>item.file===artifact.file);
+  assert.deepEqual(artifact,{file:verified.file,abi:verified.abi,bytes:verified.bytes,
+    sha256:verified.sha256,versionCode:verified.versionCode,versionName:verified.versionName,
+    certificateSha256:verified.certificateSha256});
+}
+await writeFile(new URL('release.json',out),JSON.stringify({version,sourceCommit:candidate.sourceCommit,
+  package:candidate.package,backend:'Supabase',scope:'connected-classroom-pilot',
+  builtAt:new Date().toISOString(),artifacts},null,2));
 await writeFile(new URL('index.html',out),`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="/teacher/favicon.png">
@@ -24,6 +68,12 @@ await writeFile(new URL('index.html',out),`<!doctype html>
 <article><h2>For teachers</h2><p>Publish lessons and assessments, follow student progress, and give feedback using your approved teacher account.</p><a class="button" href="/teacher/">Open teacher portal</a></article>
 <article><h2>For administrators</h2><p>Manage teacher accounts, classes, student enrollment, and class requests in your school workspace.</p><a class="button" href="/admin/">Open admin portal</a></article></section>
 <aside><strong>First release</strong><p class="small">Includes enrollment, text and PDF lessons, quizzes, grading, and game progress. Attendance, messaging, schedules, rewards management, and school-wide report exports are planned for later releases.</p><p class="small">To install, open the APK on your Android phone and allow your browser to install it if prompted. An internet connection is required for classroom updates.</p></aside><footer>EduLearn · Classroom pilot · Android version 0.1.0 (4)</footer></main></html>`);
+const indexPath=new URL('index.html',out);
+const index=await readFile(indexPath,'utf8');
+await writeFile(indexPath,index
+  .replace('<strong>First release</strong>','<strong>Classroom pilot</strong>')
+  .replace('Android version 0.1.0 (4)',`Android version ${version.replace('+',' (build ')}`+')')
+  .replace('Attendance, messaging, schedules, rewards management, and school-wide report exports are planned for later releases.','Attendance, reminders, and classroom stream posts are included; other management features vary by role.'));
 const config={hosting:{site:'edulearn-students-6f82',public:'live-web',ignore:['firebase-live-hosting.json','**/.*','**/node_modules/**','**/*.apk'],
   headers:[{source:'**',headers:[{key:'Cache-Control',value:'no-cache'},{key:'X-Content-Type-Options',value:'nosniff'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'}]},
     {source:'/game-settings/**',headers:[{key:'Access-Control-Allow-Origin',value:'*'}]},

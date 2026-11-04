@@ -3,6 +3,32 @@ import {spawnSync} from 'node:child_process';
 import {readFile,writeFile,stat} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {releaseTag} from './release-version.mjs';
+const root=new URL('../',import.meta.url);
+const candidate=JSON.parse(await readFile(new URL('work/release-candidate.json',root),'utf8'));
+const pubspec=await readFile(new URL('apps/student_app/pubspec.yaml',root),'utf8');
+const version=pubspec.match(/^version:\s*(\S+)/m)?.[1];
+assert.equal(candidate.version,version,'Candidate version must match pubspec');
+assert.match(candidate.sourceCommit,/^[0-9a-f]{40}$/);
+assert.equal(candidate.artifacts?.length,2,'Exactly two verified APKs are required');
+assert.equal(candidate.package,'ph.edulearn.edulearn');
+assert.equal(candidate.expectedCertificate,'4c2f4651178cdf782c0a2dbc8715b782be1ae2dcdc61f9f76577ef93de1120a8');
+const git=(...args)=>spawnSync('git',args,{cwd:root,encoding:'utf8',windowsHide:true});
+assert.equal(git('rev-parse','HEAD').stdout.trim(),candidate.sourceCommit,'Source commit changed after APK build');
+assert.equal(git('status','--porcelain').stdout.trim(),'','Working tree must be clean');
+const tag=releaseTag(version);
+for(const [abi,name] of [['arm64-v8a','edulearn-android.apk'],['armeabi-v7a','edulearn-android-32bit.apk']]){
+  const artifact=candidate.artifacts?.find(item=>item.abi===abi&&item.file===name);
+  assert.ok(artifact,`Missing verified candidate artifact: ${name}`);
+  assert.equal(artifact.certificateSha256,candidate.expectedCertificate);
+  assert.equal(artifact.versionName,version.split('+')[0]);
+  assert.equal(artifact.versionCode,Number(version.split('+')[1])+(abi==='arm64-v8a'?2000:1000));
+  const path=new URL(`apps/student_app/build/app/outputs/flutter-apk/app-${abi}-release.apk`,root);
+  assert.equal((await stat(path)).size,artifact.bytes);
+  const hash=createHash('sha256');for await(const chunk of createReadStream(path))hash.update(chunk);
+  assert.equal(hash.digest('hex'),artifact.sha256,`APK changed after verification: ${name}`);
+}
 const result=spawnSync('git',['credential','fill'],{input:'protocol=https\nhost=github.com\n\n',encoding:'utf8',windowsHide:true,env:{...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never'}});
 const token=result.stdout?.split(/\r?\n/).find(line=>line.startsWith('password='))?.slice(9);
 if(result.status!==0||!token)throw Error('No existing GitHub sign-in is available.');
@@ -13,47 +39,54 @@ async function api(path,options={}){
   return response.status===204?null:response.json();
 }
 const repo=await api('/repos/kinminowa/edulearn');
-if(process.argv.includes('--refresh')){
-  const release=await api('/repos/kinminowa/edulearn-downloads/releases/tags/classroom-pilot-v0.1.0-4');
-  const output={release:release.html_url,assets:release.assets.map(asset=>({name:asset.name,url:asset.browser_download_url}))};
-  await writeFile(new URL('../work/android-release.json',import.meta.url),JSON.stringify(output,null,2));
-  console.log(JSON.stringify(output,null,2));
-}else if(process.argv.includes('--check')){
-  console.log(JSON.stringify({repository:repo.full_name,private:repo.private,canPublish:repo.permissions?.push===true}));
-}else{
+assert.equal(repo.private,true,'Source repository must remain private');
+assert.equal(repo.permissions?.push,true,'GitHub sign-in cannot publish');
+if(process.argv.includes('--check')){
+  console.log(JSON.stringify({repository:repo.full_name,version,tag,sourceCommit:candidate.sourceCommit,canPublish:true}));
+}else if(process.argv.includes('--prepare')||process.argv.includes('--publish')){
   // A separate public binary-only repository keeps the application source private.
-  let downloads;
-  const lookup=await fetch('https://api.github.com/repos/kinminowa/edulearn-downloads',{headers});
-  if(lookup.status===404){
-    downloads=await api('/user/repos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'edulearn-downloads',description:'Official EduLearn signed Android classroom pilot downloads. Binary distribution only.',private:false,auto_init:true})});
-  }else if(lookup.ok){downloads=await lookup.json();}else{throw Error(`Download repository lookup failed: HTTP ${lookup.status}`);}
+  const downloads=await api('/repos/kinminowa/edulearn-downloads');
   if(downloads.private||!downloads.permissions?.push)throw Error('Download repository must be public and writable by the signed-in owner.');
   const endpoint='/repos/kinminowa/edulearn-downloads/releases';
-  const tag='classroom-pilot-v0.1.0-4';
   let release=(await api(endpoint+'?per_page=100')).find(r=>r.tag_name===tag);
-  if(!release)release=await api(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag_name:tag,target_commitish:downloads.default_branch,name:'EduLearn Home and gameplay settings 0.1.0 (4)',draft:true,prerelease:true,body:'Centered Home character caption, edge-free soft glow, and chapter-map artwork rendered from the new settings. Updated Home screen and q1_gameplay_setting through q4_gameplay_setting, including Q1 frame removal and distance-matched walk animation playback. Signed Android pilot connected to the live Supabase classroom. Android 7 or newer. Use the ARM64 APK for most phones; ARMv7 is for older 32-bit phones. Includes enrollment, lessons, quizzes, grading, and game progress. Attendance, messaging, schedules, rewards management, and school-wide exports are deferred. Web portals: https://edulearn-students-6f82.web.app/ . Browser and physical-phone acceptance remains outstanding.'})});
+  if(process.argv.includes('--prepare')){
+    assert.ok(!release||(release.draft&&release.body?.includes(candidate.sourceCommit)),
+      `Tag ${tag} belongs to a different or published release`);
+    if(!release)release=await api(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      tag_name:tag,target_commitish:downloads.default_branch,name:`EduLearn classroom pilot ${version}`,
+      draft:true,prerelease:true,
+      body:`EduLearn connected classroom pilot ${version}.\nSource commit: ${candidate.sourceCommit}\nIncludes the 28 October app and portal changes and later fixes. Android 7 or newer. Use ARM64 for most phones or ARMv7 for older 32-bit phones. Physical public-download acceptance remains required.`,
+    })});
+  }else{
+    assert.ok(release?.draft,'Only a prepared draft may be published');
+    assert.ok(release.body?.includes(candidate.sourceCommit),'Draft source commit differs from candidate');
+    assert.equal(release.assets?.length,2,'Draft must contain exactly two APK assets');
+  }
   const uploaded=[];
   for(const [abi,name] of [['arm64-v8a','edulearn-android.apk'],['armeabi-v7a','edulearn-android-32bit.apk']]){
     const path=new URL(`../apps/student_app/build/app/outputs/flutter-apk/app-${abi}-release.apk`,import.meta.url);
     const bytes=(await stat(path)).size;
     const hash=createHash('sha256');for await(const chunk of createReadStream(path))hash.update(chunk);
     const digest='sha256:'+hash.digest('hex');
+    const verified=candidate.artifacts.find(artifact=>artifact.abi===abi);
+    assert.equal(bytes,verified.bytes);
+    assert.equal(digest,`sha256:${verified.sha256}`);
     const existing=release.assets.find(asset=>asset.name===name);
-    if(existing?.state==='uploaded'&&existing.size===bytes&&existing.digest===digest){uploaded.push({name,url:existing.browser_download_url});continue;}
-    const replacePublished=existing&&!release.draft;
-    const uploadName=replacePublished?name.replace(/\.apk$/,'.pending.apk'):name;
-    if(existing&&!replacePublished)await api(`/repos/kinminowa/edulearn-downloads/releases/assets/${existing.id}`,{method:'DELETE'});
-    console.log(`Uploading ${name} (${Math.round(bytes/1048576)} MB) as a stream...`);
-    let asset=await api(release.upload_url.split('{')[0]+`?name=${uploadName}`,{method:'POST',headers:{'Content-Type':'application/vnd.android.package-archive','Content-Length':String(bytes)},body:createReadStream(path,{highWaterMark:65536}),duplex:'half'});
-    if(asset.digest!==digest)throw Error('Uploaded Android file failed SHA-256 verification');
-    if(replacePublished){
-      await api(`/repos/kinminowa/edulearn-downloads/releases/assets/${existing.id}`,{method:'DELETE'});
-      asset=await api(`/repos/kinminowa/edulearn-downloads/releases/assets/${asset.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+    if(existing){
+      assert.equal(existing.size,bytes,`Existing asset size differs: ${name}`);
+      assert.equal(existing.digest,digest,`Existing asset hash differs: ${name}`);
+      uploaded.push({name,url:existing.browser_download_url});continue;
     }
+    assert.ok(process.argv.includes('--prepare'),`Draft is missing ${name}`);
+    console.log(`Uploading ${name} (${Math.round(bytes/1048576)} MB) as a stream...`);
+    const asset=await api(release.upload_url.split('{')[0]+`?name=${name}`,{method:'POST',headers:{'Content-Type':'application/vnd.android.package-archive','Content-Length':String(bytes)},body:createReadStream(path,{highWaterMark:65536}),duplex:'half'});
+    if(asset.digest!==digest)throw Error('Uploaded Android file failed SHA-256 verification');
     uploaded.push({name,url:asset.browser_download_url});
   }
-  const published=await api(`${endpoint}/${release.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({draft:false})});
-  const output={release:published.html_url,assets:published.assets.map(asset=>({name:asset.name,url:asset.browser_download_url}))};
+  if(process.argv.includes('--publish'))release=await api(`${endpoint}/${release.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({draft:false})});
+  const output={version,tag,sourceCommit:candidate.sourceCommit,draft:release.draft,release:release.html_url,assets:uploaded};
   await writeFile(new URL('../work/android-release.json',import.meta.url),JSON.stringify(output,null,2));
   console.log(JSON.stringify(output,null,2));
+}else{
+  throw Error('Choose --check, --prepare, or --publish explicitly.');
 }

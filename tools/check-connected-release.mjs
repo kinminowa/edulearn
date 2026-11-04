@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {releaseTag} from './release-version.mjs';
+import {createHash} from 'node:crypto';
 const site='https://edulearn-students-6f82.web.app';
 const checks=[];
 for(const app of ['', '/teacher/','/admin/']){
@@ -38,7 +39,16 @@ for(const artifact of manifest.artifacts){
   assert.equal(redirect.status,302);assert.equal(redirect.headers.get('location'),asset.browser_download_url);
   const download=await fetch(asset.browser_download_url,{method:'HEAD',signal:AbortSignal.timeout(60000)});
   assert.equal(download.status,200);assert.equal(Number(download.headers.get('content-length')),artifact.bytes);
-  checks.push({download:artifact.file,http:200,checksumVerified:true});
+  if(process.argv.includes('--full-download')){
+    const response=await fetch(site+`/downloads/${artifact.file}`,{signal:AbortSignal.timeout(900000)});
+    assert.equal(response.status,200);
+    const hash=createHash('sha256');
+    let bytes=0;
+    for await(const chunk of response.body){hash.update(chunk);bytes+=chunk.length;}
+    assert.equal(bytes,artifact.bytes,'Downloaded APK size differs from manifest');
+    assert.equal(hash.digest('hex'),artifact.sha256,'Downloaded APK hash differs from manifest');
+  }
+  checks.push({download:artifact.file,http:200,metadataChecksumVerified:true,downloadHashVerified:process.argv.includes('--full-download')});
 }
 const report={checkedAt:new Date().toISOString(),checks};
 await writeFile(new URL('../work/connected-release-verification.json',import.meta.url),JSON.stringify(report,null,2));
