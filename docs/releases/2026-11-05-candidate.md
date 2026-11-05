@@ -46,3 +46,16 @@ The candidate source SHA and artifact hashes are recorded by the verification sc
 - `claude -p` was invoked for an independent teacher/admin and release review but returned `ECONNREFUSED`; there is no Claude assessment.
 - GitHub Actions could not be queried through the CLI because its API connection was blocked. ADB could not start its daemon, so current phone availability is unknown.
 - The release scripts now refuse an older or differently labeled tag and require exact candidate hashes. No draft release, Hosting deploy, or public publication has occurred.
+
+## Publication result for build 23 (5 November 2026)
+
+- Source `f5c34cb0100807e10476398ec3d4fed3e3ca6958`, version `0.1.0+23`. GitHub CI run 41978611463 passed both jobs (`checks`, `integration`).
+- `verify-android-release` passed for both APKs: package `ph.edulearn.edulearn`, version codes ARM64 `2023` and ARMv7 `1023`, release certificate `4c2f4651…1120a8`.
+  - ARM64 SHA-256: `10a2a64b498f4f762f6358490ca3ecab8a191da2dd77920ffb6e58319140a7cd`
+  - ARMv7 SHA-256: `83217fdb7e855faf172db9b3010557b238c481362c15e34fb3f52746aaa018a1`
+- Both portal bundles were built from the same commit. The writable SDK overlay was missing `flutter_service_worker.js`, which was copied in from the installed Flutter 3.41.6 SDK. No source change was involved.
+- Release `classroom-pilot-v0.1.0-23` is published. GitHub reported asset digests that match the verified hashes.
+- Hosting was deployed from `work/live-web`. `check-connected-release --full-download` passed: `/`, `/teacher/` and `/admin/` return 200; `release.json` reports `0.1.0+23` at the candidate commit; both download redirects serve APKs whose full-download hashes match.
+- The attached TECNO KL5 was upgraded in place from code 2022 to 2023 using the APK downloaded from the public GitHub URL. The installed `base.apk` hash matches the ARM64 hash above, and a cold launch reached `MainActivity` with no crash.
+- **Still outstanding:** a hands-on phone check of sign-in, opening a teacher lesson, gameplay, saving progress, and a cold restart with progress intact. Distribution is not complete until that passes.
+- The build 22 draft is still unpublished and has not yet been deleted.
