@@ -467,7 +467,7 @@ class _UpcomingCard extends StatelessWidget {
                         child: Column(children: [
                           Text(DateFormat('MMM').format(e.date).toUpperCase(),
                               style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: e.kind.tone.fg)),
-                          Text('${e.date.day}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: e.kind.tone.fg)),
+                          Text('${e.date.day}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: e.kind.tone.fg)),
                         ]),
                       ),
                       const SizedBox(width: 12),
@@ -542,7 +542,7 @@ class _MissingDeadlines extends ConsumerWidget {
           const Text('No overdue submissions. 🎉')
         else ...[
           Row(children: [
-            Text('$total', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.red)),
+            Text('$total', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.red)),
             const SizedBox(width: 10),
             const Expanded(child: Text('overdue submissions', style: TextStyle(color: AppColors.red, fontWeight: FontWeight.w600))),
             OutlinedButton(

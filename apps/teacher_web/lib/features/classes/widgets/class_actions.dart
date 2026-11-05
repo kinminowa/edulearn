@@ -122,7 +122,7 @@ class ClassCodeChip extends StatelessWidget {
               children: [
                 Text('Class code', style: AppText.meta.copyWith(fontSize: 11)),
                 Text(classRoom.classCode.isEmpty ? 'Pending' : classRoom.classCode,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
               ],
             ),
           ),

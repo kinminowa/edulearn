@@ -1,0 +1,22 @@
+// Build signed APKs and bind the exact inputs to their resulting bytes.
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {readFile,writeFile} from 'node:fs/promises';
+import {sha256} from './release-files.mjs';
+const root=new URL('../',import.meta.url);
+const git=(...args)=>{const r=spawnSync('git',args,{cwd:root,encoding:'utf8',windowsHide:true});assert.equal(r.status,0);return r.stdout.trim();};
+assert.equal(git('status','--porcelain'),'','Commit source changes before building');
+const sourceCommit=git('rev-parse','HEAD');
+const version=(await readFile(new URL('apps/student_app/pubspec.yaml',root),'utf8')).match(/^version:\s*(\S+)/m)?.[1];
+const clientConfigSha256=sha256(await readFile(new URL('supabase/client.local.json',root)));
+const flutterRoot=process.env.FLUTTER_ROOT;
+const executable=flutterRoot?`${flutterRoot}/bin/cache/dart-sdk/bin/dart.exe`:'C:/flutter/bin/flutter.bat';
+const prefix=flutterRoot?[`--packages=${flutterRoot}/packages/flutter_tools/.dart_tool/package_config.json`,`${flutterRoot}/bin/cache/flutter_tools.snapshot`]:[];
+const result=spawnSync(executable,[...prefix,'build','apk','--release','--no-pub','--no-version-check','--split-per-abi','--target-platform','android-arm,android-arm64',`--build-number=${version.split('+')[1]}`,'--dart-define-from-file=../../supabase/client.local.json'],{cwd:new URL('apps/student_app/',root),shell:!flutterRoot,stdio:'inherit',windowsHide:true});
+assert.equal(result.status,0,'Android build failed');
+assert.equal(git('rev-parse','HEAD'),sourceCommit);
+assert.equal(git('status','--porcelain'),'');
+assert.equal(sha256(await readFile(new URL('supabase/client.local.json',root))),clientConfigSha256,'Client config changed during build');
+const artifacts={};
+for(const abi of ['arm64-v8a','armeabi-v7a'])artifacts[abi]=sha256(await readFile(new URL(`apps/student_app/build/app/outputs/flutter-apk/app-${abi}-release.apk`,root)));
+await writeFile(new URL('work/android-build.json',root),JSON.stringify({sourceCommit,version,clientConfigSha256,builtAt:new Date().toISOString(),artifacts},null,2));

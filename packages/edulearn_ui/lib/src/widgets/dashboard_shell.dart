@@ -13,12 +13,16 @@ class DashboardShell extends StatefulWidget {
     required this.navigationBuilder,
     required this.child,
     this.badgeCount = 0,
+    this.initiallyExpanded = false,
   });
   final String workspace, section, preferenceKey;
   final Widget Function(BuildContext context, VoidCallback onNavigate)
   navigationBuilder;
   final Widget child;
   final int badgeCount;
+
+  /// Desktop sidebar state before the user has saved a choice.
+  final bool initiallyExpanded;
   @override
   State<DashboardShell> createState() => _DashboardShellState();
 }
@@ -76,7 +80,7 @@ class _DashboardShellState extends State<DashboardShell> {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final mobile = constraints.maxWidth < Breakpoints.wide;
-      final desktopOpen = expanded ?? false;
+      final desktopOpen = expanded ?? widget.initiallyExpanded;
       if (!mobile && drawerOpen) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && drawerOpen) setState(() => drawerOpen = false);

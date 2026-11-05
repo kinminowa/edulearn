@@ -10,5 +10,5 @@ const denied=await fetch(`${config.SUPABASE_URL}/rest/v1/rpc/create_class`,{
     teacher_id:'00000000-0000-0000-0000-000000000000',grade_level:4,section:'Unauthenticated probe',subject:'AP',
   }),signal:AbortSignal.timeout(15000)});
 if(![401,403].includes(denied.status))throw Error(`Unauthenticated class creation was not denied: HTTP ${denied.status}`);
-console.log(JSON.stringify({authReachable:true,anonymousStudentSignIn:settings.external?.anonymous??false,
+console.log(JSON.stringify({authReachable:true,anonymousStudentSignIn:settings.external?.anonymous_users??false,
   unauthenticatedClassCreationDenied:true},null,2));

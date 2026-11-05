@@ -131,7 +131,7 @@ class _AdminClassesPageState extends ConsumerState<AdminClassesPage> {
                 ),
               ],
             );
-            if (box.maxWidth < 1100) {
+            if (box.maxWidth < MediaQuery.textScalerOf(context).scale(1100)) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [search, const SizedBox(height: 10), filters],
@@ -179,7 +179,7 @@ class _AdminClassesPageState extends ConsumerState<AdminClassesPage> {
             compact: (c) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(children: [Expanded(child: _ClassName(classRoom: c)), CodeChip(c.classCode)]),
+                Row(children: [Expanded(child: _ClassName(classRoom: c)), Flexible(child: CodeChip(c.classCode))]),
                 const SizedBox(height: 8),
                 Text(
                   '${byTeacher[c.teacherId]?.displayName ?? 'Unassigned'} · ${c.studentCount} students · '
@@ -229,11 +229,13 @@ class _Actions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // Wraps the menu under the button when the table cell is narrow.
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         OutlinedButton(onPressed: () => showEditClassDialog(context, classRoom), child: const Text('Edit')),
-        const SizedBox(width: 6),
         AdminClassMenu(
           classRoom: classRoom,
           onStudents: () => context.go(AdminRoutes.students(classId: classRoom.id)),

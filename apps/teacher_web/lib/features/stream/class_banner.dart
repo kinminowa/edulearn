@@ -53,7 +53,7 @@ class ClassBanner extends StatelessWidget {
                     Text(c.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTheme.font(size: narrow ? 26 : 34, weight: FontWeight.w800, color: white)),
+                        style: AppTheme.font(size: narrow ? 26 : 34, weight: FontWeight.w700, color: white)),
                     Text(c.subject,
                         style: AppTheme.font(size: narrow ? 16 : 20, weight: FontWeight.w600, color: white)),
                     const SizedBox(height: 8),

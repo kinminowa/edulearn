@@ -5,7 +5,8 @@ param([switch]$Integration)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $studentFunctions = Join-Path $root 'apps/student_app/firebase/functions'
-$nodeMajor = node -p 'process.versions.node.split(".")[0]'
+$nodeVersion = node --version
+$nodeMajor = ([regex]::Match($nodeVersion, '^v(\d+)\.')).Groups[1].Value
 if ($LASTEXITCODE -ne 0 -or $nodeMajor -ne '22') { throw 'Verification requires Node 22. Select that runtime before running this script.' }
 New-Item -ItemType Directory -Force -Path (Join-Path $root 'work') | Out-Null
 $results = @()

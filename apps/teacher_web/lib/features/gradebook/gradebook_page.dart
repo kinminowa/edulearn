@@ -289,7 +289,7 @@ class _BoardState extends ConsumerState<_Board> {
         decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
         child: Text(
           s.showLetters && g != null ? '${_pct(p)} ${g.letter}' : _pct(p),
-          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5, color: color),
+          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, color: color),
         ),
       );
     }
@@ -628,6 +628,6 @@ class _LetterBox extends StatelessWidget {
         height: 26,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: Color(level.color).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(6)),
-        child: Text(level.letter, style: TextStyle(fontWeight: FontWeight.w800, color: Color(level.color))),
+        child: Text(level.letter, style: TextStyle(fontWeight: FontWeight.w700, color: Color(level.color))),
       );
 }

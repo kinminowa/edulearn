@@ -34,7 +34,7 @@ class MessageInfoPane extends ConsumerWidget {
         children: [
           ConversationAvatar(conversation: c, size: 64),
           const SizedBox(height: 10),
-          Text(c.title, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          Text(c.title, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
           const SizedBox(height: 2),
           Text(subtitle, textAlign: TextAlign.center, style: AppText.meta.copyWith(fontSize: 12.5)),
         ],
@@ -48,7 +48,7 @@ class MessageInfoPane extends ConsumerWidget {
             decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(12)),
             child: Column(
               children: [
-                Text(value, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: color ?? AppColors.ink)),
+                Text(value, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: color ?? AppColors.ink)),
                 const SizedBox(height: 2),
                 Text(label, style: AppText.meta.copyWith(fontSize: 11)),
               ],

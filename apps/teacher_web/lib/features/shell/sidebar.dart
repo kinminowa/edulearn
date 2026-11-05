@@ -74,10 +74,10 @@ class Sidebar extends ConsumerWidget {
                         child: Text(
                           group.$1,
                           style: const TextStyle(
-                            color: Color(0xFFBBD7C7),
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: .6,
+                            color: AppColors.sidebarMuted,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 1,
                           ),
                         ),
                       ),
@@ -96,11 +96,11 @@ class Sidebar extends ConsumerWidget {
                 ],
               ),
             ),
-            const Divider(color: Colors.white24, height: 1),
+            const Divider(color: Color(0x29FFFFFF), height: 1, indent: 12, endIndent: 12),
             ProfileMenu(
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: compact ? 12 : 16,
+                  horizontal: compact ? 12 : 20,
                   vertical: 14,
                 ),
                 child: Row(
@@ -108,7 +108,7 @@ class Sidebar extends ConsumerWidget {
                       ? MainAxisAlignment.center
                       : MainAxisAlignment.start,
                   children: [
-                    TeacherAvatar(teacher: teacher, size: 38, light: true),
+                    TeacherAvatar(teacher: teacher, size: 36, light: true),
                     if (!compact) ...[
                       const SizedBox(width: 10),
                       Expanded(
@@ -121,15 +121,15 @@ class Sidebar extends ConsumerWidget {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w600,
                                 fontSize: 13,
                               ),
                             ),
                             const Text(
                               'Teacher',
                               style: TextStyle(
-                                color: Colors.white70,
-                                fontSize: 11.5,
+                                color: AppColors.sidebarMuted,
+                                fontSize: 11,
                               ),
                             ),
                           ],
@@ -137,7 +137,8 @@ class Sidebar extends ConsumerWidget {
                       ),
                       const Icon(
                         Icons.keyboard_arrow_down_rounded,
-                        color: Colors.white70,
+                        size: 18,
+                        color: Colors.white,
                       ),
                     ],
                   ],
@@ -163,7 +164,7 @@ class _Brand extends StatelessWidget {
         Icon(
           Icons.school_rounded,
           color: AppColors.gold,
-          size: compact ? 36 : 48,
+          size: compact ? 36 : 56,
         ),
         if (!compact) ...[
           const SizedBox(height: 6),
@@ -171,17 +172,18 @@ class _Brand extends StatelessWidget {
             'EDULEARN',
             style: AppTheme.font(
               size: 21,
-              weight: FontWeight.w800,
+              weight: FontWeight.w700,
               color: AppColors.gold,
-            ).copyWith(letterSpacing: 0.6),
+            ).copyWith(letterSpacing: 0.5, height: 1),
           ),
+          const SizedBox(height: 6),
           Text(
             'TEACHER DASHBOARD',
             style: AppTheme.font(
-              size: 9.5,
-              weight: FontWeight.w700,
-              color: AppColors.gold.withValues(alpha: 0.85),
-            ).copyWith(letterSpacing: 0.8),
+              size: 10,
+              weight: FontWeight.w600,
+              color: AppColors.gold,
+            ).copyWith(letterSpacing: 1),
           ),
         ],
       ],
@@ -208,74 +210,71 @@ class _NavTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected
-        ? Colors.white
-        : Colors.white.withValues(alpha: 0.86);
+    final color = selected ? Colors.white : AppColors.sidebarText;
     final tile = Semantics(
       selected: selected,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(vertical: 1),
         child: Material(
-          color: selected
-              ? Colors.white.withValues(alpha: 0.13)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
+          color: selected ? AppColors.sidebarActive : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
           child: InkWell(
             focusColor: AppColors.gold.withValues(alpha: .35),
+            hoverColor: Colors.white.withValues(alpha: 0.06),
             onTap: onTap,
-            borderRadius: BorderRadius.circular(10),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: compact ? 0 : 12,
-                vertical: 13.5,
-              ),
-              child: Row(
-                mainAxisAlignment: compact
-                    ? MainAxisAlignment.center
-                    : MainAxisAlignment.start,
-                children: [
-                  Badge(
-                    isLabelVisible: compact && badge > 0,
-                    backgroundColor: AppColors.gold,
-                    textColor: const Color(0xFF3B2A00),
-                    label: Text('$badge'),
-                    child: Icon(section.icon, size: 21, color: color),
-                  ),
-                  if (!compact) ...[
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        section.label,
-                        style: TextStyle(
-                          color: color,
-                          fontSize: 13.5,
-                          fontWeight: selected
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                        ),
-                      ),
+            borderRadius: BorderRadius.circular(8),
+            child: SizedBox(
+              height: 40,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 12),
+                child: Row(
+                  mainAxisAlignment: compact
+                      ? MainAxisAlignment.center
+                      : MainAxisAlignment.start,
+                  children: [
+                    Badge(
+                      isLabelVisible: compact && badge > 0,
+                      backgroundColor: AppColors.gold,
+                      textColor: AppColors.ink,
+                      label: Text('$badge'),
+                      child: Icon(section.icon, size: 18, color: color),
                     ),
-                    if (badge > 0)
-                      Container(
-                        constraints: const BoxConstraints(minWidth: 22),
-                        height: 22,
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AppColors.gold,
-                          borderRadius: BorderRadius.circular(11),
-                        ),
+                    if (!compact) ...[
+                      const SizedBox(width: 12),
+                      Expanded(
                         child: Text(
-                          '$badge',
-                          style: const TextStyle(
-                            color: Color(0xFF3B2A00),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                          section.label,
+                          style: TextStyle(
+                            color: color,
+                            fontSize: 13,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.w500,
                           ),
                         ),
                       ),
+                      if (badge > 0)
+                        Container(
+                          constraints: const BoxConstraints(minWidth: 20),
+                          height: 20,
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.gold,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            '$badge',
+                            style: const TextStyle(
+                              color: AppColors.ink,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),

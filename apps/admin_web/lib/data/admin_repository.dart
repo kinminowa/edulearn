@@ -47,7 +47,7 @@ class AdminRepository {
   Stream<List<Student>> watchStudents() => _firebaseDb == null
       ? EdulearnBackend.watch(
           'roster',
-          select: '*, classes(grade_level)',
+          select: '*, classes!roster_class_id_fkey(grade_level)',
           order: 'name',
         ).map(
           (rows) => rows
@@ -231,8 +231,9 @@ class AdminRepository {
   /// Each row uses the trusted account endpoint; no client-generated identities.
   Future<List<String>> importStudents(
     ClassRoom c,
-    List<({String name, String number})> rows,
-  ) async {
+    List<({String name, String number})> rows, {
+    void Function(String code)? onCode,
+  }) async {
     if (rows.length > 25) {
       throw StateError(
         'Import at most 25 students per minute. Split larger files to keep account provisioning rate limited.',
@@ -241,7 +242,9 @@ class AdminRepository {
     final codes = <String>[];
     for (final row in rows) {
       final code = await addStudent(c, name: row.name, number: row.number);
-      codes.add('${row.number}: $code');
+      final entry = '${row.number}: $code';
+      codes.add(entry);
+      onCode?.call(entry);
     }
     return codes;
   }
