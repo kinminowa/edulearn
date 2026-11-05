@@ -1,3 +1,4 @@
+import {hashTree,sha256} from './release-files.mjs';
 // Build both portal bundles from a clean commit and record their provenance.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -15,6 +16,7 @@ const prefix=flutterRoot?[
   `--packages=${flutterRoot}/packages/flutter_tools/.dart_tool/package_config.json`,
   `${flutterRoot}/bin/cache/flutter_tools.snapshot`,
 ]:[];
+const clientConfigSha256=sha256(await readFile(new URL('supabase/client.local.json',root)));
 const bundles=[];
 for(const app of ['teacher','admin']){
   const dir=new URL(`apps/${app}_web/`,root);
@@ -23,15 +25,12 @@ for(const app of ['teacher','admin']){
     '--dart-define-from-file=../../supabase/client.local.json',
   ],{cwd:dir,shell:!flutterRoot,stdio:'inherit',windowsHide:true});
   assert.equal(result.status,0,`${app} web build failed`);
-  const files={};
-  for(const name of ['main.dart.js','main.dart.wasm']){
-    const bytes=await readFile(new URL(`build/web/${name}`,dir));
-    files[name]=createHash('sha256').update(bytes).digest('hex');
-  }
+  const files=await hashTree(new URL('build/web/',dir));
   bundles.push({app,files});
 }
 assert.equal(git('rev-parse','HEAD').stdout.trim(),sourceCommit,'Source commit changed during portal builds');
 assert.equal(git('status','--porcelain').stdout.trim(),'','Source changed during portal builds');
-const output={sourceCommit,version,bundles};
+assert.equal(sha256(await readFile(new URL('supabase/client.local.json',root))),clientConfigSha256);
+const output={sourceCommit,version,clientConfigSha256,builtAt:new Date().toISOString(),bundles};
 await writeFile(new URL('work/web-build.json',root),JSON.stringify(output,null,2));
 console.log(JSON.stringify(output,null,2));

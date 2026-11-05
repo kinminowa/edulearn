@@ -1,9 +1,11 @@
+import {sha256} from './release-files.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {releaseTag} from './release-version.mjs';
 import {createHash} from 'node:crypto';
 const site='https://edulearn-students-6f82.web.app';
 const checks=[];
+const liveBundles={};
 for(const app of ['', '/teacher/','/admin/']){
   const response=await fetch(site+app,{signal:AbortSignal.timeout(60000)});
   assert.equal(response.status,200,`Page unavailable: ${app||'/'}`);
@@ -17,6 +19,7 @@ for(const app of ['', '/teacher/','/admin/']){
     const bytes=Buffer.from(await wasm.arrayBuffer());
     if(wasm.status===200&&bytes.subarray(0,4).equals(Buffer.from([0,0x61,0x73,0x6d])))builds.push(['main.dart.wasm',bytes.toString('latin1')]);
     for(const [file,code] of builds){
+      liveBundles[app+file]=sha256(Buffer.from(code,file.endsWith('.wasm')?'latin1':'utf8'));
       assert.ok(code.includes('lxehcxtccgjlhzovsuzz.supabase.co'),`${app}${file} points to a different backend`);
       // The client's key validator contains the literal prefix as a rejection rule.
       assert.ok(!/sb_secret_[A-Za-z0-9_-]{20,}/.test(code),`${app}${file} contains a secret key`);
@@ -30,6 +33,23 @@ for(const app of ['', '/teacher/','/admin/']){
 }
 const manifestResponse=await fetch(site+'/release.json');assert.equal(manifestResponse.status,200);
 const manifest=await manifestResponse.json(),tag=releaseTag(manifest.version);
+if(!process.argv.includes('--baseline')){
+  const expected=JSON.parse(await readFile(new URL('../work/release-candidate.json',import.meta.url),'utf8'));
+  assert.equal(manifest.version,expected.version,'Live version is not the release candidate');
+  assert.equal(manifest.sourceCommit,expected.sourceCommit,'Live source commit differs');
+  assert.equal(manifest.package,expected.package);
+  assert.deepEqual(manifest.artifacts,expected.artifacts,'Live APK manifest differs from the verified candidate');
+  const web=JSON.parse(await readFile(new URL('../work/web-build.json',import.meta.url),'utf8'));
+  assert.equal(web.sourceCommit,expected.sourceCommit);
+  for(const bundle of web.bundles)for(const name of ['main.dart.js','main.dart.wasm']){
+    assert.equal(liveBundles[`/${bundle.app}/${name}`],bundle.files[name],`Live ${bundle.app} ${name} differs from candidate`);
+  }
+  for(const name of ['q1_gameplay_setting.glb','q1_gameplay_setting.navigation.json']){
+    const response=await fetch(`${site}/game-settings/${name}`,{signal:AbortSignal.timeout(120000)});
+    assert.equal(response.status,200);
+    assert.equal(sha256(Buffer.from(await response.arrayBuffer())),sha256(await readFile(new URL(`../apps/student_app/assets/village/quarters/q1/${name}`,import.meta.url))),`Live game asset differs: ${name}`);
+  }
+}
 const releaseResponse=await fetch('https://api.github.com/repos/kinminowa/edulearn-downloads/releases/tags/'+tag,{headers:{Accept:'application/vnd.github+json'}});
 assert.equal(releaseResponse.status,200);const release=await releaseResponse.json();assert.equal(release.draft,false);
 for(const artifact of manifest.artifacts){
@@ -50,6 +70,6 @@ for(const artifact of manifest.artifacts){
   }
   checks.push({download:artifact.file,http:200,metadataChecksumVerified:true,downloadHashVerified:process.argv.includes('--full-download')});
 }
-const report={checkedAt:new Date().toISOString(),checks};
+const report={version:manifest.version,sourceCommit:manifest.sourceCommit,checkedAt:new Date().toISOString(),checks};
 await writeFile(new URL('../work/connected-release-verification.json',import.meta.url),JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));

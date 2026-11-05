@@ -4,28 +4,40 @@
 
 - Source: the release branch based on `origin/main` at `85fbda0`, with `origin/supabase-migration` merged for the current teacher/admin portals and Supabase fixes. Record the final full commit SHA before building.
 - Scope: the October 28 app and portal changes, the later admin roster and selected-student quiz fixes, and the connected Supabase classroom pilot. Q2 lesson placement proposals remain unchanged pending a device playthrough.
-- Android version: `0.1.0+22`, package `ph.edulearn.edulearn`. Expected split version codes: ARM64 `2022`, ARMv7 `1022`.
-- Tag: `classroom-pilot-v0.1.0-22`. The existing `0.1.0+4` release and live manifest are separate and must remain intact.
+- Android version: `0.1.0+23`, package `ph.edulearn.edulearn`. Expected split version codes: ARM64 `2023`, ARMv7 `1023`.
+- Tag: `classroom-pilot-v0.1.0-23`. The existing `0.1.0+4` release and live manifest are separate and must remain intact.
 
 ## Preparation sequence
 
 1. Run `tools/verify.ps1 -Integration` with Node 22, Flutter 3.41.6, and the repository dependencies. Check the two GitHub CI jobs on the exact candidate commit.
 2. Build both portal bundles from the clean commit using `node tools/build-release-web.mjs`.
-3. Preserve the existing release key. From `apps/student_app`, run `flutter build apk --release --no-pub --split-per-abi --target-platform android-arm,android-arm64 --build-number=22 --dart-define-from-file=../../supabase/client.local.json`.
+3. Preserve the existing release key. Run `node tools/build-release-android.mjs` from the clean candidate commit. It binds the source, client configuration hash, build timestamp, and APK hashes in `work/android-build.json`.
 4. Run `node tools/verify-android-release.mjs`. It checks package, ABI, installed codes, version name, release certificate, and SHA-256, then writes ignored `work/release-candidate.json`.
-5. Run `node tools/publish-android-release.mjs --prepare` to create a draft release with only the two verified APKs. Run `node tools/stage-connected-release.mjs` to create the exact `release.json`, page, redirects, and portal bundles under ignored `work/`.
+5. Run `node tools/publish-android-release.mjs --prepare` to create a draft release with only the two verified APKs. Run `node tools/stage-connected-release.mjs --preview` to create the exact `release.json`, page, redirects, and portal bundles under ignored `work/release-preview/`. Preview Hosting configuration is separate and must not be deployed.
 6. Review the source commit, tests, independent Claude assessment, APK hashes, draft asset URLs, Hosting config, and remaining risks before public publication.
-7. After approval, run `node tools/publish-android-release.mjs --publish`, deploy Hosting using `work/firebase-live-hosting.json`, and run `node tools/check-connected-release.mjs --full-download`.
+7. After approval, run `node tools/publish-android-release.mjs --publish`, run `node tools/stage-connected-release.mjs` again to stage the verified published assets, deploy Hosting using `work/firebase-live-hosting.json`, and run `node tools/check-connected-release.mjs --full-download`.
 8. Install or upgrade the publicly downloaded ARM64 APK on a phone. Verify its hash and installed version, then sign in, open a teacher lesson, complete gameplay, save progress, and cold restart. Distribution is complete only after those checks pass.
 
 Expected public URLs after publication:
 
-- `https://github.com/kinminowa/edulearn-downloads/releases/tag/classroom-pilot-v0.1.0-22`
+- `https://github.com/kinminowa/edulearn-downloads/releases/tag/classroom-pilot-v0.1.0-23`
 - `https://edulearn-students-6f82.web.app/downloads/edulearn-android.apk`
 - `https://edulearn-students-6f82.web.app/downloads/edulearn-android-32bit.apk`
 - `https://edulearn-students-6f82.web.app/release.json`
 
-## Current evidence and blockers
+## Review follow-up for build 23
+
+Build 22 at `b9f8f5808e5516697049a1a301ae6de7e77e8eb6` passed both GitHub CI jobs (run 41876234832), built both signed APKs and portal bundles, and upgraded the attached phone from code 2021 to 2022. Its installed ARM64 hash matched the verified local artifact. Its draft remains unpublished and is superseded by build 23.
+
+Claude's independent review found publication blockers. Build 23 fixes selected-student audience selection and preservation in the connected teacher editor, retains successful CSV-import codes after a later failure, records planned tagged URLs separately from observed draft URLs, refreshes and verifies the published release, and checks the live version/commit against the candidate. Portal provenance hashes every bundle file and records the client configuration hash. Staging preserves the referenced game-settings assets. Planned URLs are for review until publication; they are not evidence of a working public download.
+
+Production and disposable QA Supabase projects were found inactive and resumed using the existing CLI credential. Both now report ACTIVE_HEALTHY; the hosted QA probe passed all 20 workflow/security checks and production has all 15 migrations applied, including `20261028000300`. Evidence is in `work/acceptance-2026-10-25/staging-connected.log` and `work/production-migration-evidence.log`. The Auth settings checker now reads `external.anonymous_users`, matching the hosted API response.
+
+Claude's third independent review returned GO on code after the fixes, while withholding release readiness until the new build, CI, public download, and phone workflow checks pass. Its full responses are stored in ignored `work/claude-readiness-review*.txt`.
+
+The candidate source SHA and artifact hashes are recorded by the verification scripts in ignored `work/release-candidate.json`; final test evidence remains under `work/` so it does not mutate the build commit. A new build 23 commit, CI run, APKs, portal builds, independent follow-up review, and complete device workflow are required before approval. Never relabel the build 22 draft or assets as build 23.
+
+## Earlier preparation evidence (historical; superseded where noted)
 
 - The live `0.1.0+4` pages, manifest, GitHub asset metadata, and redirects passed the read-only checker on 5 November. The checker did not download and hash the full APKs.
 - Local Node suites passed: Supabase 61 on the integrated source, student functions 37, teacher functions 7, student web logic 47, release-version 2, and Firebase compatibility 2. Firestore rules passed 11 emulator cases. The Firebase emulator integration suite passed 12 cases before the branch merge; the merge did not change either function codebase it exercised.

@@ -1,3 +1,4 @@
+import {sha256} from './release-files.mjs';
 // Verify both signed ABI APKs and record the exact source used by publication.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -24,6 +25,10 @@ const versionName=version[1],build=Number(version[2]);
 assert.ok(build>21,'Release build must exceed the installed build 21');
 assert.equal(run('git',['status','--porcelain']).trim(),'','Commit source changes before building');
 const sourceCommit=run('git',['rev-parse','HEAD']).trim();
+const buildRecord=JSON.parse(await readFile(new URL('work/android-build.json',root),'utf8'));
+assert.equal(buildRecord.sourceCommit,sourceCommit);
+assert.equal(buildRecord.version,`${versionName}+${build}`);
+assert.equal(buildRecord.clientConfigSha256,sha256(await readFile(new URL('supabase/client.local.json',root))));
 const artifacts=[];
 for(const [abi,file,offset] of [
   ['arm64-v8a','edulearn-android.apk',2000],
@@ -44,10 +49,13 @@ for(const [abi,file,offset] of [
   assert.equal(certificate,expectedCertificate,`Unexpected release certificate: ${file}`);
   const hash=createHash('sha256');
   for await(const chunk of createReadStream(path))hash.update(chunk);
-  artifacts.push({file,abi,bytes:(await stat(path)).size,sha256:hash.digest('hex'),
+  const digest=hash.digest('hex');
+  assert.equal(digest,buildRecord.artifacts[abi],'APK changed since build');
+  artifacts.push({file,abi,bytes:(await stat(path)).size,sha256:digest,
     versionCode:Number(packageLine[2]),versionName,certificateSha256:certificate});
 }
 const candidate={sourceCommit,version:`${versionName}+${build}`,package:'ph.edulearn.edulearn',
-  expectedCertificate,artifacts};
+  expectedCertificate,artifacts,builtAt:buildRecord.builtAt,
+  clientConfigSha256:sha256(await readFile(new URL('supabase/client.local.json',root)))};
 await writeFile(new URL('work/release-candidate.json',root),JSON.stringify(candidate,null,2));
 console.log(JSON.stringify(candidate,null,2));

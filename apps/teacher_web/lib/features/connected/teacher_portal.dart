@@ -354,7 +354,12 @@ class _WorkspaceState extends State<_Workspace> {
     if (!mounted) return;
     final input = await showDialog<Map<String, dynamic>>(
       context: context,
-      builder: (_) => _WorkEditor(type: type, work: work, questions: questions),
+      builder: (_) => WorkEditor(
+        type: type,
+        work: work,
+        questions: questions,
+        students: selected('students'),
+      ),
     );
     if (input == null) return;
     await act(() async {
@@ -1472,16 +1477,23 @@ class _Question {
   }
 }
 
-class _WorkEditor extends StatefulWidget {
-  const _WorkEditor({required this.type, this.work, required this.questions});
+class WorkEditor extends StatefulWidget {
+  const WorkEditor({
+    super.key,
+    required this.type,
+    this.work,
+    required this.questions,
+    required this.students,
+  });
+  final List<Map<String, dynamic>> students;
   final String type;
   final Map<String, dynamic>? work;
   final List<Map<String, dynamic>> questions;
   @override
-  State<_WorkEditor> createState() => _WorkEditorState();
+  State<WorkEditor> createState() => _WorkEditorState();
 }
 
-class _WorkEditorState extends State<_WorkEditor> {
+class _WorkEditorState extends State<WorkEditor> {
   late final title = TextEditingController(
     text: widget.work?['title'] as String?,
   );
@@ -1509,6 +1521,16 @@ class _WorkEditorState extends State<_WorkEditor> {
       ? [_Question()]
       : widget.questions.map(_Question.new).toList();
   late String status = widget.work?['status'] as String? ?? 'published';
+  late final Set<String> originalAudience = {
+    for (final id
+        in ((widget.work?['config'] as Map?)?['assignedStudentIds'] as List? ??
+            []))
+      id.toString(),
+  };
+  late final Set<String> assignedStudentIds = originalAudience.intersection({
+    for (final student in widget.students) '${student['id']}',
+  });
+  late bool selectedOnly = originalAudience.isNotEmpty;
   late bool allowLate = (widget.work?['config'] as Map?)?['allowLate'] == true;
   late bool immediate =
       (widget.work?['config'] as Map?)?['showScoreImmediately'] != false;
@@ -1537,12 +1559,17 @@ class _WorkEditorState extends State<_WorkEditor> {
       setState(() => error = 'Enter a title and a valid due date/time.');
       return;
     }
+    if (selectedOnly && assignedStudentIds.isEmpty) {
+      setState(() => error = 'Select at least one student.');
+      return;
+    }
     Navigator.pop(context, {
       'title': title.text.trim(),
       'type': widget.type,
       'status': status,
       'due_at': dueAt?.toUtc().toIso8601String(),
       'config': {
+        ...(widget.work?['config'] as Map? ?? {}),
         'instructions': instructions.text.trim(),
         'description': instructions.text.trim(),
         'attempts': int.tryParse(attempts.text) ?? 1,
@@ -1552,6 +1579,9 @@ class _WorkEditorState extends State<_WorkEditor> {
         'showScoreImmediately': immediate,
         'shuffleQuestions': shuffleQ,
         'shuffleChoices': shuffleC,
+        'assignedStudentIds': selectedOnly
+            ? assignedStudentIds.toList()
+            : <String>[],
       },
       'questions': questions.map((q) => q.json()).toList(),
     });
@@ -1605,6 +1635,32 @@ class _WorkEditorState extends State<_WorkEditor> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   field(title, 'Title'),
+                  SwitchListTile(
+                    title: const Text('Assign to selected students'),
+                    value: selectedOnly,
+                    onChanged: (value) => setState(() => selectedOnly = value),
+                  ),
+                  if (originalAudience
+                      .difference(assignedStudentIds)
+                      .isNotEmpty)
+                    const Text(
+                      'Some previously assigned students are no longer selected. Review the recipients before saving.',
+                    ),
+                  if (selectedOnly)
+                    for (final student in widget.students)
+                      CheckboxListTile(
+                        title: Text(
+                          '${student['name']} · ${student['student_number']}',
+                        ),
+                        value: assignedStudentIds.contains('${student['id']}'),
+                        onChanged: (checked) => setState(() {
+                          if (checked == true) {
+                            assignedStudentIds.add('${student['id']}');
+                          } else {
+                            assignedStudentIds.remove('${student['id']}');
+                          }
+                        }),
+                      ),
                   field(instructions, 'Instructions', lines: 3),
                   field(
                     due,

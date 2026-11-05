@@ -5,6 +5,7 @@ import {createReadStream} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {releaseTag} from './release-version.mjs';
+assert.equal(['--check','--prepare','--publish'].filter(flag=>process.argv.includes(flag)).length,1,'Choose exactly one release action');
 const root=new URL('../',import.meta.url);
 const candidate=JSON.parse(await readFile(new URL('work/release-candidate.json',root),'utf8'));
 const pubspec=await readFile(new URL('apps/student_app/pubspec.yaml',root),'utf8');
@@ -58,7 +59,7 @@ if(process.argv.includes('--check')){
       body:`EduLearn connected classroom pilot ${version}.\nSource commit: ${candidate.sourceCommit}\nIncludes the 28 October app and portal changes and later fixes. Android 7 or newer. Use ARM64 for most phones or ARMv7 for older 32-bit phones. Physical public-download acceptance remains required.`,
     })});
   }else{
-    assert.ok(release?.draft,'Only a prepared draft may be published');
+    assert.ok(release,'A prepared release is required');
     assert.ok(release.body?.includes(candidate.sourceCommit),'Draft source commit differs from candidate');
     assert.equal(release.assets?.length,2,'Draft must contain exactly two APK assets');
   }
@@ -83,8 +84,22 @@ if(process.argv.includes('--check')){
     if(asset.digest!==digest)throw Error('Uploaded Android file failed SHA-256 verification');
     uploaded.push({name,url:asset.browser_download_url});
   }
-  if(process.argv.includes('--publish'))release=await api(`${endpoint}/${release.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({draft:false})});
-  const output={version,tag,sourceCommit:candidate.sourceCommit,draft:release.draft,release:release.html_url,assets:uploaded};
+  if(process.argv.includes('--publish')&&release.draft)release=await api(`${endpoint}/${release.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({draft:false})});
+  release=await api(`${endpoint}/${release.id}`);
+  assert.equal(release.tag_name,tag);
+  assert.equal(release.draft,!process.argv.includes('--publish'));
+  assert.equal(release.assets.length,2);
+  const assets=candidate.artifacts.map(artifact=>{
+    const asset=release.assets.find(item=>item.name===artifact.file);
+    assert.ok(asset);assert.equal(asset.size,artifact.bytes);
+    assert.equal(asset.digest,`sha256:${artifact.sha256}`);
+    const url=`https://github.com/kinminowa/edulearn-downloads/releases/download/${tag}/${artifact.file}`;
+    if(!release.draft)assert.equal(asset.browser_download_url,url);
+    return {name:artifact.file,url,observedUrl:asset.browser_download_url};
+  });
+  const output={version,tag,sourceCommit:candidate.sourceCommit,draft:release.draft,
+    release:`https://github.com/kinminowa/edulearn-downloads/releases/tag/${tag}`,
+    observedReleaseUrl:release.html_url,assets};
   await writeFile(new URL('../work/android-release.json',import.meta.url),JSON.stringify(output,null,2));
   console.log(JSON.stringify(output,null,2));
 }else{

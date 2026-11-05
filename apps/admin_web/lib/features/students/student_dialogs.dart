@@ -216,6 +216,7 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
 Future<void> showImportDialog(BuildContext context, {String? classId}) =>
     showDialog<void>(
       context: context,
+      barrierDismissible: false,
       builder: (_) => _ImportDialog(classId: classId),
     );
 
@@ -239,7 +240,10 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
     if (text == null || _classId == null) return null;
     final inClass =
         ref.read(studentsByClassProvider)[_classId] ?? const <Student>[];
-    final taken = {for (final s in inClass) s.studentNumber};
+    final taken = {
+      for (final students in ref.read(studentsByClassProvider).values)
+        for (final student in students) student.studentNumber,
+    };
     return parseRosterCsv(
       text,
       firstNumber: int.parse(nextStudentNumber(inClass)),
@@ -270,16 +274,23 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
     final ok = await attempt(() async {
       codes = await ref
           .read(adminRepositoryProvider)
-          .importStudents(cls, parse.rows);
+          .importStudents(cls, parse.rows, onCode: codes.add);
     }, success: '${parse.rows.length} students added to ${cls.name}');
     if (!mounted) return;
-    if (ok) {
+    if (ok || codes.isNotEmpty) {
       await showDialog<void>(
         context: context,
+        barrierDismissible: false,
         builder: (dialog) => AlertDialog(
           title: const Text('Student passcodes · keep private'),
           content: SingleChildScrollView(
-            child: SelectableText(codes.join('\n')),
+            child: SelectableText(
+              [
+                if (!ok)
+                  'Import stopped after ${codes.length} successful rows. Save these codes, then import only the remaining rows.',
+                ...codes,
+              ].join('\n'),
+            ),
           ),
           actions: [
             TextButton(
@@ -290,6 +301,7 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
         ),
       );
       if (!mounted) return;
+      setState(() => _saving = false);
       Navigator.pop(context);
     } else {
       setState(() => _saving = false);
@@ -302,102 +314,105 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
         ref.watch(activeClassesProvider).valueOrNull ?? const <ClassRoom>[];
     ref.watch(studentsByClassProvider);
     final parse = _parse();
-    return AppDialog(
-      maxWidth: 560,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const PanelHeader(
-            title: 'Import students',
-            subtitle: 'CSV with a name column (and optionally studentNumber)',
-            leading: ToneIcon(
-              Icons.upload_file_outlined,
-              tone: Tone.blue,
-              size: 46,
+    return PopScope(
+      canPop: !_saving,
+      child: AppDialog(
+        maxWidth: 560,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const PanelHeader(
+              title: 'Import students',
+              subtitle: 'CSV with a name column (and optionally studentNumber)',
+              leading: ToneIcon(
+                Icons.upload_file_outlined,
+                tone: Tone.blue,
+                size: 46,
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          const FieldLabel('Class'),
-          ClassPicker(
-            classes: classes,
-            value: _classId,
-            onChanged: (v) => setState(() => _classId = v),
-          ),
-          const SizedBox(height: 14),
-          OutlinedButton.icon(
-            onPressed: _saving ? null : _pick,
-            icon: const Icon(Icons.attach_file_rounded),
-            label: Text(_fileName ?? 'Choose CSV file'),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Example:  name,studentNumber   ·   "Dela Cruz, Juan",0002',
-            style: AppText.meta.copyWith(fontSize: 12),
-          ),
-          if (parse != null) ...[
+            const SizedBox(height: 16),
+            const FieldLabel('Class'),
+            ClassPicker(
+              classes: classes,
+              value: _classId,
+              onChanged: (v) => setState(() => _classId = v),
+            ),
             const SizedBox(height: 14),
-            Container(
-              constraints: const BoxConstraints(maxHeight: 220),
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.border),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(12),
-                children: [
-                  Text(
-                    '${parse.rows.length} students ready to import',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 6),
-                  for (final r in parse.rows.take(8))
-                    Text(
-                      '#${r.number}  ${r.name}',
-                      style: AppText.meta.copyWith(color: AppColors.ink),
-                    ),
-                  if (parse.rows.length > 8)
-                    Text(
-                      '…and ${parse.rows.length - 8} more',
-                      style: AppText.meta,
-                    ),
-                  for (final e in parse.errors) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      e,
-                      style: AppText.meta.copyWith(color: AppColors.amber),
-                    ),
-                  ],
-                ],
-              ),
+            OutlinedButton.icon(
+              onPressed: _saving ? null : _pick,
+              icon: const Icon(Icons.attach_file_rounded),
+              label: Text(_fileName ?? 'Choose CSV file'),
             ),
-          ],
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+            const SizedBox(height: 8),
+            Text(
+              'Example:  name,studentNumber   ·   "Dela Cruz, Juan",0002',
+              style: AppText.meta.copyWith(fontSize: 12),
+            ),
+            if (parse != null) ...[
+              const SizedBox(height: 14),
+              Container(
+                constraints: const BoxConstraints(maxHeight: 220),
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.border),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton(
-                  onPressed: _saving || parse == null || parse.rows.isEmpty
-                      ? null
-                      : () => _import(parse),
-                  child: Text(
-                    parse == null || parse.rows.isEmpty
-                        ? 'Import'
-                        : 'Import ${parse.rows.length}',
-                  ),
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.all(12),
+                  children: [
+                    Text(
+                      '${parse.rows.length} students ready to import',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 6),
+                    for (final r in parse.rows.take(8))
+                      Text(
+                        '#${r.number}  ${r.name}',
+                        style: AppText.meta.copyWith(color: AppColors.ink),
+                      ),
+                    if (parse.rows.length > 8)
+                      Text(
+                        '…and ${parse.rows.length - 8} more',
+                        style: AppText.meta,
+                      ),
+                    for (final e in parse.errors) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        e,
+                        style: AppText.meta.copyWith(color: AppColors.amber),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ],
-          ),
-        ],
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _saving ? null : () => Navigator.pop(context),
+                    child: const Text('Cancel'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: _saving || parse == null || parse.rows.isEmpty
+                        ? null
+                        : () => _import(parse),
+                    child: Text(
+                      parse == null || parse.rows.isEmpty
+                          ? 'Import'
+                          : 'Import ${parse.rows.length}',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
