@@ -59,3 +59,16 @@ The candidate source SHA and artifact hashes are recorded by the verification sc
 - The attached TECNO KL5 was upgraded in place from code 2022 to 2023 using the APK downloaded from the public GitHub URL. The installed `base.apk` hash matches the ARM64 hash above, and a cold launch reached `MainActivity` with no crash.
 - **Still outstanding:** a hands-on phone check of sign-in, opening a teacher lesson, gameplay, saving progress, and a cold restart with progress intact. Distribution is not complete until that passes.
 - The build 22 draft is still unpublished and has not yet been deleted.
+
+## Physical phone acceptance follow-up (5 November 2026)
+
+Verified on the attached TECNO KL5 running public build 23 (version code 2023):
+
+- Re-ran the full public-download checker: both APK downloads match the candidate hashes, and the manifest, portal bundles, redirects, and game assets pass the checker.
+- Enrolled an isolated synthetic learner through the released app, selected a character, and reached the home screen.
+- Opened a teacher-published text lesson through Classroom. The backend recorded one active enrollment and one lesson read for the isolated fixture.
+- Entered the 3D village, saved the first clue, and answered a gameplay discovery correctly. The UI awarded 15 XP and one coin and reported 1/2 discoveries.
+- Force-stopped and cold-launched the app. Android reported `LaunchState: COLD`. The learner remained signed in and the home screen retained 15 XP. The saved backend state compared equal before and after restart (revision advanced from 5 to 6 on startup).
+- Evidence is retained privately under ignored `work/acceptance-2026-11-05/`; no enrollment codes, tokens, or student records are included in this document.
+
+**Still outstanding:** completion of the entire first gameplay level and its completion reward/next-level transition. The desktop mirror provides only short joystick drags; the observed test reached 1/2 discoveries. This is incomplete acceptance evidence, not a passed level-completion test. Distribution remains incomplete under the original release criteria. The isolated test fixture is retained for finishing this check and must be cleaned up afterwards.
