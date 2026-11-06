@@ -134,6 +134,15 @@ class EdulearnBackend {
     await client.auth.updateUser(UserAttributes(password: password));
   }
 
+  /// Emails a reset link that returns to [portalPath] (for example
+  /// `/admin/`) on the current site. Supabase answers the same way whether or
+  /// not the address has an account, so callers must not reveal which.
+  static Future<void> requestPasswordReset(String email, String portalPath) =>
+      client.auth.resetPasswordForEmail(
+        email.trim(),
+        redirectTo: passwordResetRedirect(Uri.base, portalPath),
+      );
+
   static int _channelCount = 0;
 
   /// Only invalidation signals leave this boundary; every refresh rechecks RLS.
@@ -266,3 +275,24 @@ class EdulearnBackend {
     }
   }
 }
+
+/// The absolute portal URL a reset link should open, on the same origin.
+String passwordResetRedirect(Uri current, String portalPath) {
+  assert(portalPath.startsWith('/') && portalPath.endsWith('/'));
+  return Uri(
+    scheme: current.scheme,
+    host: current.host,
+    port: current.hasPort ? current.port : null,
+    path: portalPath,
+  ).toString();
+}
+
+/// Whether a reset link's session is still waiting for a new password.
+/// Auth events replay in order to late listeners, so folding them with this
+/// gives the right answer even when the link was handled during startup.
+bool passwordRecoveryAfter(bool recovering, AuthChangeEvent event) =>
+    switch (event) {
+      AuthChangeEvent.passwordRecovery => true,
+      AuthChangeEvent.userUpdated || AuthChangeEvent.signedOut => false,
+      _ => recovering,
+    };

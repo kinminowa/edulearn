@@ -15,7 +15,14 @@ class AdminSession extends ChangeNotifier {
   }
 
   AdminSession.supabase() : _auth = null {
-    _sub = EdulearnBackend.authChanges.listen((_) => _onSupabaseUser());
+    _sub = EdulearnBackend.client.auth.onAuthStateChange.listen((change) {
+      final next = passwordRecoveryAfter(recovering, change.event);
+      if (next != recovering) {
+        recovering = next;
+        notifyListeners();
+      }
+      _onSupabaseUser();
+    });
     _onSupabaseUser();
     _approvalPoll = Timer.periodic(
       const Duration(seconds: 5),
@@ -31,6 +38,10 @@ class AdminSession extends ChangeNotifier {
 
   AdminAccess access = AdminAccess.unknown;
   BackendAccount? user;
+
+  /// A password-reset link signed this admin in; they must choose a new
+  /// password before using the portal.
+  bool recovering = false;
 
   Future<void> get ready => _ready.future;
   bool get isAdmin => access == AdminAccess.admin;
@@ -94,8 +105,15 @@ class AdminSession extends ChangeNotifier {
   }
 
   Future<void> sendPasswordReset(String email) => _auth == null
-      ? EdulearnBackend.client.auth.resetPasswordForEmail(email.trim())
+      ? EdulearnBackend.requestPasswordReset(email, '/admin/')
       : _auth.sendPasswordResetEmail(email: email.trim());
+
+  /// Saves the new password chosen after opening a reset link.
+  Future<void> completePasswordReset(String password) async {
+    await EdulearnBackend.updatePassword(password);
+    recovering = false;
+    notifyListeners();
+  }
 
   /// Picks up a role that was just granted (forces a fresh ID token).
   Future<void> refreshRole() async {

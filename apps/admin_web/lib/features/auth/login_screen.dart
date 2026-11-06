@@ -79,11 +79,24 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
       );
       return;
     }
+    setState(() => _error = null);
     try {
       await ref.read(adminSessionProvider).sendPasswordReset(_email.text);
-      showToast('Password reset link sent to ${_email.text.trim()}');
+      // Same wording whether or not the address has an account.
+      showToast(
+        'If ${_email.text.trim()} has an administrator account, a reset link is on its way. '
+        'Open it in this browser to choose a new password.',
+      );
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? e.code);
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(
+          () => _error = e.statusCode == '429'
+              ? 'Too many reset requests. Wait a few minutes, then try again.'
+              : 'Could not send a reset link. Please try again.',
+        );
+      }
     } catch (_) {
       if (mounted) {
         setState(

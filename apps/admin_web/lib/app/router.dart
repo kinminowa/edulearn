@@ -7,6 +7,7 @@ import '../core/navigation.dart';
 import '../data/admin_session.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/not_authorized_screen.dart';
+import '../features/auth/set_password_screen.dart';
 import '../features/classes/classes_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/reports/school_reports_page.dart';
@@ -19,7 +20,7 @@ import '../providers/core_providers.dart';
 import 'routes.dart';
 
 /// URL map:
-///   /login · /not-authorized
+///   /login · /not-authorized · /set-password (after a reset link)
 ///   /                       Dashboard
 ///   /teachers?teacher=      Teachers (optionally opens one teacher)
 ///   /classes?teacher=       Classes (optionally filtered by teacher)
@@ -36,6 +37,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: session,
     redirect: (context, state) {
       final at = state.matchedLocation;
+      // A reset link signs the user in; nothing else opens until they choose
+      // a new password.
+      if (session.recovering && session.user != null) {
+        return at == AdminRoutes.setPassword ? null : AdminRoutes.setPassword;
+      }
+      if (at == AdminRoutes.setPassword) return AdminRoutes.dashboard;
       switch (session.access) {
         case AdminAccess.unknown:
           return null;
@@ -57,6 +64,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: AdminRoutes.login, builder: (context, state) => const AdminLoginScreen()),
       GoRoute(path: AdminRoutes.notAuthorized, builder: (context, state) => const NotAuthorizedScreen()),
+      GoRoute(path: AdminRoutes.setPassword, builder: (context, state) => const SetPasswordScreen()),
       ShellRoute(
         builder: (context, state, child) => AdminShell(location: state.uri.path, child: child),
         routes: [
