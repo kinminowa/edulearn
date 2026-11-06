@@ -202,9 +202,16 @@ void main() {
       },
       (client, paths) async {
         await client.auth.setInitialSession(jsonEncode(session(1)));
+        final clock = Stopwatch()..start();
         await expectLater(
           restoreBackendSession(client),
           throwsA(isA<AuthRetryableFetchException>()),
+        );
+        // Retry is offered within the budget, not after the SDK's ~10 s of
+        // background retries (measured 12 s before the budget existed).
+        expect(
+          clock.elapsed,
+          lessThan(restoreRefreshBudget + const Duration(seconds: 2)),
         );
         // Offline must never cost the student their saved sign-in.
         expect(client.auth.currentSession, isNotNull);

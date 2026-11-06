@@ -23,15 +23,33 @@ class BackendFailure implements Exception {
   String toString() => message;
 }
 
+/// How long startup waits for a token refresh before offering Retry. Offline,
+/// the SDK keeps retrying for about ten seconds; the student should not wait
+/// on a blank spinner for that. The refresh continues in the background.
+const restoreRefreshBudget = Duration(seconds: 6);
+
 /// Validate a saved session without discarding a refreshable expired token.
 /// Transport/service failures keep the session so Retry can recover it.
-Future<bool> restoreBackendSession(SupabaseClient client) async {
+Future<bool> restoreBackendSession(
+  SupabaseClient client, {
+  Duration refreshBudget = restoreRefreshBudget,
+}) async {
+  Future<void> refresh() async {
+    try {
+      await client.auth.refreshSession().timeout(refreshBudget);
+    } on TimeoutException {
+      throw AuthRetryableFetchException(
+        message: 'Sign-in refresh is still waiting for the network.',
+      );
+    }
+  }
+
   final session = client.auth.currentSession;
   if (session == null) return false;
   try {
     var refreshed = false;
     if (session.isExpired) {
-      await client.auth.refreshSession();
+      await refresh();
       refreshed = true;
     }
     try {
@@ -44,7 +62,7 @@ Future<bool> restoreBackendSession(SupabaseClient client) async {
           !['401', '403'].contains(error.statusCode)) {
         rethrow;
       }
-      await client.auth.refreshSession();
+      await refresh();
       await client.auth.getUser();
     }
     return true;
