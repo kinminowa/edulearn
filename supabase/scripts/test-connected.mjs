@@ -140,6 +140,47 @@ try {
   const returned=await rpc(student,'get_student_classroom',{});
   assert.equal(returned.items.find(i=>i.id===work.workId).score,9);
   assert.equal(returned.items.find(i=>i.id===work.workId).feedback,'Live feedback');
+  // Admin CSV import is one provision call per row. A duplicate row must fail
+  // without creating anything, and codes issued before it must stay usable.
+  const csvRows=[`QA-${randomUUID().slice(0,8).toUpperCase()}`,number,`QA-${randomUUID().slice(0,8).toUpperCase()}`];
+  const firstRow=await rpc(admin,'provision_student',{class_id:classId,name:'Synthetic CSV row 1',student_number:csvRows[0]});
+  const duplicateRow=await http('/rest/v1/rpc/provision_student',{session:admin,method:'POST',
+    body:{class_id:classId,name:'Synthetic CSV duplicate',student_number:csvRows[1]}});
+  assert.equal(duplicateRow.data?.error,'student_number_exists','Duplicate CSV row was not rejected');
+  const peer=await anon();
+  const peerEnrollment=await rpc(peer,'join_student',{student_number:csvRows[0],code:firstRow.code});
+  assert.equal(peerEnrollment.studentId,firstRow.studentId,'Code issued before the failed CSV row is unusable');
+  const remainingRow=await rpc(admin,'provision_student',{class_id:classId,name:'Synthetic CSV row 3',student_number:csvRows[2]});
+  assert.match(remainingRow.code??'',/\S/);
+  const roster=await http(`/rest/v1/roster?class_id=eq.${classId}&select=student_number,name`,{session:admin});
+  assert.equal(roster.status,200);
+  assert.equal(roster.data.filter(r=>r.student_number===number).length,1,'Duplicate CSV row changed the roster');
+  assert.ok(!roster.data.some(r=>r.name==='Synthetic CSV duplicate'));
+  // Selected-student quiz: only the chosen learner may see or start it.
+  const outOfClass=await http('/rest/v1/rpc/save_classwork',{session:teacher,method:'POST',body:{class_id:classId,title:'Wrong audience',
+    type:'quiz',status:'published',config:{assignedStudentIds:[otherProvision.studentId]},
+    questions:[{id:'q1',text:'Choose A',type:'multipleChoice',choices:['A','B'],correctIndex:0,points:5}]}});
+  assert.notEqual(outOfClass.status,200,'Teacher assigned a student from another class');
+  const selectedQuiz={class_id:classId,title:'Selected synthetic quiz',type:'quiz',status:'published',
+    config:{assignedStudentIds:[provision.studentId]},
+    questions:[{id:'q1',text:'Choose A',type:'multipleChoice',choices:['A','B'],correctIndex:0,points:5}]};
+  const selected=await rpc(teacher,'save_classwork',selectedQuiz);
+  assert.ok((await rpc(student,'get_student_classroom',{})).items.some(i=>i.id===selected.workId),'Selected student cannot see the quiz');
+  assert.ok(!(await rpc(peer,'get_student_classroom',{})).items.some(i=>i.id===selected.workId),'Unselected classmate can see the quiz');
+  const peerBegin=await http('/rest/v1/rpc/begin_student_activity',{session:peer,method:'POST',body:{work_id:selected.workId}});
+  assert.ok(peerBegin.status!==200||peerBegin.data?.error,'Unselected classmate started the quiz');
+  const peerSubmit=await http('/rest/v1/rpc/submit_student_activity',{session:peer,method:'POST',body:{work_id:selected.workId,answers:[0]}});
+  assert.ok(peerSubmit.status!==200||peerSubmit.data?.error,'Unselected classmate submitted the quiz');
+  await rpc(student,'begin_student_activity',{work_id:selected.workId});
+  await rpc(student,'submit_student_activity',{work_id:selected.workId,answers:[0]});
+  const selectedWorkspace=await rpc(teacher,'teacher_workspace',{});
+  const storedWork=selectedWorkspace.classwork.find(w=>w.id===selected.workId);
+  assert.deepEqual(storedWork.config.assignedStudentIds,[provision.studentId],'Saved audience changed');
+  assert.equal(selectedWorkspace.submissions.filter(s=>s.work_id===selected.workId).length,1);
+  // Widening the audience on edit grants the classmate access.
+  await rpc(teacher,'save_classwork',{...selectedQuiz,work_id:selected.workId,
+    config:{assignedStudentIds:[provision.studentId,firstRow.studentId]}});
+  assert.ok((await rpc(peer,'get_student_classroom',{})).items.some(i=>i.id===selected.workId),'Added classmate cannot see the quiz');
   await rpc(student,'record_lesson_read',{lesson_id:lesson.lessonId});
   const forged=await http(`/rest/v1/student_progress?student_id=eq.${provision.studentId}`,{
     session:student,method:'PATCH',body:{state:{xp:999999}}});
@@ -166,7 +207,10 @@ try {
     otherStudentDataHidden:true,teacherDisablementRevokesStudent:true,liveClassroomEvents:true,
     teacherLessonToStudent:true,privateFileRoundTrip:true,outsiderFileDenied:true,invalidPdfDenied:true,
     studentSubmissionToTeacher:true,teacherGradeToStudent:true,crossClassStudentAndTeacherIsolation:true,
-    crossClassTeacherWriteDenied:true,revokedStudentTeacherAdminSessionsDenied:true},null,2));
+    crossClassTeacherWriteDenied:true,revokedStudentTeacherAdminSessionsDenied:true,
+    csvPartialFailureKeepsIssuedCodes:true,csvDuplicateRowCreatesNothing:true,
+    selectedStudentQuizHiddenAndDenied:true,selectedStudentAudienceRestrictedToClass:true,
+    selectedStudentAudienceWidensOnEdit:true},null,2));
 } finally {
   await liveClient?.removeAllChannels();
   if(filePaths.length){

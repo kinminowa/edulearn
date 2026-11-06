@@ -23,6 +23,41 @@ class BackendFailure implements Exception {
   String toString() => message;
 }
 
+/// Validate a saved session without discarding a refreshable expired token.
+/// Transport/service failures keep the session so Retry can recover it.
+Future<bool> restoreBackendSession(SupabaseClient client) async {
+  final session = client.auth.currentSession;
+  if (session == null) return false;
+  try {
+    var refreshed = false;
+    if (session.isExpired) {
+      await client.auth.refreshSession();
+      refreshed = true;
+    }
+    try {
+      await client.auth.getUser();
+    } on AuthException catch (error) {
+      // The server's clock can reject a token that appears valid locally.
+      // Try the refresh credential once before treating the session as stale.
+      if (refreshed ||
+          error is AuthRetryableFetchException ||
+          !['401', '403'].contains(error.statusCode)) {
+        rethrow;
+      }
+      await client.auth.refreshSession();
+      await client.auth.getUser();
+    }
+    return true;
+  } on AuthException catch (error) {
+    if (error is! AuthRetryableFetchException &&
+        ['400', '401', '403'].contains(error.statusCode)) {
+      await client.auth.signOut(scope: SignOutScope.local);
+      return false;
+    }
+    rethrow;
+  }
+}
+
 void validateClientConfiguration(String url, String key) {
   final uri = Uri.tryParse(url);
   if (uri == null ||

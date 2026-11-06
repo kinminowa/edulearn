@@ -12,6 +12,9 @@ const studentA=()=>as('s1'), studentB=()=>as('s2');
 before(async()=>{
  const [host,port]=(process.env.FIRESTORE_EMULATOR_HOST||'127.0.0.1:8080').split(':');
  env=await initializeTestEnvironment({projectId:'demo-edulearn-rules',firestore:{rules:fs.readFileSync(rulesPath,'utf8'),host,port:Number(port)}});
+ // Reusing the emulator must not turn the previous run's create-only request
+ // into a denied update. This clears only our dedicated synthetic project.
+ await env.clearFirestore();
  await env.withSecurityRulesDisabled(async c=>{
   const db=c.firestore(),put=(p,d)=>setDoc(doc(db,p),d);
   await put('users/tA',{role:'teacher',active:true});
@@ -37,7 +40,7 @@ before(async()=>{
   await put('classwork/cw1/private/key',{questions:[{answer:2}]});
  });
 });
-after(async()=>{await env?.cleanup();});
+after(async()=>{if(env){try{await env.clearFirestore();}finally{await env.cleanup();}}});
 
 test('an approved teacher reads only their own classes',async()=>{
  await assertSucceeds(getDoc(doc(teacherA(),'classes/cA')));

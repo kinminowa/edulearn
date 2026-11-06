@@ -1,4 +1,5 @@
 import {sha256} from './release-files.mjs';
+import {verifyPortalBundles,requiredPortalFiles} from './release-evidence.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {releaseTag} from './release-version.mjs';
@@ -6,20 +7,31 @@ import {createHash} from 'node:crypto';
 const site='https://edulearn-students-6f82.web.app';
 const checks=[];
 const liveBundles={};
+let manifest;
+const mode={baseline:process.argv.includes('--baseline'),fullDownload:process.argv.includes('--full-download')};
+async function saveReport(report){
+  const evidenceName=`connected-release-${mode.baseline?'baseline':'verification'}-${report.checkedAt.replace(/[:.]/g,'-')}.json`;
+  const json=JSON.stringify(report,null,2);
+  await writeFile(new URL(`../work/${evidenceName}`,import.meta.url),json,{flag:'wx'});
+  await writeFile(new URL(`../work/connected-release-${mode.baseline?'baseline':'verification'}.json`,import.meta.url),json);
+}
+try {
 for(const app of ['', '/teacher/','/admin/']){
   const response=await fetch(site+app,{signal:AbortSignal.timeout(60000)});
   assert.equal(response.status,200,`Page unavailable: ${app||'/'}`);
   const html=await response.text();
   if(app){assert.ok(html.includes(`<base href="${app}">`));
     const js=await fetch(site+app+'main.dart.js',{signal:AbortSignal.timeout(60000)});
-    assert.equal(js.status,200);const builds=[['main.dart.js',await js.text()]];
+    assert.equal(js.status,200);const jsBytes=Buffer.from(await js.arrayBuffer());
+    liveBundles[app+'main.dart.js']=sha256(jsBytes);
+    const builds=[['main.dart.js',jsBytes.toString('utf8')]];
     // A --wasm build also ships main.dart.wasm, which most browsers run instead.
     // Missing files are rewritten to index.html, so recognize wasm by its magic bytes.
     const wasm=await fetch(site+app+'main.dart.wasm',{signal:AbortSignal.timeout(60000)});
     const bytes=Buffer.from(await wasm.arrayBuffer());
     if(wasm.status===200&&bytes.subarray(0,4).equals(Buffer.from([0,0x61,0x73,0x6d])))builds.push(['main.dart.wasm',bytes.toString('latin1')]);
     for(const [file,code] of builds){
-      liveBundles[app+file]=sha256(Buffer.from(code,file.endsWith('.wasm')?'latin1':'utf8'));
+      if(file.endsWith('.wasm'))liveBundles[app+file]=sha256(bytes);
       assert.ok(code.includes('lxehcxtccgjlhzovsuzz.supabase.co'),`${app}${file} points to a different backend`);
       // The client's key validator contains the literal prefix as a rejection rule.
       assert.ok(!/sb_secret_[A-Za-z0-9_-]{20,}/.test(code),`${app}${file} contains a secret key`);
@@ -32,7 +44,8 @@ for(const app of ['', '/teacher/','/admin/']){
   checks.push({page:app||'/',http:response.status});
 }
 const manifestResponse=await fetch(site+'/release.json');assert.equal(manifestResponse.status,200);
-const manifest=await manifestResponse.json(),tag=releaseTag(manifest.version);
+manifest=await manifestResponse.json();
+const tag=releaseTag(manifest.version);
 if(!process.argv.includes('--baseline')){
   const expected=JSON.parse(await readFile(new URL('../work/release-candidate.json',import.meta.url),'utf8'));
   assert.equal(manifest.version,expected.version,'Live version is not the release candidate');
@@ -41,9 +54,15 @@ if(!process.argv.includes('--baseline')){
   assert.deepEqual(manifest.artifacts,expected.artifacts,'Live APK manifest differs from the verified candidate');
   const web=JSON.parse(await readFile(new URL('../work/web-build.json',import.meta.url),'utf8'));
   assert.equal(web.sourceCommit,expected.sourceCommit);
-  for(const bundle of web.bundles)for(const name of ['main.dart.js','main.dart.wasm']){
-    assert.equal(liveBundles[`/${bundle.app}/${name}`],bundle.files[name],`Live ${bundle.app} ${name} differs from candidate`);
+  for(const app of ['teacher','admin']) for(const name of requiredPortalFiles){
+    const path=`/${app}/${name}`;
+    if(liveBundles[path])continue;
+    const response=await fetch(site+path,{signal:AbortSignal.timeout(60000)});
+    assert.equal(response.status,200,`Missing portal file: ${path}`);
+    liveBundles[path]=sha256(Buffer.from(await response.arrayBuffer()));
   }
+  verifyPortalBundles(web,liveBundles);
+  checks.push({portalHashesVerified:true,files:liveBundles});
   for(const name of ['q1_gameplay_setting.glb','q1_gameplay_setting.navigation.json']){
     const response=await fetch(`${site}/game-settings/${name}`,{signal:AbortSignal.timeout(120000)});
     assert.equal(response.status,200);
@@ -70,6 +89,16 @@ for(const artifact of manifest.artifacts){
   }
   checks.push({download:artifact.file,http:200,metadataChecksumVerified:true,downloadHashVerified:process.argv.includes('--full-download')});
 }
-const report={version:manifest.version,sourceCommit:manifest.sourceCommit,checkedAt:new Date().toISOString(),checks};
-await writeFile(new URL('../work/connected-release-verification.json',import.meta.url),JSON.stringify(report,null,2));
+const report={status:'PASS',version:manifest.version,sourceCommit:manifest.sourceCommit,checkedAt:new Date().toISOString(),mode,checks};
+// Preserve each completed run: a later metadata-only check must not erase the
+// earlier full-download evidence. The familiar path remains the latest result.
+await saveReport(report);
 console.log(JSON.stringify(report,null,2));
+} catch(error) {
+  try {
+    await saveReport({status:'FAIL',version:manifest?.version,sourceCommit:manifest?.sourceCommit,checkedAt:new Date().toISOString(),mode,checks,error:{name:error.name,message:error.message}});
+  } catch(reportError) {
+    console.error('Unable to save failure evidence:',reportError.message);
+  }
+  throw error;
+}
