@@ -4,6 +4,7 @@ import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
 import 'portal_live_pages.dart';
@@ -84,6 +85,7 @@ class _WorkspaceState extends State<_Workspace> {
       if (change.event != AuthChangeEvent.passwordRecovery) refresh();
     });
     refresh();
+    openRecoveryLink();
     poll = Timer.periodic(const Duration(seconds: 30), (_) {
       if (EdulearnBackend.account != null && !busy && !refreshing) refresh();
     });
@@ -555,6 +557,15 @@ class _WorkspaceState extends State<_Workspace> {
       ),
     ),
   );
+  /// Completes a reset link this page was opened from, on any device.
+  Future<void> openRecoveryLink() async {
+    final result = await EdulearnBackend.completeRecoveryLink(Uri.base);
+    if (result == null || !mounted) return;
+    if (!result) setState(() => error = recoveryLinkFailedMessage);
+    // Drop the one-time token from the address bar and history.
+    SystemNavigator.routeInformationUpdated(uri: Uri(path: '/'), replace: true);
+  }
+
   /// Sends a reset link back to this portal. The wording is the same whether
   /// or not the address has an account, so it reveals nothing.
   Future<void> forgotPassword() async {

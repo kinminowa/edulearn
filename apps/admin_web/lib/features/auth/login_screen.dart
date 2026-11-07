@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/navigation.dart';
+import '../../data/admin_session.dart';
 import '../../providers/core_providers.dart';
 
 /// `/login` — administrators only (no self sign-up; admins are added in
@@ -23,9 +24,21 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
   bool _busy = false;
   bool _obscure = true;
   String? _error;
+  late final AdminSession _session = ref.read(adminSessionProvider);
+
+  void _sessionChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _session.addListener(_sessionChanged);
+  }
 
   @override
   void dispose() {
+    _session.removeListener(_sessionChanged);
     _email.dispose();
     _password.dispose();
     super.dispose();
@@ -108,6 +121,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final linkError = _session.recoveryLinkError;
     final form = Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -166,7 +180,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                     child: const Text('Forgot password?'),
                   ),
                 ),
-                if (_error != null)
+                if ((_error ?? linkError) != null)
                   Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(12),
@@ -175,7 +189,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      _error!,
+                      (_error ?? linkError)!,
                       style: const TextStyle(color: AppColors.red),
                     ),
                   ),

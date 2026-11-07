@@ -24,6 +24,7 @@ class AdminSession extends ChangeNotifier {
       _onSupabaseUser();
     });
     _onSupabaseUser();
+    _openRecoveryLink(Uri.base);
     _approvalPoll = Timer.periodic(
       const Duration(seconds: 5),
       (_) => _onSupabaseUser(),
@@ -42,6 +43,17 @@ class AdminSession extends ChangeNotifier {
   /// A password-reset link signed this admin in; they must choose a new
   /// password before using the portal.
   bool recovering = false;
+
+  /// Set when the page was opened from a reset link that could not be used.
+  String? recoveryLinkError;
+
+  Future<void> _openRecoveryLink(Uri page) async {
+    final result = await EdulearnBackend.completeRecoveryLink(page);
+    if (result == false) {
+      recoveryLinkError = recoveryLinkFailedMessage;
+      notifyListeners();
+    }
+  }
 
   Future<void> get ready => _ready.future;
   bool get isAdmin => access == AdminAccess.admin;

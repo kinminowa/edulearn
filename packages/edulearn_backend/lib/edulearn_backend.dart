@@ -155,6 +155,30 @@ class EdulearnBackend {
   /// Emails a reset link that returns to [portalPath] (for example
   /// `/admin/`) on the current site. Supabase answers the same way whether or
   /// not the address has an account, so callers must not reveal which.
+  /// Completes a password-reset link opened in this page, if there is one.
+  /// Returns null when the page was not opened from a reset link, true when
+  /// the link signed the user in for a new password, and false when it could
+  /// not be used (expired, already used, or a same-browser-only link opened
+  /// on another device).
+  static Future<bool?> completeRecoveryLink(Uri page) async {
+    switch (recoveryLinkKind(page, hasSession: client.auth.currentSession != null)) {
+      case RecoveryLinkKind.none:
+        return null;
+      case RecoveryLinkKind.failed:
+        return false;
+      case RecoveryLinkKind.tokenHash:
+        try {
+          await client.auth.verifyOTP(
+            tokenHash: page.queryParameters['token_hash']!,
+            type: OtpType.recovery,
+          );
+          return true;
+        } on AuthException {
+          return false;
+        }
+    }
+  }
+
   static Future<void> requestPasswordReset(String email, String portalPath) =>
       client.auth.resetPasswordForEmail(
         email.trim(),
@@ -314,3 +338,27 @@ bool passwordRecoveryAfter(bool recovering, AuthChangeEvent event) =>
       AuthChangeEvent.userUpdated || AuthChangeEvent.signedOut => false,
       _ => recovering,
     };
+
+/// What kind of password-reset link a portal page was opened from.
+enum RecoveryLinkKind { none, tokenHash, failed }
+
+/// Reset emails carry `?token_hash=…&type=recovery`, which any device can
+/// redeem. Older `?code=` links only work in the browser that requested them;
+/// if the SDK could not exchange one, no session exists and the link failed.
+/// Supabase reports expired or used links with `error_code` in the fragment.
+RecoveryLinkKind recoveryLinkKind(Uri page, {required bool hasSession}) {
+  final query = page.queryParameters;
+  if (page.fragment.contains('error_code=') || query.containsKey('error_code')) {
+    return RecoveryLinkKind.failed;
+  }
+  if (query['type'] == 'recovery' && (query['token_hash'] ?? '').isNotEmpty) {
+    return RecoveryLinkKind.tokenHash;
+  }
+  if (query.containsKey('code') && !hasSession) return RecoveryLinkKind.failed;
+  return RecoveryLinkKind.none;
+}
+
+/// Shown when a reset link cannot be used, instead of a silent sign-in page.
+const recoveryLinkFailedMessage =
+    "This reset link can't be used. It may have expired or already been "
+    'used. Request a new link with "Forgot password?" and open the newest email.';

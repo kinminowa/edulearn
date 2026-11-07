@@ -71,4 +71,12 @@ void main() {
     await tester.pump();
     expect(find.textContaining('Enter your email first'), findsOneWidget);
   });
+
+  testWidgets('an unusable reset link explains what to do next', (tester) async {
+    final session = await pumpRouter(tester, recovering: false);
+    session.recoveryLinkError = recoveryLinkFailedMessage;
+    session.notifyListeners();
+    await tester.pumpAndSettle();
+    expect(find.textContaining("This reset link can't be used"), findsOneWidget);
+  });
 }

@@ -43,4 +43,24 @@ void main() {
     );
     expect(fold([AuthChangeEvent.signedIn]), isFalse);
   });
+
+  test('reset links are recognised on any device', () {
+    final site = 'https://edulearn-students-6f82.web.app/teacher/';
+    expect(
+      recoveryLinkKind(Uri.parse('$site?token_hash=pkce_abc&type=recovery'), hasSession: false),
+      RecoveryLinkKind.tokenHash,
+    );
+    // A same-browser-only link opened elsewhere leaves no session.
+    expect(recoveryLinkKind(Uri.parse('$site?code=xyz'), hasSession: false), RecoveryLinkKind.failed);
+    expect(recoveryLinkKind(Uri.parse('$site?code=xyz'), hasSession: true), RecoveryLinkKind.none);
+    expect(
+      recoveryLinkKind(Uri.parse('$site#error=access_denied&error_code=otp_expired'), hasSession: false),
+      RecoveryLinkKind.failed,
+    );
+    expect(recoveryLinkKind(Uri.parse(site), hasSession: false), RecoveryLinkKind.none);
+    expect(
+      recoveryLinkKind(Uri.parse('$site?token_hash=&type=recovery'), hasSession: false),
+      RecoveryLinkKind.none,
+    );
+  });
 }
