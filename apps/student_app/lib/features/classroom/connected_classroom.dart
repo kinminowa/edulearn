@@ -39,19 +39,23 @@ class ConnectedClassroom extends StatefulWidget {
     super.key,
     required this.store,
     this.load,
+    this.updateSignals,
     this.offline = false,
   });
   final StudentStore store;
   final bool offline;
   final Future<Map<String, dynamic>> Function()? load;
+  final Stream<void>? updateSignals;
   @override
   State<ConnectedClassroom> createState() => _ConnectedClassroomState();
 }
 
-class _ConnectedClassroomState extends State<ConnectedClassroom> {
+class _ConnectedClassroomState extends State<ConnectedClassroom>
+    with WidgetsBindingObserver {
   Map<String, dynamic>? data;
   String? error;
   bool refreshing = false;
+  bool refreshAgain = false;
   String search = '', filter = 'All';
   String? topic;
   Timer? timer;
@@ -59,12 +63,17 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     refresh();
-    if (EdulearnBackend.enabled && !widget.offline && widget.load == null) {
-      updates = EdulearnBackend.changes([
+    if (widget.updateSignals != null ||
+        (EdulearnBackend.enabled && !widget.offline && widget.load == null)) {
+      updates = (widget.updateSignals ?? EdulearnBackend.changes([
         'classroom_events',
+        // Class metadata edits do not bump classroom_events. Listen on the
+        // same channel, then re-read the RLS-scoped classroom DTO.
+        'classes',
         'enrollments',
-      ]).listen((_) => refresh());
+      ])).listen((_) => refresh());
     }
     timer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (ModalRoute.of(context)?.isCurrent == true) refresh();
@@ -73,13 +82,25 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     timer?.cancel();
     updates?.cancel();
     super.dispose();
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      refresh();
+    }
+  }
+
   Future<void> refresh() async {
-    if (refreshing) return;
+    if (refreshing) {
+      refreshAgain = true;
+      return;
+    }
     refreshing = true;
     try {
       final next =
@@ -94,9 +115,24 @@ class _ConnectedClassroomState extends State<ConnectedClassroom> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = backendMessage(e));
+      if (mounted) {
+        setState(() {
+          // Do not keep showing a cached classroom after the server revokes it.
+          if ((e is BackendFailure &&
+                  ['42501', 'PGRST301'].contains(e.code)) ||
+              (e is PostgrestException &&
+                  ['42501', 'PGRST301'].contains(e.code))) {
+            data = null;
+          }
+          error = backendMessage(e);
+        });
+      }
     } finally {
       refreshing = false;
+      if (refreshAgain && mounted) {
+        refreshAgain = false;
+        unawaited(refresh());
+      }
     }
   }
 

@@ -280,6 +280,34 @@ test('class reassignment is atomic and invalidates student access and outstandin
   await asUser('otherTeacher',async()=>assert.ok((await rpc('issue_student_code',[issued.studentId])).code));
 });
 
+test('class metadata edits preserve enrollment and progress; grade changes still revoke access', async () => {
+  const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'Metadata','AP']));
+  const issued=await asUser('admin',()=>rpc('provision_student',[c.classId,'Synthetic Metadata','META-1']));
+  ids.metadata=randomUUID();await query('insert into auth.users(id) values ($1)',[ids.metadata]);
+  await asUser('metadata',()=>rpc('join_student',['META-1',issued.code]));
+  await query('insert into public.student_progress(student_id,state) values ($1,$2)',[issued.studentId,{xp:29}]);
+  await asUser('teacher',()=>denied(rpc('update_class',[c.classId,ids.otherTeacher,4,'Forged','AP'])));
+  await asUser('admin',()=>rpc('update_class',[c.classId,ids.teacher,4,'Renamed','History']));
+  assert.equal((await query('select active from public.enrollments where user_id=$1',[ids.metadata]))[0].active,true);
+  assert.equal((await query('select state from public.student_progress where student_id=$1',[issued.studentId]))[0].state.xp,29);
+  await asUser('metadata',async()=>assert.equal((await query('select section,subject from public.classes where id=$1',[c.classId]))[0].section,'Renamed'));
+  await asUser('admin',()=>rpc('update_class',[c.classId,ids.teacher,5,'Renamed','History']));
+  assert.equal((await query('select active from public.enrollments where user_id=$1',[ids.metadata]))[0].active,false);
+  await asUser('metadata',async()=>assert.equal((await query('select * from public.student_progress')).length,0));
+  assert.equal((await query('select state from public.student_progress where student_id=$1',[issued.studentId]))[0].state.xp,29);
+});
+
+test('chapter gates default open and only the owning teacher may set an explicit lock', async () => {
+  const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'Gate Test','AP']));
+  assert.deepEqual(await query('select * from public.chapter_gates where class_id=$1',[c.classId]),[]);
+  await asUser('admin',()=>denied(rpc('set_chapter_gate',[c.classId,'synthetic-venue',true])));
+  await asUser('otherTeacher',()=>denied(rpc('set_chapter_gate',[c.classId,'synthetic-venue',true])));
+  await asUser('student',()=>denied(rpc('set_chapter_gate',[c.classId,'synthetic-venue',true])));
+  await asUser('teacher',()=>rpc('set_chapter_gate',[c.classId,'synthetic-venue',true]));
+  assert.equal((await query('select locked from public.chapter_gates where class_id=$1',[c.classId]))[0].locked,true);
+  await asUser('otherTeacher',async()=>assert.deepEqual(await query('select * from public.chapter_gates where class_id=$1',[c.classId]),[]));
+});
+
 test('moving a roster entry preserves its identity and progress, revokes enrollment, and updates counts', async () => {
   const first=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'MoveFrom','AP']));
   const second=await asUser('admin',()=>rpc('create_class',[ids.otherTeacher,5,'MoveTo','AP']));
@@ -380,6 +408,18 @@ test('teacher lessons and work reach only the enrolled student, without private 
   await asUser('classroom',()=>rpc('record_lesson_read',[lesson.lessonId]));
   await asUser('classroom',()=>rpc('record_lesson_read',[lesson.lessonId]));
   assert.equal((await query('select count(*)::int as n from public.lesson_reads where student_id=$1',[classroomStudent]))[0].n,1);
+});
+
+test('classroom metadata edit reaches its student without changing submissions or exposing another class',async()=>{
+  const before=(await query('select id,score,max_score from public.submissions where work_id=$1',[classroomWork]))[0];
+  await asUser('admin',()=>rpc('update_class',[classroomClass,ids.teacher,4,'Updated Classroom','History']));
+  const own=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.equal(own.className,'Grade 4 - Updated Classroom');
+  assert.equal(own.subject,'History');
+  assert.equal(own.items.length,1);
+  assert.equal((await query('select active from public.enrollments where user_id=$1',[ids.classroom]))[0].active,true);
+  assert.deepEqual((await query('select id,score,max_score from public.submissions where work_id=$1',[classroomWork]))[0],before);
+  await asUser('game',async()=>assert.deepEqual(await query('select * from public.classes where id=$1',[classroomClass]),[]));
 });
 
 test('teacher return, best-score retakes, idempotent submission and scoped reopening remain server authoritative',async()=>{

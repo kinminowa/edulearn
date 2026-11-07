@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:edulearn/core/student_store.dart';
@@ -134,6 +136,50 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('change notice and resume refresh without losing an in-flight update', (tester) async {
+    final signals = StreamController<void>.broadcast();
+    var current = overview();
+    var loads = 0;
+    Completer<Map<String, dynamic>>? pending;
+    await tester.pumpWidget(MaterialApp(home: ConnectedClassroom(
+      store: store(),
+      updateSignals: signals.stream,
+      load: () {
+        loads++;
+        return pending?.future ?? Future.value(current);
+      },
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Grade 4 - Rizal'), findsOneWidget);
+    pending = Completer<Map<String, dynamic>>();
+    signals.add(null);
+    await tester.pump();
+    current = {...current, 'className': 'Grade 4 - Updated'};
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    pending.complete(overview());
+    pending = null;
+    await tester.pumpAndSettle();
+    expect(find.text('Grade 4 - Updated'), findsOneWidget);
+    expect(loads, 3, reason: 'initial, event, then queued resume read');
+    await signals.close();
+  });
+  testWidgets('revoked classroom clears previously displayed data', (tester) async {
+    var revoked = false;
+    await tester.pumpWidget(MaterialApp(home: ConnectedClassroom(
+      store: store(),
+      load: () async {
+        if (revoked) throw const BackendFailure('42501', 'Class access is inactive.');
+        return overview();
+      },
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Grade 4 - Rizal'), findsOneWidget);
+    revoked = true;
+    await tester.tap(find.byTooltip('Refresh classroom'));
+    await tester.pumpAndSettle();
+    expect(find.text('Grade 4 - Rizal'), findsNothing);
+    expect(find.text('Try again'), findsOneWidget);
+  });
   testWidgets(
     'dashboard avatar opens profile with actual saved name and progress',
     (tester) async {

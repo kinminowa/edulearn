@@ -97,14 +97,14 @@ class _SchoolProfileState extends ConsumerState<_SchoolProfile> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const FieldLabel('School name'),
-            TextField(controller: _name),
+            const ExcludeSemantics(child: FieldLabel('School name')),
+            Semantics(label: 'School name', child: TextField(controller: _name)),
             const SizedBox(height: 14),
-            const FieldLabel('School year'),
-            TextField(controller: _year, decoration: const InputDecoration(hintText: 'e.g. 2026–2027')),
+            const ExcludeSemantics(child: FieldLabel('School year')),
+            Semantics(label: 'School year', child: TextField(controller: _year, decoration: const InputDecoration(hintText: 'e.g. 2026–2027'))),
             const SizedBox(height: 14),
-            const FieldLabel('Contact email'),
-            TextField(controller: _email, keyboardType: TextInputType.emailAddress),
+            const ExcludeSemantics(child: FieldLabel('Contact email')),
+            Semantics(label: 'Contact email', child: TextField(controller: _email, keyboardType: TextInputType.emailAddress)),
             const SizedBox(height: 18),
             Align(
               alignment: Alignment.centerRight,
@@ -199,16 +199,16 @@ class _AdministratorsState extends ConsumerState<_Administrators> {
           ),
           const Divider(),
           const SizedBox(height: 8),
-          const FieldLabel('Add an administrator'),
+          const ExcludeSemantics(child: FieldLabel('Add an administrator')),
           Row(
             children: [
               Expanded(
-                child: TextField(
+                child: Semantics(label: 'Administrator email', child: TextField(
                   controller: _email,
                   keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(hintText: 'their-email@school.edu.ph'),
                   onSubmitted: (_) => _add(),
-                ),
+                )),
               ),
               const SizedBox(width: 10),
               FilledButton(onPressed: _busy ? null : _add, child: const Text('Add')),

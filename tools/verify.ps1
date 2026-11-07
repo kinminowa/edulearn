@@ -31,7 +31,8 @@ foreach ($package in 'packages/edulearn_backend', 'packages/edulearn_core', 'pac
   # Scope discovery to real packages: ignored work/ may contain SDK checkouts
   # whose Windows paths exceed Flutter's recursive discovery limit.
   Step "dart analyze $package" $package { dart analyze --no-fatal-warnings }
-  Step "flutter test $package" $package { flutter test --no-pub }
+  # One compiler/test worker avoids transient disk and memory spikes on Windows.
+  Step "flutter test $package" $package { flutter test --no-pub --concurrency=1 }
 }
 Step 'student web logic tests' 'apps/student_app' { node --test test/*_test.mjs }
 Step 'supabase backend' 'supabase' { npm test }

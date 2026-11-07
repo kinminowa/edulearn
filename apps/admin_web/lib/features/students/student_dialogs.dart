@@ -150,34 +150,34 @@ class _StudentFormState extends ConsumerState<_StudentForm> {
               ),
             ),
             const SizedBox(height: 18),
-            const FieldLabel('Full name'),
-            TextFormField(
+            const ExcludeSemantics(child: FieldLabel('Full name')),
+            Semantics(label: 'Full name', child: TextFormField(
               controller: _name,
               decoration: const InputDecoration(hintText: 'e.g. Maria Santos'),
               validator: (v) => (v == null || v.trim().isEmpty)
                   ? 'Enter the student’s name.'
                   : null,
-            ),
+            )),
             const SizedBox(height: 14),
-            const FieldLabel('Class'),
-            ClassPicker(
+            const ExcludeSemantics(child: FieldLabel('Class')),
+            Semantics(label: 'Class', child: ClassPicker(
               classes: classes,
               value: _classId,
               onChanged: (v) {
                 setState(() => _classId = v);
                 _suggestNumber();
               },
-            ),
+            )),
             const SizedBox(height: 14),
-            const FieldLabel('Student number'),
-            TextFormField(
+            const ExcludeSemantics(child: FieldLabel('Student number')),
+            Semantics(label: 'Student number', child: TextFormField(
               controller: _number,
               decoration: const InputDecoration(prefixText: '#'),
               validator: (v) =>
                   (v == null || v.trim().isEmpty || v.trim().length > 20)
                   ? 'Enter a number.'
                   : null,
-            ),
+            )),
             if (moving) ...[
               const SizedBox(height: 12),
               Text(
@@ -332,12 +332,12 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
               ),
             ),
             const SizedBox(height: 16),
-            const FieldLabel('Class'),
-            ClassPicker(
+            const ExcludeSemantics(child: FieldLabel('Class')),
+            Semantics(label: 'Class', child: ClassPicker(
               classes: classes,
               value: _classId,
               onChanged: (v) => setState(() => _classId = v),
-            ),
+            )),
             const SizedBox(height: 14),
             OutlinedButton.icon(
               onPressed: _saving ? null : _pick,

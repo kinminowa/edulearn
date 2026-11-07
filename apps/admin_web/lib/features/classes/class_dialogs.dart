@@ -16,6 +16,11 @@ Future<void> showCreateClassDialog(BuildContext context, {String? teacherId}) =>
 Future<void> showEditClassDialog(BuildContext context, ClassRoom c) =>
     showDialog<void>(context: context, builder: (_) => _ClassForm(existing: c));
 
+/// Only teacher or grade changes revoke existing student enrollment in update_class.
+bool classEditChangesAccess(ClassRoom? existing, String? teacherId, int grade) =>
+    existing != null &&
+    (teacherId != existing.teacherId || grade != existing.gradeLevel);
+
 class _ClassForm extends ConsumerStatefulWidget {
   const _ClassForm({this.existing, this.teacherId});
 
@@ -92,7 +97,7 @@ class _ClassFormState extends ConsumerState<_ClassForm> {
   @override
   Widget build(BuildContext context) {
     final teachers = ref.watch(teachersProvider).valueOrNull ?? const <Teacher>[];
-    final reassigning = _editing && _teacherId != widget.existing!.teacherId;
+    final accessChanges = classEditChangesAccess(widget.existing, _teacherId, _grade);
     return AppDialog(
       child: Form(
         key: _formKey,
@@ -116,8 +121,11 @@ class _ClassFormState extends ConsumerState<_ClassForm> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const FieldLabel('Grade'),
-                      GradePicker(value: _grade, onChanged: (g) => setState(() => _grade = g)),
+                      const ExcludeSemantics(child: FieldLabel('Grade')),
+                      Semantics(
+                        label: 'Grade',
+                        child: GradePicker(value: _grade, onChanged: (g) => setState(() => _grade = g)),
+                      ),
                     ],
                   ),
                 ),
@@ -126,11 +134,14 @@ class _ClassFormState extends ConsumerState<_ClassForm> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const FieldLabel('Section'),
-                      TextFormField(
-                        controller: _section,
-                        decoration: const InputDecoration(hintText: 'e.g. Rizal'),
-                        validator: (v) => (v == null || v.trim().isEmpty) ? 'Add a section name.' : null,
+                      const ExcludeSemantics(child: FieldLabel('Section')),
+                      Semantics(
+                        label: 'Section',
+                        child: TextFormField(
+                          controller: _section,
+                          decoration: const InputDecoration(hintText: 'e.g. Rizal'),
+                          validator: (v) => (v == null || v.trim().isEmpty) ? 'Add a section name.' : null,
+                        ),
                       ),
                     ],
                   ),
@@ -138,19 +149,25 @@ class _ClassFormState extends ConsumerState<_ClassForm> {
               ],
             ),
             const SizedBox(height: 14),
-            const FieldLabel('Subject'),
-            TextFormField(
-              controller: _subject,
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Add a subject.' : null,
+            const ExcludeSemantics(child: FieldLabel('Subject')),
+            Semantics(
+              label: 'Subject',
+              child: TextFormField(
+                controller: _subject,
+                validator: (v) => (v == null || v.trim().isEmpty) ? 'Add a subject.' : null,
+              ),
             ),
             const SizedBox(height: 14),
-            const FieldLabel('Teacher'),
-            TeacherPicker(
-              teachers: teachers,
-              value: _teacherId,
-              onChanged: (v) => setState(() => _teacherId = v),
+            const ExcludeSemantics(child: FieldLabel('Teacher')),
+            Semantics(
+              label: 'Teacher',
+              child: TeacherPicker(
+                teachers: teachers,
+                value: _teacherId,
+                onChanged: (v) => setState(() => _teacherId = v),
+              ),
             ),
-            if (reassigning) ...[
+            if (accessChanges) ...[
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(12),
@@ -161,8 +178,8 @@ class _ClassFormState extends ConsumerState<_ClassForm> {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'The class moves to the new teacher with all its students, classwork, '
-                        'submissions and reports.',
+                        'Changing the teacher or grade revokes current student access and invitation codes. '
+                        'Issue new codes for students. Saved progress and submissions remain.',
                       ),
                     ),
                   ],
