@@ -98,8 +98,8 @@ void main() {
     expect(recover, hasLength(1));
     expect(recover.single['email'], 'teacher@school.edu.ph');
     expect(recover.single['redirect_to'] as String, endsWith('/teacher/'));
-    // PKCE: the link only completes in the browser that asked for it.
-    expect(recover.single['code_challenge'], isNotNull);
+    // No PKCE: the emailed link must work on any device, e.g. a phone.
+    expect(recover.single['code_challenge'], isNull);
     expect(
       find.textContaining('If teacher@school.edu.ph has a teacher account'),
       findsOneWidget,

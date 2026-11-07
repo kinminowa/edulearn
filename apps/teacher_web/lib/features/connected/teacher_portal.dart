@@ -588,7 +588,7 @@ class _WorkspaceState extends State<_Workspace> {
         setState(
           () => notice =
               'If $address has a teacher account, a reset link is on its way. '
-              'Open it in this browser to choose a new password.',
+              'Open the newest email on any device to choose a new password.',
         );
       }
     } on AuthException catch (e) {

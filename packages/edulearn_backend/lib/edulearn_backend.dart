@@ -152,9 +152,6 @@ class EdulearnBackend {
     await client.auth.updateUser(UserAttributes(password: password));
   }
 
-  /// Emails a reset link that returns to [portalPath] (for example
-  /// `/admin/`) on the current site. Supabase answers the same way whether or
-  /// not the address has an account, so callers must not reveal which.
   /// Completes a password-reset link opened in this page, if there is one.
   /// Returns null when the page was not opened from a reset link, true when
   /// the link signed the user in for a new password, and false when it could
@@ -179,11 +176,34 @@ class EdulearnBackend {
     }
   }
 
-  static Future<void> requestPasswordReset(String email, String portalPath) =>
-      client.auth.resetPasswordForEmail(
+  /// Emails a reset link that returns to [portalPath] (for example
+  /// `/admin/`) on the current site. Supabase answers the same way whether or
+  /// not the address has an account, so callers must not reveal which.
+  ///
+  /// The request deliberately skips PKCE. A PKCE link only works in the
+  /// browser that asked for it, but staff often open email on their phone.
+  /// Without PKCE, Supabase returns the session in the link's fragment,
+  /// which the portal completes on any device.
+  static Future<void> requestPasswordReset(
+    String email,
+    String portalPath,
+  ) async {
+    // A one-off client: no session, so no refresh timer to leave running.
+    final auth = GoTrueClient(
+      url: '${client.rest.url.replaceFirst(RegExp(r'/rest/v1/?$'), '')}/auth/v1',
+      headers: {'apikey': client.rest.headers['apikey'] ?? ''},
+      flowType: AuthFlowType.implicit,
+      autoRefreshToken: false,
+    );
+    try {
+      await auth.resetPasswordForEmail(
         email.trim(),
         redirectTo: passwordResetRedirect(Uri.base, portalPath),
       );
+    } finally {
+      auth.dispose();
+    }
+  }
 
   static int _channelCount = 0;
 

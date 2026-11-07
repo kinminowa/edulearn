@@ -98,7 +98,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
       // Same wording whether or not the address has an account.
       showToast(
         'If ${_email.text.trim()} has an administrator account, a reset link is on its way. '
-        'Open it in this browser to choose a new password.',
+        'Open the newest email on any device to choose a new password.',
       );
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? e.code);
