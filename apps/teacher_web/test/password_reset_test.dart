@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 // ignore: depend_on_referenced_packages
@@ -30,6 +31,7 @@ void main() {
       final body = await utf8.decodeStream(request);
       if (request.uri.path == '/auth/v1/recover') {
         recover.add({
+          'apikey': request.headers.value('apikey'),
           'redirect_to': request.uri.queryParameters['redirect_to'],
           ...jsonDecode(body) as Map<String, Object?>,
         });
@@ -42,6 +44,7 @@ void main() {
         ..write(status == 429 ? '{"msg":"rate limit"}' : '{}');
       await request.response.close();
     });
+    EdulearnBackend.useProject('http://127.0.0.1:${server.port}', 'local-test-key');
     await Supabase.initialize(
       url: 'http://127.0.0.1:${server.port}',
       publishableKey: 'local-test-key',
@@ -97,6 +100,8 @@ void main() {
     await forgot(tester);
     expect(recover, hasLength(1));
     expect(recover.single['email'], 'teacher@school.edu.ph');
+    // The gateway rejects requests without the project key (seen in build 28).
+    expect(recover.single['apikey'], 'local-test-key');
     expect(recover.single['redirect_to'] as String, endsWith('/teacher/'));
     // No PKCE: the emailed link must work on any device, e.g. a phone.
     expect(recover.single['code_challenge'], isNull);

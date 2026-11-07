@@ -136,7 +136,18 @@ class EdulearnBackend {
     const url = String.fromEnvironment('SUPABASE_URL');
     const key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
     validateClientConfiguration(url, key);
+    useProject(url, key);
     await Supabase.initialize(url: url, publishableKey: key);
+  }
+
+  static String? _projectUrl, _publishableKey;
+
+  /// Records the project URL and publishable key for requests made outside
+  /// the main client (the database client's headers do not carry the key on
+  /// the web). Tests that initialise Supabase directly call this too.
+  static void useProject(String url, String publishableKey) {
+    _projectUrl = url;
+    _publishableKey = publishableKey;
   }
 
   static Stream<BackendAccount?> get authChanges =>
@@ -189,9 +200,13 @@ class EdulearnBackend {
     String portalPath,
   ) async {
     // A one-off client: no session, so no refresh timer to leave running.
+    final url = _projectUrl, key = _publishableKey;
+    if (url == null || key == null || key.isEmpty) {
+      throw StateError('EdulearnBackend.useProject was not called');
+    }
     final auth = GoTrueClient(
-      url: '${client.rest.url.replaceFirst(RegExp(r'/rest/v1/?$'), '')}/auth/v1',
-      headers: {'apikey': client.rest.headers['apikey'] ?? ''},
+      url: '$url/auth/v1',
+      headers: {'apikey': key, 'Authorization': 'Bearer $key'},
       flowType: AuthFlowType.implicit,
       autoRefreshToken: false,
     );
