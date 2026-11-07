@@ -1,0 +1,40 @@
+{
+ "01-conceptual-framework": [
+  "conceptual"
+ ],
+ "02-software-architecture": [
+  "architecture"
+ ],
+ "03-dfd-context": [
+  "dfd_context"
+ ],
+ "04-dfd-level-0": [
+  "dfd_level0"
+ ],
+ "05-dfd-level-1": [
+  "dfd_l1_1",
+  "dfd_l1_2",
+  "dfd_l1_3",
+  "dfd_l1_4",
+  "dfd_l1_5",
+  "dfd_l1_6"
+ ],
+ "06-dfd-level-2": [
+  "dfd_l2_1_2",
+  "dfd_l2_1_4",
+  "dfd_l2_4_2",
+  "dfd_l2_5_3"
+ ],
+ "07-system-flowchart": [
+  "flow_overall",
+  "flow_student",
+  "flow_teacher",
+  "flow_admin"
+ ],
+ "08-use-case": [
+  "uc_overall",
+  "uc_student",
+  "uc_teacher",
+  "uc_admin"
+ ]
+}
