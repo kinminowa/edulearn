@@ -81,7 +81,15 @@ await writeFile(indexPath,index
   .replace('Android version 0.1.0 (4)',`Android version ${version.replace('+',' (build ')}`+')')
   .replace('Attendance, messaging, schedules, rewards management, and school-wide report exports are planned for later releases.','Attendance, reminders, and classroom stream posts are included; other management features vary by role.'));
 const config={hosting:{site:'edulearn-students-6f82',public:preview?'release-preview':'live-web',ignore:['firebase-live-hosting.json','**/.*','**/node_modules/**','**/*.apk'],
-  headers:[{source:'**',headers:[{key:'Cache-Control',value:'no-cache'},{key:'X-Content-Type-Options',value:'nosniff'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'}]},
+  // Sign-in pages must not be framed by other sites (clickjacking), and the
+  // site uses no camera, microphone, location or payment features.
+  headers:[{source:'**',headers:[{key:'Cache-Control',value:'no-cache'},{key:'X-Content-Type-Options',value:'nosniff'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
+      {key:'X-Frame-Options',value:'DENY'},{key:'Content-Security-Policy',value:"frame-ancestors 'none'"},
+      {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=(), payment=()'}]},
+    // Firebase Hosting never answers 304 here, so no-cache files are fetched in
+    // full on every visit. Fonts and icons change only with a design change;
+    // the app code (main.dart.*) stays no-cache to avoid mixing versions.
+    {source:'**/*.@(ttf|otf|woff2|png)',headers:[{key:'Cache-Control',value:'public, max-age=604800, stale-while-revalidate=86400'}]},
     {source:'/game-settings/**',headers:[{key:'Access-Control-Allow-Origin',value:'*'}]},
     {source:'/downloads/**',headers:[{key:'Content-Type',value:'application/vnd.android.package-archive'},{key:'Content-Disposition',value:'attachment'}]}],
   redirects:published.assets.map(asset=>({source:`/downloads/${asset.name}`,destination:asset.url,type:302})),

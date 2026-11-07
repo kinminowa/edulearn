@@ -35,7 +35,9 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
       _error = null;
     });
     try {
-      await ref.read(adminSessionProvider).completePasswordReset(_password.text);
+      await ref
+          .read(adminSessionProvider)
+          .completePasswordReset(_password.text);
       showToast('Your new password is saved.');
     } on AuthException catch (e) {
       if (mounted) {
@@ -47,7 +49,9 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Could not save the password. Please try again.');
+        setState(
+          () => _error = 'Could not save the password. Please try again.',
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -78,26 +82,37 @@ class _SetPasswordScreenState extends ConsumerState<SetPasswordScreen> {
                     style: AppText.meta.copyWith(fontSize: 14),
                   ),
                   const SizedBox(height: 26),
-                  const FieldLabel('New password'),
-                  TextFormField(
-                    key: const Key('new-password'),
-                    controller: _password,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.newPassword],
-                    validator: (v) => (v == null || v.length < 8)
-                        ? 'Use at least 8 characters.'
-                        : null,
+                  // Name the field itself; the visible label is a separate widget.
+                  const ExcludeSemantics(child: FieldLabel('New password')),
+                  Semantics(
+                    label: 'New password',
+                    child: TextFormField(
+                      key: const Key('new-password'),
+                      controller: _password,
+                      obscureText: true,
+                      autofillHints: const [AutofillHints.newPassword],
+                      validator: (v) => (v == null || v.length < 8)
+                          ? 'Use at least 8 characters.'
+                          : null,
+                    ),
                   ),
                   const SizedBox(height: 14),
-                  const FieldLabel('Confirm new password'),
-                  TextFormField(
-                    key: const Key('confirm-password'),
-                    controller: _confirm,
-                    obscureText: true,
-                    autofillHints: const [AutofillHints.newPassword],
-                    onFieldSubmitted: (_) => _save(),
-                    validator: (v) =>
-                        v != _password.text ? 'The passwords do not match.' : null,
+                  // Name the field itself; the visible label is a separate widget.
+                  const ExcludeSemantics(
+                    child: FieldLabel('Confirm new password'),
+                  ),
+                  Semantics(
+                    label: 'Confirm new password',
+                    child: TextFormField(
+                      key: const Key('confirm-password'),
+                      controller: _confirm,
+                      obscureText: true,
+                      autofillHints: const [AutofillHints.newPassword],
+                      onFieldSubmitted: (_) => _save(),
+                      validator: (v) => v != _password.text
+                          ? 'The passwords do not match.'
+                          : null,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   if (_error != null)

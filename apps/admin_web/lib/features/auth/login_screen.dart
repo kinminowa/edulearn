@@ -132,7 +132,10 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Align(alignment: Alignment.centerRight, child: TextSizeButton()),
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: TextSizeButton(),
+                ),
                 Text('Administrator sign in', style: AppText.greeting),
                 const SizedBox(height: 6),
                 Text(
@@ -140,38 +143,47 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                   style: AppText.meta.copyWith(fontSize: 14),
                 ),
                 const SizedBox(height: 26),
-                const FieldLabel('Email'),
-                TextFormField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(
-                    hintText: 'admin@school.edu.ph',
+                // Name the field itself; the visible label is a separate widget.
+                const ExcludeSemantics(child: FieldLabel('Email')),
+                Semantics(
+                  label: 'Email',
+                  child: TextFormField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    decoration: const InputDecoration(
+                      hintText: 'admin@school.edu.ph',
+                    ),
+                    validator: (v) => (v == null || !v.contains('@'))
+                        ? 'Enter a valid email.'
+                        : null,
                   ),
-                  validator: (v) => (v == null || !v.contains('@'))
-                      ? 'Enter a valid email.'
-                      : null,
                 ),
                 const SizedBox(height: 14),
-                const FieldLabel('Password'),
-                TextFormField(
-                  controller: _password,
-                  obscureText: _obscure,
-                  autofillHints: const [AutofillHints.password],
-                  onFieldSubmitted: (_) => _submit(),
-                  decoration: InputDecoration(
-                    suffixIcon: IconButton(
-                      tooltip: _obscure ? 'Show password' : 'Hide password',
-                      onPressed: () => setState(() => _obscure = !_obscure),
-                      icon: Icon(
-                        _obscure
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
+                // Name the field itself; the visible label is a separate widget.
+                const ExcludeSemantics(child: FieldLabel('Password')),
+                Semantics(
+                  label: 'Password',
+                  child: TextFormField(
+                    controller: _password,
+                    obscureText: _obscure,
+                    autofillHints: const [AutofillHints.password],
+                    onFieldSubmitted: (_) => _submit(),
+                    decoration: InputDecoration(
+                      suffixIcon: IconButton(
+                        tooltip: _obscure ? 'Show password' : 'Hide password',
+                        onPressed: () => setState(() => _obscure = !_obscure),
+                        icon: Icon(
+                          _obscure
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                        ),
                       ),
                     ),
+                    validator: (v) => (v == null || v.isEmpty)
+                        ? 'Enter your password.'
+                        : null,
                   ),
-                  validator: (v) =>
-                      (v == null || v.isEmpty) ? 'Enter your password.' : null,
                 ),
                 Align(
                   alignment: Alignment.centerRight,

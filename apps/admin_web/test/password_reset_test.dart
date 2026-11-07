@@ -79,4 +79,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining("This reset link can't be used"), findsOneWidget);
   });
+
+  testWidgets('sign-in and new-password fields have accessible names', (tester) async {
+    final semantics = tester.ensureSemantics();
+    // axe "label": the password input had no name on the live admin portal.
+    await pumpRouter(tester, recovering: false);
+    for (final name in ['Email', 'Password']) {
+      final node = tester.getSemantics(
+        find.byType(TextFormField).at(name == 'Email' ? 0 : 1),
+      );
+      expect(node.label, startsWith(name), reason: name);
+      expect(node.flagsCollection.isTextField, isTrue, reason: name);
+    }
+    semantics.dispose();
+  });
 }
