@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/navigation.dart';
+import '../../data/admin_session.dart';
 import '../../providers/core_providers.dart';
 
 /// `/login` — administrators only (no self sign-up; admins are added in
@@ -23,9 +24,21 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
   bool _busy = false;
   bool _obscure = true;
   String? _error;
+  late final AdminSession _session = ref.read(adminSessionProvider);
+
+  void _sessionChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _session.addListener(_sessionChanged);
+  }
 
   @override
   void dispose() {
+    _session.removeListener(_sessionChanged);
     _email.dispose();
     _password.dispose();
     super.dispose();
@@ -79,11 +92,24 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
       );
       return;
     }
+    setState(() => _error = null);
     try {
       await ref.read(adminSessionProvider).sendPasswordReset(_email.text);
-      showToast('Password reset link sent to ${_email.text.trim()}');
+      // Same wording whether or not the address has an account.
+      showToast(
+        'If ${_email.text.trim()} has an administrator account, a reset link is on its way. '
+        'Open the newest email on any device to choose a new password.',
+      );
     } on FirebaseAuthException catch (e) {
       setState(() => _error = e.message ?? e.code);
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(
+          () => _error = e.statusCode == '429'
+              ? 'Too many reset requests. Wait a few minutes, then try again.'
+              : 'Could not send a reset link. Please try again.',
+        );
+      }
     } catch (_) {
       if (mounted) {
         setState(
@@ -95,6 +121,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final linkError = _session.recoveryLinkError;
     final form = Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -105,7 +132,10 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Align(alignment: Alignment.centerRight, child: TextSizeButton()),
+                const Align(
+                  alignment: Alignment.centerRight,
+                  child: TextSizeButton(),
+                ),
                 Text('Administrator sign in', style: AppText.greeting),
                 const SizedBox(height: 6),
                 Text(
@@ -113,38 +143,47 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                   style: AppText.meta.copyWith(fontSize: 14),
                 ),
                 const SizedBox(height: 26),
-                const FieldLabel('Email'),
-                TextFormField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(
-                    hintText: 'admin@school.edu.ph',
+                // Name the field itself; the visible label is a separate widget.
+                const ExcludeSemantics(child: FieldLabel('Email')),
+                Semantics(
+                  label: 'Email',
+                  child: TextFormField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    decoration: const InputDecoration(
+                      hintText: 'admin@school.edu.ph',
+                    ),
+                    validator: (v) => (v == null || !v.contains('@'))
+                        ? 'Enter a valid email.'
+                        : null,
                   ),
-                  validator: (v) => (v == null || !v.contains('@'))
-                      ? 'Enter a valid email.'
-                      : null,
                 ),
                 const SizedBox(height: 14),
-                const FieldLabel('Password'),
-                TextFormField(
-                  controller: _password,
-                  obscureText: _obscure,
-                  autofillHints: const [AutofillHints.password],
-                  onFieldSubmitted: (_) => _submit(),
-                  decoration: InputDecoration(
-                    suffixIcon: IconButton(
-                      tooltip: _obscure ? 'Show password' : 'Hide password',
-                      onPressed: () => setState(() => _obscure = !_obscure),
-                      icon: Icon(
-                        _obscure
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
+                // Name the field itself; the visible label is a separate widget.
+                const ExcludeSemantics(child: FieldLabel('Password')),
+                Semantics(
+                  label: 'Password',
+                  child: TextFormField(
+                    controller: _password,
+                    obscureText: _obscure,
+                    autofillHints: const [AutofillHints.password],
+                    onFieldSubmitted: (_) => _submit(),
+                    decoration: InputDecoration(
+                      suffixIcon: IconButton(
+                        tooltip: _obscure ? 'Show password' : 'Hide password',
+                        onPressed: () => setState(() => _obscure = !_obscure),
+                        icon: Icon(
+                          _obscure
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                        ),
                       ),
                     ),
+                    validator: (v) => (v == null || v.isEmpty)
+                        ? 'Enter your password.'
+                        : null,
                   ),
-                  validator: (v) =>
-                      (v == null || v.isEmpty) ? 'Enter your password.' : null,
                 ),
                 Align(
                   alignment: Alignment.centerRight,
@@ -153,7 +192,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                     child: const Text('Forgot password?'),
                   ),
                 ),
-                if (_error != null)
+                if ((_error ?? linkError) != null)
                   Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(12),
@@ -162,7 +201,7 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      _error!,
+                      (_error ?? linkError)!,
                       style: const TextStyle(color: AppColors.red),
                     ),
                   ),

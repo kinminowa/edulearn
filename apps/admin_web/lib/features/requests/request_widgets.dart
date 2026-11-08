@@ -183,8 +183,8 @@ class _ApproveDialogState extends ConsumerState<_ApproveDialog> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const FieldLabel('Grade'),
-                    GradePicker(value: _grade, onChanged: (g) => setState(() => _grade = g)),
+                    const ExcludeSemantics(child: FieldLabel('Grade')),
+                    Semantics(label: 'Grade', child: GradePicker(value: _grade, onChanged: (g) => setState(() => _grade = g))),
                   ],
                 ),
               ),
@@ -192,17 +192,17 @@ class _ApproveDialogState extends ConsumerState<_ApproveDialog> {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [const FieldLabel('Section'), TextField(controller: _section)],
+                  children: [const ExcludeSemantics(child: FieldLabel('Section')), Semantics(label: 'Section', child: TextField(controller: _section))],
                 ),
               ),
             ],
           ),
           const SizedBox(height: 14),
-          const FieldLabel('Subject'),
-          TextField(controller: _subject),
+          const ExcludeSemantics(child: FieldLabel('Subject')),
+          Semantics(label: 'Subject', child: TextField(controller: _subject)),
           const SizedBox(height: 14),
-          const FieldLabel('Teacher'),
-          TeacherPicker(teachers: teachers, value: _teacherId, onChanged: (v) => setState(() => _teacherId = v)),
+          const ExcludeSemantics(child: FieldLabel('Teacher')),
+          Semantics(label: 'Teacher', child: TeacherPicker(teachers: teachers, value: _teacherId, onChanged: (v) => setState(() => _teacherId = v))),
           const SizedBox(height: 20),
           Row(
             children: [
@@ -270,13 +270,13 @@ class _DeclineDialogState extends State<_DeclineDialog> {
             subtitle: 'Requested by ${widget.teacherName}',
           ),
           const SizedBox(height: 14),
-          const FieldLabel('Reason (sent to the teacher)'),
-          TextField(
+          const ExcludeSemantics(child: FieldLabel('Reason (sent to the teacher)')),
+          Semantics(label: 'Reason (sent to the teacher)', child: TextField(
             controller: _reason,
             minLines: 2,
             maxLines: 4,
             decoration: const InputDecoration(hintText: 'e.g. This section was merged with Rizal.'),
-          ),
+          )),
           const SizedBox(height: 18),
           Row(
             children: [

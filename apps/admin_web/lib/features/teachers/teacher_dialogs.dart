@@ -73,21 +73,27 @@ class _AddTeacherDialogState extends ConsumerState<_AddTeacherDialog> {
               leading: ToneIcon(Icons.person_add_alt_1_outlined, tone: Tone.blue, size: 46),
             ),
             const SizedBox(height: 18),
-            const FieldLabel('Full name'),
-            TextFormField(
-              controller: _name,
-              decoration: const InputDecoration(hintText: 'e.g. Rosa Dizon'),
-              validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter their name.' : null,
+            const ExcludeSemantics(child: FieldLabel('Full name')),
+            Semantics(
+              label: 'Full name',
+              child: TextFormField(
+                controller: _name,
+                decoration: const InputDecoration(hintText: 'e.g. Rosa Dizon'),
+                validator: (v) => (v == null || v.trim().isEmpty) ? 'Enter their name.' : null,
+              ),
             ),
             const SizedBox(height: 14),
-            const FieldLabel('School email'),
-            TextFormField(
-              controller: _email,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(hintText: 'teacher@school.edu.ph'),
-              validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()))
-                  ? 'Enter a valid email.'
-                  : null,
+            const ExcludeSemantics(child: FieldLabel('School email')),
+            Semantics(
+              label: 'School email',
+              child: TextFormField(
+                controller: _email,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(hintText: 'teacher@school.edu.ph'),
+                validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()))
+                    ? 'Enter a valid email.'
+                    : null,
+              ),
             ),
             const SizedBox(height: 20),
             Row(

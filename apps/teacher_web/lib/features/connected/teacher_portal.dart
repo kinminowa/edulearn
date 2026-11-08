@@ -4,6 +4,7 @@ import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
 import 'portal_live_pages.dart';
@@ -33,7 +34,7 @@ class _Workspace extends StatefulWidget {
 class _WorkspaceState extends State<_Workspace> {
   final email = TextEditingController(), password = TextEditingController();
   Map<String, dynamic>? data;
-  String? classId, error;
+  String? classId, error, notice;
   int page = 0, generation = 0;
   bool loading = true, busy = false, refreshing = false, recovery = false;
   Timer? poll;
@@ -79,13 +80,12 @@ class _WorkspaceState extends State<_Workspace> {
   void initState() {
     super.initState();
     auth = EdulearnBackend.client.auth.onAuthStateChange.listen((change) {
-      if (change.event == AuthChangeEvent.passwordRecovery) {
-        if (mounted) setState(() => recovery = true);
-      } else {
-        refresh();
-      }
+      final next = passwordRecoveryAfter(recovery, change.event);
+      if (next != recovery && mounted) setState(() => recovery = next);
+      if (change.event != AuthChangeEvent.passwordRecovery) refresh();
     });
     refresh();
+    openRecoveryLink();
     poll = Timer.periodic(const Duration(seconds: 30), (_) {
       if (EdulearnBackend.account != null && !busy && !refreshing) refresh();
     });
@@ -520,6 +520,15 @@ class _WorkspaceState extends State<_Workspace> {
                         style: const TextStyle(color: AppColors.red),
                       ),
                     ),
+                  if (notice != null && !recovery)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Text(
+                        notice!,
+                        key: const Key('reset-notice'),
+                        style: AppText.meta.copyWith(fontSize: 13),
+                      ),
+                    ),
                   FilledButton(
                     onPressed: busy ? null : signIn,
                     child: Text(
@@ -530,6 +539,11 @@ class _WorkspaceState extends State<_Workspace> {
                           : 'Sign in',
                     ),
                   ),
+                  if (!recovery)
+                    TextButton(
+                      onPressed: busy ? null : forgotPassword,
+                      child: const Text('Forgot password?'),
+                    ),
                   if (EdulearnBackend.account != null)
                     TextButton(
                       onPressed: () => EdulearnBackend.client.auth.signOut(),
@@ -543,6 +557,60 @@ class _WorkspaceState extends State<_Workspace> {
       ),
     ),
   );
+  /// Completes a reset link this page was opened from, on any device.
+  Future<void> openRecoveryLink() async {
+    final result = await EdulearnBackend.completeRecoveryLink(Uri.base);
+    if (result == null || !mounted) return;
+    if (!result) setState(() => error = recoveryLinkFailedMessage);
+    // Drop the one-time token from the address bar and history.
+    SystemNavigator.routeInformationUpdated(uri: Uri(path: '/'), replace: true);
+  }
+
+  /// Sends a reset link back to this portal. The wording is the same whether
+  /// or not the address has an account, so it reveals nothing.
+  Future<void> forgotPassword() async {
+    final address = email.text.trim();
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(address)) {
+      setState(() {
+        notice = null;
+        error = 'Enter your email first, then tap “Forgot password?”.';
+      });
+      return;
+    }
+    setState(() {
+      busy = true;
+      error = null;
+      notice = null;
+    });
+    try {
+      await EdulearnBackend.requestPasswordReset(address, '/teacher/');
+      if (mounted) {
+        setState(
+          () => notice =
+              'If $address has a teacher account, a reset link is on its way. '
+              'Open the newest email on any device to choose a new password.',
+        );
+      }
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(
+          () => error = e.statusCode == '429'
+              ? 'Too many reset requests. Wait a few minutes, then try again.'
+              : 'Could not send the reset link. Please check your connection and try again.',
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => error =
+              'Could not send the reset link. Please check your connection and try again.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   Future<void> signIn() async {
     if (recovery) {
       if (password.text.length < 8) {

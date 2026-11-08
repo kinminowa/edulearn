@@ -2,7 +2,7 @@ import { TerritoryWorld } from './territory_world.mjs';
 
 import { TouchController } from './touch_controller.mjs';
 
-import {nextGameAction} from './gameplay_progression.mjs';
+import {nextGameAction,pickTarget,finishGuidance} from './gameplay_progression.mjs';
 
 import { JourneyTransition } from './journey_transition.mjs';
 
@@ -31,7 +31,7 @@ $('retry').onclick=()=>location.reload();
 
 const timeout=setTimeout(()=>{if(!ready)fail('The world could not finish loading. Please retry.');},30000);
 
-function sync(next){state=next;world?.sync(state);const day=currentDay(),n=day.interactions.filter(i=>state.claims.includes(i.id)).length;$('level').textContent=`Level ${state.levelNumber || day.number} · ${venue.code}`;$('progress').textContent=`${n}/${day.interactions.length} discoveries`;$('balance').textContent=`${state.xp} XP · ${state.coins} coins · ${state.collectibles} treasures`;$('hint').textContent=day.adventure?`${day.adventure.title} · ${(day.adventure.clues||[]).filter(c=>(state.explorationClues||[]).includes(c.id)).length}/${day.adventure.clues.length} clues`:day.title;$('journal').hidden=!day.adventure;}
+function sync(next){state=next;world?.sync(state);const day=currentDay(),n=day.interactions.filter(i=>state.claims.includes(i.id)).length;$('level').textContent=`Level ${state.levelNumber || day.number} · ${venue.code}`;$('progress').textContent=`${n}/${day.interactions.length} discoveries`;$('balance').textContent=`${state.xp} XP · ${state.coins} coins · ${state.collectibles} treasures`;$('hint').textContent=finishGuidance(state,day)??(day.adventure?`${day.adventure.title} · ${(day.adventure.clues||[]).filter(c=>(state.explorationClues||[]).includes(c.id)).length}/${day.adventure.clues.length} clues`:day.title);$('journal').hidden=!day.adventure;}
 
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,5000);}
 
@@ -73,7 +73,7 @@ setInterval(()=>{if(question&&!pending){if(state.hintsRefillAt&&Date.now()>=stat
 
 function openQuestion(data){
 
-  question=data;pending=false;controls.reset();$('modal').hidden=false;$('rewardLabel').textContent=data.label;$('question').textContent=data.question.prompt;$('intro').textContent=data.context;$('feedback').textContent='';$('continue').hidden=true;$('close').disabled=false;$('answers').replaceChildren();
+  question=data;pending=false;controls.reset();$('modal').hidden=false;$('rewardLabel').textContent=data.label;$('question').textContent=data.question.prompt;$('intro').textContent=data.context;$('feedback').textContent=data.claimed?'Already collected. You answered this one correctly.':'';$('continue').hidden=!data.claimed;$('close').disabled=false;$('answers').replaceChildren();
 
   $('gabayWords').replaceChildren();
 
@@ -251,9 +251,7 @@ function frame(now){
 
     const day=currentDay();
 
-    if(state.readyToComplete&&distance(position(),day.destination)<=2.4&&!state.venueComplete)near={id:day.id,destination:true,label:`Finish Day ${day.number}`};
-
-    else near=[...day.interactions,...(world.evidenceObjects||[]).filter(o=>o.group.visible)].filter(i=>(!state.claims.includes(i.id)||i.kind==='npc')&&distance(position(),i.position)<=i.radius).sort((a,b)=>distance(position(),a.position)-distance(position(),b.position))[0];
+    near=pickTarget({state,day,items:[...day.interactions,...(world.evidenceObjects||[]).filter(o=>o.group.visible)],at:position(),distance});
 
     if(state.venueComplete&&distance(position(),day.destination)<=2.4){$('next').textContent='Venue complete · Journey map';$('next').hidden=false;}
 

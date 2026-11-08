@@ -1,6 +1,6 @@
 # EduLearn
 
-[![CI](https://github.com/kinminowa/edulearn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kinminowa/edulearn/actions/workflows/ci.yml)
+[![CI](https://github.com/kinminowa/edulearn/actions/workflows/ci.yml/badge.svg?branch=release%2F2026-11-05-candidate)](https://github.com/kinminowa/edulearn/actions/workflows/ci.yml)
 
 **Connected classroom:** [Open EduLearn](https://edulearn-students-6f82.web.app/) · [Teacher portal](https://edulearn-students-6f82.web.app/teacher/) · [Admin portal](https://edulearn-students-6f82.web.app/admin/). The release uses Supabase for its backend and Firebase Hosting for static web assets. See [release scope and deployment](docs/connected-pilot-release.md).
 
@@ -14,27 +14,28 @@ A role-based learning platform for Grade 4–6 students at Philippine Cultural C
 
 ---
 
-## Release status — 26 October 2026
+## Release status — 7 November 2026
 
 | Area | Verified result |
 |---|---|
-| Production Android APK | Version 0.1.0, build 21, signed ARM64; upgraded and tested on TECNO Android 14. Earlier build 18 also has an ARMv7 artifact |
-| Production backend | Session-security migrations verified; `student-api` version 8 deployed with the 120-day Grade 4–5 expansion; `lesson-api` and `staff-admin` version 3 |
-| Production phone smoke | Grades 4 and 5 passed enrollment, Andres carry-over, teacher lesson reading, Day 1 completion, Level 2, exact saved-state preservation after cold restart, and the shared 120-level map on build 21. Grade 6 passed the earlier build 18 smoke; its catalog is unchanged |
-| Physical-device acceptance | Grades 4–5 passed eight representative new-quarter lesson cases plus QA20 map/upgrade checks. Earlier QA17 passed 25/25 cases covering all 18 characters, four worlds, audio, movement, settings, progression, and recovery |
-| Automated verification | Expanded suite: 12/12 Firebase integration scenarios, all app/portal suites, 37 student-function cases, 58 Supabase cases, world navigation, type checking and rules checks passed. All 120 days per grade are covered by engine tests |
-| GitHub CI | Both `checks` and `integration` passed for the expansion in [run 40293005979](https://github.com/kinminowa/edulearn/actions/runs/40293005979); the badge above tracks current `main` |
-| APK distribution | Build 21 ARM64 is verified locally; public APK download links have **not** been updated by this operation |
+| Live Android APK | Version 0.1.0, **build 31**, signed ARM64 (code 2031) and ARMv7 (code 1031), published at [classroom-pilot-v0.1.0-31](https://github.com/kinminowa/edulearn-downloads/releases/tag/classroom-pilot-v0.1.0-31) |
+| Source | Commit `bed4f15` on `release/2026-11-05-candidate`; the website and both APKs were built from it |
+| GitHub CI | `checks` and `integration` passed on the release commit ([run 42372752139](https://github.com/kinminowa/edulearn/actions/runs/42372752139)); the badge above tracks the release branch |
+| Local verification | `tools/verify.ps1`: 23/23 steps passed, including emulator integration and rules tests |
+| Public site | Full public check passed: entry page, teacher and admin portals, release manifest, and both APK downloads matched by full SHA-256 |
+| Production backend | No migration or Edge Function change since build 30; all 15 migrations match production; `student-api` v8, `lesson-api` v3, `staff-admin` v3 |
+| Phone acceptance | **Not done for build 31** (skipped at the owner's request). Build 28 passed enrollment, lesson, Level 1 completion and cold-restart progress on a TECNO Android 14 phone; build 30 was installed on the same phone |
+| Staff password reset | User-verified on the live teacher and admin portals (builds 26 and 29), including a real-inbox, cross-device admin reset |
 
-The Grade 4–5 expansion contains 120 distinct learning days per grade (360 total), using the same gameplay, characters, controls and quarter maps. Grade 6 content is unchanged. See the [Grade 4–5 content and migration report](docs/quarter-worlds/07-grade4-5-expansion.md) for sources and progress preservation, and the [Grade 4–5 acceptance report](docs/audits/2026-10-26-grade4-5-acceptance.md) for build hashes and executed checks. Newly authored content and translations await teacher review. An APK installed locally or source pushed to GitHub does not automatically update public downloads.
+Build 31 refreshes the student classroom screen on app resume and on class changes, hides a class immediately when access is revoked, warns admins that changing a class's teacher or grade revokes student access, and adds accessible labels to admin form fields. Recommendation: **ready with conditions** for the classroom pilot; complete phone acceptance of build 31 before relying on the new refresh behavior in class.
+
+- [Build 31 release report: hashes, checks, review, rollback and limitations](docs/releases/2026-11-07-build-31.md)
+- [7 November audit of builds 24–30](docs/audit-2026-11-07.md)
+- [Builds 27–29 and staff password reset](docs/releases/2026-11-07-builds-27-28.md)
+- [System diagrams (architecture, DFDs, flowcharts, use cases)](docs/diagrams/README.md)
+- Earlier: [26 October production release](docs/releases/2026-10-26-production-release.md) · [Android device acceptance](docs/audits/2026-10-26-android-device-acceptance.md) · [Grade 4–5 acceptance](docs/audits/2026-10-26-grade4-5-acceptance.md)
 
 Verification covers the documented release scope, rather than full legacy portal parity or every Android device.
-
-The Grade 4–5 expansion passed both GitHub jobs (`checks` and `integration`) in [run 40293005979](https://github.com/kinminowa/edulearn/actions/runs/40293005979), using Node 22 and Flutter 3.41.6. This includes all 12 Firebase integration scenarios, the app/portal tests, backend tests, type checking and Firestore rules checks. Dependency audits of Supabase and both Firebase function trees report zero known vulnerabilities.
-
-- [Production release report: build, APK hashes, backend rollout, and phone results](docs/releases/2026-10-26-production-release.md)
-- [Android physical-device acceptance](docs/audits/2026-10-26-android-device-acceptance.md)
-- [Final audit and production follow-up](docs/audits/2026-10-26-final-system-audit.md)
 
 ## Current backend and acceptance status
 
@@ -48,9 +49,9 @@ Attendance, messaging, schedules, rewards management, school rollups/exports, gu
 
 | Part | Folder | State |
 |---|---|---|
-| Student app (Android first) | `apps/student_app` | 120 days each for Grades 4–6, shared Q1–Q4 gameplay and 18 characters, Gabay, lessons and classroom quizzes; Grade 4–5 production phone smoke passed on build 21 |
-| Teacher website | `apps/teacher_web` | Built. Every sidebar page plus the **Student App** page (lessons, quest plans, chapter gates, guardian report previews) |
-| Admin website | `apps/admin_web` | Built. Teachers, classes and codes, class requests, rosters and passcodes, reports, settings |
+| Student app (Android first) | `apps/student_app` | 120 days each for Grades 4–6, shared Q1–Q4 gameplay and 18 characters, Gabay, lessons and classroom quizzes; live build 31 |
+| Teacher website | `apps/teacher_web` | Live as the connected portal: lessons, announcements, classwork, grading, attendance, reminders and student progress. Older Firebase-era screens (messages, chapter-gate toggles, guardian reports) remain in the source but are not reachable in production |
+| Admin website | `apps/admin_web` | Live: teachers, classes and codes, class requests, rosters and passcodes, settings, staff password reset |
 | Connected backend | `supabase/` | Production migrations and three Edge Functions deployed and verified |
 | Legacy Firebase backend | `firebase/` + `apps/student_app/firebase/functions` | Retained and tested through emulator integration; not the active connected backend |
 
@@ -112,17 +113,26 @@ Verification covers analysis, Flutter tests, student web logic, Supabase engine/
 
 ## Android release and distribution
 
-The production backend is deployed and build 18 passed the documented phone smoke checks. Public distribution of the new APK is the remaining release step. Existing hosted download links may still serve the earlier pilot; a source push does not publish APKs or redeploy the backend.
+Build 31 is the current public release. A source push does not publish APKs or redeploy the website; follow the release steps below.
 
-From `apps/student_app`, build with the intended production configuration:
+Release steps, run from the repository root on a clean, committed tree after bumping `version:` in `apps/student_app/pubspec.yaml` to a new, unused build number:
 
 ```powershell
-flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --build-number=18 --dart-define-from-file=../../supabase/client.local.json
+node tools/build-release-web.mjs                 # teacher + admin portals
+node tools/build-release-android.mjs             # signed ARM64 + ARMv7 APKs
+node tools/verify-android-release.mjs            # package, version codes, certificate, hashes
+node tools/publish-android-release.mjs --prepare # draft GitHub release with both APKs
+node tools/publish-android-release.mjs --publish
+node tools/stage-connected-release.mjs           # stage website, manifest and download redirects
+node apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js deploy --only hosting --project edulearn-students-6f82 --config work/firebase-live-hosting.json --non-interactive
+node tools/check-connected-release.mjs --full-download
 ```
+
+Keep a copy of the previous `work/live-web` (without `downloads/`) and its hosting config for rollback before staging.
 
 Configure release signing locally. The ignored client configuration must contain only the intended backend, URL, and public client key. Keep privileged keys, signing material, passwords, and test sessions out of Git and client builds.
 
-Package: `ph.edulearn.edulearn`; minimum Android 7/API 24; build 18 ABI version codes: 2018 (ARM64) and 1018 (ARMv7). Physical testing used TECNO Android 14; minimum SDK support is not a claim that every device was tested. See the [production report](docs/releases/2026-10-26-production-release.md) for APK hashes and signing verification.
+Package: `ph.edulearn.edulearn`; minimum Android 7/API 24; ARM64 version codes are 2000 + build and ARMv7 are 1000 + build (build 31: 2031 and 1031). Physical testing used TECNO Android 14; minimum SDK support is not a claim that every device was tested. See the [build 31 report](docs/releases/2026-11-07-build-31.md) for APK hashes and signing verification.
 
 Distribution uses the separate public binary repository `kinminowa/edulearn-downloads` and Firebase Hosting download redirects. Publish the verified APKs, then update and verify the release manifest and redirects using the [release tooling](tools/publish-android-release.mjs) and [connected release guide](docs/connected-pilot-release.md).
 

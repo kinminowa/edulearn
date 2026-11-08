@@ -23,6 +23,59 @@ class BackendFailure implements Exception {
   String toString() => message;
 }
 
+/// How long startup waits for a token refresh before offering Retry. Offline,
+/// the SDK keeps retrying for about ten seconds; the student should not wait
+/// on a blank spinner for that. The refresh continues in the background.
+const restoreRefreshBudget = Duration(seconds: 6);
+
+/// Validate a saved session without discarding a refreshable expired token.
+/// Transport/service failures keep the session so Retry can recover it.
+Future<bool> restoreBackendSession(
+  SupabaseClient client, {
+  Duration refreshBudget = restoreRefreshBudget,
+}) async {
+  Future<void> refresh() async {
+    try {
+      await client.auth.refreshSession().timeout(refreshBudget);
+    } on TimeoutException {
+      throw AuthRetryableFetchException(
+        message: 'Sign-in refresh is still waiting for the network.',
+      );
+    }
+  }
+
+  final session = client.auth.currentSession;
+  if (session == null) return false;
+  try {
+    var refreshed = false;
+    if (session.isExpired) {
+      await refresh();
+      refreshed = true;
+    }
+    try {
+      await client.auth.getUser();
+    } on AuthException catch (error) {
+      // The server's clock can reject a token that appears valid locally.
+      // Try the refresh credential once before treating the session as stale.
+      if (refreshed ||
+          error is AuthRetryableFetchException ||
+          !['401', '403'].contains(error.statusCode)) {
+        rethrow;
+      }
+      await refresh();
+      await client.auth.getUser();
+    }
+    return true;
+  } on AuthException catch (error) {
+    if (error is! AuthRetryableFetchException &&
+        ['400', '401', '403'].contains(error.statusCode)) {
+      await client.auth.signOut(scope: SignOutScope.local);
+      return false;
+    }
+    rethrow;
+  }
+}
+
 void validateClientConfiguration(String url, String key) {
   final uri = Uri.tryParse(url);
   if (uri == null ||
@@ -83,7 +136,18 @@ class EdulearnBackend {
     const url = String.fromEnvironment('SUPABASE_URL');
     const key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
     validateClientConfiguration(url, key);
+    useProject(url, key);
     await Supabase.initialize(url: url, publishableKey: key);
+  }
+
+  static String? _projectUrl, _publishableKey;
+
+  /// Records the project URL and publishable key for requests made outside
+  /// the main client (the database client's headers do not carry the key on
+  /// the web). Tests that initialise Supabase directly call this too.
+  static void useProject(String url, String publishableKey) {
+    _projectUrl = url;
+    _publishableKey = publishableKey;
   }
 
   static Stream<BackendAccount?> get authChanges =>
@@ -97,6 +161,63 @@ class EdulearnBackend {
 
   static Future<void> updatePassword(String password) async {
     await client.auth.updateUser(UserAttributes(password: password));
+  }
+
+  /// Completes a password-reset link opened in this page, if there is one.
+  /// Returns null when the page was not opened from a reset link, true when
+  /// the link signed the user in for a new password, and false when it could
+  /// not be used (expired, already used, or a same-browser-only link opened
+  /// on another device).
+  static Future<bool?> completeRecoveryLink(Uri page) async {
+    switch (recoveryLinkKind(page, hasSession: client.auth.currentSession != null)) {
+      case RecoveryLinkKind.none:
+        return null;
+      case RecoveryLinkKind.failed:
+        return false;
+      case RecoveryLinkKind.tokenHash:
+        try {
+          await client.auth.verifyOTP(
+            tokenHash: page.queryParameters['token_hash']!,
+            type: OtpType.recovery,
+          );
+          return true;
+        } on AuthException {
+          return false;
+        }
+    }
+  }
+
+  /// Emails a reset link that returns to [portalPath] (for example
+  /// `/admin/`) on the current site. Supabase answers the same way whether or
+  /// not the address has an account, so callers must not reveal which.
+  ///
+  /// The request deliberately skips PKCE. A PKCE link only works in the
+  /// browser that asked for it, but staff often open email on their phone.
+  /// Without PKCE, Supabase returns the session in the link's fragment,
+  /// which the portal completes on any device.
+  static Future<void> requestPasswordReset(
+    String email,
+    String portalPath,
+  ) async {
+    // A one-off client: no session, so no refresh timer to leave running.
+    final url = _projectUrl, key = _publishableKey;
+    if (url == null || key == null || key.isEmpty) {
+      throw StateError('EdulearnBackend.useProject was not called');
+    }
+    final auth = GoTrueClient(
+      url: '$url/auth/v1',
+      headers: {'apikey': key, 'Authorization': 'Bearer $key'},
+      flowType: AuthFlowType.implicit,
+      autoRefreshToken: false,
+    );
+    try {
+      await auth.resetPasswordForEmail(
+        email.trim(),
+        redirectTo: passwordResetRedirect(Uri.base, portalPath),
+      );
+    } finally {
+      auth.dispose();
+    }
   }
 
   static int _channelCount = 0;
@@ -231,3 +352,64 @@ class EdulearnBackend {
     }
   }
 }
+
+/// The absolute portal URL a reset link should open, on the same origin.
+String passwordResetRedirect(Uri current, String portalPath) {
+  assert(portalPath.startsWith('/') && portalPath.endsWith('/'));
+  return Uri(
+    scheme: current.scheme,
+    host: current.host,
+    port: current.hasPort ? current.port : null,
+    path: portalPath,
+  ).toString();
+}
+
+/// Whether a reset link's session is still waiting for a new password.
+/// Auth events replay in order to late listeners, so folding them with this
+/// gives the right answer even when the link was handled during startup.
+bool passwordRecoveryAfter(bool recovering, AuthChangeEvent event) =>
+    switch (event) {
+      AuthChangeEvent.passwordRecovery => true,
+      AuthChangeEvent.userUpdated || AuthChangeEvent.signedOut => false,
+      _ => recovering,
+    };
+
+/// What kind of password-reset link a portal page was opened from.
+enum RecoveryLinkKind { none, tokenHash, failed }
+
+/// Reset emails carry `?token_hash=…&type=recovery`, which any device can
+/// redeem. Older `?code=` links only work in the browser that requested them;
+/// if the SDK could not exchange one, no session exists and the link failed.
+/// Supabase reports expired or used links with `error_code` in the fragment.
+RecoveryLinkKind recoveryLinkKind(Uri page, {required bool hasSession}) {
+  final query = page.queryParameters;
+  if (page.fragment.contains('error_code=') || query.containsKey('error_code')) {
+    return RecoveryLinkKind.failed;
+  }
+  if (query['type'] == 'recovery' && (query['token_hash'] ?? '').isNotEmpty) {
+    return RecoveryLinkKind.tokenHash;
+  }
+  if (query.containsKey('code') && !hasSession) return RecoveryLinkKind.failed;
+  return RecoveryLinkKind.none;
+}
+
+/// Recovery URLs must be handled before restoring a protected portal route.
+/// This remains true when the browser already has a different signed-in user.
+bool recoveryLinkNeedsStartupGate(Uri page, {required bool hasSession}) =>
+    recoveryLinkKind(page, hasSession: hasSession) != RecoveryLinkKind.none;
+
+/// A recovery link may release the startup gate only after any prior local
+/// session has been cleared successfully.
+bool recoverySessionSwitchCanContinue({
+  required bool hadPersistedSession,
+  required bool localSignOutSucceeded,
+}) =>
+    !hadPersistedSession || localSignOutSucceeded;
+
+/// Shown when a reset link cannot be used, instead of a silent sign-in page.
+const recoveryLinkFailedMessage =
+    "This reset link can't be used. It may have expired or already been "
+    'used. Request a new link with "Forgot password?" and open the newest email.';
+
+const recoverySessionSwitchFailedMessage =
+    'Could not safely switch accounts for this link. Close this tab and open the email link in a private window.';

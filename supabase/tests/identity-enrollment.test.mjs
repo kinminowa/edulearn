@@ -20,6 +20,7 @@ async function asUser(name, body, role = 'authenticated', claimRole) {
   if(name)await query('insert into auth.sessions(id,user_id) values($1,$1) on conflict do nothing',[ids[name]]);
   const claims = name ? {sub: ids[name], session_id: ids[name], role, app_metadata: {role: claimRole ??
     (name === 'admin' ? 'admin' : name.includes('Teacher') || name === 'teacher' ? 'teacher' : 'student')}} : {};
+  if (!name) claims.role = role;
   await query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
   await db.exec(`set role ${role}`);
   try { return await body(); }
@@ -36,14 +37,16 @@ before(async () => {
     create role service_role bypassrls;
     create role authenticator;
     create schema auth;
-    create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}', email text);
+    create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}', email text, email_confirmed_at timestamptz);
     create table auth.sessions(id uuid primary key,user_id uuid references auth.users(id) on delete cascade,not_after timestamptz);
     create function auth.jwt() returns jsonb language sql stable as
       $$select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb$$;
     create function auth.uid() returns uuid language sql stable as
       $$select (auth.jwt()->>'sub')::uuid$$;
+    create function auth.role() returns text language sql stable as
+      $$select auth.jwt()->>'role'$$;
     grant usage on schema auth to anon, authenticated;
-    grant execute on function auth.jwt(), auth.uid() to anon, authenticated;
+    grant execute on function auth.jwt(), auth.uid(), auth.role() to anon, authenticated, service_role;
   `);
   const migrations = new URL('../migrations/', import.meta.url);
   for (const filename of (await readdir(migrations)).filter(f => f.endsWith('.sql')).sort()) {
@@ -71,6 +74,34 @@ test('staff administration is server-only and live admin/profile records govern 
   await asUser(null,()=>denied(rpc('server_set_admin_role',[ids.admin,ids.newStaff,true])),'service_role');
   await query('update public.profiles set active=true where user_id=$1',[ids.admin]);
   await assert.rejects(asUser(null,()=>rpc('server_set_admin_role',[ids.admin,ids.admin,false]),'service_role'),e=>e.code==='22023');
+});
+
+test('first-admin provisioning is service-role only, email-bound, idempotent and preserves existing staff records', async()=>{
+  const newAdmin=randomUUID(), teacher=randomUUID(), student=randomUUID();
+  await query("insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values($1,'principal@example.test',now(),'{}')",[newAdmin]);
+  await asUser(null,()=>denied(rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Principal'])),'anon');
+  await asUser(null,()=>denied(rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Principal'])),'authenticated');
+  const result=await asUser(null,()=>rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Principal']),'service_role');
+  assert.deepEqual(result,{userId:newAdmin,profileRole:'admin',admin:true});
+  await asUser(null,()=>rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Changed Name']),'service_role');
+  assert.deepEqual((await query('select role,admin,active,display_name,email from public.profiles where user_id=$1',[newAdmin]))[0],
+    {role:'admin',admin:true,active:true,display_name:'Principal',email:'principal@example.test'});
+  assert.equal((await query('select raw_app_meta_data->>\'role\' as role from auth.users where id=$1',[newAdmin]))[0].role,'admin');
+
+  await query("insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values($1,'teacher@example.test',now(),'{\"role\":\"teacher\"}')",[teacher]);
+  await query("insert into public.profiles(user_id,role,active,display_name,email) values($1,'teacher',true,'Existing Teacher','teacher@example.test')",[teacher]);
+  await asUser(null,()=>rpc('server_provision_school_admin',[teacher,'teacher@example.test','Ignored Name']),'service_role');
+  const kept=(await query('select role,admin,display_name,email from public.profiles where user_id=$1',[teacher]))[0];
+  assert.deepEqual(kept,{role:'teacher',admin:true,display_name:'Existing Teacher',email:'teacher@example.test'});
+
+  await query("insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values($1,'student@example.test',now(),'{\"role\":\"student\"}')",[student]);
+  await query("insert into public.profiles(user_id,role,active,display_name,email) values($1,'student',true,'Student','student@example.test')",[student]);
+  await assert.rejects(asUser(null,()=>rpc('server_provision_school_admin',[student,'student@example.test','Student']),'service_role'),e=>e.code==='22023');
+  await assert.rejects(asUser(null,()=>rpc('server_provision_school_admin',[newAdmin,'someoneelse@example.test','Principal']),'service_role'),e=>e.code==='22023');
+  await asUser(null,()=>rpc('server_record_admin_invitation',[newAdmin,'principal@example.test',true]),'service_role');
+  const events=await query('select target_email,event from public.admin_onboarding_events where target_user=$1 order by id',[newAdmin]);
+  assert.deepEqual(events.map(e=>e.event),['provisioned','provisioned','invitation_sent']);
+  assert.ok(events.every(e=>e.target_email==='principal@example.test'));
 });
 after(async () => { await db.close(); });
 
@@ -280,6 +311,34 @@ test('class reassignment is atomic and invalidates student access and outstandin
   await asUser('otherTeacher',async()=>assert.ok((await rpc('issue_student_code',[issued.studentId])).code));
 });
 
+test('class metadata edits preserve enrollment and progress; grade changes still revoke access', async () => {
+  const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'Metadata','AP']));
+  const issued=await asUser('admin',()=>rpc('provision_student',[c.classId,'Synthetic Metadata','META-1']));
+  ids.metadata=randomUUID();await query('insert into auth.users(id) values ($1)',[ids.metadata]);
+  await asUser('metadata',()=>rpc('join_student',['META-1',issued.code]));
+  await query('insert into public.student_progress(student_id,state) values ($1,$2)',[issued.studentId,{xp:29}]);
+  await asUser('teacher',()=>denied(rpc('update_class',[c.classId,ids.otherTeacher,4,'Forged','AP'])));
+  await asUser('admin',()=>rpc('update_class',[c.classId,ids.teacher,4,'Renamed','History']));
+  assert.equal((await query('select active from public.enrollments where user_id=$1',[ids.metadata]))[0].active,true);
+  assert.equal((await query('select state from public.student_progress where student_id=$1',[issued.studentId]))[0].state.xp,29);
+  await asUser('metadata',async()=>assert.equal((await query('select section,subject from public.classes where id=$1',[c.classId]))[0].section,'Renamed'));
+  await asUser('admin',()=>rpc('update_class',[c.classId,ids.teacher,5,'Renamed','History']));
+  assert.equal((await query('select active from public.enrollments where user_id=$1',[ids.metadata]))[0].active,false);
+  await asUser('metadata',async()=>assert.equal((await query('select * from public.student_progress')).length,0));
+  assert.equal((await query('select state from public.student_progress where student_id=$1',[issued.studentId]))[0].state.xp,29);
+});
+
+test('chapter gates default open and only the owning teacher may set an explicit lock', async () => {
+  const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'Gate Test','AP']));
+  assert.deepEqual(await query('select * from public.chapter_gates where class_id=$1',[c.classId]),[]);
+  await asUser('admin',()=>denied(rpc('set_chapter_gate',[c.classId,'synthetic-venue',true])));
+  await asUser('otherTeacher',()=>denied(rpc('set_chapter_gate',[c.classId,'synthetic-venue',true])));
+  await asUser('student',()=>denied(rpc('set_chapter_gate',[c.classId,'synthetic-venue',true])));
+  await asUser('teacher',()=>rpc('set_chapter_gate',[c.classId,'synthetic-venue',true]));
+  assert.equal((await query('select locked from public.chapter_gates where class_id=$1',[c.classId]))[0].locked,true);
+  await asUser('otherTeacher',async()=>assert.deepEqual(await query('select * from public.chapter_gates where class_id=$1',[c.classId]),[]));
+});
+
 test('moving a roster entry preserves its identity and progress, revokes enrollment, and updates counts', async () => {
   const first=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'MoveFrom','AP']));
   const second=await asUser('admin',()=>rpc('create_class',[ids.otherTeacher,5,'MoveTo','AP']));
@@ -380,6 +439,18 @@ test('teacher lessons and work reach only the enrolled student, without private 
   await asUser('classroom',()=>rpc('record_lesson_read',[lesson.lessonId]));
   await asUser('classroom',()=>rpc('record_lesson_read',[lesson.lessonId]));
   assert.equal((await query('select count(*)::int as n from public.lesson_reads where student_id=$1',[classroomStudent]))[0].n,1);
+});
+
+test('classroom metadata edit reaches its student without changing submissions or exposing another class',async()=>{
+  const before=(await query('select id,score,max_score from public.submissions where work_id=$1',[classroomWork]))[0];
+  await asUser('admin',()=>rpc('update_class',[classroomClass,ids.teacher,4,'Updated Classroom','History']));
+  const own=await asUser('classroom',()=>rpc('get_student_classroom',[]));
+  assert.equal(own.className,'Grade 4 - Updated Classroom');
+  assert.equal(own.subject,'History');
+  assert.equal(own.items.length,1);
+  assert.equal((await query('select active from public.enrollments where user_id=$1',[ids.classroom]))[0].active,true);
+  assert.deepEqual((await query('select id,score,max_score from public.submissions where work_id=$1',[classroomWork]))[0],before);
+  await asUser('game',async()=>assert.deepEqual(await query('select * from public.classes where id=$1',[classroomClass]),[]));
 });
 
 test('teacher return, best-score retakes, idempotent submission and scoped reopening remain server authoritative',async()=>{

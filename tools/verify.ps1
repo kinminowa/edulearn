@@ -27,9 +27,12 @@ function Step([string]$name, [string]$dir, [scriptblock]$command) {
 
 Step 'rules generated' '.' { python tools/merge-rules.py --check }
 # Errors fail the step; existing warnings/infos are reported in the log only.
-Step 'flutter analyze' '.' { flutter analyze --no-pub --no-fatal-warnings --no-fatal-infos }
 foreach ($package in 'packages/edulearn_backend', 'packages/edulearn_core', 'packages/edulearn_ui', 'apps/admin_web', 'apps/teacher_web', 'apps/student_app') {
-  Step "flutter test $package" $package { flutter test --no-pub }
+  # Scope discovery to real packages: ignored work/ may contain SDK checkouts
+  # whose Windows paths exceed Flutter's recursive discovery limit.
+  Step "dart analyze $package" $package { dart analyze --no-fatal-warnings }
+  # One compiler/test worker avoids transient disk and memory spikes on Windows.
+  Step "flutter test $package" $package { flutter test --no-pub --concurrency=1 }
 }
 Step 'student web logic tests' 'apps/student_app' { node --test test/*_test.mjs }
 Step 'supabase backend' 'supabase' { npm test }
@@ -37,12 +40,16 @@ Step 'teacher-portal functions' 'firebase/functions' { npm test }
 Step 'edulearn functions' 'apps/student_app/firebase/functions' { npm test }
 Step 'edulearn typecheck' 'apps/student_app/firebase/functions' { npm run typecheck }
 Step 'Firebase dependency compatibility' '.' { node --test tools/test-firebase-dependencies.cjs }
-Step 'release manifest validation' '.' { node --test tools/release-version.test.mjs }
+Step 'release manifest validation' '.' { node --test tools/release-version.test.mjs tools/release-evidence.test.mjs }
 Step 'firestore rules' 'apps/student_app/firebase/functions' { npm run test:rules }
 
 if ($Integration) {
   $busy = Get-NetTCPConnection -State Listen -LocalPort 8080, 9099, 5001, 9199 -ErrorAction SilentlyContinue
-  if ($busy) { throw "Emulator ports are in use ($(($busy.LocalPort | Sort-Object -Unique) -join ', ')). Stop your emulators first." }
+  if ($busy) {
+    $results += [pscustomobject]@{ step = 'integration (emulators)'; ok = $false; status = 'BLOCKED'; reason = "Emulator ports are in use: $(($busy.LocalPort | Sort-Object -Unique) -join ', ')" }
+    $results | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $root 'work/verify.json') -Encoding utf8
+    throw "Emulator ports are in use ($(($busy.LocalPort | Sort-Object -Unique) -join ', ')). Stop your emulators first. Completed results were saved to work/verify.json."
+  }
   $env:FUNCTIONS_DISCOVERY_TIMEOUT = '90'
   $cli = Join-Path $studentFunctions 'node_modules/firebase-tools/lib/bin/firebase.js'
   Step 'integration (emulators)' '.' {

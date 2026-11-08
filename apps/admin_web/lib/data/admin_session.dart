@@ -15,8 +15,21 @@ class AdminSession extends ChangeNotifier {
   }
 
   AdminSession.supabase() : _auth = null {
-    _sub = EdulearnBackend.authChanges.listen((_) => _onSupabaseUser());
+    final recoveryPage = Uri.base;
+    recoveryLinkPending = recoveryLinkNeedsStartupGate(
+      recoveryPage,
+      hasSession: EdulearnBackend.client.auth.currentSession != null,
+    );
+    _sub = EdulearnBackend.client.auth.onAuthStateChange.listen((change) {
+      final next = passwordRecoveryAfter(recovering, change.event);
+      if (next != recovering) {
+        recovering = next;
+        notifyListeners();
+      }
+      _onSupabaseUser();
+    });
     _onSupabaseUser();
+    _openRecoveryLink(recoveryPage);
     _approvalPoll = Timer.periodic(
       const Duration(seconds: 5),
       (_) => _onSupabaseUser(),
@@ -31,6 +44,45 @@ class AdminSession extends ChangeNotifier {
 
   AdminAccess access = AdminAccess.unknown;
   BackendAccount? user;
+
+  /// A password-reset link signed this admin in; they must choose a new
+  /// password before using the portal.
+  bool recovering = false;
+
+  /// Keep existing protected pages hidden until an email recovery token has
+  /// been handled, including when another user was already signed in.
+  bool recoveryLinkPending = false;
+
+  /// Set when the page was opened from a reset link that could not be used.
+  String? recoveryLinkError;
+
+  Future<void> _openRecoveryLink(Uri page) async {
+    final hadPersistedSession = EdulearnBackend.client.auth.currentSession != null;
+    var localSignOutSucceeded = !hadPersistedSession;
+    try {
+      if (recoveryLinkPending && hadPersistedSession) {
+        // The URL token proves the intended account. Clear a possibly
+        // different persisted session before exchanging the token.
+        await EdulearnBackend.client.auth.signOut(scope: SignOutScope.local);
+        localSignOutSucceeded = true;
+      }
+      final result = await EdulearnBackend.completeRecoveryLink(page);
+      if (result == false) recoveryLinkError = recoveryLinkFailedMessage;
+    } catch (_) {
+      recoveryLinkError = recoveryLinkPending && hadPersistedSession && !localSignOutSucceeded
+          ? recoverySessionSwitchFailedMessage
+          : recoveryLinkFailedMessage;
+      notifyListeners();
+    } finally {
+      if (recoveryLinkPending && recoverySessionSwitchCanContinue(
+        hadPersistedSession: hadPersistedSession,
+        localSignOutSucceeded: localSignOutSucceeded,
+      )) {
+        recoveryLinkPending = false;
+        notifyListeners();
+      }
+    }
+  }
 
   Future<void> get ready => _ready.future;
   bool get isAdmin => access == AdminAccess.admin;
@@ -94,8 +146,15 @@ class AdminSession extends ChangeNotifier {
   }
 
   Future<void> sendPasswordReset(String email) => _auth == null
-      ? EdulearnBackend.client.auth.resetPasswordForEmail(email.trim())
+      ? EdulearnBackend.requestPasswordReset(email, '/admin/')
       : _auth.sendPasswordResetEmail(email: email.trim());
+
+  /// Saves the new password chosen after opening a reset link.
+  Future<void> completePasswordReset(String password) async {
+    await EdulearnBackend.updatePassword(password);
+    recovering = false;
+    notifyListeners();
+  }
 
   /// Picks up a role that was just granted (forces a fresh ID token).
   Future<void> refreshRole() async {

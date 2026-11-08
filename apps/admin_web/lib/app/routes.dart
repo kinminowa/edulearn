@@ -28,6 +28,7 @@ enum AdminSection {
 abstract final class AdminRoutes {
   static const login = '/login';
   static const notAuthorized = '/not-authorized';
+  static const setPassword = '/set-password';
   static const dashboard = '/';
   static const requests = '/requests';
   static const settings = '/settings';

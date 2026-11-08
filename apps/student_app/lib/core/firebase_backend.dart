@@ -265,15 +265,7 @@ class EnrollmentService {
     if (EdulearnBackend.enabled) {
       final current = EdulearnBackend.account;
       if (current == null) return null;
-      try {
-        await EdulearnBackend.client.auth.getUser();
-      } on AuthException catch (e) {
-        if (['400', '401', '403'].contains(e.statusCode)) {
-          await EdulearnBackend.client.auth.signOut();
-          return null;
-        }
-        rethrow;
-      }
+      if (!await restoreBackendSession(EdulearnBackend.client)) return null;
       final e = await EdulearnBackend.client
           .from('enrollments')
           .select()

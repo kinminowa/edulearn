@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {nextGameAction} from '../assets/village/gameplay_progression.mjs';
+import {nextGameAction,pickTarget,finishGuidance} from '../assets/village/gameplay_progression.mjs';
 test('Next waits for completion, walks pending arrivals and loads the next group',()=>{
  const s={currentDayId:'level-5',completed:[],levelNumber:5};
  assert.equal(nextGameAction(s),null);
@@ -15,4 +15,28 @@ test('Quarter and year ends return to map instead of silently changing quarter',
  assert.deepEqual(nextGameAction(s),{type:'map',label:'Markahan complete · Journey map'});
  s.yearComplete=true;
  assert.deepEqual(nextGameAction(s),{type:'map',label:'AP Explorer · Journey map'});
+});
+
+// Level 1 (pcc6.q1.c1.d1) geometry: the fisher stands 3.06 units from the
+// finish point, inside his own 2.1 radius but outside the 2.4 finish radius.
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const day={id:'pcc6.q1.c1.d1',number:1,destination:{x:23,z:21.2}};
+const fisher={id:'fisher',kind:'npc',label:'Mapa at mga simbolo',position:{x:22.4,z:18.2},radius:2.1};
+const chest={id:'shore',kind:'chest',position:{x:24.2,z:19.4},radius:2.1};
+const byFisher={x:22.4,z:18.6};
+test('An answered character no longer hides the finish once the level is ready',()=>{
+ const ready={readyToComplete:true,claims:['fisher','shore'],completed:[]};
+ assert.equal(pickTarget({state:ready,day,items:[fisher,chest],at:byFisher,distance}),undefined);
+ assert.deepEqual(pickTarget({state:ready,day,items:[fisher,chest],at:{x:23,z:20.4},distance}),
+  {id:day.id,destination:true,label:'Finish Day 1'});
+});
+test('Before the level is ready, characters stay available to talk to again',()=>{
+ const partway={readyToComplete:false,claims:['fisher'],completed:[]};
+ assert.equal(pickTarget({state:partway,day,items:[fisher,chest],at:byFisher,distance}).id,'fisher');
+ assert.equal(pickTarget({state:partway,day,items:[fisher,chest],at:{x:24.2,z:19.6},distance}).id,'shore');
+});
+test('Finish guidance appears only while the level is ready and unfinished',()=>{
+ assert.equal(finishGuidance({readyToComplete:false,completed:[]},day),null);
+ assert.match(finishGuidance({readyToComplete:true,completed:[]},day),/Walk to the Day 1 marker to finish/);
+ assert.equal(finishGuidance({readyToComplete:true,completed:[day.id]},day),null);
 });
