@@ -15,6 +15,11 @@ class AdminSession extends ChangeNotifier {
   }
 
   AdminSession.supabase() : _auth = null {
+    final recoveryPage = Uri.base;
+    recoveryLinkPending = recoveryLinkNeedsStartupGate(
+      recoveryPage,
+      hasSession: EdulearnBackend.client.auth.currentSession != null,
+    );
     _sub = EdulearnBackend.client.auth.onAuthStateChange.listen((change) {
       final next = passwordRecoveryAfter(recovering, change.event);
       if (next != recovering) {
@@ -24,7 +29,7 @@ class AdminSession extends ChangeNotifier {
       _onSupabaseUser();
     });
     _onSupabaseUser();
-    _openRecoveryLink(Uri.base);
+    _openRecoveryLink(recoveryPage);
     _approvalPoll = Timer.periodic(
       const Duration(seconds: 5),
       (_) => _onSupabaseUser(),
@@ -44,14 +49,38 @@ class AdminSession extends ChangeNotifier {
   /// password before using the portal.
   bool recovering = false;
 
+  /// Keep existing protected pages hidden until an email recovery token has
+  /// been handled, including when another user was already signed in.
+  bool recoveryLinkPending = false;
+
   /// Set when the page was opened from a reset link that could not be used.
   String? recoveryLinkError;
 
   Future<void> _openRecoveryLink(Uri page) async {
-    final result = await EdulearnBackend.completeRecoveryLink(page);
-    if (result == false) {
-      recoveryLinkError = recoveryLinkFailedMessage;
+    final hadPersistedSession = EdulearnBackend.client.auth.currentSession != null;
+    var localSignOutSucceeded = !hadPersistedSession;
+    try {
+      if (recoveryLinkPending && hadPersistedSession) {
+        // The URL token proves the intended account. Clear a possibly
+        // different persisted session before exchanging the token.
+        await EdulearnBackend.client.auth.signOut(scope: SignOutScope.local);
+        localSignOutSucceeded = true;
+      }
+      final result = await EdulearnBackend.completeRecoveryLink(page);
+      if (result == false) recoveryLinkError = recoveryLinkFailedMessage;
+    } catch (_) {
+      recoveryLinkError = recoveryLinkPending && hadPersistedSession && !localSignOutSucceeded
+          ? recoverySessionSwitchFailedMessage
+          : recoveryLinkFailedMessage;
       notifyListeners();
+    } finally {
+      if (recoveryLinkPending && recoverySessionSwitchCanContinue(
+        hadPersistedSession: hadPersistedSession,
+        localSignOutSucceeded: localSignOutSucceeded,
+      )) {
+        recoveryLinkPending = false;
+        notifyListeners();
+      }
     }
   }
 

@@ -393,7 +393,23 @@ RecoveryLinkKind recoveryLinkKind(Uri page, {required bool hasSession}) {
   return RecoveryLinkKind.none;
 }
 
+/// Recovery URLs must be handled before restoring a protected portal route.
+/// This remains true when the browser already has a different signed-in user.
+bool recoveryLinkNeedsStartupGate(Uri page, {required bool hasSession}) =>
+    recoveryLinkKind(page, hasSession: hasSession) != RecoveryLinkKind.none;
+
+/// A recovery link may release the startup gate only after any prior local
+/// session has been cleared successfully.
+bool recoverySessionSwitchCanContinue({
+  required bool hadPersistedSession,
+  required bool localSignOutSucceeded,
+}) =>
+    !hadPersistedSession || localSignOutSucceeded;
+
 /// Shown when a reset link cannot be used, instead of a silent sign-in page.
 const recoveryLinkFailedMessage =
     "This reset link can't be used. It may have expired or already been "
     'used. Request a new link with "Forgot password?" and open the newest email.';
+
+const recoverySessionSwitchFailedMessage =
+    'Could not safely switch accounts for this link. Close this tab and open the email link in a private window.';

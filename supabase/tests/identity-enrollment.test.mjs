@@ -20,6 +20,7 @@ async function asUser(name, body, role = 'authenticated', claimRole) {
   if(name)await query('insert into auth.sessions(id,user_id) values($1,$1) on conflict do nothing',[ids[name]]);
   const claims = name ? {sub: ids[name], session_id: ids[name], role, app_metadata: {role: claimRole ??
     (name === 'admin' ? 'admin' : name.includes('Teacher') || name === 'teacher' ? 'teacher' : 'student')}} : {};
+  if (!name) claims.role = role;
   await query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(claims)]);
   await db.exec(`set role ${role}`);
   try { return await body(); }
@@ -36,14 +37,16 @@ before(async () => {
     create role service_role bypassrls;
     create role authenticator;
     create schema auth;
-    create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}', email text);
+    create table auth.users(id uuid primary key, raw_app_meta_data jsonb default '{}', email text, email_confirmed_at timestamptz);
     create table auth.sessions(id uuid primary key,user_id uuid references auth.users(id) on delete cascade,not_after timestamptz);
     create function auth.jwt() returns jsonb language sql stable as
       $$select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb$$;
     create function auth.uid() returns uuid language sql stable as
       $$select (auth.jwt()->>'sub')::uuid$$;
+    create function auth.role() returns text language sql stable as
+      $$select auth.jwt()->>'role'$$;
     grant usage on schema auth to anon, authenticated;
-    grant execute on function auth.jwt(), auth.uid() to anon, authenticated;
+    grant execute on function auth.jwt(), auth.uid(), auth.role() to anon, authenticated, service_role;
   `);
   const migrations = new URL('../migrations/', import.meta.url);
   for (const filename of (await readdir(migrations)).filter(f => f.endsWith('.sql')).sort()) {
@@ -71,6 +74,34 @@ test('staff administration is server-only and live admin/profile records govern 
   await asUser(null,()=>denied(rpc('server_set_admin_role',[ids.admin,ids.newStaff,true])),'service_role');
   await query('update public.profiles set active=true where user_id=$1',[ids.admin]);
   await assert.rejects(asUser(null,()=>rpc('server_set_admin_role',[ids.admin,ids.admin,false]),'service_role'),e=>e.code==='22023');
+});
+
+test('first-admin provisioning is service-role only, email-bound, idempotent and preserves existing staff records', async()=>{
+  const newAdmin=randomUUID(), teacher=randomUUID(), student=randomUUID();
+  await query("insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values($1,'principal@example.test',now(),'{}')",[newAdmin]);
+  await asUser(null,()=>denied(rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Principal'])),'anon');
+  await asUser(null,()=>denied(rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Principal'])),'authenticated');
+  const result=await asUser(null,()=>rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Principal']),'service_role');
+  assert.deepEqual(result,{userId:newAdmin,profileRole:'admin',admin:true});
+  await asUser(null,()=>rpc('server_provision_school_admin',[newAdmin,'principal@example.test','Changed Name']),'service_role');
+  assert.deepEqual((await query('select role,admin,active,display_name,email from public.profiles where user_id=$1',[newAdmin]))[0],
+    {role:'admin',admin:true,active:true,display_name:'Principal',email:'principal@example.test'});
+  assert.equal((await query('select raw_app_meta_data->>\'role\' as role from auth.users where id=$1',[newAdmin]))[0].role,'admin');
+
+  await query("insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values($1,'teacher@example.test',now(),'{\"role\":\"teacher\"}')",[teacher]);
+  await query("insert into public.profiles(user_id,role,active,display_name,email) values($1,'teacher',true,'Existing Teacher','teacher@example.test')",[teacher]);
+  await asUser(null,()=>rpc('server_provision_school_admin',[teacher,'teacher@example.test','Ignored Name']),'service_role');
+  const kept=(await query('select role,admin,display_name,email from public.profiles where user_id=$1',[teacher]))[0];
+  assert.deepEqual(kept,{role:'teacher',admin:true,display_name:'Existing Teacher',email:'teacher@example.test'});
+
+  await query("insert into auth.users(id,email,email_confirmed_at,raw_app_meta_data) values($1,'student@example.test',now(),'{\"role\":\"student\"}')",[student]);
+  await query("insert into public.profiles(user_id,role,active,display_name,email) values($1,'student',true,'Student','student@example.test')",[student]);
+  await assert.rejects(asUser(null,()=>rpc('server_provision_school_admin',[student,'student@example.test','Student']),'service_role'),e=>e.code==='22023');
+  await assert.rejects(asUser(null,()=>rpc('server_provision_school_admin',[newAdmin,'someoneelse@example.test','Principal']),'service_role'),e=>e.code==='22023');
+  await asUser(null,()=>rpc('server_record_admin_invitation',[newAdmin,'principal@example.test',true]),'service_role');
+  const events=await query('select target_email,event from public.admin_onboarding_events where target_user=$1 order by id',[newAdmin]);
+  assert.deepEqual(events.map(e=>e.event),['provisioned','provisioned','invitation_sent']);
+  assert.ok(events.every(e=>e.target_email==='principal@example.test'));
 });
 after(async () => { await db.close(); });
 

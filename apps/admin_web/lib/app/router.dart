@@ -37,6 +37,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: session,
     redirect: (context, state) {
       final at = state.matchedLocation;
+      // Do not render protected pages while a recovery token is switching the
+      // browser to the account bound to the emailed link.
+      if (session.recoveryLinkPending) {
+        return at == AdminRoutes.login ? null : AdminRoutes.login;
+      }
       // A reset link signs the user in; nothing else opens until they choose
       // a new password.
       if (session.recovering && session.user != null) {

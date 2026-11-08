@@ -51,4 +51,8 @@ Keep `supabase/client.local.json` private with `BACKEND=supabase`, the project U
 6. Publish with `node apps/student_app/firebase/functions/node_modules/firebase-tools/lib/bin/firebase.js deploy --only hosting --project edulearn-students-6f82 --config work/firebase-live-hosting.json --non-interactive`.
 7. Check root/portal/assets/APK HTTP responses and run `node scripts/test-connected.mjs` from `supabase`. Use synthetic accounts for phone testing.
 
+## First school administrator
+
+The first designated school administrator is set up by an authorized operator with the service-role-only command described in [the school administrator handover guide](school-admin-handover.md). Apply migration `20261108000100_admin_onboarding.sql` before running it. This deployment is a single-school system; the command does not create tenant isolation, public administrator registration, or an administrator key. It sends the existing Supabase Auth password-recovery email, which the recipient uses to choose their password. A command success records an email request, not proof of inbox delivery. Existing administrators and role management remain in place.
+
 Free hosting and backend usage remain subject to the providers' free quotas. No paid plan has been enabled by this deployment.

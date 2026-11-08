@@ -50,6 +50,37 @@ void main() {
       recoveryLinkKind(Uri.parse('$site?token_hash=pkce_abc&type=recovery'), hasSession: false),
       RecoveryLinkKind.tokenHash,
     );
+    expect(
+      recoveryLinkNeedsStartupGate(
+        Uri.parse('$site?token_hash=invite_abc&type=recovery'),
+        hasSession: true,
+      ),
+      isTrue,
+      reason: 'a persisted administrator session must not render while the invitation is exchanged',
+    );
+    expect(
+      recoveryLinkNeedsStartupGate(
+        Uri.parse('$site#error=access_denied&error_code=otp_expired'),
+        hasSession: true,
+      ),
+      isTrue,
+    );
+    expect(recoveryLinkNeedsStartupGate(Uri.parse(site), hasSession: true), isFalse);
+    expect(
+      recoverySessionSwitchCanContinue(
+        hadPersistedSession: true,
+        localSignOutSucceeded: false,
+      ),
+      isFalse,
+      reason: 'if the old local session cannot be cleared, the protected-route startup gate must remain closed',
+    );
+    expect(
+      recoverySessionSwitchCanContinue(
+        hadPersistedSession: true,
+        localSignOutSucceeded: true,
+      ),
+      isTrue,
+    );
     // A same-browser-only link opened elsewhere leaves no session.
     expect(recoveryLinkKind(Uri.parse('$site?code=xyz'), hasSession: false), RecoveryLinkKind.failed);
     expect(recoveryLinkKind(Uri.parse('$site?code=xyz'), hasSession: true), RecoveryLinkKind.none);
