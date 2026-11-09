@@ -27,9 +27,12 @@ Future<void> main() async {
   // Clean URLs on the web (/classes/abc instead of /#/classes/abc).
   usePathUrlStrategy();
   if (EdulearnBackend.enabled) {
+    // Read the opening address (which may carry a reset link's result)
+    // before start-up rewrites it.
+    final launchUri = Uri.base;
     await EdulearnBackend.initialize();
     await TextSize.restore();
-    runApp(const ConnectedTeacherPortal());
+    runApp(ConnectedTeacherPortal(launchUri: launchUri));
     return;
   }
   if (_forceEmulators ||

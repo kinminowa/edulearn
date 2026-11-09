@@ -407,6 +407,28 @@ test('file lesson drafts are server-only, scoped to their owner, and cannot publ
   await asUser(null,()=>rpc('server_file_lesson',[...args.slice(0,4),file.lessonId,true]),'service_role');
   assert.equal((await query('select status from public.lessons where id=$1',[file.lessonId]))[0].status,'published');
 });
+
+test('lesson-api failure cleanup removes only its own unverified draft',async()=>{
+  // Mirrors supabase/functions/lesson-api discardDraft(). Hosted Supabase gives service_role
+  // table privileges by default; this embedded harness grants the same DELETE explicitly.
+  await query('grant select, delete on public.lessons to service_role');
+  const discard=lessonId=>asUser(null,()=>query(
+    "delete from public.lessons where id=$1 and status='draft' and file_verified_at is null returning id",[lessonId]),'service_role');
+  const args=[ids.teacher,classId,'Failed upload','text/plain',null,false];
+  const failed=await asUser(null,()=>rpc('server_file_lesson',args),'service_role');
+  const kept=await asUser(null,()=>rpc('server_file_lesson',[...args.slice(0,2),'Kept draft','text/plain',null,false]),'service_role');
+  const published=await asUser(null,()=>rpc('server_file_lesson',[...args.slice(0,2),'Published','text/plain',null,false]),'service_role');
+  await asUser(null,()=>rpc('server_file_lesson',[...args.slice(0,2),'Published','text/plain',published.lessonId,true]),'service_role');
+  assert.equal((await discard(failed.lessonId)).length,1,'the failed draft is removed');
+  assert.equal((await discard(published.lessonId)).length,0,'a published lesson is never removed');
+  const remaining=(await query('select id from public.lessons where id = any($1::uuid[])',
+    [[failed.lessonId,kept.lessonId,published.lessonId]])).map(r=>r.id);
+  assert.deepEqual(remaining.sort(),[kept.lessonId,published.lessonId].sort(),'unrelated lessons stay intact');
+  // A retry after cleanup creates a fresh draft and can publish normally.
+  const retry=await asUser(null,()=>rpc('server_file_lesson',args),'service_role');
+  await asUser(null,()=>rpc('server_file_lesson',[...args.slice(0,4),retry.lessonId,true]),'service_role');
+  assert.equal((await query('select status from public.lessons where id=$1',[retry.lessonId]))[0].status,'published');
+});
 const classroomQuestions=[
   {id:'mc',text:'Choose B',type:'multipleChoice',choices:['A','B'],correctIndex:1,points:5},
   {id:'short',text:'Name our country',type:'shortAnswer',choices:[],answer:'Pilipinas',points:5},

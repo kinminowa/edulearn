@@ -14,19 +14,24 @@ import 'portal_widgets.dart';
 /// Connected classroom workspace. The original Firebase portal remains available
 /// separately until the rest of its feature migrations pass their acceptance gates.
 class ConnectedTeacherPortal extends StatelessWidget {
-  const ConnectedTeacherPortal({super.key});
+  /// [launchUri] is the address the page was opened with. Capture it in
+  /// `main()` before start-up: Flutter rewrites the URL (dropping a reset
+  /// link's `#error_code=…` fragment) before this widget's state runs.
+  const ConnectedTeacherPortal({super.key, this.launchUri});
+  final Uri? launchUri;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'EduLearn Teacher',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light(),
     builder: TextSize.apply,
-    home: const _Workspace(),
+    home: _Workspace(launchUri: launchUri),
   );
 }
 
 class _Workspace extends StatefulWidget {
-  const _Workspace();
+  const _Workspace({this.launchUri});
+  final Uri? launchUri;
   @override
   State<_Workspace> createState() => _WorkspaceState();
 }
@@ -559,7 +564,9 @@ class _WorkspaceState extends State<_Workspace> {
   );
   /// Completes a reset link this page was opened from, on any device.
   Future<void> openRecoveryLink() async {
-    final result = await EdulearnBackend.completeRecoveryLink(Uri.base);
+    final result = await EdulearnBackend.completeRecoveryLink(
+      widget.launchUri ?? Uri.base,
+    );
     if (result == null || !mounted) return;
     if (!result) setState(() => error = recoveryLinkFailedMessage);
     // Drop the one-time token from the address bar and history.

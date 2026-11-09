@@ -111,6 +111,27 @@ void main() {
     );
   });
 
+  testWidgets('an expired reset link explains itself on the sign-in page', (
+    tester,
+  ) async {
+    recover.clear();
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    // The address the page opened with, captured before start-up rewrote it.
+    await tester.pumpWidget(
+      ConnectedTeacherPortal(
+        launchUri: Uri.parse(
+          'https://example.test/teacher/#error=access_denied&error_code=otp_expired',
+        ),
+      ),
+    );
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.pump();
+    expect(find.text(recoveryLinkFailedMessage), findsOneWidget);
+    expect(recover, isEmpty, reason: 'opening a dead link sends no new email');
+  });
+
   testWidgets('rate-limited reset requests explain what to do', (tester) async {
     recover.clear();
     status = 429;

@@ -7,16 +7,23 @@ import {transform} from 'esbuild';
 
 const admin='11111111-1111-4111-8111-111111111111';
 const target='22222222-2222-4222-8222-222222222222';
-async function harness(name,{authorized=true}={}) {
+async function harness(name,{authorized=true,uploadFails=false,publishFails=false}={}) {
   let serve;const writes=[];
   const client={
     auth:{getUser:async()=>({data:{user:{id:admin,app_metadata:{role:authorized?'admin':'student'}}},error:null}),
       admin:{updateUserById:async(...args)=>{writes.push({authUpdate:args});return {error:null};}}},
-    from:()=>{let id;const query={select:()=>query,eq:(key,value)=>{if(key==='user_id')id=value;return query;},
-      maybeSingle:async()=>({data:{user_id:id,role:id===admin?'admin':'teacher',active:true,email:'synthetic@example.invalid'}})};return query;},
-    rpc:async(name,args)=>{writes.push({name,args});return {data:name==='get_lesson_for_read'?{body:'Synthetic lesson',contentType:'text/plain'}:
+    from:table=>{let id;const filters={};let deleting=false;
+      const query={select:()=>query,delete:()=>{deleting=true;return query;},
+        eq:(key,value)=>{if(key==='user_id')id=value;filters[key]=value;return query;},
+        is:(key,value)=>{filters[key]=value;return query;},
+        then:(resolve,reject)=>{if(deleting)writes.push({deleted:table,filters});return Promise.resolve({error:null}).then(resolve,reject);},
+        maybeSingle:async()=>({data:{user_id:id,role:id===admin?'admin':'teacher',active:true,email:'synthetic@example.invalid'}})};return query;},
+    rpc:async(name,args)=>{writes.push({name,args});
+      if(publishFails&&args?.publish===true)return {data:null,error:{code:'42501'}};
+      return {data:name==='get_lesson_for_read'?{body:'Synthetic lesson',contentType:'text/plain'}:
       {lessonId:target,storagePath:'synthetic/source'},error:null};},
-    storage:{from:()=>({upload:async()=>({error:null}),remove:async()=>({error:null})})},
+    storage:{from:()=>({upload:async()=>(uploadFails?{error:{message:'synthetic outage'}}:{error:null}),
+      remove:async paths=>{writes.push({removed:paths});return {error:null};}})},
   };
   const source=(await readFile(new URL('../functions/'+name+'/index.ts',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
   const {code}=await transform(source,{loader:'ts',target:'es2022'});
@@ -71,4 +78,19 @@ test('valid lesson read and upload retain the authorized success path',async()=>
   const h=await harness('lesson-api');
   assert.equal((await h.request({action:'read',lessonId:target})).status,200);
   assert.equal((await h.request({action:'upload',classId:target,title:'Synthetic',contentType:'text/plain',base64:btoa('lesson')})).status,200);
+  assert.equal(h.writes.some(w=>w.deleted),false,'a successful upload keeps its lesson');
+});
+const upload={action:'upload',classId:target,title:'Synthetic',contentType:'text/plain',base64:btoa('lesson')};
+const draftDeletion=h=>h.writes.find(w=>w.deleted==='lessons');
+test('a failed file upload removes only its own unverified draft',async()=>{
+  const h=await harness('lesson-api',{uploadFails:true}),r=await h.request(upload);
+  assert.equal(r.status,503);
+  assert.deepEqual(draftDeletion(h)?.filters,{id:target,status:'draft',file_verified_at:null});
+  assert.equal(h.writes.some(w=>w.args?.publish===true),false,'nothing is published after a failed upload');
+});
+test('a failed publish removes the stored file and its draft',async()=>{
+  const h=await harness('lesson-api',{publishFails:true}),r=await h.request(upload);
+  assert.equal(r.status,403);
+  assert.deepEqual([...(h.writes.find(w=>w.removed)?.removed??[])],['synthetic/source']);
+  assert.deepEqual(draftDeletion(h)?.filters,{id:target,status:'draft',file_verified_at:null});
 });

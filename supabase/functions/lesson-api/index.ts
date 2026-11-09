@@ -33,10 +33,13 @@ Deno.serve(async request=>{
     const params={actor:user.id,class_id:body.classId,title:body.title,content_type:body.contentType};
     const {data:lesson,error:draftError}=await server.rpc('server_file_lesson',params);
     if(draftError)return reply({error:'permission_denied'},403);
+    // A failed upload or publish must not leave an unpublishable draft behind. Only this
+    // request's still-unverified draft is removed; a published lesson is never touched.
+    const discardDraft=async()=>{try{await server.from('lessons').delete().eq('id',lesson.lessonId).eq('status','draft').is('file_verified_at',null);}catch{/* best effort */}};
     const {error:uploadError}=await server.storage.from('lesson-sources').upload(lesson.storagePath,bytes,{contentType:body.contentType,upsert:false});
-    if(uploadError)return reply({error:'upload_failed'},503);
+    if(uploadError){await discardDraft();return reply({error:'upload_failed'},503);}
     const {error:publishError}=await server.rpc('server_file_lesson',{...params,lesson_id:lesson.lessonId,publish:true});
-    if(publishError){await server.storage.from('lesson-sources').remove([lesson.storagePath]);return reply({error:'permission_denied'},403);}
+    if(publishError){await server.storage.from('lesson-sources').remove([lesson.storagePath]);await discardDraft();return reply({error:'permission_denied'},403);}
     return reply({lessonId:lesson.lessonId});
   } catch {return reply({error:'unavailable'},503);}
 });
