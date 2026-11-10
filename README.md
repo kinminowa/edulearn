@@ -114,7 +114,7 @@ Verification covers analysis, Flutter tests, student web logic, Supabase engine/
 
 ## Android release and distribution
 
-Build 32 is the current public release. A source push does not publish APKs or redeploy the website; follow the release steps below.
+Build 34 is the current public release ([build 34 report](docs/releases/2026-11-10-build-34.md)). A source push does not publish APKs or redeploy the website; follow the release steps below.
 
 Release steps, run from the repository root on a clean, committed tree after bumping `version:` in `apps/student_app/pubspec.yaml` to a new, unused build number:
 
@@ -133,7 +133,7 @@ Keep a copy of the previous `work/live-web` (without `downloads/`) and its hosti
 
 Configure release signing locally. The ignored client configuration must contain only the intended backend, URL, and public client key. Keep privileged keys, signing material, passwords, and test sessions out of Git and client builds.
 
-Package: `ph.edulearn.edulearn`; minimum Android 7/API 24; ARM64 version codes are 2000 + build and ARMv7 are 1000 + build (build 32: 2032 and 1032). Physical testing used TECNO Android 14; minimum SDK support is not a claim that every device was tested. See the [build 32 report](docs/releases/2026-11-08-build-32.md) for APK hashes and signing verification.
+Package: `ph.edulearn.edulearn`; minimum Android 7/API 24; ARM64 version codes are 2000 + build and ARMv7 are 1000 + build (build 34: 2034 and 1034). Physical testing used TECNO Android 14; minimum SDK support is not a claim that every device was tested. See the [build 34 report](docs/releases/2026-11-10-build-34.md) for APK hashes and signing verification.
 
 Distribution uses the separate public binary repository `kinminowa/edulearn-downloads` and Firebase Hosting download redirects. Publish the verified APKs, then update and verify the release manifest and redirects using the [release tooling](tools/publish-android-release.mjs) and [connected release guide](docs/connected-pilot-release.md).
 
