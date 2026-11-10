@@ -6,6 +6,26 @@ import 'package:edulearn_backend/edulearn_backend.dart';
 
 enum AdminAccess { unknown, signedOut, admin, notAdmin }
 
+/// Access to show after the periodic access check itself failed.
+///
+/// A permission error (`42501`) is a real answer and revokes access. Any
+/// other failure (offline, timeout, 5xx) says nothing about the account, so
+/// an established decision for the same user is kept instead of bouncing an
+/// administrator to "not authorized" on a network blip. The server still
+/// enforces access on every request.
+AdminAccess accessAfterCheckFailure(
+  AdminAccess current,
+  Object error, {
+  required bool sameUser,
+}) {
+  if (error is PostgrestException && error.code == '42501') {
+    return AdminAccess.notAdmin;
+  }
+  final established =
+      current == AdminAccess.admin || current == AdminAccess.notAdmin;
+  return sameUser && established ? current : AdminAccess.notAdmin;
+}
+
 /// Who is signed in, and whether their ID token carries the `admin` role
 /// (set by the setAdminRole Cloud Function or tools/seed). The router
 /// listens to this to guard every page.
@@ -122,8 +142,12 @@ class AdminSession extends ChangeNotifier {
           : await EdulearnBackend.hasAccess('admin')
           ? AdminAccess.admin
           : AdminAccess.notAdmin;
-    } catch (_) {
-      next = AdminAccess.notAdmin;
+    } catch (error) {
+      next = accessAfterCheckFailure(
+        access,
+        error,
+        sameUser: nextUser != null && nextUser.uid == user?.uid,
+      );
     }
     if (generation != _generation) return;
     user = nextUser;

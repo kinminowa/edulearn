@@ -381,8 +381,11 @@ class ResponsiveGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Enlarged text (up to 200%, WCAG 1.4.4) needs proportionally wider cards, so fewer columns
+    // are used instead of truncating labels.
+    final textScale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
     return LayoutBuilder(builder: (context, c) {
-      var cols = (c.maxWidth / minItemWidth).floor().clamp(1, maxColumns);
+      var cols = (c.maxWidth / (minItemWidth * textScale)).floor().clamp(1, maxColumns);
       if (cols > children.length && children.isNotEmpty) cols = children.length;
       final w = ((c.maxWidth - spacing * (cols - 1)) / cols).floorToDouble();
       return Wrap(

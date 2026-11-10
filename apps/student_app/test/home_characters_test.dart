@@ -61,6 +61,39 @@ void main() {
     },
   );
   test(
+    'A used character stays selectable after switching, and survives restore',
+    () async {
+      final repo = MemoryRepository();
+      final data = jsonDecode(
+        File('assets/village/grade_quests.json').readAsStringSync(),
+      );
+      final curriculum = Curriculum.fromJson(
+        (data['tracks'] as List).firstWhere((t) => t['gradeLevel'] == 6),
+      );
+      final store = StudentStore(repo, curriculum: curriculum);
+      final rizal = HomeCharacter.find('rizal');
+      final andres = HomeCharacter.find('andres');
+      expect(rizal.isUnlocked(store), isFalse, reason: 'Rizal needs level 3');
+      // A student who picked Rizal before this build (or after reaching level 3).
+      await store.chooseCharacter('rizal');
+      await store.chooseCharacter('andres');
+      expect(store.characterId, 'andres');
+      expect(rizal.isUnlocked(store), isTrue, reason: 'switching away keeps it');
+      expect(andres.isUnlocked(store), isTrue);
+      final restored = StudentStore(repo, curriculum: curriculum);
+      await restored.restore();
+      expect(restored.ownedCharacters, containsAll(['andres', 'rizal']));
+      expect(rizal.isUnlocked(restored), isTrue);
+      await restored.chooseCharacter('rizal');
+      expect(restored.characterId, 'rizal');
+      expect(
+        HomeCharacter.find('melchora').isUnlocked(restored),
+        isFalse,
+        reason: 'unused characters still follow their unlock rule',
+      );
+    },
+  );
+  test(
     'Every Home character has an isolated mobile stage with its matching hero',
     () {
       for (final character in HomeCharacter.all) {

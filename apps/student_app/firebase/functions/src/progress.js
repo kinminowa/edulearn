@@ -11,6 +11,11 @@ const characters = ['rizal', 'gabriela', 'andres', 'melchora',
   'gregorio_del_pilar', 'manuel_quezon', 'sergio_osmena', 'josefa_llanes_escoda',
   'jose_abad_santos', 'manuel_roxas', 'elpidio_quirino', 'ramon_magsaysay',
   'carlos_garcia', 'diosdado_macapagal'];
+const defaultCharacter = 'andres';
+function ownedCharacters(state, ...more) {
+  return [...new Set([defaultCharacter, ...(state?.ownedCharacters || []), state?.characterId, ...more])]
+    .filter(id => characters.includes(id));
+}
 function requireState(condition, message) { if (!condition) throw new Error(message); }
 function initial(name = '') {
   return { name, characterId: null, completed: [], claims: [], villageLevel: 1, explorationClues: [],
@@ -62,6 +67,8 @@ function applyAction(previous, action, payload = {}, now = Date.now()) {
       state.name = payload.name.trim(); break;
     case 'chooseCharacter':
       requireState(characters.includes(payload.id), 'Unknown character.');
+      // Characters a student has used stay theirs, across levels and grade changes.
+      state.ownedCharacters = ownedCharacters(state, payload.id);
       state.characterId = payload.id; break;
     case 'selectDay': {
       const day = days.find(d => d.id === payload.id);
@@ -114,7 +121,7 @@ function summarize(state) {
       totalChapters:chapters.length,completedChapters:chapters.filter(v=>v.days.every(d=>state.journey.completed.includes(d.id))).length,
       completed:all.every(d=>state.journey.completed.includes(d.id))};
   });
-  return { characterId: state.characterId, currentDayId: state.journey.currentDayId,
+  return { characterId: state.characterId, ownedCharacters: ownedCharacters(state), currentDayId: state.journey.currentDayId,
     explorationClues:(state.explorationClues||[]).length,
     explorerLessons:days.filter(d=>d.adventure?.clues.length&&d.adventure.clues.every(c=>(state.explorationClues||[]).includes(c.id))).length,
     quarterProgress,yearComplete:quarterProgress.length===4&&quarterProgress.every(q=>q.completed),
@@ -124,6 +131,6 @@ function summarize(state) {
     xp: grants.xp || 0, coins: grants.coins || 0, collectibles: grants.collectibles || 0,
     completedDayIds: [...state.journey.completed] };
 }
-return { initial, applyAction, summarize, days, interactions };
+return { initial, applyAction, summarize, days, interactions, defaultCharacter, ownedCharacters };
 }
 module.exports = { ...createEngine(require('../content/curriculum.json')), createEngine };

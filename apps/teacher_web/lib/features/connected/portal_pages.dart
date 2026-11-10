@@ -2,6 +2,8 @@ import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:flutter/material.dart';
 
+import 'portal_comments.dart';
+import 'portal_media.dart';
 import 'portal_widgets.dart';
 
 typedef Rows = List<Map<String, dynamic>>;
@@ -324,6 +326,7 @@ class _StreamPageState extends State<StreamPage> {
             ]),
     );
     final side = [
+      teacherCoverCard(widget.classData),
       SectionCard(
         title: 'Class code',
         icon: Icons.vpn_key_outlined,
@@ -386,7 +389,11 @@ class _StreamPageState extends State<StreamPage> {
               ]),
       ),
     ];
-    return TwoColumn(left: [feed], right: side, leftFlex: 3, rightFlex: 2);
+    final comments = ClassCommentsCard(
+      classId: '${widget.classData['id']}',
+      revision: widget.revision,
+    );
+    return TwoColumn(left: [feed, comments], right: side, leftFlex: 3, rightFlex: 2);
   }
 }
 
@@ -1460,6 +1467,7 @@ class _SettingsPageState extends State<SettingsPage> {
       leftFlex: 1,
       rightFlex: 1,
       left: [
+        teacherProfileCard(widget.displayName),
         SectionCard(
           title: 'Account',
           icon: Icons.person_outline,

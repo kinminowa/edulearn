@@ -227,7 +227,11 @@ void main() {
         busy: false,
       ),
     );
-    final fields = find.byType(TextField);
+    // Only the password card's fields (the profile card has a bio field too).
+    final fields = find.descendant(
+      of: find.ancestor(of: find.text('Change password'), matching: find.byType(SectionCard)),
+      matching: find.byType(TextField),
+    );
     await tester.enterText(fields.at(0), 'short');
     await tester.tap(find.text('Save password'));
     await tester.pump();

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/characters.dart';
 import '../../core/student_store.dart';
 import '../../core/theme.dart';
+import '../home/characters.dart';
 import '../home/home.dart';
 import 'rizal_view.dart';
 
@@ -19,12 +20,23 @@ class CharacterSelectionScreen extends StatefulWidget {
 }
 
 class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
-  late int index = LearningCharacter.all
-      .indexWhere((c) => c.id == widget.store.characterId)
-      .clamp(0, 3);
+  // Start on the saved character, or the default one for a new student.
+  late int index = () {
+    final saved = LearningCharacter.all.indexWhere(
+      (c) => c.id == (widget.store.characterId ?? LearningCharacter.defaultId),
+    );
+    return saved >= 0
+        ? saved
+        : LearningCharacter.all.indexWhere(
+            (c) => c.id == LearningCharacter.defaultId,
+          );
+  }();
+  HomeCharacter get _rules => HomeCharacter.find(LearningCharacter.all[index].id);
+  bool get _available => _rules.isUnlocked(widget.store);
   bool saving = false;
   String? error;
   Future<void> choose() async {
+    if (!_available) return;
     setState(() {
       saving = true;
       error = null;
@@ -89,7 +101,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                               top: 24,
                               bottom: 24,
                               right: 36,
-                              child: CompanionView(character: character),
+                              child: SwappableCompanionView(character: character),
                             ),
                             Align(
                               alignment: Alignment.centerLeft,
@@ -133,8 +145,14 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        onPressed: saving ? null : choose,
-                        child: Text(saving ? 'Saving…' : "Let’s Go!"),
+                        onPressed: saving || !_available ? null : choose,
+                        child: Text(
+                          saving
+                              ? 'Saving…'
+                              : _available
+                              ? "Let’s Go!"
+                              : 'Locked · ${_rules.requirement}',
+                        ),
                       ),
                       if (error != null)
                         Padding(
@@ -159,18 +177,23 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
     );
   }
 
+  void _step(bool previous) {
+    final count = LearningCharacter.all.length;
+    setState(() => index = (index + (previous ? count - 1 : 1)) % count);
+  }
+
   Widget characterArrow({required bool previous}) => Semantics(
     label: previous ? 'Previous character' : 'Next character',
     enabled: !saving,
     onTap: saving
         ? null
-        : () => setState(() => index = (index + (previous ? 3 : 1)) % 4),
+        : () => _step(previous),
     button: true,
     child: ExcludeSemantics(
       child: IconButton(
         onPressed: saving
             ? null
-            : () => setState(() => index = (index + (previous ? 3 : 1)) % 4),
+            : () => _step(previous),
         padding: const EdgeInsets.all(8),
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         icon: Container(

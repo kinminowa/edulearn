@@ -210,6 +210,7 @@ class StudentStore extends ChangeNotifier {
     'hints': _hints,
     'claims': _claims.toList(),
     'villageLevel': villageLevel,
+    'ownedCharacters': ownedCharacters.toList(),
     if (journey != null) 'journey': journey!.toJson(),
   };
   Map<String, dynamic> get snapshot => {
@@ -272,8 +273,18 @@ class StudentStore extends ChangeNotifier {
   final ProgressRepository repository;
   String name = '';
   String? characterId;
+  final Set<String> _ownedCharacters = {};
+
+  /// Characters this student has already used. They stay selectable after the
+  /// student switches away, levels up, or changes grade.
+  Set<String> get ownedCharacters => {
+    LearningCharacter.defaultId,
+    ..._ownedCharacters,
+    ?characterId,
+  };
   LearningCharacter get character =>
-      LearningCharacter.find(characterId) ?? LearningCharacter.find('andres')!;
+      LearningCharacter.find(characterId) ??
+      LearningCharacter.find(LearningCharacter.defaultId)!;
   final Set<int> _completed = {};
   Set<int> get completed => Set.unmodifiable(_completed);
   int get xp =>
@@ -343,6 +354,13 @@ class StudentStore extends ChangeNotifier {
     }
     name = data?['name'] as String? ?? '';
     characterId = LearningCharacter.find(data?['characterId'] as String?)?.id;
+    _ownedCharacters
+      ..clear()
+      ..addAll(
+        (data?['ownedCharacters'] as List? ?? []).whereType<String>().where(
+          (id) => LearningCharacter.find(id) != null,
+        ),
+      );
     _completed.addAll(
       (data?['completed'] as List? ?? []).whereType<int>().where(
         (i) => i >= 1 && i <= 5,
@@ -372,10 +390,12 @@ class StudentStore extends ChangeNotifier {
     }
     await repository.save({
       ...explorationData,
+      'ownedCharacters': {...ownedCharacters, id}.toList(),
       'name': name,
       'completed': _completed.toList(),
       'characterId': id,
     });
+    _ownedCharacters.add(id);
     characterId = id;
     notifyListeners();
   }

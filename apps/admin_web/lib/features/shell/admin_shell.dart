@@ -212,8 +212,12 @@ class _NavTile extends StatelessWidget {
       backgroundColor: AppColors.red,
       child: Icon(section.icon, size: 21, color: color),
     );
+    // Its own semantics node, so "selected" and the tap belong to this item rather than
+    // to the surrounding navigation region.
     final tile = Semantics(
+      container: true,
       selected: selected,
+      button: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Material(

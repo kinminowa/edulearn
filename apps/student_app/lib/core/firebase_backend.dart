@@ -144,6 +144,20 @@ class FirebaseBackend {
           'record_lesson_read',
           <String, dynamic>{'lesson_id': data['lessonId']},
         ),
+        // Students post to their own class; the server resolves which one.
+        'postClassComment' => (
+          'post_class_comment',
+          <String, dynamic>{
+            'target_class': null,
+            'body': data['body'] ?? '',
+            'client_id': data['clientId'],
+          },
+        ),
+        'getMyNotifications' => ('get_my_notifications', <String, dynamic>{}),
+        'markNotificationRead' => (
+          'mark_notification_read',
+          <String, dynamic>{'notification_id': data['notificationId']},
+        ),
         _ => null,
       };
       if (classroom != null) {
@@ -152,7 +166,9 @@ class FirebaseBackend {
         } on PostgrestException catch (e) {
           throw BackendFailure(
             e.code ?? 'unavailable',
-            e.code == '22023'
+            // 22023: the student's own input (e.g. a blank comment);
+            // 53400: posting too fast. Both carry a child-friendly message.
+            e.code == '22023' || e.code == '53400'
                 ? e.message
                 : e.code == '42501'
                 ? 'This class or activity is no longer available. Please check with your teacher.'

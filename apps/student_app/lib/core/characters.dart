@@ -21,6 +21,8 @@ class LearningCharacter {
     LearningCharacter('andres', 'Andres Bonifacio'),
     LearningCharacter('melchora', 'Melchora Aquino'),
   ];
+  /// Every student starts with this character (matches the server engine).
+  static const defaultId = 'andres';
   static LearningCharacter? find(String? id) {
     for (final character in supported) {
       if (character.id == id) return character;

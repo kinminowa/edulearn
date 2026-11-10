@@ -39,6 +39,10 @@ Deno.serve(async request=>{
       }
       const baseline=catalogForGrade(context.gradeLevel);
       const sameTrack=context.catalog?.trackId===baseline.trackId&&context.state?.trackId===baseline.trackId;
+      // Snapshots taken before any engine helper runs (they may update objects in place), so we can
+      // tell whether the ~645 KB catalog or the state really changed (F-09 capacity).
+      const storedCatalogJson=sameTrack?JSON.stringify(context.catalog):null;
+      const storedStateJson=context.state?JSON.stringify(context.state):null;
       const archive=context.archives?.[baseline.trackId];
       const previousState=sameTrack?context.state:archive?.state??context.state;
       const catalog=refreshSceneLayout(sameTrack?context.catalog:archive?.catalog??baseline,baseline,previousState);
@@ -62,8 +66,12 @@ Deno.serve(async request=>{
           result.explanation=engine.interactions.find((i:{id:string})=>i.id===data.payload.id)?.question.explanation;
         }
       }
+      const catalogChanged=storedCatalogJson===null||JSON.stringify(catalog)!==storedCatalogJson;
+      // A quest-track read that changed nothing needs no write at all.
+      if(method==='getStudentQuestTrack'&&!catalogChanged&&storedStateJson!==null&&JSON.stringify(state)===storedStateJson)
+        return response({...result,state});
       const {data:saved,error:saveError}=await server.rpc('server_commit_game',{actor:user.id,expected_revision:context.revision,
-        state,catalog,action_id:data.actionId??null,request_hash:requestHash,result});
+        state,catalog:catalogChanged?catalog:null,action_id:data.actionId??null,request_hash:requestHash,result});
       if(saveError){
         console.error('game commit failed',{code:saveError.code});
         return response({error:saveError.code==='42501'?'permission_denied':'unavailable'},saveError.code==='42501'?403:503);

@@ -7,15 +7,20 @@ import '../profile/student_profile.dart';
 import '../manuscript/manuscript_screen.dart';
 import '../gabay/gabay_screen.dart';
 import 'assigned_activities.dart';
+import 'class_comments.dart';
+import 'student_notifications.dart';
 
 List<Map<String, dynamic>> classroomRows(Object? value) =>
     (value as List? ?? [])
         .map((v) => Map<String, dynamic>.from(v as Map))
         .toList();
 
+/// Deadlines are shown in school time (Philippines, UTC+8, no daylight saving),
+/// the same clock teachers choose them in, whatever the phone's own setting.
 String classroomDate(Object? value) {
   if (value is! num) return 'No due date';
-  final d = DateTime.fromMillisecondsSinceEpoch(value.toInt());
+  final d = DateTime.fromMillisecondsSinceEpoch(value.toInt(), isUtc: true)
+      .add(const Duration(hours: 8));
   const months = [
     'Jan',
     'Feb',
@@ -41,9 +46,15 @@ class ConnectedClassroom extends StatefulWidget {
     this.load,
     this.updateSignals,
     this.offline = false,
+    this.postComment = postClassComment,
+    this.loadNotifications = loadMyNotifications,
+    this.markNotificationRead = markMyNotificationRead,
   });
   final StudentStore store;
   final bool offline;
+  final PostComment postComment;
+  final LoadNotifications loadNotifications;
+  final MarkNotificationRead markNotificationRead;
   final Future<Map<String, dynamic>> Function()? load;
   final Stream<void>? updateSignals;
   @override
@@ -60,6 +71,16 @@ class _ConnectedClassroomState extends State<ConnectedClassroom>
   String? topic;
   Timer? timer;
   StreamSubscription<void>? updates;
+  // #3: a short-lived link for this class's cover, refreshed when it changes.
+  String? coverPath, coverUrl;
+  Future<void> loadCover(String? path) async {
+    if (path == coverPath) return;
+    coverPath = path;
+    final url = path == null || widget.offline || widget.load != null || !EdulearnBackend.enabled
+        ? null
+        : await EdulearnMedia.viewUrl('class-media', path);
+    if (mounted && coverPath == path) setState(() => coverUrl = url);
+  }
   @override
   void initState() {
     super.initState();
@@ -113,6 +134,7 @@ class _ConnectedClassroomState extends State<ConnectedClassroom>
           data = next;
           error = null;
         });
+        unawaited(loadCover(next['coverPath'] as String?));
       }
     } catch (e) {
       if (mounted) {
@@ -142,6 +164,32 @@ class _ConnectedClassroomState extends State<ConnectedClassroom>
       MaterialPageRoute<void>(builder: (_) => ActivityDetail(item: work)),
     );
     if (mounted) await refresh();
+  }
+
+  /// The bell: lists alerts, and opens the tapped quiz, activity or game.
+  Future<void> openNotifications() async {
+    final workId = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => NotificationsScreen(
+          load: widget.loadNotifications,
+          markRead: widget.markNotificationRead,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    await refresh();
+    if (!mounted || workId == null || workId.isEmpty) return;
+    final match = classroomRows(data?['items']).where((w) => w['id'] == workId);
+    if (match.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('This item is no longer available. Ask your teacher if you need it.'),
+        ),
+      );
+      return;
+    }
+    await openWork(match.first);
   }
 
   Future<void> openMaterial(Map<String, dynamic> lesson) async {
@@ -209,6 +257,11 @@ class _ConnectedClassroomState extends State<ConnectedClassroom>
         title: const Text('Classroom'),
         backgroundColor: Colors.white,
         actions: [
+          if (!widget.offline && data != null)
+            NotificationBell(
+              unread: (data!['unreadNotifications'] as num?)?.toInt() ?? 0,
+              onPressed: openNotifications,
+            ),
           IconButton(
             tooltip: 'Refresh classroom',
             onPressed: refresh,
@@ -269,6 +322,18 @@ class _ConnectedClassroomState extends State<ConnectedClassroom>
     decoration: BoxDecoration(
       color: const Color(0xFF116B50),
       borderRadius: BorderRadius.circular(20),
+      // The teacher's cover, darkened so the class name stays readable.
+      // Without one (or if it fails to load) the default green cover shows.
+      image: coverUrl == null
+          ? null
+          : DecorationImage(
+              image: NetworkImage(coverUrl!),
+              fit: BoxFit.cover,
+              colorFilter: const ColorFilter.mode(Color(0x99000000), BlendMode.darken),
+              onError: (_, _) {
+                if (mounted) setState(() => coverUrl = null);
+              },
+            ),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,6 +467,14 @@ class _ConnectedClassroomState extends State<ConnectedClassroom>
           ),
         ),
       ),
+      if (!widget.offline) ...[
+        const SizedBox(height: 16),
+        ClassComments(
+          comments: data!['comments'],
+          onPosted: refresh,
+          post: widget.postComment,
+        ),
+      ],
       const SizedBox(height: 24),
       Text('Class stream', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 12),
