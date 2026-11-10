@@ -10,8 +10,8 @@ import '../../providers/core_providers.dart';
 import '../classes/class_dialogs.dart';
 import '../common/admin_widgets.dart';
 
-/// "Add Teacher": creates the sign-in account, then shows the one-time link
-/// the teacher uses to set their password.
+/// "Add Teacher": creates the sign-in account. EduLearn emails the teacher a
+/// one-time link to set their password; the administrator never sees it.
 Future<void> showAddTeacherDialog(BuildContext context) =>
     showDialog<void>(context: context, builder: (_) => const _AddTeacherDialog());
 
@@ -38,23 +38,22 @@ class _AddTeacherDialogState extends ConsumerState<_AddTeacherDialog> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
-    final link = await runAdminAction(() => ref
+    final invite = await runAdminAction(() => ref
         .read(adminFunctionsProvider)
         .createTeacherAccount(displayName: _name.text, email: _email.text));
     if (!mounted) return;
-    if (link == null) {
+    if (invite == null) {
       setState(() => _saving = false);
       return;
     }
     final name = _name.text.trim();
     final email = _email.text.trim();
     Navigator.pop(context);
-    showLinkDialog(
-      title: '$name can now sign in',
-      message: 'Send this link to $email. It lets them choose a password for the teacher '
-          'website. Next, create a class for them or approve their class request.',
-      link: link,
-    );
+    showToast(invite.emailed
+        ? '$name’s account is ready. We emailed $email a link to choose a password. '
+            'Next, create a class for them or approve their class request.'
+        : invite.message ??
+            '$name’s account was created, but the email could not be sent. Use “Email password link”.');
   }
 
   @override
@@ -122,15 +121,11 @@ class _AddTeacherDialogState extends ConsumerState<_AddTeacherDialog> {
   }
 }
 
-Future<void> sendPasswordLink(BuildContext context, WidgetRef ref, Teacher t) async {
-  final link = await runAdminAction(() => ref.read(adminFunctionsProvider).teacherPasswordLink(t.uid));
-  if (link != null) {
-    showLinkDialog(
-        title: 'Password link for ${t.firstName}',
-        message: 'Send this to ${t.email ?? t.displayName}. It lets them set a new password.',
-        link: link);
-  }
-}
+/// Emails the teacher a new password-setup link at their own address.
+Future<void> sendPasswordLink(BuildContext context, WidgetRef ref, Teacher t) => attempt(
+      () => ref.read(adminFunctionsProvider).emailTeacherPasswordLink(t.uid),
+      success: 'We emailed ${t.email ?? t.displayName} a link to set a new password.',
+    );
 
 Future<void> toggleTeacher(BuildContext context, WidgetRef ref, Teacher t) async {
   final functions = ref.read(adminFunctionsProvider);
@@ -250,7 +245,7 @@ class _TeacherPanel extends ConsumerWidget {
               OutlinedButton.icon(
                 onPressed: () => sendPasswordLink(context, ref, t),
                 icon: const Icon(Icons.key_rounded, size: 18),
-                label: const Text('Password setup link'),
+                label: const Text('Email password link'),
               ),
               const SizedBox(height: 10),
               OutlinedButton(

@@ -11,3 +11,5 @@ export 'src/widgets/trend_chart.dart';
 export 'src/widgets/visuals.dart';
 export 'src/widgets/dashboard_shell.dart';
 export 'src/widgets/text_size.dart';
+export 'src/widgets/screen_reader.dart';
+export 'src/widgets/staff_media.dart';

@@ -7,9 +7,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
+import '../../core/school_time.dart';
 import 'portal_live_pages.dart';
 import 'portal_pages.dart';
 import 'portal_widgets.dart';
+
+/// What a teacher should do when the server refuses a lesson file, or null
+/// for failures that are not about the file itself.
+String? lessonUploadMessage(Object? details) {
+  final body = details is Map ? details : const {};
+  return switch ((body['error'], body['reason'])) {
+    ('unsafe_file', 'encrypted_pdf') =>
+      'This PDF is password-protected or restricted. Save an unprotected copy and upload that.',
+    ('unsafe_file', 'control_characters') =>
+      'This text file contains hidden control characters. Save it as plain UTF-8 text and try again.',
+    ('unsafe_file', 'too_complex') =>
+      'This PDF is too complex to check. Export a simpler copy (for example, Print to PDF) and upload that.',
+    ('unsafe_file', _) =>
+      'This PDF contains scripts, attachments or interactive forms, which lessons can’t include. '
+          'Export a plain copy (for example, Print to PDF) and upload that.',
+    ('invalid_pdf', _) =>
+      'This PDF couldn’t be read. Re-save it as a standard PDF and try again.',
+    ('invalid_text', _) =>
+      'Text lessons must be UTF-8. Re-save the file as UTF-8 text and try again.',
+    ('invalid_file', _) => 'Choose a PDF or UTF-8 TXT file up to 10 MB.',
+    _ => null,
+  };
+}
 
 /// Connected classroom workspace. The original Firebase portal remains available
 /// separately until the rest of its feature migrations pass their acceptance gates.
@@ -325,18 +349,24 @@ class _WorkspaceState extends State<_Workspace> {
     );
     if (input == null) return;
     await act(() async {
-      await EdulearnBackend.client.functions.invoke(
-        'lesson-api',
-        body: {
-          'action': 'upload',
-          'classId': classId,
-          'title': input['Title'],
-          'contentType': picked.extension?.toLowerCase() == 'pdf'
-              ? 'application/pdf'
-              : 'text/plain',
-          'base64': base64Encode(picked.bytes!),
-        },
-      );
+      try {
+        await EdulearnBackend.client.functions.invoke(
+          'lesson-api',
+          body: {
+            'action': 'upload',
+            'classId': classId,
+            'title': input['Title'],
+            'contentType': picked.extension?.toLowerCase() == 'pdf'
+                ? 'application/pdf'
+                : 'text/plain',
+            'base64': base64Encode(picked.bytes!),
+          },
+        );
+      } on FunctionException catch (e) {
+        final explained = lessonUploadMessage(e.details);
+        if (explained != null) throw BackendFailure('upload', explained);
+        rethrow;
+      }
     });
   }
 
@@ -1052,6 +1082,10 @@ class _WorkspaceState extends State<_Workspace> {
       child: LayoutBuilder(
         builder: (context, box) {
           final pad = box.maxWidth < 600 ? 16.0 : 32.0;
+          // Enlarged text (up to 200%, WCAG 1.4.4) needs proportionally more room before the
+          // header and its controls can share one row.
+          final textScale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+          final sideBySide = box.maxWidth >= 900 * textScale;
           final header = _PageHeader(
             title: page == 0
                 ? '${_greeting(DateTime.now())}, $name'
@@ -1062,7 +1096,7 @@ class _WorkspaceState extends State<_Workspace> {
           return ListView(
             padding: EdgeInsets.fromLTRB(pad, 24, pad, 40),
             children: [
-              if (box.maxWidth < 900) ...[
+              if (!sideBySide) ...[
                 header,
                 const SizedBox(height: 16),
                 controls,
@@ -1265,13 +1299,18 @@ class _Brand extends StatelessWidget {
           ),
         ),
       const SizedBox(height: 6),
-      Text(
-        'EDULEARN',
-        style: AppTheme.font(
-          size: 21,
-          weight: FontWeight.w700,
-          color: onDark ? AppColors.gold : AppColors.sidebar,
-        ).copyWith(letterSpacing: 0.5, height: 1.1),
+      // A logo word: shrink to fit the sidebar rather than break mid-word at large text sizes.
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          'EDULEARN',
+          maxLines: 1,
+          style: AppTheme.font(
+            size: 21,
+            weight: FontWeight.w700,
+            color: onDark ? AppColors.gold : AppColors.sidebar,
+          ).copyWith(letterSpacing: 0.5, height: 1.1),
+        ),
       ),
       const SizedBox(height: 4),
       Text(
@@ -1409,7 +1448,10 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? Colors.white : AppColors.sidebarText;
+    // Its own semantics node: without `container`, the button and selected flags would
+    // attach to the surrounding "Main navigation" region instead of this item.
     return Semantics(
+      container: true,
       selected: selected,
       button: true,
       child: Padding(
@@ -1422,10 +1464,11 @@ class _NavItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             hoverColor: Colors.white.withValues(alpha: 0.06),
             focusColor: AppColors.gold.withValues(alpha: .35),
-            child: SizedBox(
-              height: 40,
+            // At least 40 px, growing with enlarged text so a wrapped label is never clipped.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 40),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 child: Row(
                   children: [
                     Icon(icon, size: 18, color: color),
@@ -1575,16 +1618,42 @@ class _WorkEditorState extends State<WorkEditor> {
   late final instructions = TextEditingController(
     text: (widget.work?['config'] as Map?)?['instructions'] as String?,
   );
-  late final due = TextEditingController(
-    text: widget.work?['due_at'] == null
-        ? DateTime.now()
-              .add(const Duration(days: 7))
-              .toIso8601String()
-              .substring(0, 16)
-        : DateTime.parse(
-            widget.work!['due_at'] as String,
-          ).toLocal().toIso8601String().substring(0, 16),
-  );
+  /// The deadline as a UTC instant, chosen with date and time pickers in
+  /// school time (Philippines). Null means no due date.
+  late DateTime? dueUtc = widget.work == null
+      ? () {
+          final day = SchoolTime.today().add(const Duration(days: 7));
+          return SchoolTime.toUtc(day.year, day.month, day.day, 23, 59);
+        }()
+      : widget.work!['due_at'] == null
+      ? null
+      : DateTime.tryParse(widget.work!['due_at'] as String)?.toUtc();
+
+  Future<void> pickDueDate() async {
+    final today = SchoolTime.today();
+    final current = SchoolTime.wallClock(dueUtc ?? SchoolTime.toUtc(today.year, today.month, today.day, 23, 59));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime(current.year, current.month, current.day),
+      firstDate: DateTime(today.year - 1),
+      lastDate: DateTime(today.year + 2, 12, 31),
+      helpText: 'Due date (${SchoolTime.label})',
+    );
+    if (picked == null) return;
+    setState(() => dueUtc = SchoolTime.toUtc(picked.year, picked.month, picked.day, current.hour, current.minute));
+  }
+
+  Future<void> pickDueTime() async {
+    final today = SchoolTime.today();
+    final current = SchoolTime.wallClock(dueUtc ?? SchoolTime.toUtc(today.year, today.month, today.day, 23, 59));
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
+      helpText: 'Due time (${SchoolTime.label})',
+    );
+    if (picked == null) return;
+    setState(() => dueUtc = SchoolTime.toUtc(current.year, current.month, current.day, picked.hour, picked.minute));
+  }
   late final minutes = TextEditingController(
     text: '${(widget.work?['config'] as Map?)?['timeLimitMinutes'] ?? ''}',
   );
@@ -1616,7 +1685,7 @@ class _WorkEditorState extends State<WorkEditor> {
   String? error;
   @override
   void dispose() {
-    for (final c in [title, instructions, due, minutes, attempts]) {
+    for (final c in [title, instructions, minutes, attempts]) {
       c.dispose();
     }
     for (final q in questions) {
@@ -1626,12 +1695,8 @@ class _WorkEditorState extends State<WorkEditor> {
   }
 
   void save() {
-    final dueAt = due.text.trim().isEmpty
-        ? null
-        : DateTime.tryParse(due.text.trim());
-    if (title.text.trim().isEmpty ||
-        (due.text.trim().isNotEmpty && dueAt == null)) {
-      setState(() => error = 'Enter a title and a valid due date/time.');
+    if (title.text.trim().isEmpty) {
+      setState(() => error = 'Enter a title.');
       return;
     }
     if (selectedOnly && assignedStudentIds.isEmpty) {
@@ -1642,7 +1707,7 @@ class _WorkEditorState extends State<WorkEditor> {
       'title': title.text.trim(),
       'type': widget.type,
       'status': status,
-      'due_at': dueAt?.toUtc().toIso8601String(),
+      'due_at': dueUtc?.toIso8601String(),
       'config': {
         ...(widget.work?['config'] as Map? ?? {}),
         'instructions': instructions.text.trim(),
@@ -1737,9 +1802,39 @@ class _WorkEditorState extends State<WorkEditor> {
                         }),
                       ),
                   field(instructions, 'Instructions', lines: 3),
-                  field(
-                    due,
-                    'Due date/time (your local time, YYYY-MM-DDTHH:MM)',
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Due (${SchoolTime.label})',
+                        border: OutlineInputBorder(),
+                      ),
+                      child: Wrap(
+                        spacing: 10,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          OutlinedButton.icon(
+                            key: const Key('due-date'),
+                            onPressed: pickDueDate,
+                            icon: const Icon(Icons.calendar_today_outlined, size: 18),
+                            label: Text(dueUtc == null ? 'Choose a date' : SchoolTime.formatDate(dueUtc!)),
+                          ),
+                          if (dueUtc != null)
+                            OutlinedButton.icon(
+                              key: const Key('due-time'),
+                              onPressed: pickDueTime,
+                              icon: const Icon(Icons.schedule_outlined, size: 18),
+                              label: Text(SchoolTime.formatTime(dueUtc!)),
+                            ),
+                          if (dueUtc != null)
+                            TextButton(
+                              onPressed: () => setState(() => dueUtc = null),
+                              child: const Text('No due date'),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     initialValue: status,

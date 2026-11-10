@@ -126,6 +126,24 @@ class AdminRepository {
     await _db.collection('settings').doc('school').set(s.toMap());
   }
 
+  /// #4: how a student number becomes the student's school email, e.g.
+  /// `{student_number}@school.edu.ph`. Empty turns email alerts off.
+  Future<String> loadStudentEmailTemplate() async {
+    final row = await EdulearnBackend.client
+        .from('school_settings')
+        .select('student_email_template')
+        .eq('id', 'school')
+        .maybeSingle();
+    return '${row?['student_email_template'] ?? ''}';
+  }
+
+  Future<String?> saveStudentEmailTemplate(String template) async {
+    final result = await EdulearnBackend.rpc('save_student_email_template', {
+      'template': template.trim(),
+    });
+    return result['example'] as String?;
+  }
+
   // ---- classes (reassign / rename / archive; codes via functions)
   Future<void> updateClass(
     ClassRoom c, {

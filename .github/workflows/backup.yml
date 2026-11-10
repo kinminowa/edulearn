@@ -1,0 +1,75 @@
+# Nightly verified backup of the connected classroom (database, Auth user data, lesson files).
+# Each run restores its own backup into a throwaway Postgres and checks it before keeping it.
+# Needs four repository secrets (Settings > Secrets and variables > Actions):
+#   EDULEARN_BACKUP_DB_URL               session-pooler connection string, including the DB password
+#   EDULEARN_SUPABASE_URL                https://<project-ref>.supabase.co
+#   EDULEARN_SUPABASE_SERVICE_ROLE_KEY   server key, used only to read the lesson-sources bucket
+#   EDULEARN_BACKUP_PASSPHRASE           long random passphrase; keep a copy offline, it decrypts backups
+# Scheduled runs use the workflow on the default branch (main). See docs/backup-and-restore.md.
+name: Nightly backup
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # 02:00 Philippine time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      restore-target:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: restore-check-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Postgres 17 client tools
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Back up database and lesson files
+        env:
+          EDULEARN_BACKUP_DB_URL: ${{ secrets.EDULEARN_BACKUP_DB_URL }}
+          SUPABASE_URL: ${{ secrets.EDULEARN_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.EDULEARN_SUPABASE_SERVICE_ROLE_KEY }}
+        run: node tools/ops/backup.mjs backup
+      - name: Restore into an isolated database and verify
+        env:
+          PGSSLMODE: disable
+        run: node tools/ops/restore-check.mjs backup postgresql://postgres:restore-check-only@localhost:5432/postgres | tee restore-check.json
+      - name: Encrypt
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.EDULEARN_BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$BACKUP_PASSPHRASE" || { echo "::error::Missing EDULEARN_BACKUP_PASSPHRASE secret"; exit 2; }
+          name="edulearn-backup-$(date -u +%Y%m%dT%H%MZ)"
+          tar -czf backup.tar.gz backup
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in backup.tar.gz -out "$name.tar.gz.enc" -pass env:BACKUP_PASSPHRASE
+          sha256sum "$name.tar.gz.enc" > "$name.sha256"
+          rm -rf backup backup.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edulearn-backup
+          path: |
+            *.tar.gz.enc
+            *.sha256
+            restore-check.json
+          retention-days: 14
+          if-no-files-found: error

@@ -204,7 +204,7 @@ class _TeacherActions extends ConsumerWidget {
         MoreMenu<String>(
           items: [
             menuItem('class', Icons.add_rounded, 'Create class for teacher'),
-            menuItem('link', Icons.key_rounded, 'Password setup link'),
+            menuItem('link', Icons.key_rounded, 'Email password link'),
             const PopupMenuDivider(),
             t.isDisabled
                 ? menuItem('toggle', Icons.check_circle_outline, 'Enable account')

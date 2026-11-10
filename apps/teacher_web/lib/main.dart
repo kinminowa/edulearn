@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:edulearn_backend/edulearn_backend.dart';
 import 'features/connected/teacher_portal.dart';
 import 'package:edulearn_core/edulearn_core.dart' show prepareLocalAuthEmulator;
-import 'package:edulearn_ui/edulearn_ui.dart' show TextSize;
+import 'package:edulearn_ui/edulearn_ui.dart' show ScreenReaderSupport, TextSize;
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -30,6 +30,7 @@ Future<void> main() async {
     // Read the opening address (which may carry a reset link's result)
     // before start-up rewrites it.
     final launchUri = Uri.base;
+    ScreenReaderSupport.enable();
     await EdulearnBackend.initialize();
     await TextSize.restore();
     runApp(ConnectedTeacherPortal(launchUri: launchUri));

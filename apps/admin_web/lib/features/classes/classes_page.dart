@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import '../../providers/admin_providers.dart';
 import '../common/admin_widgets.dart';
+import '../common/media.dart';
 import '../shell/top_bar.dart';
 import 'class_dialogs.dart';
 
@@ -236,6 +237,10 @@ class _Actions extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         OutlinedButton(onPressed: () => showEditClassDialog(context, classRoom), child: const Text('Edit')),
+        OutlinedButton(
+          onPressed: () => showClassCoverDialog(context, classRoom.id, classRoom.name),
+          child: const Text('Cover'),
+        ),
         AdminClassMenu(
           classRoom: classRoom,
           onStudents: () => context.go(AdminRoutes.students(classId: classRoom.id)),

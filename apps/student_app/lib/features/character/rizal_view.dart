@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/characters.dart';
 import 'package:flutter/foundation.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
+import 'package:webview_flutter/webview_flutter.dart' show WebViewController;
 
 /// model-viewer redraws at the display rate (90 Hz on many phones) for as long
 /// as an animation plays, which kept Home near two busy CPU cores while idle.
@@ -45,7 +46,14 @@ class CompanionView extends StatelessWidget {
     this.showPlatform = false,
     this.homePresentation = false,
     this.onTap,
+    this.reuseRenderer = false,
+    this.onWebViewCreated,
   });
+  /// #1: keep one renderer (WebView) while the character changes. The model
+  /// is then swapped in place by [SwappableCompanionView] instead of building
+  /// a new WebView and reloading model-viewer on every change.
+  final bool reuseRenderer;
+  final void Function(WebViewController controller)? onWebViewCreated;
   final bool celebrating;
   final bool showPlatform;
   final bool homePresentation;
@@ -72,9 +80,16 @@ class CompanionView extends StatelessWidget {
           });
 
         """;
+  /// Logs when a model has finished loading (visible in logcat as a WebView
+  /// console line); used to measure how fast characters appear.
+  static const _loadMarkJs =
+      " document.querySelector('model-viewer').addEventListener('load', () => console.info('edulearn-model-load ' + Math.round(performance.now())));";
   @override
   Widget build(BuildContext context) => ModelViewer(
-    key: ValueKey('${character.id}-$celebrating-$showPlatform'),
+    key: reuseRenderer && !kIsWeb
+        ? ValueKey('companion-$celebrating-$showPlatform')
+        : ValueKey('${character.id}-$celebrating-$showPlatform'),
+    onWebViewCreated: onWebViewCreated,
     src: kIsWeb
         ? 'assets/${showPlatform ? character.homeModelAsset : character.modelAsset}'
         : (showPlatform ? character.homeModelAsset : character.modelAsset),
@@ -107,7 +122,7 @@ class CompanionView extends StatelessWidget {
             ),
           },
     relatedJs:
-        "${kIsWeb ? '' : frameCapJs} document.querySelector('model-viewer').setAttribute('tone-mapping', 'neutral');${homePresentation ? _homeTapJs : ''}",
+        "${kIsWeb ? '' : frameCapJs} document.querySelector('model-viewer').setAttribute('tone-mapping', 'neutral');$_loadMarkJs${homePresentation ? _homeTapJs : ''}",
     relatedCss: 'model-viewer { --progress-bar-height: 0px; }',
   );
 }
@@ -137,5 +152,43 @@ class DashboardLineupView extends StatelessWidget {
     loading: Loading.eager,
     relatedJs: kIsWeb ? null : frameCapJs,
     relatedCss: 'model-viewer { --progress-bar-height: 0px; }',
+  );
+}
+
+/// #1: the character picker's companion. On Android/iOS one WebView stays
+/// open and only the model file is swapped; the package's local server reads
+/// the current model on every request, so `/model?c=<id>` loads the new one.
+/// On the web the element is rebuilt as before.
+class SwappableCompanionView extends StatefulWidget {
+  const SwappableCompanionView({super.key, required this.character});
+  final LearningCharacter character;
+  @override
+  State<SwappableCompanionView> createState() => _SwappableCompanionViewState();
+}
+
+class _SwappableCompanionViewState extends State<SwappableCompanionView> {
+  WebViewController? controller;
+  late String loadedId = widget.character.id;
+
+  @override
+  void didUpdateWidget(SwappableCompanionView old) {
+    super.didUpdateWidget(old);
+    final id = widget.character.id;
+    if (kIsWeb || id == loadedId || controller == null) return;
+    loadedId = id;
+    // The query string only makes the URL differ; the server ignores it.
+    controller!.runJavaScript(
+      "(() => { const m = document.querySelector('model-viewer'); if (m) m.src = '/model?c=$id'; })();",
+    ).catchError((Object _) {});
+  }
+
+  @override
+  Widget build(BuildContext context) => CompanionView(
+    character: widget.character,
+    reuseRenderer: true,
+    onWebViewCreated: (c) {
+      controller = c;
+      loadedId = widget.character.id;
+    },
   );
 }

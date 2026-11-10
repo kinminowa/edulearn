@@ -27,9 +27,9 @@ for(const grade of [4,5]){
   const catalog=engine.catalogForGrade(grade),runtime=engine.createEngine(catalog),state=runtime.initial('Grade test');
   const context={catalog,state,gradeLevel:grade,revision:1,gates:{}};
   const h=await handlerFor(context),result=await h.request({action:'getStudentQuestTrack'});
-  assert.equal(result.status,200);const saved=h.calls.find(c=>c.name==='server_commit_game').args;
-  assert.equal(saved.catalog.gradeLevel,grade);assert.equal(saved.catalog.markahan.venues.flatMap(v=>v.days).length,120);
-  assert.equal(saved.state.trackId,catalog.trackId);
+  assert.equal(result.status,200);const body=await result.json();
+  assert.equal(body.curriculum.gradeLevel,grade);assert.equal(body.curriculum.markahan.venues.flatMap(v=>v.days).length,120);
+  assert.equal(body.state.trackId,catalog.trackId);
   const foreign=engine.catalogForGrade(grade===4?5:4).markahan.venues[0].days[0].id;
   const denied=await h.request({action:'studentAction',data:{actionId:'foreign-grade',action:'selectDay',payload:{id:foreign,_trackId:catalog.trackId}}});
   assert.equal(denied.status,400);
@@ -39,6 +39,39 @@ for(const grade of [4,5]){
   }
  });
 }
+// ---- F-09: the ~645 KB catalog is written only when it changes --------------------------------
+test('a first quest-track read for a new student stores the grade catalog',async()=>{
+  const h=await handlerFor({catalog:null,state:null,gradeLevel:6,revision:0,gates:{},name:'Synthetic'});
+  const r=await h.request({action:'getStudentQuestTrack'});
+  assert.equal(r.status,200);
+  const commit=h.calls.find(c=>c.name==='server_commit_game');
+  assert.ok(commit,'a new student is saved');assert.equal(commit.args.catalog.gradeLevel,6);
+  assert.equal(commit.args.state.name,'Synthetic');
+});
+test('an unchanged quest-track read returns the same data without writing',async()=>{
+  const f=fixture(false),h=await handlerFor(f.context),r=await h.request({action:'getStudentQuestTrack'});
+  assert.equal(r.status,200);
+  assert.equal(h.calls.some(c=>c.name==='server_commit_game'),false,'no write for a pure read');
+  const body=await r.json();
+  assert.equal(body.curriculum.gradeLevel,6);assert.deepEqual(body.state,JSON.parse(JSON.stringify(f.state)));
+  assert.ok(body.summary,'summary is still returned');
+});
+test('a game action sends no catalog when the catalog is unchanged',async()=>{
+  const f=fixture(false),h=await handlerFor(f.context);
+  const r=await h.request({action:'studentAction',data:{actionId:'pick-1',action:'chooseCharacter',payload:{id:'rizal',_trackId:f.catalog.trackId}}});
+  assert.equal(r.status,200);
+  const commit=h.calls.find(c=>c.name==='server_commit_game');
+  assert.equal(commit.args.catalog,null);assert.equal(commit.args.state.characterId,'rizal');
+});
+test('a moved learning track still sends its new catalog',async()=>{
+  const old=engine.catalogForGrade(5),runtime=engine.createEngine(old),state=runtime.initial('Moved');
+  const h=await handlerFor({catalog:old,state,gradeLevel:6,revision:3,gates:{},archives:{}});
+  const r=await h.request({action:'getStudentQuestTrack'});
+  assert.equal(r.status,200);
+  const commit=h.calls.find(c=>c.name==='server_commit_game');
+  assert.equal(commit.args.catalog.gradeLevel,6,'grade changed: the Grade 6 catalog is written');
+});
+
 function fixture(locked) {
   const catalog=engine.catalogForGrade(6),runtime=engine.createEngine(catalog),state=runtime.initial('Synthetic');
   const day=runtime.days[0];

@@ -101,8 +101,9 @@ class AdminFunctions {
   Future<String> regenerateClassCode(String classId) async =>
       '${(await _call('regenerateClassCode', {'classId': classId}))['classCode'] ?? ''}';
 
-  /// Creates the teacher's sign-in; returns a link for them to set a password.
-  Future<String> createTeacherAccount({
+  /// Creates the teacher's sign-in. The server emails the password-setup link
+  /// straight to the teacher; it is never shown to the administrator.
+  Future<TeacherInvite> createTeacherAccount({
     required String displayName,
     required String email,
   }) async {
@@ -110,17 +111,31 @@ class AdminFunctions {
       'displayName': displayName.trim(),
       'email': email.trim(),
     });
-    return '${r['resetLink'] ?? ''}';
+    return TeacherInvite(emailed: r['emailed'] == true, message: r['message'] as String?);
   }
 
-  Future<String> teacherPasswordLink(String uid) async =>
-      '${(await _call('teacherPasswordLink', {'uid': uid}))['resetLink'] ?? ''}';
+  /// Emails a new password-setup link to the teacher's own address.
+  Future<void> emailTeacherPasswordLink(String uid) async {
+    final r = await _call('emailTeacherPasswordLink', {'uid': uid});
+    if (r['emailed'] != true) {
+      throw AdminActionException('The password email could not be sent. Please retry.');
+    }
+  }
 
   Future<void> setTeacherStatus(String uid, {required bool disabled}) =>
       _call('setTeacherStatus', {'uid': uid, 'disabled': disabled});
 
   Future<void> setAdminRole(String email, {required bool admin}) =>
       _call('setAdminRole', {'email': email.trim(), 'admin': admin});
+}
+
+/// Result of creating a teacher account.
+class TeacherInvite {
+  const TeacherInvite({required this.emailed, this.message});
+
+  /// True when the password-setup email was sent to the teacher.
+  final bool emailed;
+  final String? message;
 }
 
 /// A readable message from a failed admin action.

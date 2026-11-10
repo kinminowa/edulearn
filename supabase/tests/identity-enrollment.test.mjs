@@ -297,6 +297,21 @@ test('class requests require approval and can be decided only once', async () =>
   await asUser('teacher',async()=>assert.equal((await query('select status from public.class_requests'))[0].status,'approved'));
 });
 
+test('admins can decline a pending class request with a reason, once', async () => {
+  const request=await asUser('teacher',()=>rpc('request_class',[5,'Decline','AP','Please add this class']));
+  await asUser('teacher',()=>denied(rpc('decline_class_request',[request.requestId,'self'])));
+  assert.deepEqual(await asUser('admin',()=>rpc('decline_class_request',[request.requestId,'  Duplicate section  '])),{});
+  const [row]=await query('select status,note,decision_note,decided_at,class_id from public.class_requests where id=$1',[request.requestId]);
+  assert.equal(row.status,'declined');
+  assert.equal(row.note,'Please add this class','the teacher note is kept');
+  assert.equal(row.decision_note,'Duplicate section');
+  assert.ok(row.decided_at);
+  assert.equal(row.class_id,null);
+  await assert.rejects(asUser('admin',()=>rpc('decline_class_request',[request.requestId,'again'])),e=>e.code==='22023');
+  const blank=await asUser('teacher',()=>rpc('request_class',[5,'Decline B','AP','']));
+  await asUser('admin',()=>rpc('decline_class_request',[blank.requestId,'']));
+});
+
 test('class reassignment is atomic and invalidates student access and outstanding codes', async () => {
   const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,4,'Transfer','AP']));
   const issued=await asUser('admin',()=>rpc('provision_student',[c.classId,'Synthetic Transfer','TRANSFER-1']));
@@ -394,6 +409,26 @@ test('progress commits are server-only, revision checked and idempotent across r
   await query('update public.profiles set active=false where user_id=$1',[ids.teacher]);
   await asUser(null,()=>denied(rpc('server_commit_game',[ids.game,1,{...state,xp:9},catalog,'action-3','hash-3',{}])),'service_role');
   await query('update public.profiles set active=true where user_id=$1',[ids.teacher]);
+});
+
+test('F-09: a null catalog keeps the stored one and is still validated', async () => {
+  const stored=async()=> (await query('select q.catalog from private.quest_catalogs q join public.enrollments e on e.student_id=q.student_id where e.user_id=$1',[ids.game]))[0].catalog;
+  const before=await stored();
+  const revision=(await asUser(null,()=>rpc('server_game_context',[ids.game,null]),'service_role')).revision;
+  const saved=await asUser(null,()=>rpc('server_commit_game',[ids.game,revision,{trackId:before.trackId,xp:5},null,'unchanged-1','hash-u1',{}]),'service_role');
+  assert.equal(saved.state.xp,5,'state saved');
+  assert.deepEqual(await stored(),before,'stored catalog untouched');
+  assert.equal((await asUser(null,()=>rpc('server_game_context',[ids.game,null]),'service_role')).revision,revision+1,'revision advanced');
+  // The kept catalog is still checked: a state for another track is refused.
+  await assert.rejects(asUser(null,()=>rpc('server_commit_game',[ids.game,revision+1,{trackId:'other-track',xp:6},null,'unchanged-2','hash-u2',{}]),'service_role'),
+    e=>e.code==='22023');
+  // With no stored catalog at all, a null catalog is never accepted.
+  const c=await asUser('admin',()=>rpc('create_class',[ids.teacher,6,'Fresh','AP']));
+  const issued=await asUser('admin',()=>rpc('provision_student',[c.classId,'Synthetic Fresh','FRESH-1']));
+  ids.fresh=randomUUID();await query('insert into auth.users(id) values ($1)',[ids.fresh]);
+  await asUser('fresh',()=>rpc('join_student',['FRESH-1',issued.code]));
+  await assert.rejects(asUser(null,()=>rpc('server_commit_game',[ids.fresh,0,{trackId:'synthetic-track',xp:1},null,null,null,{}]),'service_role'),
+    e=>e.code==='22023');
 });
 
 let classroomClass, classroomStudent, classroomWork;

@@ -7,6 +7,7 @@ import '../../core/navigation.dart';
 import '../../providers/admin_providers.dart';
 import '../../providers/core_providers.dart';
 import '../common/admin_widgets.dart';
+import '../common/media.dart';
 import '../shell/top_bar.dart';
 
 /// `/settings` — school profile and who can use the admin website.
@@ -22,7 +23,7 @@ class SettingsPage extends StatelessWidget {
         subtitle: 'School profile and administrator access.',
       ),
       children: [
-        TwoColumn(leftFlex: 1, rightFlex: 1, left: [_SchoolProfile()], right: [_Administrators()]),
+        TwoColumn(leftFlex: 1, rightFlex: 1, left: [_SchoolProfile(), _StudentEmail()], right: [AdminProfileCard(), _Administrators()]),
       ],
     );
   }
@@ -115,6 +116,95 @@ class _SchoolProfileState extends ConsumerState<_SchoolProfile> {
       ),
     );
   }
+}
+
+/// #4: student email alerts are sent to an address built from the official
+/// student number. In-app alerts work whether or not this is set.
+class _StudentEmail extends ConsumerStatefulWidget {
+  const _StudentEmail();
+
+  @override
+  ConsumerState<_StudentEmail> createState() => _StudentEmailState();
+}
+
+class _StudentEmailState extends ConsumerState<_StudentEmail> {
+  final _template = TextEditingController();
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    Future<void>(() async {
+      try {
+        final value = await ref.read(adminRepositoryProvider).loadStudentEmailTemplate();
+        if (mounted && _template.text.isEmpty) setState(() => _template.text = value);
+      } catch (_) {
+        // Left blank if it cannot be read; saving still validates on the server.
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _template.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final value = _template.text.trim();
+    if (value.isNotEmpty && (!value.contains('{student_number}') || !value.contains('@') || value.contains(' '))) {
+      setState(() => _error = 'Use a pattern like {student_number}@school.edu.ph');
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    await attempt(
+      () => ref.read(adminRepositoryProvider).saveStudentEmailTemplate(value),
+      success: value.isEmpty
+          ? 'Student email alerts turned off. In-app alerts still work.'
+          : 'Saved. Student 2026-0001 is emailed at ${value.replaceAll('{student_number}', '2026-0001')}',
+    );
+    if (mounted) setState(() => _saving = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => SectionCard(
+    icon: Icons.mark_email_unread_outlined,
+    title: 'Student email alerts',
+    child: Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Students get alerts for new quizzes, activities, games and due dates in the app. '
+            'To also email them, enter the school email pattern. {student_number} is replaced '
+            'with each student’s official number (in lowercase).',
+            style: AppText.meta.copyWith(fontSize: 12.5, height: 1.45),
+          ),
+          const SizedBox(height: 12),
+          const ExcludeSemantics(child: FieldLabel('Student email pattern')),
+          Semantics(
+            label: 'Student email pattern',
+            child: TextField(
+              key: const Key('student-email-template'),
+              controller: _template,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(hintText: '{student_number}@school.edu.ph', errorText: _error),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(onPressed: _saving ? null : _save, child: const Text('Save email pattern')),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Administrators extends ConsumerStatefulWidget {

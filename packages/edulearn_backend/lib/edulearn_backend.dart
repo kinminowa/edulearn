@@ -413,3 +413,101 @@ const recoveryLinkFailedMessage =
 
 const recoverySessionSwitchFailedMessage =
     'Could not safely switch accounts for this link. Close this tab and open the email link in a private window.';
+
+/// Image kinds the media-api accepts, by file extension.
+const mediaContentTypes = {
+  'jpg': 'image/jpeg',
+  'jpeg': 'image/jpeg',
+  'png': 'image/png',
+  'webp': 'image/webp',
+};
+const mediaMaxBytes = 2 * 1024 * 1024;
+
+/// What the media-api says about a rejected image, in plain words.
+String mediaProblem(Object? reason) => switch (reason) {
+  'size' => 'Choose an image up to 2 MB.',
+  'dimensions' =>
+    'Choose an image between 32 and 4096 pixels wide and tall.',
+  'mismatch' => 'The file type does not match its name. Save it again as JPG, PNG or WebP.',
+  _ => 'Choose a JPG, PNG or WebP image.',
+};
+
+/// #2 staff photos and bios, #3 class covers.
+abstract final class EdulearnMedia {
+  static Future<Map<String, dynamic>> _invoke(Map<String, dynamic> body) async {
+    try {
+      final response = await EdulearnBackend.client.functions.invoke('media-api', body: body);
+      return Map<String, dynamic>.from(response.data as Map);
+    } on FunctionException catch (e) {
+      final details = e.details is Map ? Map<String, dynamic>.from(e.details as Map) : const <String, dynamic>{};
+      if (details['error'] == 'invalid_image') {
+        throw BackendFailure('invalid_image', mediaProblem(details['reason']));
+      }
+      if (e.status == 403 || details['error'] == 'permission_denied') {
+        throw const BackendFailure('permission_denied', 'You can only change your own photo, or covers of classes you manage.');
+      }
+      throw const BackendFailure('unavailable', 'Could not save the image. Check your connection and try again.');
+    }
+  }
+
+  /// Checks the file before upload so obvious mistakes get an instant answer.
+  /// The server checks the bytes again.
+  static String? localProblem(String fileName, int size) {
+    final ext = fileName.split('.').last.toLowerCase();
+    if (!mediaContentTypes.containsKey(ext)) return mediaProblem('type');
+    if (size <= 0 || size > mediaMaxBytes) return mediaProblem('size');
+    return null;
+  }
+
+  static String contentTypeFor(String fileName) =>
+      mediaContentTypes[fileName.split('.').last.toLowerCase()] ?? 'application/octet-stream';
+
+  static Future<String?> setStaffPhoto(List<int> bytes, String fileName) async =>
+      (await _invoke({'action': 'setStaffPhoto', 'base64': base64Encode(bytes), 'contentType': contentTypeFor(fileName)}))['photoPath']
+          as String?;
+
+  static Future<void> removeStaffPhoto() => _invoke({'action': 'removeStaffPhoto'});
+
+  static Future<String?> setClassCover(String classId, List<int> bytes, String fileName) async =>
+      (await _invoke({
+        'action': 'setClassCover',
+        'classId': classId,
+        'base64': base64Encode(bytes),
+        'contentType': contentTypeFor(fileName),
+      }))['coverPath'] as String?;
+
+  static Future<void> removeClassCover(String classId) =>
+      _invoke({'action': 'removeClassCover', 'classId': classId});
+
+  /// A short-lived link to view an image the signed-in user may see, or null.
+  static Future<String?> viewUrl(String bucket, String? path) async {
+    if (path == null || path.isEmpty) return null;
+    try {
+      return await EdulearnBackend.client.storage.from(bucket).createSignedUrl(path, 3600);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The signed-in staff member's own bio and photo path.
+  static Future<({String bio, String? photoPath})> myProfile() async {
+    final uid = EdulearnBackend.account?.uid;
+    if (uid == null) return (bio: '', photoPath: null);
+    final row = await EdulearnBackend.client
+        .from('profiles')
+        .select('bio,photo_path')
+        .eq('user_id', uid)
+        .maybeSingle();
+    return (bio: '${row?['bio'] ?? ''}', photoPath: row?['photo_path'] as String?);
+  }
+
+  static Future<String> saveMyBio(String bio) async {
+    try {
+      final result = await EdulearnBackend.client.rpc('save_my_bio', params: {'bio': bio});
+      return '${(result as Map)['bio']}';
+    } on PostgrestException catch (e) {
+      throw BackendFailure(e.code ?? 'unavailable',
+          e.code == '22023' || e.code == '42501' ? e.message : 'Could not save your bio. Please try again.');
+    }
+  }
+}

@@ -24,7 +24,12 @@ class HomeCharacter {
   String get portraitPath => 'assets/images/home_characters/portraits/$id.png';
   CharacterIntroduction get introduction => characterIntroductions[id]!;
 
-  bool isUnlocked(StudentStore store) => switch (unlockType) {
+  /// Owned characters (the default and any the student has used) never lock
+  /// again; the others unlock by their progress rule.
+  bool isUnlocked(StudentStore store) =>
+      store.ownedCharacters.contains(id) || _meetsRequirement(store);
+
+  bool _meetsRequirement(StudentStore store) => switch (unlockType) {
     CharacterUnlockType.defaultCharacter => true,
     CharacterUnlockType.level =>
       (store.journey == null

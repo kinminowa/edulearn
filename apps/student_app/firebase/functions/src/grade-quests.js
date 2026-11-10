@@ -84,6 +84,8 @@ function migrateState(previous,catalog) {
  }
  const next=createEngine(catalog).initial(previous?.name||'');
  next.characterId=previous?.characterId||null;
+ // Unlocked characters belong to the student, not to one grade's progress.
+ if(previous?.ownedCharacters||previous?.characterId)next.ownedCharacters=[...new Set([...(previous.ownedCharacters||[]),previous.characterId].filter(Boolean))];
  // Archive is written as its own server-only document by the caller.
  return next;
 }
