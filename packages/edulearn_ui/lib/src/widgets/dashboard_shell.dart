@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../theme.dart';
@@ -143,6 +145,7 @@ class _DashboardShellState extends State<DashboardShell> {
                           child: Semantics(
                             container: true,
                             label: 'Main navigation',
+                            role: SemanticsRole.navigation,
                             child: widget.navigationBuilder(
                               context,
                               () => scaffold.currentState?.closeDrawer(),
@@ -242,12 +245,20 @@ class _DashboardShellState extends State<DashboardShell> {
                       child: Semantics(
                         container: true,
                         label: 'Main navigation',
+                        role: SemanticsRole.navigation,
                         child: widget.navigationBuilder(context, () {}),
                       ),
                     )
                   : null,
             ),
-            Expanded(child: widget.child),
+            // Landmarks let screen-reader users jump between navigation and content.
+            Expanded(
+              child: Semantics(
+                container: true,
+                role: SemanticsRole.main,
+                child: widget.child,
+              ),
+            ),
           ],
         ),
       );

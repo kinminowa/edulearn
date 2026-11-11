@@ -397,21 +397,24 @@ class _AttendanceRow extends StatelessWidget {
         ],
       ),
     );
-    final note = TextField(
-      controller: remark,
-      maxLength: 200,
-      onChanged: (_) => onRemark(),
-      style: AppText.body,
-      decoration: InputDecoration(
-        hintText: 'Add a remark',
-        counterText: '',
-        isDense: true,
-        constraints: const BoxConstraints(maxHeight: 40),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 10,
+    // Named per student: every row's field otherwise reads only "Add a remark".
+    final note = Semantics(
+      label: 'Remark for $name',
+      child: TextField(
+        controller: remark,
+        maxLength: 200,
+        onChanged: (_) => onRemark(),
+        style: AppText.body,
+        decoration: InputDecoration(
+          hintText: 'Add a remark',
+          counterText: '',
+          isDense: true,
+          constraints: const BoxConstraints(maxHeight: 40),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 10,
+          ),
         ),
-        semanticCounterText: 'Remark for $name',
       ),
     );
     final week = Wrap(

@@ -366,6 +366,32 @@ void main() {
     },
   );
 
+  testWidgets('each attendance remark field is named after its student', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpPage(
+      tester,
+      const Size(1280, 900),
+      AttendancePage(
+        className: 'Grade 4 – Rizal',
+        initialDay: DateTime(2026, 10, 28),
+        loadSheet: (d) async => sheetFor(d),
+        saveSheet: (_, _) async {},
+        errorText: (e) => '$e',
+      ),
+    );
+    final fields = find.byType(TextField);
+    expect(fields, findsNWidgets(3));
+    final names = [
+      for (var i = 0; i < 3; i++) tester.getSemantics(fields.at(i)).label,
+    ];
+    expect(names[0], startsWith('Remark for Andrea Santos'));
+    expect(names[1], startsWith('Remark for Junia Rey'));
+    expect(names[2], startsWith('Remark for Miguel Reyes'));
+    semantics.dispose();
+  });
+
   testWidgets(
     'reminders need students and a message, then send to the chosen group',
     (tester) async {

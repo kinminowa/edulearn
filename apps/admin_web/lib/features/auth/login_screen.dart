@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -229,63 +231,67 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
     );
 
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, c) {
-          if (c.maxWidth < 900) return SafeArea(child: form);
-          return Row(
-            children: [
-              Expanded(
-                child: Container(
-                  color: AppColors.sidebar,
-                  padding: const EdgeInsets.all(56),
-                  // Scrolls instead of overflowing when text is enlarged.
-                  child: Center(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.school_rounded,
-                            color: AppColors.gold,
-                            size: 64,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'EDULEARN',
-                            style: AppTheme.font(
-                              size: 40,
-                              weight: FontWeight.w800,
+      body: Semantics(
+        container: true,
+        role: SemanticsRole.main,
+        child: LayoutBuilder(
+          builder: (context, c) {
+            if (c.maxWidth < 900) return SafeArea(child: form);
+            return Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    color: AppColors.sidebar,
+                    padding: const EdgeInsets.all(56),
+                    // Scrolls instead of overflowing when text is enlarged.
+                    child: Center(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.school_rounded,
                               color: AppColors.gold,
+                              size: 64,
                             ),
-                          ),
-                          Text(
-                            'ADMIN DASHBOARD',
-                            style: AppTheme.font(
-                              size: 14,
-                              weight: FontWeight.w700,
-                              color: AppColors.gold,
-                            ).copyWith(letterSpacing: 1.4),
-                          ),
-                          const SizedBox(height: 28),
-                          Text(
-                            'Create classes and official class codes, manage teacher accounts and '
-                            'class rosters, and follow school-wide progress.',
-                            style: AppTheme.font(
-                              size: 18,
-                              color: Colors.white.withValues(alpha: 0.9),
-                            ).copyWith(height: 1.5),
-                          ),
-                        ],
+                            const SizedBox(height: 12),
+                            Text(
+                              'EDULEARN',
+                              style: AppTheme.font(
+                                size: 40,
+                                weight: FontWeight.w800,
+                                color: AppColors.gold,
+                              ),
+                            ),
+                            Text(
+                              'ADMIN DASHBOARD',
+                              style: AppTheme.font(
+                                size: 14,
+                                weight: FontWeight.w700,
+                                color: AppColors.gold,
+                              ).copyWith(letterSpacing: 1.4),
+                            ),
+                            const SizedBox(height: 28),
+                            Text(
+                              'Create classes and official class codes, manage teacher accounts and '
+                              'class rosters, and follow school-wide progress.',
+                              style: AppTheme.font(
+                                size: 18,
+                                color: Colors.white.withValues(alpha: 0.9),
+                              ).copyWith(height: 1.5),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Expanded(child: form),
-            ],
-          );
-        },
+                Expanded(child: form),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
