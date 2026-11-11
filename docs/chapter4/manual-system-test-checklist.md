@@ -20,6 +20,6 @@ Status on 11 November 2026, after automating everything that could be done safel
 
 Optional, to strengthen ST-22 for the panel: write down the actual opening time on each phone (stopwatch, average of 5 tries).
 
-## Note on the ST-08 correction
+## Note on the ST-08 and IT-16 corrections
 
-The server now refuses locked heroes (ST-08). This correction is committed (`6c93bc1`, branch `chapter4/testing-evaluation`) but **not yet deployed**. Until the `student-api` function is redeployed, the live system still accepts locked heroes when the request is sent directly, so do not mark ST-08 as fixed on the live system before deployment.
+Both corrections were deployed to production on 12 November 2026 (01:08 Philippine time) as `student-api` version 15, from pull request #17 (merge commit `f0c9378`). See `evidence/deployment-2026-11-12.txt`.
