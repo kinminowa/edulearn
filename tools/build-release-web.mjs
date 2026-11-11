@@ -1,4 +1,5 @@
 import {hashTree,sha256} from './release-files.mjs';
+import {fingerprintPortal} from './fingerprint-portal.mjs';
 // Build both portal bundles from a clean commit and record their provenance.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -25,6 +26,8 @@ for(const app of ['teacher','admin']){
     '--dart-define-from-file=../../supabase/client.local.json',
   ],{cwd:dir,shell:!flutterRoot,stdio:'inherit',windowsHide:true});
   assert.equal(result.status,0,`${app} web build failed`);
+  // Before hashing, so the recorded evidence covers the rewritten bootstrap and hashed copies.
+  await fingerprintPortal(new URL('build/web/',dir));
   const files=await hashTree(new URL('build/web/',dir));
   bundles.push({app,files});
 }

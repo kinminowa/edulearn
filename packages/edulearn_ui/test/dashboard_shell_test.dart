@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -34,6 +36,39 @@ class _Editor extends StatelessWidget {
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  testWidgets('navigation and page content are screen-reader landmarks', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    tester.view.physicalSize = const Size(1400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(workspace());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show navigation'));
+    await tester.pumpAndSettle();
+    SemanticsRole roleOf(Finder finder) =>
+        tester.getSemantics(finder).getSemanticsData().role;
+    // The nearest landmark around each part of the workspace.
+    SemanticsRole landmark(Finder finder) {
+      var node = tester.getSemantics(finder);
+      while (node.parent != null &&
+          node.getSemanticsData().role == SemanticsRole.none) {
+        node = node.parent!;
+      }
+      return node.getSemanticsData().role;
+    }
+
+    expect(
+      landmark(find.text('Example destination')),
+      SemanticsRole.navigation,
+    );
+    expect(landmark(find.byType(TextField)), SemanticsRole.main);
+    expect(roleOf(find.byTooltip('Hide navigation')), SemanticsRole.none);
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
+  });
   testWidgets('desktop toggle and route updates preserve unsaved page state', (
     tester,
   ) async {

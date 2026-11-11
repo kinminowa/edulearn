@@ -1,5 +1,6 @@
 import {sha256} from './release-files.mjs';
 import {verifyPortalBundles,requiredPortalFiles} from './release-evidence.mjs';
+import {bootstrapPaths} from './fingerprint-portal.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {releaseTag} from './release-version.mjs';
@@ -62,6 +63,19 @@ if(!process.argv.includes('--baseline')){
     liveBundles[path]=sha256(Buffer.from(await response.arrayBuffer()));
   }
   verifyPortalBundles(web,liveBundles);
+  // The files browsers actually load are the ones the live bootstrap names (hashed copies).
+  for(const bundle of web.bundles){
+    const bootstrap=await (await fetch(`${site}/${bundle.app}/flutter_bootstrap.js`,{signal:AbortSignal.timeout(60000)})).text();
+    for(const name of bootstrapPaths(bootstrap)){
+      const path=`/${bundle.app}/${name}`;
+      if(!liveBundles[path]){
+        const response=await fetch(site+path,{signal:AbortSignal.timeout(60000)});
+        assert.equal(response.status,200,`Missing loaded file: ${path}`);
+        liveBundles[path]=sha256(Buffer.from(await response.arrayBuffer()));
+      }
+      assert.equal(liveBundles[path],bundle.files[name],`Live ${path} differs from candidate`);
+    }
+  }
   checks.push({portalHashesVerified:true,files:liveBundles});
   for(const name of ['q1_gameplay_setting.glb','q1_gameplay_setting.navigation.json']){
     const response=await fetch(`${site}/game-settings/${name}`,{signal:AbortSignal.timeout(120000)});

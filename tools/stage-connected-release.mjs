@@ -87,9 +87,12 @@ const config={hosting:{site:'edulearn-students-6f82',public:preview?'release-pre
       {key:'X-Frame-Options',value:'DENY'},{key:'Content-Security-Policy',value:"frame-ancestors 'none'"},
       {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=(), payment=()'}]},
     // Firebase Hosting never answers 304 here, so no-cache files are fetched in
-    // full on every visit. Fonts and icons change only with a design change;
-    // the app code (main.dart.*) stays no-cache to avoid mixing versions.
+    // full on every visit. Fonts and icons change only with a design change.
+    // App code is loaded through content-hashed names (tools/fingerprint-portal.mjs),
+    // so those copies never change and can be cached for a year; the unhashed
+    // main.dart.* and flutter_bootstrap.js stay no-cache.
     {source:'**/*.@(ttf|otf|woff2|png)',headers:[{key:'Cache-Control',value:'public, max-age=604800, stale-while-revalidate=86400'}]},
+    {source:'**/main.dart.*.@(wasm|mjs|js)',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]},
     {source:'/game-settings/**',headers:[{key:'Access-Control-Allow-Origin',value:'*'}]},
     {source:'/downloads/**',headers:[{key:'Content-Type',value:'application/vnd.android.package-archive'},{key:'Content-Disposition',value:'attachment'}]}],
   redirects:published.assets.map(asset=>({source:`/downloads/${asset.name}`,destination:asset.url,type:302})),
