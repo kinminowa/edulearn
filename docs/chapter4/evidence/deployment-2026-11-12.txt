@@ -1,0 +1,12 @@
+Deployment of the IT-16 and ST-08 corrections
+Deployed: student-api version 15 to production project lxehcxtccgjlhzovsuzz on 2026-11-11T17:08:23Z (12 Nov 2026, 01:08 Philippine time)
+Command: supabase functions deploy student-api --no-verify-jwt --use-api (engine rebuilt with npm run build:engine from commit c5e9fd8)
+Source: branch chapter4/testing-evaluation, commit c5e9fd8 (fixes in 6c93bc1); merged into main by pull request #17 as f0c9378 at 2026-11-11T17:09:32Z
+CI on c5e9fd8: run 43060357428 (checks + integration) success
+Verification after deployment (read-only):
+  live student-api code contains IT-16 fix (sameJson): 5 occurrences
+  live engine contains ST-08 check ('This hero is still locked'): 1 occurrence
+  live index.ts is identical to the tested source
+  POST without sign-in: HTTP 401 (twice); CORS preflight: HTTP 204
+  other functions unchanged: lesson-api v9, staff-admin v9, notify-email v6, media-api v6
+Not changed: website and Android app (release.json still 0.1.0+35); the fixes are server-side only.
