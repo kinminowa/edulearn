@@ -1,0 +1,72 @@
+EduLearn build 0.1.0+35 - Section 4.4.1 unit tests - run 2026-11-11 21:15 +0800 on 7c36186 (+ uncommitted chapter4 tests)
+
+== Server side: node --test supabase/tests/chapter4/unit.test.mjs
+✔ UT-01 private.is_admin(): active administrator account is recognised as admin (1313.5895ms)
+✔ UT-02 private.is_admin(): teacher account is not given admin rights (5.473ms)
+✔ UT-03 private.is_teacher(): deactivated teacher account loses teacher access (5.9749ms)
+✔ UT-04 private.enforce_active_session(): signed-out (ended) session is refused (7.0555ms)
+✔ UT-05 join_student(): correct student number and 6-character passcode joins the class (11.2121ms)
+✔ UT-06 join_student(): wrong passcode is refused (7.9209ms)
+✔ UT-07 join_student(): 5-character passcode (one below the required 6) is refused (4.9049ms)
+✔ UT-08 join_student(): passcode typed in lowercase with a dash and spaces is still accepted (9.1717ms)
+✔ UT-09 join_student(): 6th join attempt within one minute is blocked (limit is 5) (15.7853ms)
+✔ UT-10 server_create_teacher_profile(): administrator creates a teacher profile (6.8091ms)
+✔ UT-11 server_create_teacher_profile(): a teacher cannot create staff accounts (4.4507ms)
+✔ UT-12 server_set_teacher_status(): disabling a teacher marks the profile inactive (2.6089ms)
+✔ UT-13 save_my_bio(): bio of 300 characters is saved, 301 characters is refused (6.6875ms)
+✔ UT-14 create_class(): Grade 4 class gets a unique class code (2.4122ms)
+✔ UT-15 create_class(): Grade 7 (outside Grades 4 to 6) is refused (3.4628ms)
+✔ UT-16 create_class(): section name of 60 characters is accepted, 61 is refused (5.0504ms)
+✔ UT-17 request_class(): teacher requests a Grade 6 class; request is pending (3.2165ms)
+✔ UT-18 decline_class_request(): admin declines with a reason; reason and teacher note are kept (7.3618ms)
+✔ UT-19 provision_student(): valid student gets a passcode that expires in 7 days (4.1875ms)
+✔ UT-20 provision_student(): student number typed as " ut-0006 " is saved as "UT-0006" (3.5371ms)
+✔ UT-21 provision_student(): 20-character student number accepted, 21 characters refused (4.7631ms)
+✔ UT-22 provision_student(): duplicate student number is refused (2.2581ms)
+✔ UT-23 provision_student(): blank student name is refused (4.0354ms)
+✔ UT-24 publish_text_lesson(): teacher publishes a text lesson to own class (3.724ms)
+✔ UT-25 publish_text_lesson(): empty lesson body is refused (2.5691ms)
+✔ UT-26 publish_text_lesson(): teacher cannot publish to another teacher's class (1.8439ms)
+✔ UT-27 publish_announcement(): 200-character title accepted, 201 characters refused (6.218ms)
+✔ UT-28 save_classwork(): quiz of 2 questions worth 1 and 2 points totals 3 points (14.3534ms)
+✔ UT-29 save_classwork(): quiz with no questions is refused (2.6019ms)
+✔ UT-30 save_classwork(): 100 questions accepted (maximum), 101 questions refused (11.2645ms)
+✔ UT-31 save_classwork(): answer key pointing to a choice that does not exist is refused (2.3361ms)
+✔ UT-32 return_submission(): score equal to the maximum is saved; above maximum or below 0 is refused (39.2543ms)
+✔ UT-33 save_attendance(): marking a student "present" for today is saved (5.4605ms)
+✔ UT-34 save_attendance(): status "sick" (not one of the four allowed) is refused (3.4022ms)
+✔ UT-35 save_attendance(): attendance for tomorrow (future day) is refused (3.2723ms)
+✔ UT-36 save_attendance(): remark of 200 characters accepted, 201 characters refused (6.1625ms)
+✔ UT-37 send_reminder(): 500-character reminder sent; empty and 501-character reminders refused (10.8797ms)
+✔ UT-38 applyAction("chooseCharacter"): valid character "andres" is saved (0.9942ms)
+✔ UT-39 applyAction("chooseCharacter"): unknown character id is refused (0.2555ms)
+✔ UT-40 applyAction("setName"): 40-character name accepted; 41 characters and blank name refused (0.3312ms)
+✔ UT-41 applyAction("answerLearning"): correct answer is marked correct and earns 20 XP (0.3817ms)
+✔ UT-42 applyAction("answerLearning"): wrong answer is marked wrong and earns 0 XP (0.2632ms)
+✔ UT-43 applyAction("completeDay"): finishing a day before answering its mission is refused (0.1753ms)
+✔ UT-44 applyAction("useHint"): 3 hints allowed per 12 hours; the 4th hint is refused (boundary) (0.9083ms)
+✔ UT-45 post_class_comment(): student comment is saved with extra spaces removed (6.9974ms)
+✔ UT-46 post_class_comment(): blank comment is refused (4.5796ms)
+✔ UT-47 post_class_comment(): 1,000-character comment accepted, 1,001 characters refused (7.3232ms)
+✔ UT-48 post_class_comment(): 11th comment within one minute is blocked (limit is 10) (45.9094ms)
+✔ UT-49 summarize(): after one completed day, progress shows 1 of 120 days and 20 XP (0.3023ms)
+✔ UT-50 summarize(): new student starts at 0 days, 0 XP and Quarter 1 not complete (0.1586ms)
+✔ UT-51 teacher_workspace(): non-teacher (student) cannot open the teacher progress view (1.9118ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1816.2283
+
+== Client side: flutter test packages/edulearn_backend/test/chapter4
++0: loading C:/Users/Quinjoa/Documents/Codex/2026-10-21/google-drive-plugin-google-drive-openai-2/outputs/edulearn-build34/packages/edulearn_backend/test/chapter4/client_unit_test.dart
++0: UT-52 recoveryLinkKind(): valid reset link from the email is recognised
++1: UT-53 recoveryLinkKind(): expired or already-used reset link is reported as failed
++2: UT-54 passwordResetRedirect(): reset email returns the user to the same portal and site
++3: UT-55 EdulearnMedia.localProblem(): JPG photo of exactly 2 MB (maximum) is accepted
++4: UT-56 EdulearnMedia.localProblem(): photo 1 byte over 2 MB, or empty (0 bytes), is refused
++5: UT-57 EdulearnMedia.localProblem(): GIF file (not JPG, PNG or WebP) is refused
++6: All tests passed!

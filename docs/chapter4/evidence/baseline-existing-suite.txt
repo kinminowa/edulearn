@@ -1,0 +1,12 @@
+EduLearn build 0.1.0+35 - full existing automated suite (regression baseline) - 2026-11-11
+packages/edulearn_backend: +17: All tests passed!
+packages/edulearn_core: +36: All tests passed!
+packages/edulearn_ui: +9: All tests passed!
+apps/admin_web: +106: All tests passed!
+apps/teacher_web: +156: All tests passed!
+apps/student_app: +128: All tests passed!
+
+[exited with code 0]
+student_js: ℹ tests 50 ℹ pass 50 ℹ fail 0 
+supabase: ℹ tests 127 ℹ pass 127 ℹ fail 0 
+release: ℹ tests 10 ℹ pass 10 ℹ fail 0 

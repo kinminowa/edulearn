@@ -1,0 +1,32 @@
+EduLearn Chapter 4 full test run - 2026-11-11 22:34 +0800 - commit 7c36186 + working-tree changes:
+    M apps/student_app/firebase/functions/src/progress.js
+    M apps/student_app/firebase/functions/test/character-roster.test.js
+    M supabase/functions/student-api/index.ts
+    M supabase/scripts/test-connected.mjs
+    M supabase/tests/engine.test.mjs
+    M supabase/tests/student-api.test.mjs
+   ?? docs/chapter4/
+   ?? packages/edulearn_backend/test/chapter4/
+   ?? supabase/tests/chapter4/
+   ?? tools/chapter4/
+
+== Chapter 4 tests
+chapter4/unit: ℹ tests 51 ℹ pass 51 ℹ fail 0 
+chapter4/integration: ℹ tests 16 ℹ pass 16 ℹ fail 0 
+chapter4/system: ℹ tests 10 ℹ pass 10 ℹ fail 0 
+chapter4/client (flutter): +6: All tests passed!
+
+== Existing automated suite (regression)
+supabase backend: ℹ tests 127 ℹ pass 127 ℹ fail 0 
+legacy edulearn functions (unit + typecheck): ℹ tests 40 ℹ pass 40 ℹ fail 0  typecheck_exit=0
+legacy teacher-portal functions: ℹ tests 7 ℹ pass 7 ℹ fail 0 
+student web logic: ℹ tests 50 ℹ pass 50 ℹ fail 0 
+release tooling: ℹ tests 10 ℹ pass 10 ℹ fail 0 
+packages/edulearn_backend (flutter): +23: All tests passed!
+packages/edulearn_core (flutter): +36: All tests passed!
+packages/edulearn_ui (flutter): +9: All tests passed!
+apps/admin_web (flutter): +106: All tests passed!
+apps/teacher_web (flutter): +156: All tests passed!
+apps/student_app (flutter): +128: All tests passed!
+flutter analyze: No issues found! (ran in 158.7s)
+DONE

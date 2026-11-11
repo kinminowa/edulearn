@@ -1,0 +1,615 @@
+{
+  "checkedAt": "2026-11-11T16:17:44.403Z",
+  "environment": "local test environment (PGlite PostgreSQL 17.5 + real student-api + game engine) on the test laptop; synthetic data",
+  "students": 30,
+  "requests": 120,
+  "averageMs": 1277,
+  "medianMs": 1263,
+  "slowestMs": 1888,
+  "failedRequests": 0,
+  "studentsWithDay1Saved": 30,
+  "wallClockMs": 5719,
+  "pass": true,
+  "timings": [
+    {
+      "label": "open quest track",
+      "ms": 1712.5864000000001,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1715.7917000000002,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1722.2649000000001,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1727.4369000000002,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1732.0555,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1736.6803,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1742.8894,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1747.924,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1752.6823,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1758.7096000000001,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1763.6342,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1768.3402,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1773.6621999999998,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1778.9457000000002,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1783.9269,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1791.3213999999998,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1796.7353000000003,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1802.4008000000003,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1808.1208000000001,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1813.5382,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1818.5133999999998,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1823.8793999999998,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1829.0367,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1834.1914000000002,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1839.7214,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1845.9809,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1853.8872000000001,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1861.1346000000003,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1882.3018999999995,
+      "status": 200
+    },
+    {
+      "label": "open quest track",
+      "ms": 1888.0923999999995,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 226.0254,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 262.96659999999974,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 303.0206999999996,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 345.1967999999997,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 385.18190000000004,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 428.0212000000006,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 470.7926000000002,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 508.32349999999997,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 548.4440000000004,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 584.8029999999994,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 626.4106999999999,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 664.6165999999998,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 704.8094000000001,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 743.7684000000004,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 781.5768999999996,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 816.4989,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 853.2794999999996,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 892.3779,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 927.3054000000002,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 961.8994000000002,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1003.9258000000004,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1038.5324999999998,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1074.8718,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1111.7555000000007,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1149.2780000000002,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1186.9502000000002,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1219.8732999999997,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1258.2165000000005,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1277.6412,
+      "status": 200
+    },
+    {
+      "label": "choose hero",
+      "ms": 1312.0051999999996,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1307.4868999999999,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1311.8940999999995,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1306.0919999999996,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1300.1670000000004,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1299.8571000000002,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1292.4048999999995,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1283.2804999999998,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1283.2426000000005,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1278.4735,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1276.9751999999999,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1270.6926999999996,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1272.7869999999994,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1268.3333999999995,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1263.8831,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1264.1915,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1266.4076999999997,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1269.2510999999995,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1266.504,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1270.7741999999998,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1271.9281999999994,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1265.7919000000002,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1268.2397,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1267.4530999999997,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1266.2762000000002,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1264.4946,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1263.3212000000003,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1264.2321000000002,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1257.8163999999997,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1261.3759,
+      "status": 200
+    },
+    {
+      "label": "answer mission",
+      "ms": 1262.6314999999995,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1263.4425,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1257.3358000000007,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1258.2016999999996,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1256.0656,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1250.7513,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1253.3618000000006,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1254.9638000000004,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1251.9225000000006,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1251.6853,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1253.5398999999998,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1252.1458000000002,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1250.9944999999998,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1261.4021999999995,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1261.6461,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1261.9515000000001,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1259.3487000000005,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1259.3505000000005,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1255.8343000000004,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1250.6898,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1252.0686999999998,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1250.5068999999994,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1248.7713999999996,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1251.4627999999993,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1251.3606,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1250.8708000000006,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1247.9166999999998,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1251.1584000000003,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1252.5983999999999,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1249.9660999999996,
+      "status": 200
+    },
+    {
+      "label": "finish day",
+      "ms": 1252.0994,
+      "status": 200
+    }
+  ]
+}

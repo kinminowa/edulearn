@@ -16,6 +16,30 @@ function ownedCharacters(state, ...more) {
   return [...new Set([defaultCharacter, ...(state?.ownedCharacters || []), state?.characterId, ...more])]
     .filter(id => characters.includes(id));
 }
+// Hero unlock rules. Must match HomeCharacter.all in
+// apps/student_app/lib/features/home/characters.dart (a test compares the two).
+const unlockRules = {
+  andres: ['default'], emilio_jacinto: ['level', 5], emilio_aguinaldo: ['quarter', 1],
+  apolinario_mabini: ['level', 10], antonio_luna: ['level', 15], gregorio_del_pilar: ['level', 20],
+  manuel_quezon: ['quarter', 2], sergio_osmena: ['level', 35], josefa_llanes_escoda: ['level', 40],
+  jose_abad_santos: ['level', 45], manuel_roxas: ['quarter', 3], elpidio_quirino: ['level', 65],
+  ramon_magsaysay: ['level', 75], carlos_garcia: ['level', 85], diosdado_macapagal: ['quarter', 4],
+  rizal: ['level', 3], gabriela: ['level', 12], melchora: ['level', 25],
+};
+// Same as the app: owned heroes never lock again; others need their progress rule.
+function characterUnlocked(state, id) {
+  if (ownedCharacters(state).includes(id)) return true;
+  const [type, value] = unlockRules[id] || [];
+  const done = state?.journey?.completed || [];
+  if (type === 'default') return true;
+  if (type === 'level') return done.length + 1 >= value;
+  if (type === 'quarter') {
+    // Same as JourneyProgress.quarterComplete in the app (a quarter with no chapters counts as complete).
+    return venues.filter(v => (v.quarter || 1) === value).every(v => v.days.every(d => done.includes(d.id)));
+  }
+  if (type === 'reward') return (state?.journey?.claims || []).includes(value);
+  return false;
+}
 function requireState(condition, message) { if (!condition) throw new Error(message); }
 function initial(name = '') {
   return { name, characterId: null, completed: [], claims: [], villageLevel: 1, explorationClues: [],
@@ -67,6 +91,7 @@ function applyAction(previous, action, payload = {}, now = Date.now()) {
       state.name = payload.name.trim(); break;
     case 'chooseCharacter':
       requireState(characters.includes(payload.id), 'Unknown character.');
+      requireState(characterUnlocked(state, payload.id), 'This hero is still locked.');
       // Characters a student has used stay theirs, across levels and grade changes.
       state.ownedCharacters = ownedCharacters(state, payload.id);
       state.characterId = payload.id; break;
@@ -131,6 +156,6 @@ function summarize(state) {
     xp: grants.xp || 0, coins: grants.coins || 0, collectibles: grants.collectibles || 0,
     completedDayIds: [...state.journey.completed] };
 }
-return { initial, applyAction, summarize, days, interactions, defaultCharacter, ownedCharacters };
+return { initial, applyAction, summarize, days, interactions, defaultCharacter, ownedCharacters, characterUnlocked, unlockRules };
 }
 module.exports = { ...createEngine(require('../content/curriculum.json')), createEngine };

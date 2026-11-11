@@ -1,0 +1,6 @@
+Starting: Intent { cmp=ph.edulearn.edulearn/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: ph.edulearn.edulearn/.MainActivity
+WaitTime: 20565
+Complete

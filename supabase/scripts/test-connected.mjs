@@ -129,20 +129,23 @@ try {
   const track=await game(student,'getStudentQuestTrack');
   assert.equal(track.status,200,`Quest track failed: HTTP ${track.status} ${JSON.stringify(track.data)}`);
   assert.equal(track.data.curriculum.gradeLevel,6);
-  const action={actionId:randomUUID(),action:'chooseCharacter',payload:{id:'rizal',_trackId:track.data.curriculum.trackId}};
+  const action={actionId:randomUUID(),action:'chooseCharacter',payload:{id:'andres',_trackId:track.data.curriculum.trackId}};
   const first=await game(student,'studentAction',action),again=await game(student,'studentAction',action);
   assert.equal(first.status,200,`Game action failed: ${JSON.stringify(first.data)}`);
-  assert.equal(first.data.state.characterId,'rizal');assert.deepEqual(first.data,again.data);
+  assert.equal(first.data.state.characterId,'andres');assert.deepEqual(first.data,again.data);
   const homeSource=await readFile(new URL('../../apps/student_app/lib/features/home/characters.dart',import.meta.url),'utf8');
   const characterIds=[...homeSource.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
   assert.equal(characterIds.length,18);
+  // ST-08: a new (Level 1) learner may keep only the default hero; every locked hero is refused.
   for(const id of characterIds){
     const selected=await game(student,'studentAction',{actionId:randomUUID(),action:'chooseCharacter',
       payload:{id,_trackId:track.data.curriculum.trackId}});
-    assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
-    assert.equal(selected.data.state.characterId,id);
+    if(id==='andres'){
+      assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
+      assert.equal(selected.data.state.characterId,id);
+    } else assert.equal(selected.status,400,`Locked character ${id} must be refused: ${JSON.stringify(selected.data)}`);
     const restored=await game(student,'getStudentQuestTrack');
-    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,id);
+    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,'andres');
   }
   liveClient=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
   await liveClient.auth.setSession({access_token:student.access_token,refresh_token:student.refresh_token});

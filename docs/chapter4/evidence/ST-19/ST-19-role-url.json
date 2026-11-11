@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-11T13:50:39.576Z",
+  "browser": "Chrome/157.0.8103.38",
+  "account": "synthetic demo teacher (@edulearn.test)",
+  "teacherSignedIn": true,
+  "teacherPageStart": "Hide navigation EduLearn Teacher / Dashboard Dashboard Classes Stream Classwork Calendar Submissions Gradebook Students Analytics Attendance Rewards Reminders R",
+  "adminUrl": "https://edulearn-students-6f82.web.app/admin/not-authorized",
+  "adminPageText": "This account isn’t an administrator demo.teacher@edulearn.test can’t open the admin website. Teachers should use the teacher website. If an admin just gave you access, tap “Check again”. Sign out Check again",
+  "adminDashboardShown": false,
+  "refused": true,
+  "backendCallsFromAdminPage": [],
+  "signedOut": "HTTP 204",
+  "pass": true
+}
