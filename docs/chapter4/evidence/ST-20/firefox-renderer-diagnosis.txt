@@ -1,0 +1,9 @@
+first first_frame_ms=19017
+  425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/canvaskit.wasm 18174ms 0KB
+  teacher/main.dart.ce1d433e67632984.js 1234ms 749KB
+  425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/canvaskit.js 9980ms 0KB
+repeat first_frame_ms=1373
+  425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/canvaskit.js 55ms 0KB
+  425cfb54d01a9472b3e81d9e76fd63a4a44cfbcb/canvaskit.wasm 79ms 0KB
+  teacher/main.dart.ce1d433e67632984.js 75ms 0KB
+wasm GC support: true

@@ -1,0 +1,29 @@
+EduLearn build 0.1.0+35 - Section 4.4.2 integration tests - FIRST RUN (before any fix) - 2026-11-11 21:23 +0800
+== node --test supabase/tests/chapter4/integration.test.mjs
+✔ IT-01 Login and Access Control + Admin, Teacher and Student portals: each role reaches only its own functions (1449.5961ms)
+✔ IT-02 Class Management + Teacher Management: approved class request creates the class for that teacher (20.2527ms)
+✔ IT-03 Student Roster + Student Enrollment: student added by the admin joins and is linked to the class (11.4699ms)
+✔ IT-04 Game Progress (student app + student-api + game engine + database): answering and finishing Day 1 is saved (219.3164ms)
+✔ IT-05 Game Progress + Progress Monitoring: teacher portal shows the XP and days the student earned (3.2959ms)
+✔ IT-06 Game Progress + database (repeated request): the same action sent twice is saved once (95.5973ms)
+✖ IT-16 Game Progress + database: opening the quest track when nothing changed does not save again (272.0624ms)
+✔ IT-07 Student Roster + Student Enrollment + Game Progress: new passcode moves the student to a new phone with progress kept (79.0977ms)
+✔ IT-08 Lessons + Student app + Progress Monitoring: published lesson reaches the student and the read is counted (36.9985ms)
+✔ IT-09 Classwork + Notifications + Student app: publishing a quiz alerts every student of that class only (20.4498ms)
+✔ IT-10 Classwork + Submissions + Grading + Student app: quiz is scored, returned with feedback, and shown to the student (29.5735ms)
+✔ IT-11 Attendance and Reminders + Notifications + Student app: reminder about a quiz reaches only the chosen student (32.7142ms)
+✔ IT-12 Attendance + Student Roster: saved attendance is stored per student and updated, not duplicated, when changed (10.8464ms)
+✔ IT-13 Teacher Management + Class Management + Lessons: disabled teacher loses the portal; the class and its data are kept (9.994ms)
+✔ IT-14 Student Roster + Student Enrollment + Student app: deactivated student loses access and the passcode stops working (16.5241ms)
+✔ IT-15 Class Management + Comments + Lessons: archived class stops new comments and lessons (22.402ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2506.9436
+✖ failing tests:
+✖ IT-16 Game Progress + database: opening the quest track when nothing changed does not save again (272.0624ms)
+  AssertionError [ERR_ASSERTION]: 3 unchanged opens raised the saved revision from 1 to 4

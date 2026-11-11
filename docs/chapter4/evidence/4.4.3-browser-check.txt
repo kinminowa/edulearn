@@ -1,0 +1,12 @@
+Google Chrome 157.0.8103.38 | Landing page | Desktop | rendered=true | ready_ms=632 | load_ms=632 | horizontal_scroll=false | console_errors=0
+Google Chrome 157.0.8103.38 | Landing page | Phone | rendered=true | ready_ms=168 | load_ms=168 | horizontal_scroll=false | console_errors=0
+Google Chrome 157.0.8103.38 | Teacher portal | Desktop | rendered=true | ready_ms=1665 | load_ms=517 | horizontal_scroll=false | console_errors=0
+Google Chrome 157.0.8103.38 | Teacher portal | Phone | rendered=true | ready_ms=1216 | load_ms=336 | horizontal_scroll=false | console_errors=0
+Google Chrome 157.0.8103.38 | Admin portal | Desktop | rendered=true | ready_ms=1687 | load_ms=570 | horizontal_scroll=false | console_errors=0
+Google Chrome 157.0.8103.38 | Admin portal | Phone | rendered=true | ready_ms=1507 | load_ms=446 | horizontal_scroll=false | console_errors=0
+Microsoft Edge 157.0.4341.42 | Landing page | Desktop | rendered=true | ready_ms=559 | load_ms=559 | horizontal_scroll=false | console_errors=0
+Microsoft Edge 157.0.4341.42 | Landing page | Phone | rendered=true | ready_ms=103 | load_ms=103 | horizontal_scroll=false | console_errors=0
+Microsoft Edge 157.0.4341.42 | Teacher portal | Desktop | rendered=true | ready_ms=1723 | load_ms=441 | horizontal_scroll=false | console_errors=0
+Microsoft Edge 157.0.4341.42 | Teacher portal | Phone | rendered=true | ready_ms=1987 | load_ms=194 | horizontal_scroll=false | console_errors=0
+Microsoft Edge 157.0.4341.42 | Admin portal | Desktop | rendered=true | ready_ms=1254 | load_ms=437 | horizontal_scroll=false | console_errors=0
+Microsoft Edge 157.0.4341.42 | Admin portal | Phone | rendered=true | ready_ms=941 | load_ms=212 | horizontal_scroll=false | console_errors=0

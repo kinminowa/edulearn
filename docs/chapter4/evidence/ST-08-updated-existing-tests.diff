@@ -1,0 +1,143 @@
+diff --git a/apps/student_app/firebase/functions/test/character-roster.test.js b/apps/student_app/firebase/functions/test/character-roster.test.js
+index b7e7021..a5ff476 100644
+--- a/apps/student_app/firebase/functions/test/character-roster.test.js
++++ b/apps/student_app/firebase/functions/test/character-roster.test.js
+@@ -1,19 +1,24 @@
+ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+-const {initial,applyAction,summarize}=require('../src/progress');
++const {initial,applyAction,summarize,days,unlockRules}=require('../src/progress');
++// A student who has finished every day: all heroes are unlocked (ST-08 server-side unlock rules).
++// Uses a 120-day grade curriculum (the default legacy curriculum has only 25 days, below Level 35-85).
++const grade5=require('../src/progress').createEngine(require('../src/grade-quests').catalogForGrade(5));
++const finished=name=>{const s=grade5.initial(name);s.journey.completed=grade5.days.map(d=>d.id);return s;};
++const afterDays=(n,name='QA')=>{const s=initial(name);s.journey.completed=days.slice(0,n).map(d=>d.id);return s;};
+ test('every selectable Home character is accepted and retained by the server engine',()=>{
+   const home=fs.readFileSync(path.resolve(__dirname,'../../../lib/features/home/characters.dart'),'utf8');
+   const ids=[...home.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
+   assert.equal(ids.length,18);
+   for(const id of ids){
+-    let state=applyAction(initial('QA'),'chooseCharacter',{id}).state;
+-    state=applyAction(JSON.parse(JSON.stringify(state)),'setName',{name:'QA restored'}).state;
++    let state=grade5.applyAction(finished('QA'),'chooseCharacter',{id}).state;
++    state=grade5.applyAction(JSON.parse(JSON.stringify(state)),'setName',{name:'QA restored'}).state;
+     assert.equal(state.characterId,id);
+   }
+   assert.throws(()=>applyAction(initial('QA'),'chooseCharacter',{id:'missing'}),/Unknown character/);
+ });
+ test('characters a student has used stay owned after switching and after a grade change',()=>{
+   const {migrateState}=require('../src/grade-quests');
+-  let state=initial('QA');
++  let state=afterDays(4); // Level 5: Rizal (Level 3) and Emilio Jacinto (Level 5) are unlocked
+   assert.deepEqual(summarize(state).ownedCharacters,['andres'],'the default is always owned');
+   for(const id of ['rizal','emilio_jacinto','andres'])state=applyAction(state,'chooseCharacter',{id}).state;
+   assert.equal(state.characterId,'andres');
+@@ -26,3 +31,25 @@ test('characters a student has used stay owned after switching and after a grade
+   const legacy=summarize({...initial('Legacy'),characterId:'gabriela'});
+   assert.deepEqual(legacy.ownedCharacters,['andres','gabriela'],'existing choices are kept for students saved before this build');
+ });
++
++test('ST-08: locked heroes are refused by the server until their unlock rule is met',()=>{
++  assert.throws(()=>applyAction(initial('QA'),'chooseCharacter',{id:'melchora'}),/still locked/);
++  assert.throws(()=>applyAction(afterDays(1),'chooseCharacter',{id:'rizal'}),/still locked/,'Level 2 is below Level 3');
++  assert.equal(applyAction(afterDays(2),'chooseCharacter',{id:'rizal'}).state.characterId,'rizal','Level 3 unlocks Rizal');
++  assert.equal(applyAction(initial('QA'),'chooseCharacter',{id:'andres'}).state.characterId,'andres','default is always open');
++  const q1=days.filter(d=>(d.venue.quarter||1)===1).map(d=>d.id);
++  const partQ1=initial('QA');partQ1.journey.completed=q1.slice(0,-1);
++  assert.throws(()=>applyAction(partQ1,'chooseCharacter',{id:'emilio_aguinaldo'}),/still locked/,'Q1 not finished');
++  const fullQ1=initial('QA');fullQ1.journey.completed=q1;
++  assert.equal(applyAction(fullQ1,'chooseCharacter',{id:'emilio_aguinaldo'}).state.characterId,'emilio_aguinaldo','Finish Q1');
++  assert.equal(applyAction({...initial('Legacy'),characterId:'gabriela'},'chooseCharacter',{id:'gabriela'}).state.characterId,'gabriela',
++    'a hero already owned stays selectable');
++});
++test('ST-08: server unlock rules match the app (characters.dart)',()=>{
++  const home=fs.readFileSync(path.resolve(__dirname,'../../../lib/features/home/characters.dart'),'utf8');
++  const kinds={defaultCharacter:'default',level:'level',quarterComplete:'quarter',reward:'reward'};
++  const app=Object.fromEntries([...home.matchAll(/HomeCharacter\(\s*'([^']+)',\s*'[^']*',\s*CharacterUnlockType\.(\w+),\s*([\w']+)/g)]
++    .map(([,id,kind,value])=>[id,kind==='defaultCharacter'?['default']:[kinds[kind],kind==='reward'?value.replace(/'/g,''):Number(value)]]));
++  assert.equal(Object.keys(app).length,18);
++  assert.deepEqual(unlockRules,app);
++});
+diff --git a/supabase/scripts/test-connected.mjs b/supabase/scripts/test-connected.mjs
+index 6c52d61..aa6094e 100644
+--- a/supabase/scripts/test-connected.mjs
++++ b/supabase/scripts/test-connected.mjs
+@@ -129,20 +129,23 @@ try {
+   const track=await game(student,'getStudentQuestTrack');
+   assert.equal(track.status,200,`Quest track failed: HTTP ${track.status} ${JSON.stringify(track.data)}`);
+   assert.equal(track.data.curriculum.gradeLevel,6);
+-  const action={actionId:randomUUID(),action:'chooseCharacter',payload:{id:'rizal',_trackId:track.data.curriculum.trackId}};
++  const action={actionId:randomUUID(),action:'chooseCharacter',payload:{id:'andres',_trackId:track.data.curriculum.trackId}};
+   const first=await game(student,'studentAction',action),again=await game(student,'studentAction',action);
+   assert.equal(first.status,200,`Game action failed: ${JSON.stringify(first.data)}`);
+-  assert.equal(first.data.state.characterId,'rizal');assert.deepEqual(first.data,again.data);
++  assert.equal(first.data.state.characterId,'andres');assert.deepEqual(first.data,again.data);
+   const homeSource=await readFile(new URL('../../apps/student_app/lib/features/home/characters.dart',import.meta.url),'utf8');
+   const characterIds=[...homeSource.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
+   assert.equal(characterIds.length,18);
++  // ST-08: a new (Level 1) learner may keep only the default hero; every locked hero is refused.
+   for(const id of characterIds){
+     const selected=await game(student,'studentAction',{actionId:randomUUID(),action:'chooseCharacter',
+       payload:{id,_trackId:track.data.curriculum.trackId}});
+-    assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
+-    assert.equal(selected.data.state.characterId,id);
++    if(id==='andres'){
++      assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
++      assert.equal(selected.data.state.characterId,id);
++    } else assert.equal(selected.status,400,`Locked character ${id} must be refused: ${JSON.stringify(selected.data)}`);
+     const restored=await game(student,'getStudentQuestTrack');
+-    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,id);
++    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,'andres');
+   }
+   liveClient=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+   await liveClient.auth.setSession({access_token:student.access_token,refresh_token:student.refresh_token});
+diff --git a/supabase/tests/engine.test.mjs b/supabase/tests/engine.test.mjs
+index c3c7595..2e6cd92 100644
+--- a/supabase/tests/engine.test.mjs
++++ b/supabase/tests/engine.test.mjs
+@@ -13,8 +13,9 @@ test('Edge bundle preserves the existing grade catalogs, initial state and serve
+     const engine=createEngine(catalog),old=originalProgress.createEngine(reference);
+     assert.deepEqual(engine.initial('Synthetic'),old.initial('Synthetic'));
+     const state=engine.initial('Synthetic');
+-    const result=engine.applyAction(state,'chooseCharacter',{id:'rizal'},12345);
+-    assert.deepEqual(result,old.applyAction(state,'chooseCharacter',{id:'rizal'},12345));
++    const result=engine.applyAction(state,'chooseCharacter',{id:'andres'},12345);
++    assert.deepEqual(result,old.applyAction(state,'chooseCharacter',{id:'andres'},12345));
++    assert.throws(()=>engine.applyAction(state,'chooseCharacter',{id:'rizal'},12345),/still locked/);
+     assert.throws(()=>engine.applyAction(state,'completeDay',{},12345));
+     const redacted=publicCatalog(catalog);
+     for(const venue of redacted.markahan.venues)for(const day of venue.days)for(const interaction of day.interactions) {
+diff --git a/supabase/tests/student-api.test.mjs b/supabase/tests/student-api.test.mjs
+index 63e30be..092c20a 100644
+--- a/supabase/tests/student-api.test.mjs
++++ b/supabase/tests/student-api.test.mjs
+@@ -25,6 +25,7 @@ async function handlerFor(context) {
+ for(const grade of [4,5]){
+  test(`Grade ${grade}: Edge handler selects all 120 grade-specific days from enrollment and keeps character identity`,async()=>{
+   const catalog=engine.catalogForGrade(grade),runtime=engine.createEngine(catalog),state=runtime.initial('Grade test');
++  state.journey.completed=runtime.days.map(d=>d.id); // every hero unlocked (ST-08 server-side unlock rules)
+   const context={catalog,state,gradeLevel:grade,revision:1,gates:{}};
+   const h=await handlerFor(context),result=await h.request({action:'getStudentQuestTrack'});
+   assert.equal(result.status,200);const body=await result.json();
+@@ -58,10 +59,10 @@ test('an unchanged quest-track read returns the same data without writing',async
+ });
+ test('a game action sends no catalog when the catalog is unchanged',async()=>{
+   const f=fixture(false),h=await handlerFor(f.context);
+-  const r=await h.request({action:'studentAction',data:{actionId:'pick-1',action:'chooseCharacter',payload:{id:'rizal',_trackId:f.catalog.trackId}}});
++  const r=await h.request({action:'studentAction',data:{actionId:'pick-1',action:'chooseCharacter',payload:{id:'andres',_trackId:f.catalog.trackId}}});
+   assert.equal(r.status,200);
+   const commit=h.calls.find(c=>c.name==='server_commit_game');
+-  assert.equal(commit.args.catalog,null);assert.equal(commit.args.state.characterId,'rizal');
++  assert.equal(commit.args.catalog,null);assert.equal(commit.args.state.characterId,'andres');
+ });
+ test('a moved learning track still sends its new catalog',async()=>{
+   const old=engine.catalogForGrade(5),runtime=engine.createEngine(old),state=runtime.initial('Moved');
+@@ -98,7 +99,8 @@ test('all Home character IDs commit their matching selection through the Edge ha
+   const ids=[...source.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
+   assert.equal(ids.length,18);
+   for(const id of ids){
+-    const f=fixture(false),h=await handlerFor(f.context);
++    const f=fixture(false);f.state.journey.completed=f.runtime.days.map(d=>d.id); // all heroes unlocked
++    const h=await handlerFor(f.context);
+     const response=await h.request({action:'studentAction',data:{
+       actionId:'character-'+id,action:'chooseCharacter',payload:{id,_trackId:f.catalog.trackId}}});
+     assert.equal(response.status,200,id);

@@ -1,0 +1,31 @@
+ST-22 cold start on emulator (Pixel 7 profile, Android 16, x86_64 with ARM64 translation), build 0.1.0+35 (versionCode 2035), 2026-11-11 22:26 +0800
+--- run 1 (load 2.83 12.50 12.36)
+Status: timeout
+LaunchState: UNKNOWN (-1)
+WaitTime: 12154
+--- run 2 (load 2.60 11.83 12.14)
+Status: ok
+LaunchState: COLD
+TotalTime: 8558
+WaitTime: 8562
+--- run 3 (load 2.86 11.30 11.96)
+Status: timeout
+LaunchState: UNKNOWN (-1)
+WaitTime: 11034
+--- run 4 (load 2.78 10.63 11.72)
+Status: ok
+LaunchState: COLD
+TotalTime: 10824
+WaitTime: 10844
+--- run 5 (load 2.81 10.13 11.54)
+Status: ok
+LaunchState: COLD
+TotalTime: 8524
+WaitTime: 8536
+--- Android 'Displayed' log lines:
+11-11 14:22:07.016   819   848 I ActivityTaskManager: Displayed ph.edulearn.edulearn/.MainActivity for user 0: +42s973ms
+11-11 14:23:33.394   819   848 I ActivityTaskManager: Displayed ph.edulearn.edulearn/.MainActivity for user 0: +15s5ms
+11-11 14:23:50.137   819   848 I ActivityTaskManager: Displayed ph.edulearn.edulearn/.MainActivity for user 0: +8s558ms
+11-11 14:24:12.525   819   848 I ActivityTaskManager: Displayed ph.edulearn.edulearn/.MainActivity for user 0: +11s283ms
+11-11 14:24:34.353   819   848 I ActivityTaskManager: Displayed ph.edulearn.edulearn/.MainActivity for user 0: +10s824ms
+11-11 14:24:53.948   819   848 I ActivityTaskManager: Displayed ph.edulearn.edulearn/.MainActivity for user 0: +8s524ms
