@@ -267,6 +267,8 @@ void main() {
         'studentNumber': '2026-001',
         'status': 'late',
         'remark': 'Bus',
+        'confirmed': true,
+        'source': 'teacher',
         'activeThatDay': true,
         'week': [
           for (var i = 0; i < 5; i++) {'day': day, 'status': null},
@@ -276,8 +278,12 @@ void main() {
         'id': 's2',
         'name': 'Junia Rey',
         'studentNumber': '2026-002',
-        'status': null,
+        // Completed that day's quest: Present — pending until the teacher confirms.
+        'status': 'present',
         'remark': '',
+        'confirmed': false,
+        'source': 'quest',
+        'questDayId': 'q1-d3',
         'activeThatDay': true,
         'week': const [],
       },
@@ -340,7 +346,7 @@ void main() {
   }
 
   testWidgets(
-    'attendance pre-fills app activity and saves only marked students',
+    'quest marks show as pending, nothing is auto-final, and saving confirms only marked students',
     (tester) async {
       List<Map<String, dynamic>>? saved;
       await pumpPage(
@@ -351,12 +357,16 @@ void main() {
           initialDay: DateTime(2026, 10, 31), // Saturday → Friday
           loadSheet: (d) async => sheetFor(d),
           saveSheet: (_, records) async => saved = records,
+          confirmAll: (_) async => 1,
           errorText: (e) => '$e',
         ),
       );
       expect(find.text('Friday, Oct 30'), findsOneWidget);
-      // Saved "late" wins, active Junia is suggested present, Miguel unmarked.
-      expect(find.text('Unsaved changes'), findsOneWidget);
+      expect(find.text('1 pending confirmation'), findsOneWidget);
+      expect(find.text('Confirmed'), findsOneWidget);
+      expect(find.text('Present — pending confirmation · completed quest q1-d3'), findsOneWidget);
+      expect(find.text('2026-003'), findsOneWidget, reason: 'Miguel did not play and stays unmarked');
+      expect(find.text('Confirm all pending (1)'), findsOneWidget);
       await tester.tap(find.text('Save attendance'));
       await tester.pumpAndSettle();
       expect(saved, [
@@ -365,6 +375,33 @@ void main() {
       ]);
     },
   );
+
+  testWidgets('Confirm all pending calls the server; a live update reloads the sheet', (tester) async {
+    final confirmed = <String>[];
+    var loads = 0;
+    Widget page(Object revision) => AttendancePage(
+          className: 'Grade 4 – Rizal',
+          initialDay: DateTime(2026, 10, 30),
+          loadSheet: (d) async {
+            loads++;
+            return sheetFor(d);
+          },
+          saveSheet: (_, _) async {},
+          confirmAll: (d) async {
+            confirmed.add(d);
+            return 1;
+          },
+          revision: revision,
+          errorText: (e) => '$e',
+        );
+    await pumpPage(tester, const Size(1280, 900), page(1));
+    await tester.tap(find.text('Confirm all pending (1)'));
+    await tester.pumpAndSettle();
+    expect(confirmed, ['2026-10-30']);
+    final before = loads;
+    await pumpPage(tester, const Size(1280, 900), page(2));
+    expect(loads, greaterThan(before), reason: 'new live data reloads the sheet without a page reload');
+  });
 
   testWidgets('each attendance remark field is named after its student', (
     tester,

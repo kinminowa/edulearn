@@ -47,7 +47,7 @@ class AdminRepository {
   Stream<List<Student>> watchStudents() => _firebaseDb == null
       ? EdulearnBackend.watch(
           'roster',
-          select: '*, classes!roster_class_id_fkey(grade_level), student_progress(summary,updated_at)',
+          select: '*, classes!roster_class_id_fkey(grade_level), student_progress(summary,updated_at), attendance(status,confirmed,day)',
           dependencies: const ['classroom_events', 'classes'],
           order: 'name',
         ).map(

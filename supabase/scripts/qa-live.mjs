@@ -363,9 +363,34 @@ async function automationCheck() {
   console.log(JSON.stringify(out,null,2));
 }
 
+// Quest attendance: a learner completes a quest day through the real student-api; the teacher
+// sees "Present — pending" and confirms it.
+async function attendanceCheck() {
+  const account=await load();const teacher=await staffToken(account,'teacher');
+  const n=Number(args[0]??3);const s=account.students.find(x=>x.n===n);
+  const today=(await sql(`select private.school_today()::text d;`))[0].d;
+  await sql(`delete from public.attendance where student_id='${uuid(s.studentId)}' and day='${today}';`);
+  const token=await refresh(s);await save(account);
+  const before=(await game(token,'getStudentQuestTrack')).data.summary.completedDays;
+  let summary;for(let i=0;i<12;i++){summary=await earn(token);if(summary.completedDays>before)break;}
+  if(summary.completedDays<=before){ // last answer of a day: the next step completes it
+    const track=(await game(token,'getStudentQuestTrack')).data;
+    await game(token,'completeDay',{_trackId:track.curriculum.trackId});
+  }
+  const sheet=await rpc(teacher,'attendance_sheet',{target_class:account.classId,target_day:today});
+  const row=sheet.students.find(x=>x.id===s.studentId);
+  const out={today,learner:s.name,completedDaysBefore:before,sheetPending:sheet.pending,
+    mark:{status:row.status,confirmed:row.confirmed,source:row.source,questDayId:row.questDayId}};
+  assert.equal(row.status,'present');assert.equal(row.confirmed,false);
+  out.confirmAll=await rpc(teacher,'confirm_attendance',{target_class:account.classId,target_day:today});
+  const after=(await rpc(teacher,'attendance_sheet',{target_class:account.classId,target_day:today})).students.find(x=>x.id===s.studentId);
+  out.afterConfirm={status:after.status,confirmed:after.confirmed};assert.equal(after.confirmed,true);
+  console.log(JSON.stringify(out,null,2));
+}
+
 const [command,...args]=process.argv.slice(2);
 if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
-  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck}[command];
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck}[command];
   if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
   await run();
 }

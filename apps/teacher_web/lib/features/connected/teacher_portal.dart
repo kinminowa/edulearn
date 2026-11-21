@@ -1278,6 +1278,11 @@ class _WorkspaceState extends State<_Workspace> {
           'target_day': day,
           'records': records,
         }),
+        confirmAll: (day) async => ((await EdulearnBackend.rpc('confirm_attendance', {
+          'target_class': classId,
+          'target_day': day,
+        }))['confirmed'] as num).toInt(),
+        revision: data,
       ),
       10 => RewardsPage(students: selected('students')),
       11 => RemindersPage(

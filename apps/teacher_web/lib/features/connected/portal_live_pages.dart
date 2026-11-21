@@ -42,6 +42,18 @@ const _statuses = [
   ('excused', 'Excused', Tone.blue),
 ];
 
+/// The line under a student's name on the attendance sheet.
+String attendanceNote(Map<String, dynamic> s) {
+  final pending = s['status'] != null && s['confirmed'] != true;
+  if (pending) {
+    final quest = s['questDayId'] == null ? '' : ' · completed quest ${s['questDayId']}';
+    return '${statusLabel('${s['status']}')} — pending confirmation$quest';
+  }
+  if (s['status'] != null) return 'Confirmed';
+  if (s['activeThatDay'] == true) return 'Used the app, quest not completed';
+  return '${s['studentNumber'] ?? ''}';
+}
+
 Tone _toneOf(String? status) => _statuses
     .firstWhere((s) => s.$1 == status, orElse: () => ('', '', Tone.neutral))
     .$3;
@@ -55,9 +67,18 @@ class AttendancePage extends StatefulWidget {
     required this.saveSheet,
     required this.errorText,
     this.initialDay,
+    this.confirmAll,
+    this.revision,
   });
   final String className;
   final Future<Map<String, dynamic>> Function(String day) loadSheet;
+
+  /// Finalises every pending (quest) mark for the day; returns how many.
+  final Future<int> Function(String day)? confirmAll;
+
+  /// Changes whenever the live workspace refreshes; the sheet reloads so quest
+  /// marks appear without a reload (unless the teacher has unsaved edits).
+  final Object? revision;
   final Future<void> Function(String day, List<Map<String, dynamic>> records)
   saveSheet;
   final String Function(Object error) errorText;
@@ -84,6 +105,33 @@ class _AttendancePageState extends State<AttendancePage> {
   }
 
   @override
+  void didUpdateWidget(AttendancePage old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.revision, widget.revision) && !dirty && !saving) load(quiet: true);
+  }
+
+  int get pendingCount => students.where((s) => s['status'] != null && s['confirmed'] != true).length;
+
+  Future<void> confirmPending() async {
+    final confirm = widget.confirmAll;
+    if (confirm == null) return;
+    setState(() {
+      saving = true;
+      error = null;
+    });
+    try {
+      final n = await confirm(isoDay(day));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Confirmed $n pending mark${n == 1 ? '' : 's'}')));
+      await load(quiet: true);
+    } catch (e) {
+      if (mounted) setState(() => error = widget.errorText(e));
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  @override
   void dispose() {
     for (final c in remarks.values) {
       c.dispose();
@@ -96,10 +144,10 @@ class _AttendancePageState extends State<AttendancePage> {
       Map<String, dynamic>.from(s as Map),
   ];
 
-  Future<void> load() async {
+  Future<void> load({bool quiet = false}) async {
     final mine = ++turn;
     setState(() {
-      loading = true;
+      loading = !quiet;
       error = null;
     });
     try {
@@ -112,20 +160,16 @@ class _AttendancePageState extends State<AttendancePage> {
       marks.clear();
       for (final s in (next['students'] as List? ?? const [])) {
         final id = '${s['id']}';
-        // Saved marks win; otherwise students active in the app that day
-        // are suggested as present. Everyone else starts unmarked.
-        marks[id] =
-            s['status'] as String? ??
-            (s['activeThatDay'] == true ? 'present' : null);
+        // Confirmed marks and pending quest marks ("Present — pending") show as
+        // they are. Everyone else stays unmarked for the teacher to decide.
+        marks[id] = s['status'] as String?;
         remarks[id] = TextEditingController(text: '${s['remark'] ?? ''}');
       }
       setState(() {
         sheet = next;
         today = DateTime.tryParse('${next['today']}');
         loading = false;
-        dirty = students.any(
-          (s) => s['status'] == null && marks[s['id']] != null,
-        );
+        dirty = false;
       });
     } catch (e) {
       if (!mounted || mine != turn) return;
@@ -189,8 +233,11 @@ class _AttendancePageState extends State<AttendancePage> {
         : ((counts['present']! + counts['late']!) / marked * 100).round();
     final savedAt = parseDate(sheet?['savedAt']);
     final atToday = today != null && !day.isBefore(today!);
+    final pending = pendingCount;
     final status = dirty
         ? 'Unsaved changes'
+        : pending > 0
+        ? '$pending pending confirmation'
         : savedAt != null
         ? 'Saved ${shortDate(savedAt)} at ${timeOf(savedAt)}'
         : 'Not saved yet';
@@ -237,6 +284,12 @@ class _AttendancePageState extends State<AttendancePage> {
                 }),
           child: const Text('Mark all present'),
         ),
+        if (widget.confirmAll != null && pending > 0)
+          OutlinedButton.icon(
+            onPressed: loading || saving || dirty ? null : confirmPending,
+            icon: const Icon(Icons.done_all_rounded, size: 18),
+            label: Text('Confirm all pending ($pending)'),
+          ),
         FilledButton(
           onPressed: loading || saving || list.isEmpty ? null : save,
           child: Text(saving ? 'Saving…' : 'Save attendance'),
@@ -319,7 +372,7 @@ class _AttendancePageState extends State<AttendancePage> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Students who used the app that day start as Present. Review every mark, then save. Only you and your administrator can see attendance.',
+          "Students who complete that day's quest are marked Present — pending. Nothing is final until you confirm it: confirm all, or change a mark and save. Students who did not play stay unmarked for you to decide. Only you and your administrator can see attendance.",
           style: AppText.meta,
         ),
       ],
@@ -361,10 +414,11 @@ class _AttendanceRow extends StatelessWidget {
                 style: AppText.body.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
-                student['activeThatDay'] == true
-                    ? 'Used the app this day'
-                    : '${student['studentNumber'] ?? ''}',
-                style: AppText.meta,
+                attendanceNote(student),
+                style: AppText.meta.copyWith(
+                  color: student['status'] != null && student['confirmed'] != true ? AppColors.gold : null,
+                  fontWeight: student['status'] != null && student['confirmed'] != true ? FontWeight.w600 : null,
+                ),
               ),
             ],
           ),

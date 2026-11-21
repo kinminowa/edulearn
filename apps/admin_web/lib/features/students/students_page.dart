@@ -122,7 +122,12 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
                 RateCell(s.questProgress),
                 Text('${s.xp} XP / ${s.coins} coins / ${s.collectibles} collectibles', style: AppText.meta),
                 Text(percent(s.averageScore), style: AppText.body),
-                Text(percent(s.attendanceRate), style: AppText.body),
+                Text(
+                  s.pendingAttendance > 0
+                      ? '${percent(s.attendanceRate)} · ${s.pendingAttendance} pending'
+                      : percent(s.attendanceRate),
+                  style: AppText.body,
+                ),
                 Pill(standing.label, tone: standing.tone, icon: standing.icon),
                 _StudentActions(student: s),
               ];
@@ -134,7 +139,7 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
                 const SizedBox(height: 6),
                 Text(
                   '${s.xp} XP / ${s.coins} coins / ${s.collectibles} collectibles / Quests ${percent(s.questProgress)} · Avg ${percent(s.averageScore)} · '
-                  'Attendance ${percent(s.attendanceRate)} · Missing ${s.missingCount}',
+                  'Attendance ${percent(s.attendanceRate)}${s.pendingAttendance > 0 ? ' (${s.pendingAttendance} pending)' : ''} · Missing ${s.missingCount}',
                   style: AppText.meta,
                 ),
                 Align(alignment: Alignment.centerRight, child: _StudentActions(student: s)),

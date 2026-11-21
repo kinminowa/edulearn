@@ -19,4 +19,13 @@ void main(){
     expect(admin.photoPath,'a1/photo-2.jpg');expect(admin.initials,'RD');
     expect(adminFromSupabase({'user_id':'a2','display_name':'Ben Cruz'}).photoPath,isNull);
   });
+  test('admin attendance counts only teacher-confirmed records; quest marks stay pending',(){
+    final s=studentFromSupabase({'id':'s1','name':'Ana','class_id':'c1','student_number':'0001','attendance':[
+      {'status':'present','confirmed':true,'day':'2026-11-17'},{'status':'late','confirmed':true,'day':'2026-11-18'},
+      {'status':'absent','confirmed':true,'day':'2026-11-19'},{'status':'present','confirmed':false,'day':'2026-11-20'}]});
+    expect(s.attendanceRate,closeTo(2/3,1e-9));expect(s.absences,1);expect(s.lateCount,1);expect(s.pendingAttendance,1);
+    final none=studentFromSupabase({'id':'s2','name':'Ben','class_id':'c1','student_number':'0002',
+      'attendance':[{'status':'present','confirmed':false,'day':'2026-11-20'}]});
+    expect(none.attendanceRate,isNull,reason:'nothing final yet');expect(none.pendingAttendance,1);
+  });
 }

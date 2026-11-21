@@ -67,6 +67,7 @@ class Student {
     this.missingCount = 0,
     this.absences = 0,
     this.lateCount = 0,
+    this.pendingAttendance = 0,
     this.lastActiveAt,
     this.photoUrl,
   });
@@ -92,6 +93,10 @@ class Student {
   final int missingCount;
   final int absences;
   final int lateCount;
+
+  /// Quest-based "Present — pending" marks the teacher has not confirmed yet.
+  /// They are never part of [attendanceRate], [absences] or [lateCount].
+  final int pendingAttendance;
   final DateTime? lastActiveAt;
   final String? photoUrl;
 
