@@ -6,17 +6,17 @@ import {webcrypto} from 'node:crypto';
 import {transform} from 'esbuild';
 import * as engine from '../functions/_shared/engine.mjs';
 
-async function handlerFor(context) {
+async function handlerFor(context,{failures=[]}={}) {
   let handler;
   const calls=[];
   const source=(await readFile(new URL('../functions/student-api/index.ts',import.meta.url),'utf8'))
     .replace(/^import .*;\r?\n/gm,'');
   const {code}=await transform(source,{loader:'ts',target:'es2022'});
   vm.runInNewContext(code,{
-    ...engine,Response,TextEncoder,Uint8Array,crypto:webcrypto,console,
+    ...engine,Response,TextEncoder,Uint8Array,crypto:webcrypto,console,setTimeout,
     Deno:{env:{get:()=> 'synthetic'},serve:fn=>{handler=fn;}},
     createClient:()=>({auth:{getUser:async()=>({data:{user:{id:'synthetic-student'}},error:null})},
-      rpc:async(name,args)=>{calls.push({name,args});return {data:name==='server_game_context'?context:{state:args.state},error:null};}}),
+      rpc:async(name,args)=>{calls.push({name,args});if(failures.length)return {data:null,error:failures.shift()};return {data:name==='server_game_context'?context:{state:args.state},error:null};}}),
   });
   return {calls,request:body=>handler(new Request('https://synthetic.invalid/student-api',{
     method:'POST',headers:{authorization:'Bearer synthetic','content-type':'application/json'},body:JSON.stringify(body),
@@ -114,3 +114,22 @@ for(const body of [null,[],{action:'studentAction',data:null},{action:'studentAc
     assert.equal(h.calls.length,0);
   });
 }
+
+// ---- Transient database failures (statement timeout under load) are retried once -------------
+test('a statement timeout on the game RPCs is retried once instead of failing with 503',async()=>{
+  const catalog=engine.catalogForGrade(6),state=engine.createEngine(catalog).initial('Retry test');
+  const context={catalog,state,gradeLevel:6,revision:1,gates:{}};
+  const quiet=console.warn;console.warn=()=>{};
+  try {
+    const h=await handlerFor(context,{failures:[{code:'57014',message:'canceling statement due to statement timeout'}]});
+    const r=await h.request({action:'studentAction',data:{actionId:'retry-1',action:'chooseCharacter',payload:{id:'rizal',_trackId:catalog.trackId}}});
+    assert.equal(r.status,200);
+    assert.deepEqual(h.calls.map(c=>c.name),['server_game_context','server_game_context','server_commit_game']);
+    const twice=await handlerFor(context,{failures:[{code:'57014'},{code:'57014'}]});
+    const failed=await twice.request({action:'getStudentQuestTrack'});
+    assert.equal(failed.status,503,'only one retry');
+    const denied=await handlerFor(context,{failures:[{code:'42501',message:'permission denied'}]});
+    const r403=await denied.request({action:'getStudentQuestTrack'});
+    assert.equal(r403.status,403);assert.equal(denied.calls.length,1,'permission errors are not retried');
+  } finally {console.warn=quiet;}
+});

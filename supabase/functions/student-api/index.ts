@@ -3,6 +3,22 @@ import {createEngine,catalogForGrade,publicCatalog,migrateState,refreshSceneLayo
 
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info',
   'Access-Control-Allow-Methods':'POST,OPTIONS'};
+// Transient database failures: statement/lock timeouts (PostgREST runs with an 8 s limit; the
+// ~645 KB quest catalog can push an occasional call past it on a small instance), serialization
+// conflicts, deadlocks and dropped connections. A cancelled statement is rolled back, the context
+// read is read-only and commits are guarded by the revision check and action receipt, so one
+// retry is safe. Permission and validation errors are never retried.
+const TRANSIENT=new Set(['57014','55P03','40001','40P01','08000','08003','08006','PGRST000','PGRST001','PGRST002']);
+// deno-lint-ignore no-explicit-any
+async function rpcWithRetry(server:any,name:string,args:Record<string,unknown>) {
+  let result=await server.rpc(name,args);
+  if(result.error&&(!result.error.code||TRANSIENT.has(result.error.code))) {
+    console.warn('transient rpc failure, retrying',{name,code:result.error.code??'network'});
+    await new Promise(r=>setTimeout(r,400));
+    result=await server.rpc(name,args);
+  }
+  return result;
+}
 const response=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,'Content-Type':'application/json'}});
 Deno.serve(async request=>{
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
@@ -27,7 +43,7 @@ Deno.serve(async request=>{
     const requestHash=method==='studentAction'?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
       new TextEncoder().encode(JSON.stringify({action:data.action,payload:data.payload}))))).map(x=>x.toString(16).padStart(2,'0')).join(''):null;
     for(let retry=0;retry<3;retry++) {
-      const {data:context,error}=await server.rpc('server_game_context',{actor:user.id,action_id:data.actionId??null});
+      const {data:context,error}=await rpcWithRetry(server,'server_game_context',{actor:user.id,action_id:data.actionId??null});
       if(error){
         console.error('game context failed',{code:error.code});
         return response({error:error.code==='42501'?'permission_denied':'unavailable'},error.code==='42501'?403:503);
@@ -70,7 +86,7 @@ Deno.serve(async request=>{
       // A quest-track read that changed nothing needs no write at all.
       if(method==='getStudentQuestTrack'&&!catalogChanged&&storedStateJson!==null&&JSON.stringify(state)===storedStateJson)
         return response({...result,state});
-      const {data:saved,error:saveError}=await server.rpc('server_commit_game',{actor:user.id,expected_revision:context.revision,
+      const {data:saved,error:saveError}=await rpcWithRetry(server,'server_commit_game',{actor:user.id,expected_revision:context.revision,
         state,catalog:catalogChanged?catalog:null,action_id:data.actionId??null,request_hash:requestHash,result});
       if(saveError){
         console.error('game commit failed',{code:saveError.code});
@@ -81,7 +97,8 @@ Deno.serve(async request=>{
       return response(saved);
     }
     return response({error:'revision_conflict'},409);
-  } catch {
+  } catch (error) {
+    console.error('student-api failed',{name:(error as Error)?.name,message:String((error as Error)?.message??'').slice(0,200)});
     return response({error:'unavailable'},503);
   }
 });

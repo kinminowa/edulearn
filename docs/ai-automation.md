@@ -65,9 +65,15 @@ existing lesson-api and notify-email.
 
 ```powershell
 cd apps/teacher_web   # then apps/admin_web on port 8082
-C:\flutter\bin\flutter.bat build web --release --dart-define-from-file=../../supabase/client.local.json -o build/web
-python -m http.server 8081 --directory build/web
+$qaOutput = Join-Path (Get-Location).Path 'build/qa-web'
+C:\flutter\bin\flutter.bat build web --release --no-pub --no-wasm-dry-run --dart-define-from-file=../../supabase/client.qa.local.json -o $qaOutput
+node ../../tools/serve-local.cjs $qaOutput 8081
 ```
+
+Use an absolute output path on Windows: a relative `-o` path can leave an incomplete
+asset bundle or fail shader compilation. Verify `assets/FontManifest.json` exists
+before serving the build. Stop each dashboard server before building the next app.
+These acceptance commands use the disposable QA configuration.
 
 ## Tests
 
