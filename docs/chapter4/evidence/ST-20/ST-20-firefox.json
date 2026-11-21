@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-11-11T14:33:51.193Z",
+  "engine": "Playwright Firefox (Gecko) 141.0",
+  "results": [
+    {
+      "browser": "Firefox 141.0",
+      "page": "Landing page",
+      "size": "Desktop",
+      "readyMs": 501,
+      "loadMs": 501,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": null,
+      "consoleErrors": [],
+      "screenshot": "ST-20-firefox-landing-desktop.png",
+      "pass": true,
+      "within3s": true
+    },
+    {
+      "browser": "Firefox 141.0",
+      "page": "Landing page",
+      "size": "Phone",
+      "readyMs": 375,
+      "loadMs": 375,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": null,
+      "consoleErrors": [],
+      "screenshot": "ST-20-firefox-landing-phone.png",
+      "pass": true,
+      "within3s": true
+    },
+    {
+      "browser": "Firefox 141.0",
+      "page": "Teacher portal",
+      "size": "Desktop",
+      "readyMs": 8966,
+      "loadMs": 1086,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": true,
+      "consoleErrors": [],
+      "screenshot": "ST-20-firefox-teacher-desktop.png",
+      "pass": true,
+      "within3s": false
+    },
+    {
+      "browser": "Firefox 141.0",
+      "page": "Teacher portal",
+      "size": "Phone",
+      "readyMs": 15443,
+      "loadMs": 1223,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": true,
+      "consoleErrors": [],
+      "screenshot": "ST-20-firefox-teacher-phone.png",
+      "pass": true,
+      "within3s": false
+    },
+    {
+      "browser": "Firefox 141.0",
+      "page": "Admin portal",
+      "size": "Desktop",
+      "readyMs": 11529,
+      "loadMs": 745,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": true,
+      "consoleErrors": [],
+      "screenshot": "ST-20-firefox-admin-desktop.png",
+      "pass": true,
+      "within3s": false
+    },
+    {
+      "browser": "Firefox 141.0",
+      "page": "Admin portal",
+      "size": "Phone",
+      "readyMs": 15511,
+      "loadMs": 729,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": true,
+      "consoleErrors": [],
+      "screenshot": "ST-20-firefox-admin-phone.png",
+      "pass": true,
+      "within3s": false
+    }
+  ]
+}

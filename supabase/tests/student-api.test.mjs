@@ -25,6 +25,7 @@ async function handlerFor(context,{failures=[]}={}) {
 for(const grade of [4,5]){
  test(`Grade ${grade}: Edge handler selects all 120 grade-specific days from enrollment and keeps character identity`,async()=>{
   const catalog=engine.catalogForGrade(grade),runtime=engine.createEngine(catalog),state=runtime.initial('Grade test');
+  state.journey.completed=runtime.days.map(d=>d.id); // every hero unlocked (ST-08 server-side unlock rules)
   const context={catalog,state,gradeLevel:grade,revision:1,gates:{}};
   const h=await handlerFor(context),result=await h.request({action:'getStudentQuestTrack'});
   assert.equal(result.status,200);const body=await result.json();
@@ -58,10 +59,10 @@ test('an unchanged quest-track read returns the same data without writing',async
 });
 test('a game action sends no catalog when the catalog is unchanged',async()=>{
   const f=fixture(false),h=await handlerFor(f.context);
-  const r=await h.request({action:'studentAction',data:{actionId:'pick-1',action:'chooseCharacter',payload:{id:'rizal',_trackId:f.catalog.trackId}}});
+  const r=await h.request({action:'studentAction',data:{actionId:'pick-1',action:'chooseCharacter',payload:{id:'andres',_trackId:f.catalog.trackId}}});
   assert.equal(r.status,200);
   const commit=h.calls.find(c=>c.name==='server_commit_game');
-  assert.equal(commit.args.catalog,null);assert.equal(commit.args.state.characterId,'rizal');
+  assert.equal(commit.args.catalog,null);assert.equal(commit.args.state.characterId,'andres');
 });
 test('a moved learning track still sends its new catalog',async()=>{
   const old=engine.catalogForGrade(5),runtime=engine.createEngine(old),state=runtime.initial('Moved');
@@ -98,7 +99,8 @@ test('all Home character IDs commit their matching selection through the Edge ha
   const ids=[...source.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
   assert.equal(ids.length,18);
   for(const id of ids){
-    const f=fixture(false),h=await handlerFor(f.context);
+    const f=fixture(false);f.state.journey.completed=f.runtime.days.map(d=>d.id); // all heroes unlocked
+    const h=await handlerFor(f.context);
     const response=await h.request({action:'studentAction',data:{
       actionId:'character-'+id,action:'chooseCharacter',payload:{id,_trackId:f.catalog.trackId}}});
     assert.equal(response.status,200,id);

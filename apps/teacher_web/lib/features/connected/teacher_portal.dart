@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' show SemanticsRole;
 import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:file_picker/file_picker.dart';
@@ -551,7 +552,7 @@ class _WorkspaceState extends State<_Workspace> {
   }
 
   Widget login() => Scaffold(
-    body: Center(
+    body: Semantics(container: true, role: SemanticsRole.main, child: Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: SizedBox(
@@ -643,7 +644,7 @@ class _WorkspaceState extends State<_Workspace> {
           ),
         ),
       ),
-    ),
+    )),
   );
   /// Completes a reset link this page was opened from, on any device.
   Future<void> openRecoveryLink() async {

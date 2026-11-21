@@ -20,6 +20,9 @@ async function rpcWithRetry(server:any,name:string,args:Record<string,unknown>) 
   return result;
 }
 const response=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,'Content-Type':'application/json'}});
+// Postgres jsonb stores object keys in its own order, so compare content with keys sorted.
+const sameJson=(value:unknown)=>JSON.stringify(value,(_key,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,(v as Record<string,unknown>)[k]])):v);
 Deno.serve(async request=>{
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
   if(request.method!=='POST')return response({error:'method_not_allowed'},405);
@@ -57,8 +60,8 @@ Deno.serve(async request=>{
       const sameTrack=context.catalog?.trackId===baseline.trackId&&context.state?.trackId===baseline.trackId;
       // Snapshots taken before any engine helper runs (they may update objects in place), so we can
       // tell whether the ~645 KB catalog or the state really changed (F-09 capacity).
-      const storedCatalogJson=sameTrack?JSON.stringify(context.catalog):null;
-      const storedStateJson=context.state?JSON.stringify(context.state):null;
+      const storedCatalogJson=sameTrack?sameJson(context.catalog):null;
+      const storedStateJson=context.state?sameJson(context.state):null;
       const archive=context.archives?.[baseline.trackId];
       const previousState=sameTrack?context.state:archive?.state??context.state;
       const catalog=refreshSceneLayout(sameTrack?context.catalog:archive?.catalog??baseline,baseline,previousState);
@@ -82,9 +85,9 @@ Deno.serve(async request=>{
           result.explanation=engine.interactions.find((i:{id:string})=>i.id===data.payload.id)?.question.explanation;
         }
       }
-      const catalogChanged=storedCatalogJson===null||JSON.stringify(catalog)!==storedCatalogJson;
+      const catalogChanged=storedCatalogJson===null||sameJson(catalog)!==storedCatalogJson;
       // A quest-track read that changed nothing needs no write at all.
-      if(method==='getStudentQuestTrack'&&!catalogChanged&&storedStateJson!==null&&JSON.stringify(state)===storedStateJson)
+      if(method==='getStudentQuestTrack'&&!catalogChanged&&storedStateJson!==null&&sameJson(state)===storedStateJson)
         return response({...result,state});
       const {data:saved,error:saveError}=await rpcWithRetry(server,'server_commit_game',{actor:user.id,expected_revision:context.revision,
         state,catalog:catalogChanged?catalog:null,action_id:data.actionId??null,request_hash:requestHash,result});

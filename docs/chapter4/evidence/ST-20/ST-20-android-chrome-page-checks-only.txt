@@ -1,0 +1,4 @@
+PASS Chrome/134.0.6998.135 (Android emulator) Landing page    width=411 ready_ms=797 hscroll=false typing=null console_errors=0
+PASS Chrome/134.0.6998.135 (Android emulator) Teacher portal  width=411 ready_ms=15892 hscroll=false typing=true console_errors=0
+PASS Chrome/134.0.6998.135 (Android emulator) Admin portal    width=411 ready_ms=11664 hscroll=false typing=true console_errors=0
+ST-20 Android Chrome: 3/3 passed

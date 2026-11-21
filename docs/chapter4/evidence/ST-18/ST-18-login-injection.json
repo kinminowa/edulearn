@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-11-11T13:48:29.544Z",
+  "browser": "Chrome/157.0.8103.38",
+  "results": [
+    {
+      "portal": "/teacher/",
+      "attempt": 1,
+      "typedEmail": "' OR '1'='1",
+      "typedPassword": "' OR '1'='1",
+      "authResponses": [
+        400
+      ],
+      "stillOnSignIn": true,
+      "url": "https://edulearn-students-6f82.web.app/teacher/",
+      "visibleText": "Text size: 100% EDULEARN TEACHER DASHBOARD EduLearn Teacher Sign in with your school-approved teacher account. Check your email and password, then try again. Sign in Forgot password?",
+      "screenshot": "ST-18-teacher-attempt1.png",
+      "errorShown": true,
+      "outcome": "sign-in service answered 400",
+      "pass": true
+    },
+    {
+      "portal": "/teacher/",
+      "attempt": 2,
+      "typedEmail": "admin@edulearn.test' --",
+      "typedPassword": "x' OR 1=1 --",
+      "authResponses": [
+        400
+      ],
+      "stillOnSignIn": true,
+      "url": "https://edulearn-students-6f82.web.app/teacher/",
+      "visibleText": "Text size: 100% EDULEARN TEACHER DASHBOARD EduLearn Teacher Sign in with your school-approved teacher account. Check your email and password, then try again. Sign in Forgot password?",
+      "screenshot": "ST-18-teacher-attempt2.png",
+      "errorShown": true,
+      "outcome": "sign-in service answered 400",
+      "pass": true
+    },
+    {
+      "portal": "/admin/",
+      "attempt": 1,
+      "typedEmail": "' OR '1'='1",
+      "typedPassword": "' OR '1'='1",
+      "authResponses": [],
+      "stillOnSignIn": true,
+      "url": "https://edulearn-students-6f82.web.app/admin/login",
+      "visibleText": "EDULEARN ADMIN DASHBOARD Create classes and official class codes, manage teacher accounts and class rosters, and follow school-wide progress. Text size: 100% Administrator sign in Manage classes, teachers and students for your school. Enter a valid email. Show password Forgot password? Sign in",
+      "screenshot": "ST-18-admin-attempt1.png",
+      "errorShown": true,
+      "outcome": "blocked by the form before sending",
+      "pass": true
+    },
+    {
+      "portal": "/admin/",
+      "attempt": 2,
+      "typedEmail": "admin@edulearn.test' --",
+      "typedPassword": "x' OR 1=1 --",
+      "authResponses": [
+        400
+      ],
+      "stillOnSignIn": true,
+      "url": "https://edulearn-students-6f82.web.app/admin/login",
+      "visibleText": "EDULEARN ADMIN DASHBOARD Create classes and official class codes, manage teacher accounts and class rosters, and follow school-wide progress. Text size: 100% Administrator sign in Manage classes, teachers and students for your school. Show password Forgot password? Sign-in failed. Check your email and password. Sign in",
+      "screenshot": "ST-18-admin-attempt2.png",
+      "errorShown": true,
+      "outcome": "sign-in service answered 400",
+      "pass": true
+    }
+  ]
+}

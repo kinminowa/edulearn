@@ -1,0 +1,14 @@
+ST-11 PASS  Live pages respond and the release is the tested build
+      HTTP /=200, /teacher/=200, /admin/=200; release.json version=0.1.0+35 commit=c13ead2
+ST-12 PASS  Security headers (HSTS, X-Frame-Options, nosniff, frame-ancestors, Referrer-Policy) on all pages
+      5 headers present on all 3 pages
+ST-13 PASS  Server functions refuse requests without a sign-in
+      student-api=401, lesson-api=401, staff-admin=401, media-api=401
+ST-14 PASS  No secret (service-role) key in the published website files
+      9 files scanned (6 app code files); no secret key found
+ST-15 PASS  30 users request the teacher portal at the same moment; average server response of 1 second or less
+      90 requests; average=147 ms, fastest=73 ms, slowest=433 ms, failed=0
+ST-16 PASS  First visit (no cache): teacher and admin sign-in screens are drawn in 3 seconds or less in Chrome and Edge
+      8 page loads measured 2026-11-11T13:33:40.004Z; average=1.50 s, slowest=1.99 s
+
+Checked 2026-11-11T13:36:22.665Z against https://edulearn-students-6f82.web.app: 6/6 passed

@@ -4,6 +4,7 @@ import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
+import {crc32,deflateSync} from 'node:zlib';
 import {createClient} from '@supabase/supabase-js';
 // Privileged fixture creation/cleanup must be explicitly scoped to disposable staging.
 const root=process.env.EDULEARN_TEST_WORKDIR;
@@ -43,6 +44,68 @@ async function rpc(session,name,body) {
 async function game(session,action,data={}) {
   return http('/functions/v1/student-api',{session,method:'POST',body:{action,data}});
 }
+const coverPaths=[];
+/** A real 32×32 PNG, so media-api's byte and size checks accept it. */
+function tinyPng() {
+  const chunk=(type,data)=>{const body=Buffer.concat([Buffer.from(type),data]);const out=Buffer.alloc(body.length+8);
+    out.writeUInt32BE(data.length,0);body.copy(out,4);out.writeUInt32BE(crc32(body),body.length+4);return out;};
+  const header=Buffer.alloc(13);header.writeUInt32BE(32,0);header.writeUInt32BE(32,4);header[8]=8;header[9]=2;
+  const rows=Buffer.alloc(32*(1+32*3),0x7f);for(let y=0;y<32;y++)rows[y*(1+32*3)]=0;
+  return Buffer.concat([Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]),chunk('IHDR',header),
+    chunk('IDAT',deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]);
+}
+/** Build 34: alerts, comments, staff bios and class covers stay within their class and role. */
+async function build34Checks({admin,teacher,otherTeacher,student,outsider,work}) {
+  const denied=async(session,name,body,label)=>{
+    const r=await http(`/rest/v1/rpc/${name}`,{session,method:'POST',body});
+    assert.equal(r.status,403,`${label}: expected 403, got ${r.status}`);
+  };
+  // Publishing a quiz alerts its student only; nobody else can mark it read.
+  const alerts=await rpc(student,'get_my_notifications',{});
+  const alert=alerts.items.find(n=>n.workId===work.workId);
+  assert.ok(alert,'Publishing a quiz did not alert its student');assert.equal(alert.kind,'new_quiz');
+  assert.ok(!(await rpc(outsider,'get_my_notifications',{})).items.some(n=>n.workId===work.workId),'Another class saw the alert');
+  await denied(outsider,'mark_notification_read',{notification_id:alert.id},'Marking another student\'s alert');
+  assert.equal((await rpc(student,'mark_notification_read',{notification_id:alert.id})).unread,alerts.unread-1);
+  // Comments: the class talks; other classes and teachers can neither read nor post.
+  const said=await rpc(student,'post_class_comment',{target_class:null,body:'Synthetic student comment',client_id:randomUUID()});
+  assert.equal(said.authorRole,'student');
+  const reply=await rpc(teacher,'post_class_comment',{target_class:classId,body:'Synthetic teacher reply'});
+  assert.ok((await rpc(teacher,'list_class_comments',{target_class:classId})).some(c=>c.id===said.id));
+  for(const [who,session] of [['Another class\'s student',outsider],['Another teacher',otherTeacher]]){
+    await denied(session,'list_class_comments',{target_class:classId},`${who} reading comments`);
+    await denied(session,'post_class_comment',{target_class:classId,body:'Forbidden'},`${who} posting a comment`);
+  }
+  await denied(student,'delete_class_comment',{comment_id:reply.id},'Student deleting the teacher\'s comment');
+  assert.equal((await rpc(teacher,'delete_class_comment',{comment_id:said.id})).deleted,true);
+  // Staff-only settings.
+  await denied(student,'save_my_bio',{bio:'Not staff'},'Student saving a staff bio');
+  await denied(teacher,'save_student_email_template',{template:'{student_number}@probe.invalid'},'Teacher changing the email pattern');
+  assert.equal((await rpc(teacher,'save_my_bio',{bio:'Synthetic bio'})).bio,'Synthetic bio');
+  // Class covers: only the class's teacher (or an admin) may set one; only the class may view it.
+  const media=(session,body)=>http('/functions/v1/media-api',{session,method:'POST',body});
+  const png=tinyPng().toString('base64');
+  for(const [who,session] of [['Student',student],['Another teacher',otherTeacher]]){
+    const r=await media(session,{action:'setClassCover',classId,contentType:'image/png',base64:png});
+    assert.equal(r.status,403,`${who} set a class cover: ${r.status}`);
+  }
+  const fake=await media(teacher,{action:'setClassCover',classId,contentType:'image/png',base64:Buffer.from('not an image').toString('base64')});
+  assert.equal(fake.status,400,'A non-image was accepted as a cover');
+  const cover=await media(teacher,{action:'setClassCover',classId,contentType:'image/png',base64:png});
+  assert.equal(cover.status,200,`Cover upload failed: ${JSON.stringify(cover.data)}`);
+  coverPaths.push(cover.data.coverPath);assert.ok(cover.data.coverPath.startsWith(`${classId}/`));
+  assert.equal((await rpc(student,'get_student_classroom',{})).coverPath,cover.data.coverPath);
+  const object=session=>fetch(`${url}/storage/v1/object/authenticated/class-media/${cover.data.coverPath}`,
+    {headers:{apikey:key,Authorization:`Bearer ${session.access_token}`},signal:AbortSignal.timeout(60000)});
+  assert.equal((await object(student)).status,200,'The class cannot see its cover');
+  assert.ok((await object(outsider)).status>=400,'Another class can download the cover');
+  // Storage's own index, not the download CDN (which may serve a deleted file briefly).
+  const stored=async()=>(await http('/storage/v1/object/list/class-media',{session:admin,method:'POST',body:{prefix:`${classId}/`}})).data.map(o=>`${classId}/${o.name}`);
+  assert.deepEqual(await stored(),[cover.data.coverPath],'Only the accepted cover is stored; refused uploads left nothing');
+  const removed=await media(teacher,{action:'removeClassCover',classId});
+  assert.equal(removed.status,200);assert.equal(removed.data.coverPath,null);
+  assert.deepEqual(await stored(),[],'A removed cover is still stored');
+}
 try {
   const admin=await anon(),teacher=await anon(),otherTeacher=await anon(),student=await anon(),outsider=await anon();
   for(const [session,role] of [[admin,'admin'],[teacher,'teacher'],[otherTeacher,'teacher']]) {
@@ -66,20 +129,23 @@ try {
   const track=await game(student,'getStudentQuestTrack');
   assert.equal(track.status,200,`Quest track failed: HTTP ${track.status} ${JSON.stringify(track.data)}`);
   assert.equal(track.data.curriculum.gradeLevel,6);
-  const action={actionId:randomUUID(),action:'chooseCharacter',payload:{id:'rizal',_trackId:track.data.curriculum.trackId}};
+  const action={actionId:randomUUID(),action:'chooseCharacter',payload:{id:'andres',_trackId:track.data.curriculum.trackId}};
   const first=await game(student,'studentAction',action),again=await game(student,'studentAction',action);
   assert.equal(first.status,200,`Game action failed: ${JSON.stringify(first.data)}`);
-  assert.equal(first.data.state.characterId,'rizal');assert.deepEqual(first.data,again.data);
+  assert.equal(first.data.state.characterId,'andres');assert.deepEqual(first.data,again.data);
   const homeSource=await readFile(new URL('../../apps/student_app/lib/features/home/characters.dart',import.meta.url),'utf8');
   const characterIds=[...homeSource.matchAll(/HomeCharacter\(\s*'([^']+)'/g)].map(m=>m[1]);
   assert.equal(characterIds.length,18);
+  // ST-08: a new (Level 1) learner may keep only the default hero; every locked hero is refused.
   for(const id of characterIds){
     const selected=await game(student,'studentAction',{actionId:randomUUID(),action:'chooseCharacter',
       payload:{id,_trackId:track.data.curriculum.trackId}});
-    assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
-    assert.equal(selected.data.state.characterId,id);
+    if(id==='andres'){
+      assert.equal(selected.status,200,`Character ${id}: ${JSON.stringify(selected.data)}`);
+      assert.equal(selected.data.state.characterId,id);
+    } else assert.equal(selected.status,400,`Locked character ${id} must be refused: ${JSON.stringify(selected.data)}`);
     const restored=await game(student,'getStudentQuestTrack');
-    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,id);
+    assert.equal(restored.status,200);assert.equal(restored.data.state.characterId,'andres');
   }
   liveClient=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
   await liveClient.auth.setSession({access_token:student.access_token,refresh_token:student.refresh_token});
@@ -133,6 +199,7 @@ try {
   assert.ok(!JSON.stringify(begun.questions).includes('correctIndex'));
   const submitted=await rpc(student,'submit_student_activity',{work_id:work.workId,answers:[1]});
   assert.equal(submitted.score,null);
+  await build34Checks({admin,teacher,otherTeacher,student,outsider,work});
   const workspace=await rpc(teacher,'teacher_workspace',{});
   const submission=workspace.submissions.find(s=>s.work_id===work.workId);
   assert.equal(submission.score,10);
@@ -210,10 +277,11 @@ try {
     crossClassTeacherWriteDenied:true,revokedStudentTeacherAdminSessionsDenied:true,
     csvPartialFailureKeepsIssuedCodes:true,csvDuplicateRowCreatesNothing:true,
     selectedStudentQuizHiddenAndDenied:true,selectedStudentAudienceRestrictedToClass:true,
-    selectedStudentAudienceWidensOnEdit:true},null,2));
+    selectedStudentAudienceWidensOnEdit:true,
+    build34AlertsCommentsBioCoversIsolated:true},null,2));
 } finally {
   await liveClient?.removeAllChannels();
-  if(filePaths.length){
+  if(filePaths.length||coverPaths.length){
     const cli=fileURLToPath(new URL('../node_modules/supabase/dist/supabase.js',import.meta.url));
     const result=spawnSync(process.execPath,[cli,'projects','api-keys','--project-ref',new URL(url).hostname.split('.')[0],'--output-format','json'],{cwd:root,encoding:'utf8',timeout:60000,windowsHide:true});
     assert.equal(result.status,0,'Cannot obtain server key for temporary file cleanup');
@@ -221,11 +289,17 @@ try {
     const find=value=>{if(value?.name==='service_role'&&value.api_key)return value.api_key;if(value&&typeof value==='object')for(const child of Object.values(value)){const key=find(child);if(key)return key;}};
     const serverKey=find(inventory);assert.ok(serverKey,'Server cleanup key unavailable');
     const server=createClient(url,serverKey,{auth:{persistSession:false,autoRefreshToken:false}});
-    const {error}=await server.storage.from('lesson-sources').remove(filePaths);assert.equal(error,null,'Temporary file cleanup failed');
+    for(const [bucket,paths] of [['lesson-sources',filePaths],['class-media',coverPaths]]){
+      if(!paths.length)continue;
+      const {error}=await server.storage.from(bucket).remove(paths);assert.equal(error,null,`Temporary ${bucket} cleanup failed`);
+    }
   }
   if(actors.length) {
     const list=actors.map(id=>`'${uuid(id)}'`).join(',');
     await sql(`begin;
+      -- Build 34 rows point at the class, its work and its students, so they go first.
+      delete from public.class_comments where class_id in(select id from public.classes where created_by in(${list}));
+      delete from public.student_notifications where class_id in(select id from public.classes where created_by in(${list}));
       delete from private.submission_attempts where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
       delete from private.student_attempts where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');
       delete from public.submissions where work_id in(select id from public.classwork where class_id='${classId??'00000000-0000-0000-0000-000000000000'}');

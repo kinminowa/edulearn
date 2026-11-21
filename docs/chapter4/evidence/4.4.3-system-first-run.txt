@@ -1,0 +1,24 @@
+EduLearn build 0.1.0+35 (+ IT-16 source fix, not deployed) - Section 4.4.3 local system tests - FIRST RUN - 2026-11-11 21:36 +0800
+== node --test supabase/tests/chapter4/system.test.mjs
+✔ ST-01 Functional: whole process from admin set-up to the student seeing the returned grade (1641.4647ms)
+✔ ST-02 Security: SQL injection (' OR '1'='1) in the student sign-in (student number and passcode) is rejected (7.7201ms)
+✔ ST-03 Security: SQL injection typed into lesson, announcement and comment fields is saved as plain text only (14.6054ms)
+✔ ST-04 Security: teacher and student accounts calling administrator functions directly (bypassing the menu/URL) are denied (23.26ms)
+✔ ST-05 Security: a student cannot read classmates' progress, scores or the quiz answer keys (20.8024ms)
+✔ ST-06 Security: a teacher cannot see or change another teacher's class, students or submissions (10.0266ms)
+✔ ST-07 Security: requests without a valid sign-in, or with a wrong method, are refused by student-api (1.4168ms)
+✖ ST-08 Security: a new student cannot choose a character that is still locked (e.g. Melchora, Level 25) by calling the server directly (105.918ms)
+ST-09 RESULT actions=300 failures=0 saved=60+60+60+60+60
+✔ ST-09 Reliability: 300 game actions by 5 students (normal pace) are all saved without error or data loss (12097.6873ms)
+✔ ST-10 Reliability: a flood of requests (121 actions in one minute) is refused politely and saved data stays correct (4668.4229ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18774.3811
+✖ failing tests:
+✖ ST-08 Security: a new student cannot choose a character that is still locked (e.g. Melchora, Level 25) by calling the server directly (105.918ms)
+  AssertionError [ERR_ASSERTION]: server answered 200; characterId=melchora

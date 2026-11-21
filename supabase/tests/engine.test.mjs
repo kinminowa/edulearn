@@ -13,8 +13,9 @@ test('Edge bundle preserves the existing grade catalogs, initial state and serve
     const engine=createEngine(catalog),old=originalProgress.createEngine(reference);
     assert.deepEqual(engine.initial('Synthetic'),old.initial('Synthetic'));
     const state=engine.initial('Synthetic');
-    const result=engine.applyAction(state,'chooseCharacter',{id:'rizal'},12345);
-    assert.deepEqual(result,old.applyAction(state,'chooseCharacter',{id:'rizal'},12345));
+    const result=engine.applyAction(state,'chooseCharacter',{id:'andres'},12345);
+    assert.deepEqual(result,old.applyAction(state,'chooseCharacter',{id:'andres'},12345));
+    assert.throws(()=>engine.applyAction(state,'chooseCharacter',{id:'rizal'},12345),/still locked/);
     assert.throws(()=>engine.applyAction(state,'completeDay',{},12345));
     const redacted=publicCatalog(catalog);
     for(const venue of redacted.markahan.venues)for(const day of venue.days)for(const interaction of day.interactions) {

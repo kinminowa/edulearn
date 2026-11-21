@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-11T14:30:41.697Z",
+  "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36",
+  "results": [
+    {
+      "browser": "Chrome/134.0.6998.135 (Android emulator)",
+      "page": "Landing page",
+      "viewportWidth": 411,
+      "readyMs": 797,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": null,
+      "consoleErrors": [],
+      "screenshot": "ST-20-android-chrome-landing.png",
+      "pass": true
+    },
+    {
+      "browser": "Chrome/134.0.6998.135 (Android emulator)",
+      "page": "Teacher portal",
+      "viewportWidth": 411,
+      "readyMs": 15892,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": true,
+      "consoleErrors": [],
+      "screenshot": "ST-20-android-chrome-teacher.png",
+      "pass": true
+    },
+    {
+      "browser": "Chrome/134.0.6998.135 (Android emulator)",
+      "page": "Admin portal",
+      "viewportWidth": 411,
+      "readyMs": 11664,
+      "rendered": true,
+      "horizontalScroll": false,
+      "signInFieldAcceptsTyping": true,
+      "consoleErrors": [],
+      "screenshot": "ST-20-android-chrome-admin.png",
+      "pass": true
+    }
+  ]
+}

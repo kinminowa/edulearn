@@ -1,0 +1,15 @@
+IMPORTANT - how to read the Android Chrome files in this folder (11 Nov 2026):
+
+ST-20-android-chrome-output.txt / .json report "PASS" for page-level checks only: the page loaded,
+Flutter reported its first frame, the sign-in fields existed and accepted typed text, there was no
+sideways scrolling and no console error.
+
+The VISUAL display could NOT be verified in this environment. The screenshots taken in the emulator
+(ST-20-android-chrome-*.png, ST-20-android-chrome-admin-device-screen.png, ...-after-20s.png) show a
+blank page. A control test (ST-20-emulator-webgl-probe.png) proves this is an emulator limitation:
+a plain page that clears a WebGL canvas to RED shows WHITE in this emulator's Chrome, while normal
+HTML text is visible. The emulator's Chrome (134, "Android Emulator OpenGL ES Translator") therefore
+cannot display WebGL output, which the Flutter portals use to draw.
+
+Result recorded in Table 4.5: Android Chrome display = not verified; must be checked on a real
+Android phone (manual checklist ST-20). The load times measured here (11.7-15.9 s) are not used.
