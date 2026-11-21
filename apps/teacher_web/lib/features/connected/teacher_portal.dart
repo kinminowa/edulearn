@@ -67,6 +67,7 @@ class _WorkspaceState extends State<_Workspace> {
   int page = 0, generation = 0;
   bool loading = true, busy = false, refreshing = false, recovery = false;
   Timer? poll;
+  bool refreshPending = false;
   StreamSubscription<dynamic>? auth;
   StreamSubscription<void>? updates;
   // Same order as the design canvas sidebar. Indexes are used below.
@@ -115,7 +116,7 @@ class _WorkspaceState extends State<_Workspace> {
     });
     refresh();
     openRecoveryLink();
-    poll = Timer.periodic(const Duration(seconds: 30), (_) {
+    poll = Timer.periodic(const Duration(seconds: 5), (_) {
       if (EdulearnBackend.account != null && !busy && !refreshing) refresh();
     });
   }
@@ -139,7 +140,11 @@ class _WorkspaceState extends State<_Workspace> {
       ? 'Check your email and password, then try again.'
       : 'Could not complete the request. Please check your connection and try again.';
   Future<void> refresh() async {
-    if (refreshing) return;
+    if (!mounted) return;
+    if (refreshing) {
+      refreshPending = true;
+      return;
+    }
     final user = EdulearnBackend.account;
     if (user == null) {
       updates?.cancel();
@@ -198,6 +203,10 @@ class _WorkspaceState extends State<_Workspace> {
       }
     } finally {
       refreshing = false;
+      if (refreshPending && mounted) {
+        refreshPending = false;
+        unawaited(refresh());
+      }
     }
   }
 

@@ -25,13 +25,26 @@ ClassRoom classFromSupabase(Map<String, dynamic> row) => ClassRoom(
   studentCount: row['student_count'] as int? ?? 0,
 );
 
-Student studentFromSupabase(Map<String, dynamic> row) => Student(
-  id: row['id'] as String,
-  name: row['name'] as String,
-  classId: row['class_id'] as String,
-  studentNumber: row['student_number'] as String,
-  gradeLevel: (row['classes'] as Map?)?['grade_level'] as int? ?? 0,
-);
+Student studentFromSupabase(Map<String, dynamic> row) {
+  final progress = row['student_progress'] as Map?;
+  final summary = progress?['summary'] as Map? ?? const {};
+  int number(String key) => (summary[key] as num?)?.toInt() ?? 0;
+  final total = number('totalDays'), completed = number('completedDays');
+  return Student(
+    id: row['id'] as String,
+    name: row['name'] as String,
+    classId: row['class_id'] as String,
+    studentNumber: row['student_number'] as String,
+    gradeLevel: (row['classes'] as Map?)?['grade_level'] as int? ?? 0,
+    questProgress: total > 0 ? (completed / total).clamp(0.0, 1.0) : 0,
+    xp: number('xp'),
+    coins: number('coins'),
+    collectibles: number('collectibles'),
+    completedDays: completed,
+    totalDays: total,
+    lastActiveAt: DateTime.tryParse(progress?['updated_at'] as String? ?? ''),
+  );
+}
 
 AdminUser adminFromSupabase(Map<String, dynamic> row) => AdminUser(
   uid: row['user_id'] as String,

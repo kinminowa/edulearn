@@ -56,6 +56,11 @@ class Student {
     required this.gradeLevel,
     this.studentNumber = '',
     this.questProgress = 0,
+    this.xp = 0,
+    this.coins = 0,
+    this.collectibles = 0,
+    this.completedDays = 0,
+    this.totalDays = 0,
     this.attendanceRate,
     this.averageScore,
     this.recentScore,
@@ -76,6 +81,7 @@ class Student {
 
   /// 0.0 – 1.0 share of assigned work submitted (last 30 days).
   final double questProgress;
+  final int xp, coins, collectibles, completedDays, totalDays;
   final double? attendanceRate;
 
   /// Average of all returned work this quarter.
