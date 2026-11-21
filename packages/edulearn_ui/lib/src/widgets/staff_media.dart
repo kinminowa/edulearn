@@ -19,8 +19,13 @@ class StaffProfileCard extends StatefulWidget {
     required this.photoUrl,
     required this.pickImage,
     required this.localProblem,
+    this.onChanged,
   });
   final String displayName;
+
+  /// Called after the photo or bio is saved, so the rest of the app (sidebar,
+  /// header) can show the change immediately instead of waiting for a refresh.
+  final VoidCallback? onChanged;
   final Future<({String bio, String? photoPath})> Function() load;
   final Future<String> Function(String bio) saveBio;
   final Future<String?> Function(List<int> bytes, String name) uploadPhoto;
@@ -80,6 +85,7 @@ class _StaffProfileCardState extends State<StaffProfileCard> {
     });
     try {
       await action();
+      widget.onChanged?.call();
       if (mounted) say(done);
     } catch (e) {
       if (mounted) setState(() => problem = _message(e));
@@ -362,4 +368,63 @@ class _ClassCoverCardState extends State<ClassCoverCard> {
       ),
     ),
   );
+}
+
+/// The signed-in staff member's avatar: their profile photo when they have one,
+/// otherwise their initials. [resolve] turns a stored photo path into a
+/// (short-lived, signed) URL; it is looked up again whenever the path changes,
+/// so a new photo appears as soon as the profile data updates.
+class StaffAvatar extends StatefulWidget {
+  const StaffAvatar({
+    super.key,
+    required this.initials,
+    required this.photoPath,
+    required this.resolve,
+    this.tone = Tone.amber,
+    this.size = 38,
+  });
+  final String initials;
+  final String? photoPath;
+  final Future<String?> Function(String? path) resolve;
+  final Tone tone;
+  final double size;
+  @override
+  State<StaffAvatar> createState() => _StaffAvatarState();
+}
+
+class _StaffAvatarState extends State<StaffAvatar> {
+  String? url;
+  int _request = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(StaffAvatar old) {
+    super.didUpdateWidget(old);
+    if (old.photoPath != widget.photoPath) _load();
+  }
+
+  Future<void> _load() async {
+    final turn = ++_request;
+    final path = widget.photoPath;
+    if (path == null || path.isEmpty) {
+      if (url != null) setState(() => url = null);
+      return;
+    }
+    String? next;
+    try {
+      next = await widget.resolve(path);
+    } catch (_) {
+      next = null;
+    }
+    if (mounted && turn == _request) setState(() => url = next);
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      InitialsAvatar(initials: widget.initials, tone: widget.tone, size: widget.size, imageUrl: url);
 }

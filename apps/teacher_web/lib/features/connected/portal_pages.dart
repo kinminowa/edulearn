@@ -1407,9 +1407,13 @@ class SettingsPage extends StatefulWidget {
     required this.onChangePassword,
     required this.onSignOut,
     required this.busy,
+    this.onProfileChanged,
   });
   final String displayName;
   final String? email;
+
+  /// Refreshes the portal (sidebar avatar) right after the profile is saved.
+  final VoidCallback? onProfileChanged;
   final Future<bool> Function(String password) onChangePassword;
   final VoidCallback onSignOut;
   final bool busy;
@@ -1467,7 +1471,7 @@ class _SettingsPageState extends State<SettingsPage> {
       leftFlex: 1,
       rightFlex: 1,
       left: [
-        teacherProfileCard(widget.displayName),
+        teacherProfileCard(widget.displayName, onChanged: widget.onProfileChanged),
         SectionCard(
           title: 'Account',
           icon: Icons.person_outline,

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../common/media.dart' show staffPhotoUrl;
 import '../../providers/admin_providers.dart';
 import '../../providers/core_providers.dart';
 import 'top_bar.dart';
@@ -139,9 +140,10 @@ class AdminSidebar extends ConsumerWidget {
                       ? MainAxisAlignment.center
                       : MainAxisAlignment.start,
                   children: [
-                    InitialsAvatar(
+                    StaffAvatar(
                       initials: admin?.initials ?? 'A',
-                      tone: Tone.amber,
+                      photoPath: admin?.photoPath,
+                      resolve: staffPhotoUrl,
                       size: 38,
                     ),
                     if (!compact) ...[

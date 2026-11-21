@@ -50,6 +50,7 @@ AdminUser adminFromSupabase(Map<String, dynamic> row) => AdminUser(
   uid: row['user_id'] as String,
   displayName: row['display_name'] as String,
   email: row['email'] as String? ?? '',
+  photoPath: row['photo_path'] as String?,
 );
 
 ClassRequest classRequestFromSupabase(Map<String, dynamic> row) => ClassRequest(

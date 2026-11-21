@@ -1137,6 +1137,7 @@ class _WorkspaceState extends State<_Workspace> {
         icons: icons,
         current: page,
         teacherName: name,
+        photoPath: data!['profile']['photo_path'] as String?,
         badges: {
           5: selected(
             'submissions',
@@ -1318,6 +1319,7 @@ class _WorkspaceState extends State<_Workspace> {
         displayName: name,
         email: EdulearnBackend.account?.email,
         busy: busy,
+        onProfileChanged: refresh,
         onSignOut: () => EdulearnBackend.client.auth.signOut(),
         onChangePassword: (password) async {
           var ok = false;
@@ -1414,8 +1416,13 @@ class _Sidebar extends StatelessWidget {
     required this.teacherName,
     required this.onSelect,
     required this.onSignOut,
+    this.photoPath,
     this.badges = const {},
   });
+
+  /// Profile photo path from the live workspace data; the avatar re-resolves it
+  /// whenever it changes, so a new photo appears without reloading.
+  final String? photoPath;
   final List<String> pages;
   final List<IconData> icons;
   final int current;
@@ -1455,22 +1462,11 @@ class _Sidebar extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
           child: Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.background,
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  initialsOf(teacherName),
-                  style: const TextStyle(
-                    color: AppColors.sidebar,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              StaffAvatar(
+                initials: initialsOf(teacherName),
+                photoPath: photoPath,
+                resolve: (path) => EdulearnMedia.viewUrl('staff-media', path),
+                size: 36,
               ),
               const SizedBox(width: 10),
               Expanded(

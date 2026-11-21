@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../common/media.dart' show staffPhotoUrl;
 import '../../providers/admin_providers.dart';
 import '../../providers/core_providers.dart';
 
@@ -66,7 +67,7 @@ class AdminTopBarControls extends ConsumerWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                InitialsAvatar(initials: admin?.initials ?? 'A', tone: Tone.amber, size: 40),
+                StaffAvatar(initials: admin?.initials ?? 'A', photoPath: admin?.photoPath, resolve: staffPhotoUrl, size: 40),
                 const SizedBox(width: 10),
                 Text(admin?.firstName ?? 'Admin',
                     style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
