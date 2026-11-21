@@ -11,6 +11,8 @@
     "@electric-sql/pglite": "^0.3.14",
     "@supabase/supabase-js": "^2.118.0",
     "esbuild": "^0.28.2",
-    "supabase": "^2.122.0"
+    "mammoth": "1.13.0",
+    "supabase": "^2.122.0",
+    "unpdf": "2.2.1"
   }
 }

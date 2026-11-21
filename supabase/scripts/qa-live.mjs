@@ -1,0 +1,248 @@
+// QA-only live harness for a disposable Supabase test project.
+// Never run against a project with real student data.
+//
+//   EDULEARN_QA_REF=<project ref> EDULEARN_QA_WORKDIR=<dir linked ONLY to that ref> \
+//     node scripts/qa-live.mjs seed            create synthetic admin/teacher/class/3 learners
+//     node scripts/qa-live.mjs play [n] [k]    learner n (1-3) earns XP k times, back to back
+//     node scripts/qa-live.mjs status          print each learner's server summary (xp, coins…)
+//     node scripts/qa-live.mjs cleanup         delete everything this harness created
+//
+// The client config is supabase/client.qa.local.json (ignored). Generated passwords and
+// learner sessions go to ../work/edulearn-qa-accounts.json (ignored). Keys stay in memory.
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {catalogForGrade} from '../functions/_shared/engine.mjs';
+
+const ref=process.env.EDULEARN_QA_REF,workdir=process.env.EDULEARN_QA_WORKDIR;
+if(!ref||!workdir)throw Error('Set EDULEARN_QA_REF and EDULEARN_QA_WORKDIR (a folder linked only to the QA project).');
+assert.match(ref,/^[a-z]{20}$/);
+const linked=(await readFile(`${workdir}/supabase/.temp/project-ref`,'utf8')).trim();
+if(linked!==ref)throw Error('EDULEARN_QA_WORKDIR is not linked to EDULEARN_QA_REF.');
+const config=JSON.parse(await readFile(new URL('../client.qa.local.json',import.meta.url),'utf8'));
+const url=config.SUPABASE_URL,publicKey=config.SUPABASE_PUBLISHABLE_KEY;
+if(new URL(url).hostname!==`${ref}.supabase.co`)throw Error('client.qa.local.json does not point at EDULEARN_QA_REF.');
+// The everyday client config points at the real project: refuse to ever target it.
+const everyday=new URL('../client.local.json',import.meta.url);
+if(existsSync(everyday)&&new URL(JSON.parse(await readFile(everyday,'utf8')).SUPABASE_URL).hostname===`${ref}.supabase.co`)
+  throw Error('Refusing: EDULEARN_QA_REF is the project in client.local.json.');
+
+const cli=fileURLToPath(new URL('../node_modules/supabase/dist/supabase.js',import.meta.url));
+const work=new URL('../../work/',import.meta.url);await mkdir(work,{recursive:true});
+const accountsFile=new URL('edulearn-qa-accounts.json',work);
+const uuid=v=>{assert.match(String(v),/^[0-9a-f-]{36}$/);return v;};
+
+function cliJson(args) {
+  const r=spawnSync(process.execPath,[cli,...args,'--project-ref',ref,'--workdir',workdir,'--output-format','json'],
+    {encoding:'utf8',timeout:90000,windowsHide:true});
+  if(r.status!==0)throw Error(`Supabase CLI ${args.slice(0,2).join(' ')} failed (details withheld).`);
+  return JSON.parse(r.stdout);
+}
+export async function sql(statement) {
+  const path=fileURLToPath(new URL(`qa-live-${randomUUID()}.sql`,work));
+  await writeFile(path,statement);
+  try{const out=cliJson(['db','query','--linked','--file',path]);return out.rows??out;}finally{await unlink(path);}
+}
+let serverKey;
+function secretKey() {
+  if(serverKey)return serverKey;
+  const found=[];const walk=v=>{if(v&&typeof v==='object'){if(typeof v.api_key==='string')found.push(v);Object.values(v).forEach(walk);}};
+  walk(cliJson(['projects','api-keys','--reveal']));
+  const k=found.find(k=>k.type==='secret'&&k.api_key.startsWith('sb_secret_'))??found.find(k=>k.name==='service_role');
+  assert.ok(k,'No server key available through the authenticated CLI.');
+  return serverKey=k.api_key;
+}
+async function http(path,{token,method='GET',body,admin=false}={}) {
+  const key=admin?secretKey():publicKey;
+  const headers={apikey:key,'Content-Type':'application/json',
+    ...(token?{Authorization:`Bearer ${token}`}:admin&&!key.startsWith('sb_secret_')?{Authorization:`Bearer ${key}`}:{})};
+  let res;
+  // Retry only transport failures (DNS hiccups, resets); HTTP errors are returned as-is.
+  for(let attempt=1;;attempt++){
+    try{res=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(60000)});break;}
+    catch(error){if(attempt>=4)throw error;await new Promise(r=>setTimeout(r,1500*attempt));}
+  }
+  const text=await res.text();let data;try{data=JSON.parse(text);}catch{data=text;}
+  return {status:res.status,data};
+}
+async function rpc(token,name,body={}) {
+  const r=await http(`/rest/v1/rpc/${name}`,{token,method:'POST',body});
+  assert.equal(r.status,200,`${name}: HTTP ${r.status} ${r.data?.message??''}`);
+  assert.equal(r.data?.error,undefined,`${name}: ${r.data?.error}`);return r.data;
+}
+async function refresh(session) {
+  const r=await http('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});
+  assert.equal(r.status,200,'Session refresh failed; reseed the QA accounts.');
+  session.refresh_token=r.data.refresh_token;return r.data.access_token;
+}
+async function load(){return JSON.parse(await readFile(accountsFile,'utf8'));}
+async function save(a){await writeFile(accountsFile,JSON.stringify(a,null,2)+'\n');}
+export async function staffToken(account,role) {
+  const s=account.staff.find(s=>s.role===role);
+  const r=await http('/auth/v1/token?grant_type=password',{method:'POST',body:{email:s.email,password:s.password}});
+  assert.equal(r.status,200,`${role} password sign-in failed`);return r.data.access_token;
+}
+
+async function seed() {
+  if(existsSync(accountsFile)&&(await load()).project===ref){console.log('QA accounts already exist; run cleanup first to reseed.');return;}
+  const batch=randomUUID().slice(0,8),users=[];
+  const staff=[];
+  try {
+    for(const role of ['admin','teacher']) {
+      const email=`qa.${role}.${batch}@edulearn.test`,password=`Qa!${randomBytes(15).toString('base64url')}7z`;
+      const name=role==='admin'?'QA Administrator':'QA Teacher';
+      const r=await http('/auth/v1/admin/users',{admin:true,method:'POST',body:{email,password,email_confirm:true,
+        app_metadata:{role,edulearn_qa:true,qa_batch:batch},user_metadata:{display_name:name}}});
+      assert.equal(r.status,200,`Creating ${role} failed: HTTP ${r.status}`);
+      const id=uuid((r.data.user??r.data).id);users.push(id);
+      await sql(`insert into public.profiles(user_id,role,active,display_name,email) values('${id}','${role}',true,'${name}','${email}');`);
+      staff.push({role,email,password,userId:id});
+    }
+    const account={project:ref,batch,createdAt:new Date().toISOString(),staff,students:[]};
+    const adminToken=await staffToken(account,'admin');
+    const cls=await rpc(adminToken,'create_class',{teacher_id:staff[1].userId,grade_level:6,section:`QA Live ${batch}`,subject:'Araling Panlipunan'});
+    account.classId=uuid(cls.classId);account.classCode=cls.classCode;
+    for(const n of [1,2,3]) {
+      const number=`QA-${batch.toUpperCase()}-${n}`;
+      const p=await rpc(adminToken,'provision_student',{class_id:account.classId,name:`QA Learner ${n}`,student_number:number});
+      const anon=await http('/auth/v1/signup',{method:'POST',body:{data:{}}});
+      assert.equal(anon.status,200,'Anonymous sign-in failed');users.push(uuid(anon.data.user.id));
+      await rpc(anon.data.access_token,'join_student',{student_number:number,code:p.code});
+      account.students.push({n,name:`QA Learner ${n}`,studentNumber:number,studentId:p.studentId,
+        authUserId:anon.data.user.id,refresh_token:anon.data.refresh_token});
+    }
+    await save(account);
+    console.log(JSON.stringify({seeded:true,batch,classId:account.classId,teacher:staff[1].email,admin:staff[0].email,
+      learners:account.students.map(s=>s.studentNumber),credentialsFile:fileURLToPath(accountsFile)},null,2));
+  } catch(error) {
+    if(users.length)await cleanupUsers(users).catch(()=>console.error('Partial cleanup failed; inspect qa batch',batch));
+    throw error;
+  }
+}
+
+async function cleanupUsers(list,classId) {
+  const ids=list.map(id=>`'${uuid(id)}'`).join(',');
+  const cls=classId?`'${uuid(classId)}'`:`(select id from public.classes where created_by in(${ids}))`;
+  await sql(`begin;
+    delete from private.action_receipts where student_id in(select id from public.roster where class_id in(${cls}));
+    delete from private.quest_archives where student_id in(select id from public.roster where class_id in(${cls}));
+    delete from private.quest_catalogs where student_id in(select id from public.roster where class_id in(${cls}));
+    delete from public.student_progress where student_id in(select id from public.roster where class_id in(${cls}));
+    delete from public.classroom_events where class_id in(${cls});
+    delete from private.student_invites where issued_by in(${ids});
+    delete from public.enrollments where user_id in(${ids});
+    delete from public.roster where class_id in(${cls});
+    delete from public.classes where id in(${cls});
+    delete from public.profiles where user_id in(${ids});
+    delete from auth.users where id in(${ids});
+    commit;`);
+}
+
+// Answers through the real student-api, exactly like the app; the answer key comes from
+// the server's own catalog so no wrong guesses trip the rate limiter.
+const catalog=catalogForGrade(6);
+const allDays=catalog.markahan.venues.flatMap(v=>v.days);
+const answerFor=id=>{for(const d of allDays)for(const i of d.interactions)if(i.id===id)
+  return ['match','order'].includes(i.question.type)?i.question.correctOrder:i.question.correctIndex;};
+async function game(token,action,payload={}) {
+  if(action==='getStudentQuestTrack')return http('/functions/v1/student-api',{token,method:'POST',body:{action}});
+  return http('/functions/v1/student-api',{token,method:'POST',body:{action:'studentAction',data:{actionId:randomUUID(),action,payload}}});
+}
+// One XP-earning answer. Bounded: every step's reply is checked, so a locked chapter or a refused
+// action stops with the server's reason instead of retrying forever.
+async function earn(token) {
+  const must=(r,what)=>{if(r.status!==200)throw Error(`${what} refused: HTTP ${r.status} ${JSON.stringify(r.data).slice(0,200)}`);return r.data;};
+  for(let step=0;step<6;step++) {
+    // The track read is idempotent, so a transient 503 is retried (answers are never retried).
+    let read=await game(token,'getStudentQuestTrack');
+    for(let retry=0;retry<3&&read.status===503;retry++){await new Promise(r=>setTimeout(r,2000));read=await game(token,'getStudentQuestTrack');}
+    const track=must(read,'getStudentQuestTrack');
+    const trackId=track.curriculum.trackId,j=track.state.journey;
+    if(j.pending){must(await game(token,'arriveDay',{id:j.pending.to,_trackId:trackId}),'arriveDay');continue;}
+    if(!track.state.characterId)must(await game(token,'chooseCharacter',{id:'rizal',_trackId:trackId}),'chooseCharacter');
+    const day=track.curriculum.markahan.venues.flatMap(v=>v.days).find(d=>d.id===j.currentDayId);
+    const open=day?.interactions.find(i=>!j.claims.includes(i.id));
+    if(!open&&!j.completed.includes(j.currentDayId)){must(await game(token,'completeDay',{_trackId:trackId}),'completeDay');continue;}
+    if(!open) {
+      // Day finished and no automatic arrival (end of a chapter): select the next unfinished day.
+      const next=track.curriculum.markahan.venues.filter(v=>v.playable!==false).flatMap(v=>v.days).find(d=>!j.completed.includes(d.id));
+      if(!next)throw Error('Learner has finished every playable day.');
+      must(await game(token,'selectDay',{id:next.id,_trackId:trackId}),`selectDay ${next.id}`);continue;
+    }
+    const r=must(await game(token,'answerLearning',{id:open.id,choice:answerFor(open.id),_trackId:trackId}),'answerLearning');
+    assert.equal(r.correct,true,'answer key mismatch');
+    return r.summary;
+  }
+  throw Error('Could not reach an answerable activity within 6 steps (next chapter may be locked).');
+}
+async function play(n=1,times=1) {
+  const account=await load();const s=account.students.find(s=>s.n===Number(n));assert.ok(s,'Unknown learner');
+  const token=await refresh(s);await save(account);
+  const before=(await game(token,'getStudentQuestTrack')).data.summary;
+  const stamps=[];let summary=before;
+  for(let k=0;k<times;k++){summary=await earn(token);stamps.push({at:new Date().toISOString(),xp:summary.xp,coins:summary.coins});}
+  console.log(JSON.stringify({learner:s.name,xpBefore:before.xp,xpAfter:summary.xp,coinsAfter:summary.coins,
+    collectiblesAfter:summary.collectibles,events:stamps},null,2));
+}
+async function status() {
+  const account=await load();const out=[];
+  for(const s of account.students){const token=await refresh(s);const sum=(await game(token,'getStudentQuestTrack')).data.summary;
+    out.push({learner:s.name,xp:sum.xp,coins:sum.coins,collectibles:sum.collectibles,completedDays:sum.completedDays});}
+  await save(account);console.log(JSON.stringify(out,null,2));
+}
+async function cleanup() {
+  const account=await load();assert.equal(account.project,ref);
+  await cleanupUsers([...account.staff.map(s=>s.userId),...account.students.map(s=>s.authUserId)],account.classId);
+  await unlink(accountsFile);console.log('QA accounts removed');
+}
+
+// Phase 2 acceptance through the deployed ai-api (mock provider unless a key is configured).
+async function aiCheck() {
+  const {makePdf,makeDocx,LESSON}=await import('../tests/helpers/edge.mjs');
+  const account=await load();const teacher=await staffToken(account,'teacher');
+  const s=account.students.find(x=>x.n===3);const learner=await refresh(s);await save(account);
+  const ai=body=>http('/functions/v1/ai-api',{token:teacher,method:'POST',body});
+  const out={};
+  const config=await ai({action:'config'});assert.equal(config.status,200,JSON.stringify(config.data));out.provider=config.data.provider;
+  const base={action:'generateQuiz',classId:account.classId,count:6,types:['multipleChoice','trueFalse','identification'],difficulty:'mixed'};
+  const sources={text:{kind:'text',text:LESSON},
+    pdf:{kind:'file',fileName:'qa-lesson.pdf',contentType:'application/pdf',base64:makePdf(LESSON.split('\n')).toString('base64')},
+    docx:{kind:'file',fileName:'qa-lesson.docx',contentType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',base64:makeDocx(LESSON.split('\n')).toString('base64')},
+    topic:{kind:'topic',topic:'Philippine geography'}};
+  const drafts={};
+  for(const [name,source] of Object.entries(sources)){
+    const started=Date.now();const r=await ai({...base,title:`QA AI ${name}`,source});
+    assert.equal(r.status,200,`${name}: ${JSON.stringify(r.data).slice(0,300)}`);
+    assert.equal(r.data.draft.status,'draft');drafts[name]=r.data.draft;
+    out[name]={items:r.data.draft.items.length,ms:Date.now()-started,source:r.data.draft.source};
+  }
+  const scanned=await ai({...base,source:{kind:'file',fileName:'scan.pdf',contentType:'application/pdf',base64:makePdf([]).toString('base64')}});
+  out.scannedPdf={status:scanned.status,message:scanned.data.message};assert.equal(scanned.status,422);
+  const ppt=await ai({...base,source:{kind:'file',fileName:'slides.pptx',contentType:'application/vnd.ms-powerpoint',base64:'UEs='}});
+  out.pptx={status:ppt.status};assert.equal(ppt.status,400);
+  const d=drafts.pdf;const regen=await ai({action:'regenerateItem',draftId:d.id,index:1});
+  assert.equal(regen.status,200,JSON.stringify(regen.data));out.regenerated=regen.data.item.question!==d.items[1].question;
+  const items=[...d.items];items[1]=regen.data.item;items.splice(5,1);
+  await rpc(teacher,'save_ai_quiz_draft',{draft_id:d.id,title:'QA AI quiz (reviewed)',items});
+  // Learners cannot read drafts (answer keys) at all.
+  const peek=await http(`/rest/v1/ai_quiz_drafts?select=id,items`,{token:learner});
+  out.learnerSeesDrafts=Array.isArray(peek.data)?peek.data.length:peek.status;assert.ok(!Array.isArray(peek.data)||peek.data.length===0);
+  const published=await rpc(teacher,'publish_ai_quiz',{draft_id:d.id,title:'QA AI quiz (reviewed)',items,status:'published',config:{}});
+  out.published={workId:published.workId,points:published.points};
+  const begun=await rpc(learner,'begin_student_activity',{work_id:published.workId});
+  const dto=JSON.stringify(begun.questions);
+  out.studentSeesAnswerKeys=['correctIndex','"answer"','explanation','acceptable'].filter(k=>dto.includes(k));
+  assert.deepEqual(out.studentSeesAnswerKeys,[]);
+  out.usage=(await rpc(teacher,'ai_usage_today',{})).used;
+  console.log(JSON.stringify(out,null,2));
+}
+
+const [command,...args]=process.argv.slice(2);
+if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck}[command];
+  if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
+  await run();
+}

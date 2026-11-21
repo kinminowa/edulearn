@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
 import '../../core/school_time.dart';
+import 'ai_quiz_dialog.dart';
 import 'portal_live_pages.dart';
 import 'portal_pages.dart';
 import 'portal_widgets.dart';
@@ -413,6 +414,15 @@ class _WorkspaceState extends State<_Workspace> {
         if (work != null) 'work_id': work['id'],
       });
     });
+  }
+
+  /// AI drafts, teacher approves: nothing is published until the teacher
+  /// presses Publish inside the review dialog.
+  Future<void> aiQuiz() async {
+    final id = classId;
+    if (id == null) return;
+    final changed = await showAiQuizDialog(context, classId: id);
+    if (changed == true) await refresh();
   }
 
   Future<void> reopen(Map<String, dynamic> work) async {
@@ -912,6 +922,11 @@ class _WorkspaceState extends State<_Workspace> {
             onPressed: busy || classId == null ? null : () => editWork('quiz'),
             icon: const Icon(Icons.quiz_outlined, size: 18),
             label: const Text('Create quiz'),
+          ),
+          FilledButton.tonalIcon(
+            onPressed: busy || classId == null ? null : aiQuiz,
+            icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+            label: const Text('Generate quiz with AI'),
           ),
           OutlinedButton(
             onPressed: busy || classId == null
