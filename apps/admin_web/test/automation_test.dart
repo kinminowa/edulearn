@@ -10,10 +10,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeReports implements SchoolReportsApi {
+  FakeReports({this.fail = false, this.empty = false});
+  bool fail, empty;
   var generated = 0;
   final stored = <String, Uint8List>{};
   @override
-  Future<List<Map<String, dynamic>>> latest() async => [
+  Future<List<Map<String, dynamic>>> latest() async => fail
+      ? throw Exception('offline')
+      : empty
+          ? []
+          : [
         for (final (kind, cols, rows) in [
           ('top_performers', ['Rank', 'Learner', 'Class', 'Game XP'], [
             [1, 'Ana Cruz', '6 – A', 320],
@@ -32,7 +38,7 @@ class FakeReports implements SchoolReportsApi {
           },
         {'kind': 'weekly_activity', 'period_start': '2026-11-08', 'period_end': '2026-11-14', 'generated_by': 'schedule',
           'data': {'columns': ['Old'], 'rows': []}},
-      ];
+            ];
   @override
   Future<void> generateNow() async => generated++;
   @override
@@ -108,7 +114,8 @@ void main() {
       home: Scaffold(body: SingleChildScrollView(child: AutomatedReportsPanel(api: api, open: (u) async => opened.add(u)))),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Week: 2026-11-15 to 2026-11-21'), findsOneWidget);
+    expect(find.text('Week: Nov 15, 2026 – Nov 21, 2026'), findsOneWidget);
+    expect(find.text('Built automatically'), findsOneWidget);
     expect(find.text('Weekly activity'), findsOneWidget);
     expect(find.text('Ana Cruz'), findsOneWidget);
     expect(find.text('Old'), findsNothing, reason: 'only the newest week');
@@ -133,5 +140,39 @@ void main() {
     await tester.tap(find.text('Build reports now'));
     await tester.pumpAndSettle();
     expect(api.generated, 1);
+  });
+
+  testWidgets('reports: error state retries; empty state explains the Monday schedule', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final api = FakeReports(fail: true);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AutomatedReportsPanel(api: api)))));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('could not be loaded'), findsOneWidget);
+    api
+      ..fail = false
+      ..empty = true;
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No reports yet'), findsOneWidget);
+    expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Download Excel')).onPressed, isNull,
+        reason: 'nothing to download yet');
+  });
+
+  testWidgets('reports fit a phone screen as cards, without overflow', (tester) async {
+    tester.view.physicalSize = const Size(360, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AutomatedReportsPanel(api: FakeReports())))));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(DataTable), findsNothing);
+    expect(find.text('Ana Cruz'), findsOneWidget);
+  });
+
+  test('download links ask Storage for an attachment with the file name', () {
+    expect(downloadLink('https://x.supabase.co/storage/v1/object/sign/school-reports/a/b.pdf?token=abc', 'week.pdf'),
+        'https://x.supabase.co/storage/v1/object/sign/school-reports/a/b.pdf?token=abc&download=week.pdf');
   });
 }
