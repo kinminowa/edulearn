@@ -214,10 +214,15 @@ class _NavTile extends StatelessWidget {
     );
     // Its own semantics node, so "selected" and the tap belong to this item rather than
     // to the surrounding navigation region.
+    // An explicit label: without it screen readers (and Flutter web's accessibility tree)
+    // announced the items as unnamed buttons.
     final tile = Semantics(
       container: true,
       selected: selected,
       button: true,
+      label: badge > 0 ? '${section.label}, $badge pending' : section.label,
+      excludeSemantics: true,
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Material(
