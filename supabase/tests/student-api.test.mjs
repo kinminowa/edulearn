@@ -124,7 +124,7 @@ test('a statement timeout on the game RPCs is retried once instead of failing wi
   const quiet=console.warn;console.warn=()=>{};
   try {
     const h=await handlerFor(context,{failures:[{code:'57014',message:'canceling statement due to statement timeout'}]});
-    const r=await h.request({action:'studentAction',data:{actionId:'retry-1',action:'chooseCharacter',payload:{id:'rizal',_trackId:catalog.trackId}}});
+    const r=await h.request({action:'studentAction',data:{actionId:'retry-1',action:'chooseCharacter',payload:{id:'andres',_trackId:catalog.trackId}}});
     assert.equal(r.status,200);
     assert.deepEqual(h.calls.map(c=>c.name),['server_game_context','server_game_context','server_commit_game']);
     const twice=await handlerFor(context,{failures:[{code:'57014'},{code:'57014'}]});
