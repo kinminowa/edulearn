@@ -6,6 +6,7 @@ import {aiConfig,AiError,generateQuiz,summarizeLesson} from '../_shared/ai_servi
 import {parseSettings,type QuizItem} from '../_shared/ai_schema.ts';
 import {extractText,ExtractError,kindOf} from '../_shared/extract_text.ts';
 import {gradeClaimed,type Claimed} from '../_shared/grading.ts';
+import {mondayOf,summarizeClass} from '../_shared/insights.ts';
 
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info','Access-Control-Allow-Methods':'POST,OPTIONS'};
 const reply=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,'Content-Type':'application/json'}});
@@ -143,6 +144,21 @@ Deno.serve(async request=>{
       if(error)throw new AiError('unavailable','Could not read the answers waiting for a check.');
       const claimed=(Array.isArray(data)?data:[]) as Claimed[];
       return reply({claimed:claimed.length,...await gradeClaimed(server,config,claimed)});
+    }
+    // Weekly class summary on demand: real stats, anonymised for the AI, saved as a draft.
+    if(body.action==='classInsights') {
+      if(!await ownsClass(body.classId))return fail('permission_denied','Choose one of your active classes.',403);
+      const {data:stats,error}=await server.rpc('server_class_insights',{class_id:body.classId});
+      if(error||!stats)throw new AiError('unavailable','Could not read class data.');
+      if(!stats.students)return fail('no_students','Add students to this class first.',422);
+      const usage=await reserve('insight');
+      let insight;
+      try{insight=await summarizeClass(config,stats);}
+      catch(error){await release('insight');throw error;}
+      const {data:summary,error:saveError}=await server.from('ai_class_summaries').insert({class_id:body.classId,week_start:mondayOf(),
+        insight,stats,generated_by:'teacher',provider:`${config.provider}:${config.model}`}).select('id,insight,status,created_at,week_start').single();
+      if(saveError){await release('insight');throw new AiError('unavailable','The summary could not be saved. Please try again.');}
+      return reply({summary,usage});
     }
     return reply({error:'invalid_action'},400);
   } catch(error) {

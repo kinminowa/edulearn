@@ -8,6 +8,7 @@ import '../../providers/admin_providers.dart';
 import '../classes/class_dialogs.dart';
 import '../common/admin_widgets.dart';
 import '../shell/top_bar.dart';
+import 'teacher_csv_dialog.dart';
 import 'teacher_dialogs.dart';
 
 enum _StatusFilter { all, active, disabled }
@@ -105,6 +106,11 @@ class _TeachersPageState extends ConsumerState<TeachersPage> {
                     _StatusFilter.disabled => 'Disabled',
                   },
                   onChanged: (s) => setState(() => _status = s),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => showTeacherCsvDialog(context),
+                  icon: const Icon(Icons.upload_file, size: 20),
+                  label: const Text('Import CSV'),
                 ),
                 FilledButton.icon(
                   onPressed: () => showAddTeacherDialog(context),

@@ -181,6 +181,8 @@ Future<bool?> showAiQuizDialog(
   AiQuizApi? api,
   String? lessonDraftId,
   String? lessonTitle,
+  String? presetText,
+  String? presetTitle,
 }) =>
     showDialog<bool>(
       context: context,
@@ -190,6 +192,8 @@ Future<bool?> showAiQuizDialog(
         api: api ?? const SupabaseAiQuizApi(),
         lessonDraftId: lessonDraftId,
         lessonTitle: lessonTitle,
+        presetText: presetText,
+        presetTitle: presetTitle,
       ),
     );
 
@@ -200,6 +204,8 @@ class AiQuizDialog extends StatefulWidget {
     required this.api,
     this.lessonDraftId,
     this.lessonTitle,
+    this.presetText,
+    this.presetTitle,
   });
   final String classId;
   final AiQuizApi api;
@@ -207,6 +213,9 @@ class AiQuizDialog extends StatefulWidget {
   /// When set, the quiz is drafted from this AI lesson draft's saved text (no re-upload).
   final String? lessonDraftId;
   final String? lessonTitle;
+
+  /// Pre-filled lesson text and title, e.g. a remedial quiz built from class insights.
+  final String? presetText, presetTitle;
   @override
   State<AiQuizDialog> createState() => _AiQuizDialogState();
 }
@@ -231,6 +240,11 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
   @override
   void initState() {
     super.initState();
+    if (widget.presetText != null) {
+      source = _Source.text;
+      pasted.text = widget.presetText!;
+    }
+    if (widget.presetTitle != null) title.text = widget.presetTitle!;
     widget.api.config().then((c) {
       if (mounted) setState(() => mock = c['mock'] == true);
     }, onError: (_) {});

@@ -429,3 +429,8 @@ verify_jwt = false
 # EDULEARN_AUTOMATION_SECRET header (see private.automation_dispatch), not a user JWT.
 [functions.grading-worker]
 verify_jwt = false
+
+# Weekly AI class summaries. Called by pg_cron/pg_net with the EDULEARN_AUTOMATION_SECRET
+# header (see private.automation_dispatch), not a user JWT.
+[functions.automation-worker]
+verify_jwt = false

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 import '../../core/school_time.dart';
 import 'ai_quiz_dialog.dart';
 import 'answer_review_dialog.dart';
+import 'class_insights_panel.dart';
 import 'lesson_draft_dialog.dart';
 import 'portal_live_pages.dart';
 import 'portal_pages.dart';
@@ -439,6 +440,15 @@ class _WorkspaceState extends State<_Workspace> {
       final quiz = await showAiQuizDialog(context, classId: id, lessonDraftId: draft, lessonTitle: result.lessonTitle);
       if (quiz == true) await refresh();
     }
+  }
+
+  /// "Generate remedial quiz on weak topics": the usual AI draft → review →
+  /// publish flow, pre-filled with the class's weak topics and missed items.
+  Future<void> remedialQuiz(String text, String title) async {
+    final id = classId;
+    if (id == null) return;
+    final changed = await showAiQuizDialog(context, classId: id, presetText: text, presetTitle: title);
+    if (changed == true) await refresh();
   }
 
   Future<void> answerReviews() async {
@@ -1235,11 +1245,23 @@ class _WorkspaceState extends State<_Workspace> {
         submissions: selected('submissions'),
       ),
       7 => students(),
-      8 => AnalyticsPage(
-        students: selected('students'),
-        classwork: selected('classwork'),
-        submissions: selected('submissions'),
-        onNavigate: (i) => setState(() => page = i),
+      8 => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (classId != null)
+            ClassInsightsPanel(
+              key: ValueKey('insights-$classId'),
+              classId: classId!,
+              onRemedialQuiz: (text, title) => remedialQuiz(text, title),
+            ),
+          const SizedBox(height: 20),
+          AnalyticsPage(
+            students: selected('students'),
+            classwork: selected('classwork'),
+            submissions: selected('submissions'),
+            onNavigate: (i) => setState(() => page = i),
+          ),
+        ],
       ),
       9 => AttendancePage(
         key: ValueKey('attendance-$classId'),

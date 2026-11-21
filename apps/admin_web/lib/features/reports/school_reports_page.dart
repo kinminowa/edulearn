@@ -13,6 +13,7 @@ import '../../providers/admin_providers.dart';
 import '../../providers/core_providers.dart';
 import '../common/admin_widgets.dart';
 import '../shell/top_bar.dart';
+import 'automated_reports_panel.dart';
 
 typedef _Row = ({ClassRoom c, String teacher, ReportSummary? s});
 
@@ -28,8 +29,8 @@ class SchoolReportsPage extends ConsumerWidget {
     if (EdulearnBackend.enabled) {
       return const PageScaffold(
         header: AdminPageHeader(icon: Icons.assessment_outlined, title: 'School Reports',
-          subtitle: 'Connected classroom pilot'),
-        children: [EmptyNote('School-wide reports and exports are coming in a later release. Teachers can review live student progress and submissions in the teacher portal.')],
+          subtitle: 'Weekly activity, top performers and inactive users, built automatically.'),
+        children: [AutomatedReportsPanel()],
       );
     }
     final classes = ref.watch(activeClassesProvider);

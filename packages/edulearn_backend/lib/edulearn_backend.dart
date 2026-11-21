@@ -10,7 +10,8 @@ export 'package:supabase_flutter/supabase_flutter.dart'
         PostgrestException,
         AuthChangeEvent,
         SignOutScope,
-        FunctionException;
+        FunctionException,
+        FileOptions;
 
 class BackendAccount {
   const BackendAccount({required this.uid, this.email, this.displayName});

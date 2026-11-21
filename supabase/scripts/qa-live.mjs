@@ -195,7 +195,25 @@ async function status() {
 }
 async function cleanup() {
   const account=await load();assert.equal(account.project,ref);
-  await cleanupUsers([...account.staff.map(s=>s.userId),...account.students.map(s=>s.authUserId)],account.classId);
+  assert.match(account.batch,/^[0-9a-f]{8}$/);
+  // Also teachers created by the CSV-import browser check (qa.<anything>.<batch>@edulearn.test).
+  const extra=(await sql(`select user_id from public.profiles where email like 'qa.%.${account.batch}@edulearn.test';`)).map(r=>r.user_id);
+  const staffIds=[...new Set([...account.staff.map(s=>s.userId),...extra])];
+  await sql(`begin;
+    delete from public.ai_class_summaries where class_id='${uuid(account.classId)}';
+    delete from public.ai_lesson_drafts where class_id='${uuid(account.classId)}';
+    delete from public.ai_quiz_drafts where class_id='${uuid(account.classId)}';
+    delete from public.answer_reviews where work_id in(select id from public.classwork where class_id='${uuid(account.classId)}');
+    delete from private.submission_attempts where work_id in(select id from public.classwork where class_id='${uuid(account.classId)}');
+    delete from private.student_attempts where work_id in(select id from public.classwork where class_id='${uuid(account.classId)}');
+    delete from public.submissions where work_id in(select id from public.classwork where class_id='${uuid(account.classId)}');
+    delete from private.classwork_questions where work_id in(select id from public.classwork where class_id='${uuid(account.classId)}');
+    delete from public.classwork where class_id='${uuid(account.classId)}';
+    delete from public.lesson_reads where lesson_id in(select id from public.lessons where class_id='${uuid(account.classId)}');
+    delete from public.lessons where class_id='${uuid(account.classId)}';
+    delete from private.ai_usage where user_id in(${staffIds.map(id=>`'${uuid(id)}'`).join(',')});
+    commit;`);
+  await cleanupUsers([...staffIds,...account.students.map(s=>s.authUserId)],account.classId);
   await unlink(accountsFile);console.log('QA accounts removed');
 }
 
@@ -283,9 +301,71 @@ async function gradingCheck() {
   console.log(JSON.stringify(out,null,2));
 }
 
+// Phase 4 acceptance: insights, weekly summary draft, remedial quiz, school reports, the cron
+// dispatch path for weekly summaries, and the private report-export bucket.
+async function automationCheck() {
+  const account=await load();const teacher=await staffToken(account,'teacher'),admin=await staffToken(account,'admin');
+  const ai=body=>http('/functions/v1/ai-api',{token:teacher,method:'POST',body});
+  const out={};
+  // Seed a short topic-tagged quiz that learners 2 and 3 get wrong, so weak topics and
+  // most-missed items exist (synthetic data only).
+  const learner={};for(const s of account.students)learner[s.n]=await refresh(s);await save(account);
+  const seeded=(await rpc(teacher,'save_classwork',{class_id:account.classId,title:`QA insights ${Date.now()}`,type:'quiz',status:'published',config:{},
+    questions:[{id:'q1',text:'Which landform is a large body of water surrounded by land?',type:'multipleChoice',choices:['Lake','Mountain','Plain'],
+      correctIndex:0,points:1,topic:'Anyong Tubig',explanation:'A lake is water surrounded by land.'},
+      {id:'q2',text:'Which is the highest mountain in the Philippines?',type:'multipleChoice',choices:['Mount Apo','Mount Mayon','Taal'],
+      correctIndex:0,points:1,topic:'Anyong Lupa',explanation:'Mount Apo is the highest mountain in the Philippines.'}]})).workId;
+  for(const [n,answers] of [[1,[0,0]],[2,[1,2]],[3,[2,1]]]){
+    await rpc(learner[n],'begin_student_activity',{work_id:seeded});
+    await rpc(learner[n],'submit_student_activity',{work_id:seeded,answers,text_response:''});
+  }
+  const stats=await rpc(teacher,'class_insights',{class_id:account.classId,inactive_days:7});
+  out.insights={students:stats.students,active:stats.activeLast7Days,averageXp:stats.averageXp,
+    weakTopics:stats.weakTopics.map(t=>`${t.topic} ${Math.round(t.accuracy*100)}%`),missed:stats.missedItems.length,inactive:stats.inactive.length};
+  const summary=await ai({action:'classInsights',classId:account.classId});
+  assert.equal(summary.status,200,JSON.stringify(summary.data));
+  out.summaryDraft=summary.data.summary.insight.summary.slice(0,160);
+  out.approve=await rpc(teacher,'decide_class_summary',{summary_id:summary.data.summary.id,approve:true});
+  const topics=stats.weakTopics.map(t=>t.topic);
+  const remedialText=[topics.length?`This review covers the topics learners found hardest: ${topics.join(', ')}.`:'',
+    ...stats.missedItems.map(m=>`${m.question} ${m.explanation??''}`.trim())].filter(Boolean).join('\n');
+  out.remedialSourceChars=remedialText.length;
+  if(remedialText.length>=80){
+    const quiz=await ai({action:'generateQuiz',classId:account.classId,count:3,types:['multipleChoice'],difficulty:'easy',
+      title:'Remedial: weak topics',source:{kind:'text',text:remedialText}});
+    out.remedialQuiz={status:quiz.status,items:quiz.data?.draft?.items?.length};
+  }
+  // School reports: admin only.
+  const denied=await http('/rest/v1/rpc/generate_school_reports',{token:teacher,method:'POST',body:{}});out.teacherCannotGenerate=denied.status;
+  const gen=await rpc(admin,'generate_school_reports',{});out.reports=gen;
+  const rows=(await http('/rest/v1/school_reports?select=kind,data,generated_by&order=kind',{token:admin})).data;
+  out.reportRows=rows.filter(r=>gen.reports.length).map(r=>({kind:r.kind,rows:r.data.rows.length,by:r.generated_by}));
+  out.teacherSeesReports=(await http('/rest/v1/school_reports?select=id',{token:teacher})).data.length;
+  // Scheduled paths, triggered now exactly as pg_cron does (SQL for reports, pg_net → worker for summaries).
+  const before=(await sql(`select count(*)::int n from public.ai_class_summaries where generated_by='schedule';`))[0].n;
+  out.scheduledReports=(await sql('select private.scheduled_school_reports() as r;'))[0].r.periodEnd;
+  out.dispatched=(await sql('select private.dispatch_weekly_summaries() as d;'))[0].d;
+  let after=before;const t0=Date.now();
+  while(after===before&&Date.now()-t0<90000){await new Promise(r=>setTimeout(r,5000));
+    after=(await sql(`select count(*)::int n from public.ai_class_summaries where generated_by='schedule';`))[0].n;}
+  out.scheduledSummariesCreated=after-before;out.workerSeconds=Math.round((Date.now()-t0)/1000);
+  out.workerRejectsNoSecret=(await http('/functions/v1/automation-worker',{method:'POST',body:{job:'weekly_summaries'}})).status;
+  // Export bucket: admins can store and sign; teachers cannot.
+  const pdf=Buffer.from('%PDF-1.4\n% QA export check\n%%EOF\n');
+  const up=async(token,uid)=>fetch(`${url}/storage/v1/object/school-reports/${uid}/qa-check-${Date.now()}.pdf`,
+    {method:'POST',headers:{apikey:publicKey,Authorization:`Bearer ${token}`,'Content-Type':'application/pdf'},body:pdf});
+  const adminUid=account.staff.find(s=>s.role==='admin').userId,teacherUid=account.staff.find(s=>s.role==='teacher').userId;
+  const adminUp=await up(admin,adminUid);const key=(await adminUp.json()).Key;out.adminUpload=adminUp.status;
+  const signed=await http(`/storage/v1/object/sign/${key}`,{token:admin,method:'POST',body:{expiresIn:600}});
+  out.signedDownload=(await fetch(`${url}/storage/v1${signed.data.signedURL}`)).status;
+  out.teacherUpload=(await up(teacher,teacherUid)).status;
+  out.anonymousRead=(await fetch(`${url}/storage/v1/object/public/${key}`)).status;
+  console.log(JSON.stringify(out,null,2));
+}
+
 const [command,...args]=process.argv.slice(2);
 if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
-  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck}[command];
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck}[command];
   if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
   await run();
 }
