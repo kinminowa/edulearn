@@ -175,17 +175,38 @@ class AiItem {
 
 /// Opens the generator for [classId]. Returns true when a quiz was published
 /// or saved as classwork, so the portal can refresh.
-Future<bool?> showAiQuizDialog(BuildContext context, {required String classId, AiQuizApi? api}) =>
+Future<bool?> showAiQuizDialog(
+  BuildContext context, {
+  required String classId,
+  AiQuizApi? api,
+  String? lessonDraftId,
+  String? lessonTitle,
+}) =>
     showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => AiQuizDialog(classId: classId, api: api ?? const SupabaseAiQuizApi()),
+      builder: (_) => AiQuizDialog(
+        classId: classId,
+        api: api ?? const SupabaseAiQuizApi(),
+        lessonDraftId: lessonDraftId,
+        lessonTitle: lessonTitle,
+      ),
     );
 
 class AiQuizDialog extends StatefulWidget {
-  const AiQuizDialog({super.key, required this.classId, required this.api});
+  const AiQuizDialog({
+    super.key,
+    required this.classId,
+    required this.api,
+    this.lessonDraftId,
+    this.lessonTitle,
+  });
   final String classId;
   final AiQuizApi api;
+
+  /// When set, the quiz is drafted from this AI lesson draft's saved text (no re-upload).
+  final String? lessonDraftId;
+  final String? lessonTitle;
   @override
   State<AiQuizDialog> createState() => _AiQuizDialogState();
 }
@@ -277,6 +298,7 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
 
   String? setupProblem() {
     if (types.isEmpty) return 'Choose at least one question type.';
+    if (widget.lessonDraftId != null) return null;
     return switch (source) {
       _Source.file when file == null => 'Choose a lesson file first.',
       _Source.text when pasted.text.trim().length < 80 => 'Paste at least a paragraph of lesson text.',
@@ -298,7 +320,9 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
         'count': count,
         'types': types.toList(),
         'difficulty': difficulty,
-        'source': switch (source) {
+        'source': widget.lessonDraftId != null
+            ? {'kind': 'lessonDraft', 'draftId': widget.lessonDraftId}
+            : switch (source) {
           _Source.file => {
               'kind': 'file',
               'fileName': file!.name,
@@ -402,6 +426,13 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
           if (error != null) banner(error!, isError: true),
           const Text('The AI writes a draft. You review and edit every item before anything reaches students.'),
           const SizedBox(height: 16),
+          if (widget.lessonDraftId != null)
+            ListTile(
+              leading: const Icon(Icons.menu_book_outlined),
+              title: Text('From lesson: ${widget.lessonTitle ?? 'uploaded lesson'}'),
+              subtitle: const Text('Uses the text already extracted from your upload.'),
+            )
+          else ...[
           if (saved.isNotEmpty) ...[
             Text('Continue a saved draft', style: Theme.of(context).textTheme.titleSmall),
             for (final d in saved.take(5))
@@ -451,6 +482,7 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
                 ),
               ),
           },
+          ],
           const SizedBox(height: 12),
           TextField(
             controller: title,

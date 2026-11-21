@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
 import '../../core/school_time.dart';
 import 'ai_quiz_dialog.dart';
+import 'answer_review_dialog.dart';
+import 'lesson_draft_dialog.dart';
 import 'portal_live_pages.dart';
 import 'portal_pages.dart';
 import 'portal_widgets.dart';
@@ -422,6 +424,28 @@ class _WorkspaceState extends State<_Workspace> {
     final id = classId;
     if (id == null) return;
     final changed = await showAiQuizDialog(context, classId: id);
+    if (changed == true) await refresh();
+  }
+
+  /// One upload gives a reviewed lesson and, if asked, a quiz from the same text.
+  Future<void> smartLesson() async {
+    final id = classId;
+    if (id == null) return;
+    final result = await showLessonDraftDialog(context, classId: id);
+    if (result == null || !mounted) return;
+    if (result.changed) await refresh();
+    final draft = result.quizFromDraftId;
+    if (draft != null && mounted) {
+      final quiz = await showAiQuizDialog(context, classId: id, lessonDraftId: draft, lessonTitle: result.lessonTitle);
+      if (quiz == true) await refresh();
+    }
+  }
+
+  Future<void> answerReviews() async {
+    final id = classId;
+    if (id == null) return;
+    final names = {for (final s in selected('students')) '${s['id']}': '${s['name']}'};
+    final changed = await showAnswerReviewDialog(context, classId: id, studentNames: names);
     if (changed == true) await refresh();
   }
 
@@ -943,6 +967,16 @@ class _WorkspaceState extends State<_Workspace> {
             onPressed: busy || classId == null ? null : uploadLesson,
             icon: const Icon(Icons.upload_file, size: 18),
             label: const Text('Upload PDF / TXT'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy || classId == null ? null : smartLesson,
+            icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+            label: const Text('Smart lesson upload'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy || classId == null ? null : answerReviews,
+            icon: const Icon(Icons.fact_check_outlined, size: 18),
+            label: const Text('AI-checked answers'),
           ),
         ],
       ),

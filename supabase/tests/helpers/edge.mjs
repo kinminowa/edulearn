@@ -26,8 +26,8 @@ export async function loadEdge(name,{env={},client}) {
   globalThis.Deno={env:{get:k=>vars[k]},serve:fn=>{handler=fn;}};
   globalThis.__edgeCreateClient=()=>client();
   await import(pathToFileURL(fileURLToPath(out)).href);
-  const call=async(body,{bearer='Bearer t'}={})=>{
-    const r=await handler(new Request(`https://x.invalid/${name}`,{method:'POST',headers:bearer?{authorization:bearer}:{},body:JSON.stringify(body)}));
+  const call=async(body,{bearer='Bearer t',headers={}}={})=>{
+    const r=await handler(new Request(`https://x.invalid/${name}`,{method:'POST',headers:{...(bearer?{authorization:bearer}:{}),...headers},body:JSON.stringify(body)}));
     return {status:r.status,body:await r.json()};
   };
   return {call,env:vars};

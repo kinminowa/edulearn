@@ -8,6 +8,56 @@ import 'connected_classroom.dart' show classroomDate;
 /// Amber rather than red for "Missing": a reminder, not an alarm, for 9–12 year olds.
 const missingColor = Color(0xFFB45309);
 
+/// "Review what you missed": short explanations for items the learner got
+/// wrong. The server only shares them once the score is visible and no retake
+/// is left. Shows nothing if feedback is unavailable or the request fails, so
+/// it can never get in the way of the turned-in screen.
+class MissedItems extends StatefulWidget {
+  const MissedItems({super.key, required this.workId, this.load});
+  final String workId;
+  final Future<Map<String, dynamic>> Function(String workId)? load;
+  @override
+  State<MissedItems> createState() => _MissedItemsState();
+}
+
+class _MissedItemsState extends State<MissedItems> {
+  List<Map<String, dynamic>> missed = const [];
+  @override
+  void initState() {
+    super.initState();
+    final load = widget.load ??
+        (String id) => FirebaseBackend.call('getActivityFeedback', {'workId': id});
+    load(widget.workId).then((r) {
+      if (!mounted || r['available'] != true) return;
+      setState(() => missed = [
+            for (final m in (r['missed'] as List? ?? const [])) Map<String, dynamic>.from(m as Map),
+          ]);
+    }, onError: (_) {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (missed.isEmpty) return const SizedBox.shrink();
+    return Card(
+      margin: const EdgeInsets.only(top: 16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Review what you missed', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            for (final m in missed) ...[
+              const SizedBox(height: 12),
+              Text('${m['question']}', style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text('${m['explanation']}'),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class ActivityDetail extends StatelessWidget {
   const ActivityDetail({super.key, required this.item});
   final Map<String, dynamic> item;
@@ -508,6 +558,7 @@ class _ActivityState extends State<StudentActivityScreen> {
               padding: const EdgeInsets.all(16),
               child: Text('Teacher feedback: ${data['feedback']}'),
             ),
+          if (data['score'] != null) MissedItems(workId: widget.workId),
           const SizedBox(height: 20),
           OutlinedButton(
             onPressed: () => Navigator.pop(context),

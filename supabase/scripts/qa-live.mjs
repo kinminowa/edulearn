@@ -240,9 +240,52 @@ async function aiCheck() {
   console.log(JSON.stringify(out,null,2));
 }
 
+// Phase 3 acceptance: smart lesson upload, lesson-to-quiz reuse, background AI grading via cron,
+// teacher review queue and student feedback — all through the deployed system.
+async function gradingCheck() {
+  const {makeDocx,LESSON}=await import('../tests/helpers/edge.mjs');
+  const account=await load();const teacher=await staffToken(account,'teacher');
+  const learner={};for(const s of account.students)learner[s.n]=await refresh(s);await save(account);
+  const ai=body=>http('/functions/v1/ai-api',{token:teacher,method:'POST',body});
+  const out={};
+  const lesson=await ai({action:'draftLesson',classId:account.classId,source:{kind:'file',fileName:'Mga Isla ng Pilipinas.docx',
+    contentType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',base64:makeDocx(LESSON.split('\n')).toString('base64')}});
+  assert.equal(lesson.status,200,JSON.stringify(lesson.data));
+  const d=lesson.data.draft;out.lessonDraft={title:d.draft.title,sections:d.draft.sections.length,objectives:d.draft.objectives.length,keyTerms:d.draft.keyTerms.length};
+  const quiz=await ai({action:'generateQuiz',count:5,types:['multipleChoice','identification'],difficulty:'easy',source:{kind:'lessonDraft',draftId:d.id}});
+  assert.equal(quiz.status,200,JSON.stringify(quiz.data));out.quizFromLesson={items:quiz.data.draft.items.length,source:quiz.data.draft.source.kind};
+  const pub=await rpc(teacher,'publish_ai_lesson',{draft_id:d.id,lesson:d.draft,status:'published'});
+  const room=await rpc(learner[2],'get_student_classroom',{});
+  out.learnerSeesLesson=room.materials.some(m=>m.id===pub.lessonId);assert.ok(out.learnerSeesLesson);
+  // A quiz with an identification item and an explanation per item.
+  const work=(await rpc(teacher,'save_classwork',{class_id:account.classId,title:`QA grading ${Date.now()}`,type:'quiz',status:'published',config:{},
+    questions:[{id:'q1',text:'Who is the national hero of the Philippines?',type:'shortAnswer',answer:'José Rizal',acceptable:['Rizal'],points:3,
+      explanation:'José Rizal is the national hero.'},
+      {id:'q2',text:'What is the capital city?',type:'multipleChoice',choices:['Cebu','Manila','Davao'],correctIndex:1,points:1,explanation:'Manila is the capital.'}]})).workId;
+  const take=async(n,text,choice)=>{await rpc(learner[n],'begin_student_activity',{work_id:work});
+    return rpc(learner[n],'submit_student_activity',{work_id:work,answers:[text,choice],text_response:''});};
+  const scores={};
+  scores.variant=(await take(3,'Rizal',1)).score;   // accepted variant → credited at once
+  scores.close=(await take(2,'Jose Rizal',1)).score; // queued → AI (cron) accepts
+  scores.unsure=(await take(1,'Jos Rizl',0)).score;  // queued → low confidence → teacher
+  out.instantScores=scores;
+  const reviews=async()=>(await http(`/rest/v1/answer_reviews?work_id=eq.${work}&select=id,response,status,confidence,credited`,{token:teacher})).data;
+  const started=Date.now();let rows=await reviews();
+  while(rows.some(r=>r.status==='queued')&&Date.now()-started<150000){await new Promise(r=>setTimeout(r,5000));rows=await reviews();}
+  out.cronSeconds=Math.round((Date.now()-started)/1000);
+  out.reviews=rows.map(r=>({response:r.response,status:r.status,confidence:r.confidence,credited:r.credited}));
+  const unsure=rows.find(r=>r.response==='Jos Rizl');
+  if(unsure?.status==='needs_review')out.teacherAccept=await rpc(teacher,'resolve_answer_review',{review_id:unsure.id,accept:true});
+  const sub=async n=>(await http(`/rest/v1/submissions?work_id=eq.${work}&select=score,max_score,student_id`,{token:teacher})).data
+    .find(s=>s.student_id===account.students.find(x=>x.n===n).studentId);
+  out.finalScores={variant:(await sub(3)).score,close:(await sub(2)).score,unsure:(await sub(1)).score,max:(await sub(1)).max_score};
+  out.learner1Feedback=await rpc(learner[1],'get_activity_feedback',{work_id:work});
+  console.log(JSON.stringify(out,null,2));
+}
+
 const [command,...args]=process.argv.slice(2);
 if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
-  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck}[command];
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck}[command];
   if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
   await run();
 }

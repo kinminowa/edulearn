@@ -424,3 +424,8 @@ verify_jwt = false
 # only server-side; provider keys are Edge Function secrets (see ai.env.example).
 [functions.ai-api]
 verify_jwt = false
+
+# Background AI checking of identification answers. Called by pg_cron/pg_net with the
+# EDULEARN_AUTOMATION_SECRET header (see private.automation_dispatch), not a user JWT.
+[functions.grading-worker]
+verify_jwt = false
