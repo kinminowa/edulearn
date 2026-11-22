@@ -72,14 +72,23 @@ void main() {
       shouldPoll: () => visible,
       resumed: resumed.stream,
     ).listen((_) {});
+    // Waits for a condition instead of fixed delays, so a busy machine cannot fail the test.
+    Future<void> until(bool Function() done) async {
+      final deadline = DateTime.now().add(const Duration(seconds: 10));
+      while (!done() && DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+    }
+    await until(() => calls >= 1);
     await Future<void>.delayed(const Duration(milliseconds: 150));
     expect(calls, 1, reason: 'only the initial read while hidden');
+    resumed.add(null); // still hidden, so only the resume signal can cause this read
+    await until(() => calls >= 2);
+    await Future<void>.delayed(const Duration(milliseconds: 60));
+    expect(calls, 2, reason: 'resume refreshes once; polling stays paused while hidden');
     visible = true;
-    resumed.add(null);
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-    expect(calls, greaterThanOrEqualTo(2), reason: 'resume refreshes at once');
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    expect(calls, greaterThan(3), reason: 'polling resumes while visible');
+    await until(() => calls >= 4);
+    expect(calls, greaterThanOrEqualTo(4), reason: 'polling resumes while visible');
     await sub.cancel();
     await resumed.close();
   });

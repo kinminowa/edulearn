@@ -40,7 +40,7 @@ Step 'teacher-portal functions' 'firebase/functions' { npm test }
 Step 'edulearn functions' 'apps/student_app/firebase/functions' { npm test }
 Step 'edulearn typecheck' 'apps/student_app/firebase/functions' { npm run typecheck }
 Step 'Firebase dependency compatibility' '.' { node --test tools/test-firebase-dependencies.cjs }
-Step 'release manifest validation' '.' { node --test tools/release-version.test.mjs tools/release-evidence.test.mjs tools/fingerprint-portal.test.mjs }
+Step 'release manifest validation' '.' { node --test tools/release-version.test.mjs tools/release-evidence.test.mjs tools/fingerprint-portal.test.mjs tools/portal-sign-in.test.mjs }
 Step 'firestore rules' 'apps/student_app/firebase/functions' { npm run test:rules }
 
 if ($Integration) {

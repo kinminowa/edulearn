@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {releaseTag} from './release-version.mjs';
 import {createHash} from 'node:crypto';
+import {checkPortalSignIn,readAccounts} from './portal-sign-in.mjs';
 const site='https://edulearn-students-6f82.web.app';
 const checks=[];
 const liveBundles={};
@@ -44,6 +45,17 @@ for(const app of ['', '/teacher/','/admin/']){
   }else{assert.ok(html.includes('Download Android app'));}
   checks.push({page:app||'/',http:response.status});
 }
+// Hashes cannot show that a portal starts (a build missing its asset manifests passed every
+// hash check with a blank page), so open both portals in Chrome and sign in with the labelled
+// production demo accounts. Signing in only reads; nothing is created or changed.
+const accounts=await readAccounts();
+assert.equal(accounts.project,'lxehcxtccgjlhzovsuzz','The sign-in accounts file is not for the production project');
+const signIn=await checkPortalSignIn({accounts,sites:[
+  {name:'teacher',role:'teacher',url:site+'/teacher/'},
+  {name:'admin',role:'admin',url:site+'/admin/'},
+]});
+checks.push({portalSignIn:signIn});
+for(const result of signIn)assert.equal(result.status,'PASS',result.error);
 const manifestResponse=await fetch(site+'/release.json');assert.equal(manifestResponse.status,200);
 manifest=await manifestResponse.json();
 const tag=releaseTag(manifest.version);
