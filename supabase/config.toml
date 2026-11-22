@@ -419,3 +419,18 @@ enabled = true
 # Called by pg_cron/pg_net with a shared dispatch secret, not a user JWT.
 [functions.notify-email]
 verify_jwt = false
+
+# Teacher AI drafting. Validates the user JWT itself (like lesson-api) and calls the model
+# only server-side; provider keys are Edge Function secrets (see ai.env.example).
+[functions.ai-api]
+verify_jwt = false
+
+# Background AI checking of identification answers. Called by pg_cron/pg_net with the
+# EDULEARN_AUTOMATION_SECRET header (see private.automation_dispatch), not a user JWT.
+[functions.grading-worker]
+verify_jwt = false
+
+# Weekly AI class summaries. Called by pg_cron/pg_net with the EDULEARN_AUTOMATION_SECRET
+# header (see private.automation_dispatch), not a user JWT.
+[functions.automation-worker]
+verify_jwt = false

@@ -16,8 +16,9 @@ Future<PickedImage?> pickImageFile() async {
 }
 
 /// #2 for the signed-in teacher.
-Widget teacherProfileCard(String displayName) => StaffProfileCard(
+Widget teacherProfileCard(String displayName, {VoidCallback? onChanged}) => StaffProfileCard(
   displayName: displayName,
+  onChanged: onChanged,
   load: EdulearnMedia.myProfile,
   saveBio: EdulearnMedia.saveMyBio,
   uploadPhoto: EdulearnMedia.setStaffPhoto,

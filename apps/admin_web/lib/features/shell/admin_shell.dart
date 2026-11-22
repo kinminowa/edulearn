@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../common/media.dart' show staffPhotoUrl;
 import '../../providers/admin_providers.dart';
 import '../../providers/core_providers.dart';
 import 'top_bar.dart';
@@ -139,9 +140,10 @@ class AdminSidebar extends ConsumerWidget {
                       ? MainAxisAlignment.center
                       : MainAxisAlignment.start,
                   children: [
-                    InitialsAvatar(
+                    StaffAvatar(
                       initials: admin?.initials ?? 'A',
-                      tone: Tone.amber,
+                      photoPath: admin?.photoPath,
+                      resolve: staffPhotoUrl,
                       size: 38,
                     ),
                     if (!compact) ...[
@@ -214,10 +216,15 @@ class _NavTile extends StatelessWidget {
     );
     // Its own semantics node, so "selected" and the tap belong to this item rather than
     // to the surrounding navigation region.
+    // An explicit label: without it screen readers (and Flutter web's accessibility tree)
+    // announced the items as unnamed buttons.
     final tile = Semantics(
       container: true,
       selected: selected,
       button: true,
+      label: badge > 0 ? '${section.label}, $badge pending' : section.label,
+      excludeSemantics: true,
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Material(

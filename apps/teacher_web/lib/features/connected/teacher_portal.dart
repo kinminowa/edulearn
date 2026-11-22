@@ -9,6 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncValue;
 
 import '../../core/school_time.dart';
+import 'ai_quiz_dialog.dart';
+import 'answer_review_dialog.dart';
+import 'class_insights_panel.dart';
+import 'lesson_draft_dialog.dart';
 import 'portal_live_pages.dart';
 import 'portal_pages.dart';
 import 'portal_widgets.dart';
@@ -68,8 +72,9 @@ class _WorkspaceState extends State<_Workspace> {
   int page = 0, generation = 0;
   bool loading = true, busy = false, refreshing = false, recovery = false;
   Timer? poll;
+  bool refreshPending = false;
   StreamSubscription<dynamic>? auth;
-  StreamSubscription<void>? updates;
+  StreamSubscription<void>? updates, resumed;
   // Same order as the design canvas sidebar. Indexes are used below.
   static const pages = [
     'Dashboard', // 0
@@ -116,14 +121,18 @@ class _WorkspaceState extends State<_Workspace> {
     });
     refresh();
     openRecoveryLink();
-    poll = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (EdulearnBackend.account != null && !busy && !refreshing) refresh();
+    // Safety-net poll for missed realtime events; paused while the tab is hidden, with an
+    // immediate catch-up refresh when it becomes visible again.
+    poll = Timer.periodic(const Duration(seconds: 5), (_) {
+      if (EdulearnBackend.account != null && !busy && !refreshing && EdulearnBackend.appVisible) refresh();
     });
+    resumed = EdulearnBackend.resumed.listen((_) => refresh());
   }
 
   @override
   void dispose() {
     poll?.cancel();
+    resumed?.cancel();
     auth?.cancel();
     updates?.cancel();
     email.dispose();
@@ -140,7 +149,11 @@ class _WorkspaceState extends State<_Workspace> {
       ? 'Check your email and password, then try again.'
       : 'Could not complete the request. Please check your connection and try again.';
   Future<void> refresh() async {
-    if (refreshing) return;
+    if (!mounted) return;
+    if (refreshing) {
+      refreshPending = true;
+      return;
+    }
     final user = EdulearnBackend.account;
     if (user == null) {
       updates?.cancel();
@@ -199,6 +212,10 @@ class _WorkspaceState extends State<_Workspace> {
       }
     } finally {
       refreshing = false;
+      if (refreshPending && mounted) {
+        refreshPending = false;
+        unawaited(refresh());
+      }
     }
   }
 
@@ -405,6 +422,46 @@ class _WorkspaceState extends State<_Workspace> {
         if (work != null) 'work_id': work['id'],
       });
     });
+  }
+
+  /// AI drafts, teacher approves: nothing is published until the teacher
+  /// presses Publish inside the review dialog.
+  Future<void> aiQuiz() async {
+    final id = classId;
+    if (id == null) return;
+    final changed = await showAiQuizDialog(context, classId: id);
+    if (changed == true) await refresh();
+  }
+
+  /// One upload gives a reviewed lesson and, if asked, a quiz from the same text.
+  Future<void> smartLesson() async {
+    final id = classId;
+    if (id == null) return;
+    final result = await showLessonDraftDialog(context, classId: id);
+    if (result == null || !mounted) return;
+    if (result.changed) await refresh();
+    final draft = result.quizFromDraftId;
+    if (draft != null && mounted) {
+      final quiz = await showAiQuizDialog(context, classId: id, lessonDraftId: draft, lessonTitle: result.lessonTitle);
+      if (quiz == true) await refresh();
+    }
+  }
+
+  /// "Generate remedial quiz on weak topics": the usual AI draft → review →
+  /// publish flow, pre-filled with the class's weak topics and missed items.
+  Future<void> remedialQuiz(String text, String title) async {
+    final id = classId;
+    if (id == null) return;
+    final changed = await showAiQuizDialog(context, classId: id, presetText: text, presetTitle: title);
+    if (changed == true) await refresh();
+  }
+
+  Future<void> answerReviews() async {
+    final id = classId;
+    if (id == null) return;
+    final names = {for (final s in selected('students')) '${s['id']}': '${s['name']}'};
+    final changed = await showAnswerReviewDialog(context, classId: id, studentNames: names);
+    if (changed == true) await refresh();
   }
 
   Future<void> reopen(Map<String, dynamic> work) async {
@@ -905,6 +962,11 @@ class _WorkspaceState extends State<_Workspace> {
             icon: const Icon(Icons.quiz_outlined, size: 18),
             label: const Text('Create quiz'),
           ),
+          FilledButton.tonalIcon(
+            onPressed: busy || classId == null ? null : aiQuiz,
+            icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+            label: const Text('Generate quiz with AI'),
+          ),
           OutlinedButton(
             onPressed: busy || classId == null
                 ? null
@@ -920,6 +982,16 @@ class _WorkspaceState extends State<_Workspace> {
             onPressed: busy || classId == null ? null : uploadLesson,
             icon: const Icon(Icons.upload_file, size: 18),
             label: const Text('Upload PDF / TXT'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy || classId == null ? null : smartLesson,
+            icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+            label: const Text('Smart lesson upload'),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy || classId == null ? null : answerReviews,
+            icon: const Icon(Icons.fact_check_outlined, size: 18),
+            label: const Text('AI-checked answers'),
           ),
         ],
       ),
@@ -1069,6 +1141,7 @@ class _WorkspaceState extends State<_Workspace> {
         icons: icons,
         current: page,
         teacherName: name,
+        photoPath: data!['profile']['photo_path'] as String?,
         badges: {
           5: selected(
             'submissions',
@@ -1178,11 +1251,23 @@ class _WorkspaceState extends State<_Workspace> {
         submissions: selected('submissions'),
       ),
       7 => students(),
-      8 => AnalyticsPage(
-        students: selected('students'),
-        classwork: selected('classwork'),
-        submissions: selected('submissions'),
-        onNavigate: (i) => setState(() => page = i),
+      8 => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (classId != null)
+            ClassInsightsPanel(
+              key: ValueKey('insights-$classId'),
+              classId: classId!,
+              onRemedialQuiz: (text, title) => remedialQuiz(text, title),
+            ),
+          const SizedBox(height: 20),
+          AnalyticsPage(
+            students: selected('students'),
+            classwork: selected('classwork'),
+            submissions: selected('submissions'),
+            onNavigate: (i) => setState(() => page = i),
+          ),
+        ],
       ),
       9 => AttendancePage(
         key: ValueKey('attendance-$classId'),
@@ -1197,6 +1282,11 @@ class _WorkspaceState extends State<_Workspace> {
           'target_day': day,
           'records': records,
         }),
+        confirmAll: (day) async => ((await EdulearnBackend.rpc('confirm_attendance', {
+          'target_class': classId,
+          'target_day': day,
+        }))['confirmed'] as num).toInt(),
+        revision: data,
       ),
       10 => RewardsPage(students: selected('students')),
       11 => RemindersPage(
@@ -1238,6 +1328,7 @@ class _WorkspaceState extends State<_Workspace> {
         displayName: name,
         email: EdulearnBackend.account?.email,
         busy: busy,
+        onProfileChanged: refresh,
         onSignOut: () => EdulearnBackend.client.auth.signOut(),
         onChangePassword: (password) async {
           var ok = false;
@@ -1334,8 +1425,13 @@ class _Sidebar extends StatelessWidget {
     required this.teacherName,
     required this.onSelect,
     required this.onSignOut,
+    this.photoPath,
     this.badges = const {},
   });
+
+  /// Profile photo path from the live workspace data; the avatar re-resolves it
+  /// whenever it changes, so a new photo appears without reloading.
+  final String? photoPath;
   final List<String> pages;
   final List<IconData> icons;
   final int current;
@@ -1375,22 +1471,11 @@ class _Sidebar extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
           child: Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.background,
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  initialsOf(teacherName),
-                  style: const TextStyle(
-                    color: AppColors.sidebar,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              StaffAvatar(
+                initials: initialsOf(teacherName),
+                photoPath: photoPath,
+                resolve: (path) => EdulearnMedia.viewUrl('staff-media', path),
+                size: 36,
               ),
               const SizedBox(width: 10),
               Expanded(

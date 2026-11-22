@@ -561,7 +561,7 @@ test('attendance is owner-only, roster-checked, never in the future, and upserts
   await asUser('teacher',()=>rpc('save_attendance',[classroomClass,today,[{studentId:classroomStudent,status:'present',remark:''}]]));
   const sheet=await asUser('teacher',()=>rpc('attendance_sheet',[classroomClass,today]));
   const row=sheet.students.find(s=>s.id===classroomStudent);
-  assert.equal(row.status,'present');assert.equal(row.remark,'');assert.equal(row.week.length,5);
+  assert.equal(row.status,'present');assert.equal(row.remark,'');assert.equal(row.week.length,7,'Monday–Sunday: quests (and attendance) happen every day');
   assert.equal(row.activeThatDay,true,'lesson reads and submissions today count as app activity');
   assert.ok(sheet.savedAt);
   assert.equal((await query('select count(*)::int as n from public.attendance where student_id=$1',[classroomStudent]))[0].n,1);

@@ -25,18 +25,40 @@ ClassRoom classFromSupabase(Map<String, dynamic> row) => ClassRoom(
   studentCount: row['student_count'] as int? ?? 0,
 );
 
-Student studentFromSupabase(Map<String, dynamic> row) => Student(
-  id: row['id'] as String,
-  name: row['name'] as String,
-  classId: row['class_id'] as String,
-  studentNumber: row['student_number'] as String,
-  gradeLevel: (row['classes'] as Map?)?['grade_level'] as int? ?? 0,
-);
+Student studentFromSupabase(Map<String, dynamic> row) {
+  final progress = row['student_progress'] as Map?;
+  final summary = progress?['summary'] as Map? ?? const {};
+  int number(String key) => (summary[key] as num?)?.toInt() ?? 0;
+  final total = number('totalDays'), completed = number('completedDays');
+  // Only teacher-confirmed attendance is final; pending quest marks are counted separately.
+  final attendance = [for (final a in (row['attendance'] as List? ?? const [])) a as Map];
+  final confirmed = attendance.where((a) => a['confirmed'] != false).toList();
+  int countOf(String status) => confirmed.where((a) => a['status'] == status).length;
+  return Student(
+    id: row['id'] as String,
+    name: row['name'] as String,
+    classId: row['class_id'] as String,
+    studentNumber: row['student_number'] as String,
+    gradeLevel: (row['classes'] as Map?)?['grade_level'] as int? ?? 0,
+    questProgress: total > 0 ? (completed / total).clamp(0.0, 1.0) : 0,
+    xp: number('xp'),
+    coins: number('coins'),
+    collectibles: number('collectibles'),
+    completedDays: completed,
+    totalDays: total,
+    lastActiveAt: DateTime.tryParse(progress?['updated_at'] as String? ?? ''),
+    attendanceRate: confirmed.isEmpty ? null : (countOf('present') + countOf('late')) / confirmed.length,
+    absences: countOf('absent'),
+    lateCount: countOf('late'),
+    pendingAttendance: attendance.length - confirmed.length,
+  );
+}
 
 AdminUser adminFromSupabase(Map<String, dynamic> row) => AdminUser(
   uid: row['user_id'] as String,
   displayName: row['display_name'] as String,
   email: row['email'] as String? ?? '',
+  photoPath: row['photo_path'] as String?,
 );
 
 ClassRequest classRequestFromSupabase(Map<String, dynamic> row) => ClassRequest(

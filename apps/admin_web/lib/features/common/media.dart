@@ -2,6 +2,9 @@ import 'package:edulearn_backend/edulearn_backend.dart';
 import 'package:edulearn_ui/edulearn_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../providers/admin_providers.dart';
 
 /// Opens the file chooser for a JPG, PNG or WebP image.
 Future<PickedImage?> pickImageFile() async {
@@ -23,12 +26,17 @@ String? _signedInEmail() {
   }
 }
 
-/// #2 for the signed-in administrator (their own profile only).
-class AdminProfileCard extends StatelessWidget {
+/// Signed URL for a staff photo; null when there is none or it cannot be read.
+Future<String?> staffPhotoUrl(String? path) => EdulearnMedia.viewUrl('staff-media', path);
+
+/// #2 for the signed-in administrator (their own profile only). Saving refreshes
+/// the admin profile stream at once, so the header and sidebar show the change.
+class AdminProfileCard extends ConsumerWidget {
   const AdminProfileCard({super.key});
   @override
-  Widget build(BuildContext context) => StaffProfileCard(
-    displayName: _signedInEmail() ?? 'Administrator',
+  Widget build(BuildContext context, WidgetRef ref) => StaffProfileCard(
+    displayName: ref.watch(currentAdminProvider)?.displayName ?? _signedInEmail() ?? 'Administrator',
+    onChanged: () => ref.invalidate(adminsProvider),
     load: EdulearnMedia.myProfile,
     saveBio: EdulearnMedia.saveMyBio,
     uploadPhoto: EdulearnMedia.setStaffPhoto,

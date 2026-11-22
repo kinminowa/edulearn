@@ -81,6 +81,12 @@ class _Stats extends ConsumerWidget {
     return ResponsiveGrid(
       children: [
         StatCard(
+          icon: Icons.stars_rounded, tone: Tone.amber, label: 'Game XP',
+          value: students.whenData((list) => '${list.where((s) => activeIds.contains(s.classId)).fold<int>(0, (n, s) => n + s.xp)}'),
+          caption: 'Live student progress',
+          onTap: () => context.go(AdminRoutes.students()),
+        ),
+        StatCard(
           icon: Icons.badge_outlined,
           tone: Tone.green,
           label: 'Teachers',

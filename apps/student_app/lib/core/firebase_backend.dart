@@ -140,6 +140,11 @@ class FirebaseBackend {
             'text_response': data['textResponse'] ?? '',
           },
         ),
+        // Explanations for missed items, once no retake remains (server decides).
+        'getActivityFeedback' => (
+          'get_activity_feedback',
+          <String, dynamic>{'work_id': data['workId']},
+        ),
         'recordLessonRead' => (
           'record_lesson_read',
           <String, dynamic>{'lesson_id': data['lessonId']},

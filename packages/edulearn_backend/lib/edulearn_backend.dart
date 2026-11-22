@@ -1,5 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
+import 'live_query.dart';
+export 'live_query.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 export 'package:supabase_flutter/supabase_flutter.dart'
@@ -8,7 +11,8 @@ export 'package:supabase_flutter/supabase_flutter.dart'
         PostgrestException,
         AuthChangeEvent,
         SignOutScope,
-        FunctionException;
+        FunctionException,
+        FileOptions;
 
 class BackendAccount {
   const BackendAccount({required this.uid, this.email, this.displayName});
@@ -107,6 +111,28 @@ void validateClientConfiguration(String url, String key) {
 }
 
 class EdulearnBackend {
+  /// True while the app is in the foreground (browser tab visible). Safety-net polls pause
+  /// when it is hidden, so background tabs do not keep querying the database.
+  static bool get appVisible {
+    try {
+      final state = WidgetsBinding.instance.lifecycleState;
+      return state == null || state == AppLifecycleState.resumed;
+    } catch (_) {
+      return true; // no binding (pure Dart tests)
+    }
+  }
+
+  static final StreamController<void> _resumed = StreamController<void>.broadcast();
+  static AppLifecycleListener? _lifecycle;
+
+  /// Fires when the app becomes visible again, so live views catch up at once.
+  static Stream<void> get resumed {
+    try {
+      _lifecycle ??= AppLifecycleListener(onResume: () => _resumed.add(null));
+    } catch (_) {}
+    return _resumed.stream;
+  }
+
   EdulearnBackend._();
   static const enabled = String.fromEnvironment('BACKEND') == 'supabase';
   static Future<void>? _initialization;
@@ -169,7 +195,10 @@ class EdulearnBackend {
   /// not be used (expired, already used, or a same-browser-only link opened
   /// on another device).
   static Future<bool?> completeRecoveryLink(Uri page) async {
-    switch (recoveryLinkKind(page, hasSession: client.auth.currentSession != null)) {
+    switch (recoveryLinkKind(
+      page,
+      hasSession: client.auth.currentSession != null,
+    )) {
       case RecoveryLinkKind.none:
         return null;
       case RecoveryLinkKind.failed:
@@ -327,16 +356,19 @@ class EdulearnBackend {
     return data;
   }
 
-  /// A polling stream rechecks authorization on each request. Realtime is enabled
-  /// separately only after hosted RLS tests; no unauthorised local cache is emitted.
+  /// Realtime invalidates authorized reads; polling recovers missed events.
   static Stream<List<Map<String, dynamic>>> watch(
     String table, {
     String? column,
     Object? equals,
     String order = 'created_at',
     String select = '*',
-  }) async* {
-    while (true) {
+    List<String> dependencies = const [],
+  }) => liveQuery(
+    changes: changes([table, ...dependencies]),
+    shouldPoll: () => appVisible,
+    resumed: resumed,
+    fetch: () async {
       final rows = <Map<String, dynamic>>[];
       for (var offset = 0; ; offset += 1000) {
         var request = client.from(table).select(select);
@@ -347,10 +379,9 @@ class EdulearnBackend {
         rows.addAll(page);
         if (page.length < 1000) break;
       }
-      yield rows;
-      await Future<void>.delayed(const Duration(seconds: 5));
-    }
-  }
+      return rows;
+    },
+  );
 }
 
 /// The absolute portal URL a reset link should open, on the same origin.
@@ -383,7 +414,8 @@ enum RecoveryLinkKind { none, tokenHash, failed }
 /// Supabase reports expired or used links with `error_code` in the fragment.
 RecoveryLinkKind recoveryLinkKind(Uri page, {required bool hasSession}) {
   final query = page.queryParameters;
-  if (page.fragment.contains('error_code=') || query.containsKey('error_code')) {
+  if (page.fragment.contains('error_code=') ||
+      query.containsKey('error_code')) {
     return RecoveryLinkKind.failed;
   }
   if (query['type'] == 'recovery' && (query['token_hash'] ?? '').isNotEmpty) {
@@ -403,8 +435,7 @@ bool recoveryLinkNeedsStartupGate(Uri page, {required bool hasSession}) =>
 bool recoverySessionSwitchCanContinue({
   required bool hadPersistedSession,
   required bool localSignOutSucceeded,
-}) =>
-    !hadPersistedSession || localSignOutSucceeded;
+}) => !hadPersistedSession || localSignOutSucceeded;
 
 /// Shown when a reset link cannot be used, instead of a silent sign-in page.
 const recoveryLinkFailedMessage =

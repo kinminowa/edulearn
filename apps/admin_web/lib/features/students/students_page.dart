@@ -105,6 +105,7 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
               TableCol('Class', flex: 16),
               TableCol('Teacher', flex: 15),
               TableCol('Quest Completion', flex: 14),
+              TableCol('XP / Rewards', flex: 15),
               TableCol('Avg Score', flex: 9),
               TableCol('Attendance', flex: 9),
               TableCol('Status', flex: 13),
@@ -119,8 +120,14 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
                 Text(teacherById[c?.teacherId]?.displayName ?? '—',
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.meta),
                 RateCell(s.questProgress),
+                Text('${s.xp} XP / ${s.coins} coins / ${s.collectibles} collectibles', style: AppText.meta),
                 Text(percent(s.averageScore), style: AppText.body),
-                Text(percent(s.attendanceRate), style: AppText.body),
+                Text(
+                  s.pendingAttendance > 0
+                      ? '${percent(s.attendanceRate)} · ${s.pendingAttendance} pending'
+                      : percent(s.attendanceRate),
+                  style: AppText.body,
+                ),
                 Pill(standing.label, tone: standing.tone, icon: standing.icon),
                 _StudentActions(student: s),
               ];
@@ -131,8 +138,8 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
                 PersonCell(name: s.name, subtitle: '${s.numberLabel} · ${classById[s.classId]?.name ?? ''}'),
                 const SizedBox(height: 6),
                 Text(
-                  'Quests ${percent(s.questProgress)} · Avg ${percent(s.averageScore)} · '
-                  'Attendance ${percent(s.attendanceRate)} · Missing ${s.missingCount}',
+                  '${s.xp} XP / ${s.coins} coins / ${s.collectibles} collectibles / Quests ${percent(s.questProgress)} · Avg ${percent(s.averageScore)} · '
+                  'Attendance ${percent(s.attendanceRate)}${s.pendingAttendance > 0 ? ' (${s.pendingAttendance} pending)' : ''} · Missing ${s.missingCount}',
                   style: AppText.meta,
                 ),
                 Align(alignment: Alignment.centerRight, child: _StudentActions(student: s)),

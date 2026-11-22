@@ -40,4 +40,8 @@ supabase/.branches/
 supabase/.env
 supabase/.env.*
 supabase/client.local.json
+supabase/client.*.local.json
 supabase/functions/_shared/engine.mjs
+
+# Local QA release builds of the dashboards (tools/serve-local.cjs)
+build-qa/

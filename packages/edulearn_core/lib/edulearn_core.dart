@@ -34,6 +34,7 @@ export 'src/models/teacher.dart';
 export 'src/models/teacher_preferences.dart';
 export 'src/reports/analytics_math.dart';
 export 'src/reports/report_exporter.dart';
+export 'src/reports/report_files.dart';
 export 'src/reports/report_math.dart';
 export 'src/rewards/rewards_math.dart';
 export 'src/stream/post_format.dart';
