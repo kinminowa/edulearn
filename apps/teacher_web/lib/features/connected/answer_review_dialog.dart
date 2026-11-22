@@ -120,7 +120,9 @@ class _AnswerReviewDialogState extends State<AnswerReviewDialog> {
     final waiting = rows.where((r) => r['status'] == 'needs_review').toList();
     final queued = rows.where((r) => r['status'] == 'queued').length;
     final decided = rows.where((r) => !['needs_review', 'queued'].contains(r['status'])).toList();
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     return AlertDialog(
+      insetPadding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 40, vertical: 24),
       title: const Text('AI-checked answers'),
       content: SizedBox(
         width: 820,
@@ -133,13 +135,11 @@ class _AnswerReviewDialogState extends State<AnswerReviewDialog> {
                   children: [
                     if (error != null) Text(error!, style: TextStyle(color: Colors.red.shade800)),
                     if (notice != null) Text(notice!),
-                    Row(children: [
-                      Expanded(
-                        child: Text(
-                          'Identification answers that do not match the key are checked by AI. '
-                          'Confident results are applied automatically; you decide the rest.',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
+                    Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      Text(
+                        'Identification answers that do not match the key are checked by AI. '
+                        'Confident results are applied automatically; you decide the rest.',
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                       FilledButton.tonalIcon(
                         onPressed: busy

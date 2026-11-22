@@ -140,10 +140,9 @@ class _ClassInsightsPanelState extends State<ClassInsightsPanel> {
         child: loading
             ? const Center(child: CircularProgressIndicator())
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
+                Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   const Icon(Icons.insights_outlined),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text('Class insights', style: textTheme.titleMedium)),
+                  Text('Class insights', style: textTheme.titleMedium),
                   TextButton.icon(onPressed: busy ? null : () => act(load), icon: const Icon(Icons.refresh), label: const Text('Refresh insights')),
                 ]),
                 if (error != null) Text(error!, style: TextStyle(color: Colors.red.shade800)),
@@ -195,13 +194,11 @@ class _ClassInsightsPanelState extends State<ClassInsightsPanel> {
                 ],
                 if (insight != null) ...[
                   const Divider(height: 32),
-                  Row(children: [
-                    Expanded(
-                      child: Text(
-                        'Weekly summary · ${summary!['status'] == 'approved' ? 'approved' : 'draft for your review'}'
-                        '${summary!['generated_by'] == 'schedule' ? ' (made automatically on Monday)' : ''}',
-                        style: textTheme.titleSmall,
-                      ),
+                  Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    Text(
+                      'Weekly summary · ${summary!['status'] == 'approved' ? 'approved' : 'draft for your review'}'
+                      '${summary!['generated_by'] == 'schedule' ? ' (made automatically on Monday)' : ''}',
+                      style: textTheme.titleSmall,
                     ),
                     if (summary!['status'] == 'draft') ...[
                       TextButton(

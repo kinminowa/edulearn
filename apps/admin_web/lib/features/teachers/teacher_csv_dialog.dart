@@ -88,7 +88,9 @@ class _TeacherCsvDialogState extends ConsumerState<TeacherCsvDialog> {
     final ready = rows.where((r) => r.ok).length;
     final failed = results.values.where((r) => r.$1 == _RowState.failed).length;
     final created = results.values.where((r) => r.$1 == _RowState.created || r.$1 == _RowState.emailFailed).length;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     return AlertDialog(
+      insetPadding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 40, vertical: 24),
       title: const Text('Import teachers from CSV'),
       content: SizedBox(
         width: 720,
@@ -99,9 +101,8 @@ class _TeacherCsvDialogState extends ConsumerState<TeacherCsvDialog> {
             children: [
               const Text('Columns: name, email (header row optional). Each teacher receives an email to set their own password.'),
               const SizedBox(height: 12),
-              Row(children: [
+              Wrap(spacing: 12, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 OutlinedButton.icon(onPressed: importing ? null : pick, icon: const Icon(Icons.upload_file), label: const Text('Choose CSV file')),
-                const SizedBox(width: 12),
                 const Text('or paste below'),
               ]),
               const SizedBox(height: 8),

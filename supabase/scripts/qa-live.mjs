@@ -401,9 +401,40 @@ async function attendancePlay() {
   console.log(JSON.stringify({learner:s.name,today,completedDaysBefore:before}));
 }
 
+// Audit probe: every new RPC, table and function refuses callers without the right role.
+async function probe() {
+  const account=await load();const teacher=await staffToken(account,'teacher');
+  const s=account.students.find(x=>x.n===1);const student=await refresh(s);await save(account);
+  const cls=account.classId,fake='00000000-0000-4000-8000-000000000001';
+  const results=[];
+  const check=async(label,res,ok)=>{const pass=ok(res);results.push({label,status:res.status,pass});};
+  const denied=r=>r.status>=400||(Array.isArray(r.data)&&r.data.length===0)||r.data?.error;
+  const rpcAs=(token,name,body)=>http(`/rest/v1/rpc/${name}`,{token,method:'POST',body});
+  const fns=(token,name,body,headers)=>http(`/functions/v1/${name}`,{token,method:'POST',body});
+  for(const [who,token] of [['anonymous',null],['student',student]]){
+    for(const [name,body] of [['class_insights',{class_id:cls,inactive_days:7}],['attendance_sheet',{target_class:cls,target_day:'2026-11-22'}],
+      ['confirm_attendance',{target_class:cls,target_day:'2026-11-22'}],['generate_school_reports',{}],['publish_ai_quiz',{draft_id:fake,title:'x',items:[],status:'published',config:{}}],
+      ['resolve_answer_review',{review_id:fake,accept:true}],['decide_class_summary',{summary_id:fake,approve:true}],
+      ['server_ai_reserve',{actor:fake,usage_kind:'quiz',per_user:999,per_school:999}],['server_claim_answer_reviews',{max_count:20}],['server_class_insights',{class_id:cls}]])
+      await check(`${who} → rpc ${name}`,await rpcAs(token,name,body),denied);
+    for(const table of ['ai_quiz_drafts','ai_lesson_drafts','answer_reviews','ai_class_summaries','school_reports','attendance'])
+      await check(`${who} → read ${table}`,await http(`/rest/v1/${table}?select=*&limit=1`,{token}),denied);
+    await check(`${who} → ai-api`,await fns(token,'ai-api',{action:'config'}),r=>r.status===401||r.status===403);
+  }
+  for(const w of ['grading-worker','automation-worker'])await check(`no secret → ${w}`,await fns(null,w,{job:'weekly_summaries'}),r=>r.status===401);
+  await check('teacher → other class insights',await rpcAs(teacher,'class_insights',{class_id:fake,inactive_days:7}),denied);
+  await check('teacher → other class attendance',await rpcAs(teacher,'confirm_attendance',{target_class:fake,target_day:'2026-11-22'}),denied);
+  await check('teacher → school reports',await rpcAs(teacher,'generate_school_reports',{}),denied);
+  await check('teacher → read school_reports',await http('/rest/v1/school_reports?select=id',{token:teacher}),denied);
+  await check('student → report export bucket',{status:(await fetch(`${url}/storage/v1/object/school-reports/${s.authUserId}/x.pdf`,
+    {method:'POST',headers:{apikey:publicKey,Authorization:`Bearer ${student}`,'Content-Type':'application/pdf'},body:'%PDF-1.4'})).status},r=>r.status>=400);
+  const failed=results.filter(r=>!r.pass);
+  console.log(JSON.stringify({checks:results.length,passed:results.length-failed.length,failed},null,2));
+}
+
 const [command,...args]=process.argv.slice(2);
 if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
-  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck,'attendance-play':attendancePlay}[command];
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck,'attendance-play':attendancePlay,probe}[command];
   if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
   await run();
 }

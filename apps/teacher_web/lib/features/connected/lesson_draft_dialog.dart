@@ -230,10 +230,11 @@ class _LessonDraftDialogState extends State<LessonDraftDialog> {
   @override
   Widget build(BuildContext context) {
     final reviewing = draftId != null;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     return AlertDialog(
-      title: Row(children: [
+      insetPadding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 40, vertical: 24),
+      title: Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
         const Icon(Icons.auto_awesome_outlined),
-        const SizedBox(width: 8),
         Text(reviewing ? 'Review lesson draft' : 'Smart lesson upload'),
       ]),
       content: SizedBox(
@@ -259,26 +260,29 @@ class _LessonDraftDialogState extends State<LessonDraftDialog> {
               if (!reviewing) ...[
                 const Text('Upload a lesson. The AI drafts a title, summary, objectives, key terms and sections for you to review.'),
                 const SizedBox(height: 12),
-                SegmentedButton<bool>(
-                  segments: const [
-                    ButtonSegment(value: false, icon: Icon(Icons.upload_file), label: Text('Upload file')),
-                    ButtonSegment(value: true, icon: Icon(Icons.notes), label: Text('Paste text')),
-                  ],
-                  selected: {usePaste},
-                  onSelectionChanged: busy ? null : (v) => setState(() => usePaste = v.first),
-                ),
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final (paste, icon, label) in const [
+                    (false, Icons.upload_file, 'Upload file'),
+                    (true, Icons.notes, 'Paste text'),
+                  ])
+                    ChoiceChip(
+                      avatar: Icon(icon, size: 18),
+                      label: Text(label),
+                      selected: usePaste == paste,
+                      onSelected: busy ? null : (_) => setState(() => usePaste = paste),
+                    ),
+                ]),
                 const SizedBox(height: 12),
                 if (usePaste)
                   field(pasted, 'Lesson text', lines: 6)
                 else
-                  Row(children: [
+                  Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
                     OutlinedButton.icon(
                       onPressed: busy ? null : pick,
                       icon: const Icon(Icons.attach_file),
                       label: const Text('Choose PDF, DOCX or TXT'),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(file?.name ?? 'No file chosen', overflow: TextOverflow.ellipsis)),
+                    Text(file?.name ?? 'No file chosen', overflow: TextOverflow.ellipsis),
                   ]),
                 if (busy) ...[const SizedBox(height: 16), const LinearProgressIndicator()],
               ] else ...[

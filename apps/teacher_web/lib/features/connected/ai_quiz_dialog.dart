@@ -402,12 +402,17 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
   @override
   Widget build(BuildContext context) {
     final reviewing = draft != null;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     return AlertDialog(
-      title: Row(
+      insetPadding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 40, vertical: 24),
+      // Wraps instead of overflowing on phones and with large text.
+      title: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           const Icon(Icons.auto_awesome_outlined),
-          const SizedBox(width: 8),
-          Expanded(child: Text(reviewing ? 'Review AI draft' : 'Generate quiz with AI')),
+          Text(reviewing ? 'Review AI draft' : 'Generate quiz with AI'),
           if (mock)
             const Tooltip(
               message: 'No AI key is configured, so practice drafts are generated offline.',
@@ -459,26 +464,36 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
               ),
             const Divider(height: 24),
           ],
-          SegmentedButton<_Source>(
-            segments: const [
-              ButtonSegment(value: _Source.file, icon: Icon(Icons.upload_file), label: Text('Upload lesson')),
-              ButtonSegment(value: _Source.text, icon: Icon(Icons.notes), label: Text('Paste text')),
-              ButtonSegment(value: _Source.topic, icon: Icon(Icons.lightbulb_outline), label: Text('Topic')),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (value, icon, label) in const [
+                (_Source.file, Icons.upload_file, 'Upload lesson'),
+                (_Source.text, Icons.notes, 'Paste text'),
+                (_Source.topic, Icons.lightbulb_outline, 'Topic'),
+              ])
+                ChoiceChip(
+                  avatar: Icon(icon, size: 18),
+                  label: Text(label),
+                  selected: source == value,
+                  onSelected: busy ? null : (_) => setState(() => source = value),
+                ),
             ],
-            selected: {source},
-            onSelectionChanged: busy ? null : (s) => setState(() => source = s.first),
           ),
           const SizedBox(height: 12),
           switch (source) {
-            _Source.file => Row(
+            _Source.file => Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   OutlinedButton.icon(
                     onPressed: busy ? null : pickFile,
                     icon: const Icon(Icons.attach_file),
                     label: const Text('Choose PDF, DOCX or TXT'),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(file?.name ?? 'No file chosen', overflow: TextOverflow.ellipsis)),
+                  Text(file?.name ?? 'No file chosen', overflow: TextOverflow.ellipsis),
                 ],
               ),
             _Source.text => TextField(
@@ -508,12 +523,14 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              DropdownButton<int>(
+              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 220), child: DropdownButton<int>(
+                isExpanded: true,
                 value: count,
                 items: [for (final n in [5, 10, 15, 20, 25, 30]) DropdownMenuItem(value: n, child: Text('$n items'))],
                 onChanged: busy ? null : (v) => setState(() => count = v!),
-              ),
-              DropdownButton<String>(
+              )),
+              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 220), child: DropdownButton<String>(
+                isExpanded: true,
                 value: difficulty,
                 items: const [
                   DropdownMenuItem(value: 'mixed', child: Text('Mixed difficulty')),
@@ -522,7 +539,7 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
                   DropdownMenuItem(value: 'hard', child: Text('Hard')),
                 ],
                 onChanged: busy ? null : (v) => setState(() => difficulty = v!),
-              ),
+              )),
               for (final t in aiTypeLabels.entries)
                 FilterChip(
                   label: Text(t.value),
@@ -582,22 +599,24 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text('Item ${index + 1}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                const SizedBox(width: 8),
-                DropdownButton<String>(
+                ConstrainedBox(constraints: const BoxConstraints(maxWidth: 190), child: DropdownButton<String>(
+                  isExpanded: true,
                   value: item.type,
                   items: [for (final t in aiTypeLabels.entries) DropdownMenuItem(value: t.key, child: Text(t.value))],
                   onChanged: busy ? null : (v) => setState(() => item.type = v!),
-                ),
-                const SizedBox(width: 8),
-                DropdownButton<String>(
+                )),
+                ConstrainedBox(constraints: const BoxConstraints(maxWidth: 120), child: DropdownButton<String>(
+                  isExpanded: true,
                   value: item.difficulty,
                   items: [for (final d in aiDifficulties) DropdownMenuItem(value: d, child: Text(d))],
                   onChanged: busy ? null : (v) => setState(() => item.difficulty = v!),
-                ),
-                const Spacer(),
+                )),
                 if (regenerating == index)
                   const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
                 TextButton.icon(
@@ -633,12 +652,9 @@ class _AiQuizDialogState extends State<AiQuizDialog> {
               RadioGroup<int>(
                 groupValue: item.correctIndex.clamp(0, 1),
                 onChanged: (v) => setState(() => item.correctIndex = v!),
-                child: Row(children: [
-                  for (final (i, label) in [(0, 'True'), (1, 'False')]) ...[
-                    Radio<int>(value: i),
-                    Text(label),
-                    const SizedBox(width: 16),
-                  ],
+                child: Wrap(spacing: 16, children: [
+                  for (final (i, label) in [(0, 'True'), (1, 'False')])
+                    Row(mainAxisSize: MainAxisSize.min, children: [Radio<int>(value: i), Text(label)]),
                 ]),
               )
             else ...[
