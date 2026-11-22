@@ -432,9 +432,25 @@ async function probe() {
   console.log(JSON.stringify({checks:results.length,passed:results.length-failed.length,failed},null,2));
 }
 
+// Audit: response times of the teacher-facing reads and the AI endpoint (mock provider).
+async function latency() {
+  const account=await load();const teacher=await staffToken(account,'teacher');
+  const day=(await sql(`select private.school_today()::text d;`))[0].d;
+  const runs=Number(args[0]??10);const out={};
+  const time=async(label,fn)=>{const ms=[];for(let i=0;i<runs;i++){const t=performance.now();const r=await fn();
+    if(r.status>=400)throw Error(`${label}: HTTP ${r.status}`);ms.push(performance.now()-t);}
+    ms.sort((a,b)=>a-b);const q=p=>Math.round(ms[Math.min(ms.length-1,Math.floor(p*ms.length))]);
+    out[label]={runs,p50_ms:q(0.5),p95_ms:q(0.95),max_ms:Math.round(ms.at(-1))};};
+  await time('rpc teacher_workspace',()=>http('/rest/v1/rpc/teacher_workspace',{token:teacher,method:'POST',body:{}}));
+  await time('rpc class_insights',()=>http('/rest/v1/rpc/class_insights',{token:teacher,method:'POST',body:{class_id:account.classId,inactive_days:7}}));
+  await time('rpc attendance_sheet',()=>http('/rest/v1/rpc/attendance_sheet',{token:teacher,method:'POST',body:{target_class:account.classId,target_day:day}}));
+  await time('ai-api config',()=>http('/functions/v1/ai-api',{token:teacher,method:'POST',body:{action:'config'}}));
+  console.log(JSON.stringify(out,null,2));
+}
+
 const [command,...args]=process.argv.slice(2);
 if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
-  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck,'attendance-play':attendancePlay,probe}[command];
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck,'attendance-play':attendancePlay,probe,latency}[command];
   if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
   await run();
 }

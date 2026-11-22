@@ -74,7 +74,7 @@ class _WorkspaceState extends State<_Workspace> {
   Timer? poll;
   bool refreshPending = false;
   StreamSubscription<dynamic>? auth;
-  StreamSubscription<void>? updates;
+  StreamSubscription<void>? updates, resumed;
   // Same order as the design canvas sidebar. Indexes are used below.
   static const pages = [
     'Dashboard', // 0
@@ -121,14 +121,18 @@ class _WorkspaceState extends State<_Workspace> {
     });
     refresh();
     openRecoveryLink();
+    // Safety-net poll for missed realtime events; paused while the tab is hidden, with an
+    // immediate catch-up refresh when it becomes visible again.
     poll = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (EdulearnBackend.account != null && !busy && !refreshing) refresh();
+      if (EdulearnBackend.account != null && !busy && !refreshing && EdulearnBackend.appVisible) refresh();
     });
+    resumed = EdulearnBackend.resumed.listen((_) => refresh());
   }
 
   @override
   void dispose() {
     poll?.cancel();
+    resumed?.cancel();
     auth?.cancel();
     updates?.cancel();
     email.dispose();

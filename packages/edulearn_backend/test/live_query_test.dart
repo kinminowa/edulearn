@@ -61,4 +61,26 @@ void main() {
     expect(calls, stoppedCalls);
     await changes.close();
   });
+
+  test('the safety-net poll pauses while hidden and catches up on resume', () async {
+    var visible = false, calls = 0;
+    final resumed = StreamController<void>();
+    final sub = liveQuery<int>(
+      changes: const Stream<void>.empty(),
+      fetch: () async => ++calls,
+      interval: const Duration(milliseconds: 20),
+      shouldPoll: () => visible,
+      resumed: resumed.stream,
+    ).listen((_) {});
+    await Future<void>.delayed(const Duration(milliseconds: 150));
+    expect(calls, 1, reason: 'only the initial read while hidden');
+    visible = true;
+    resumed.add(null);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    expect(calls, greaterThanOrEqualTo(2), reason: 'resume refreshes at once');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(calls, greaterThan(3), reason: 'polling resumes while visible');
+    await sub.cancel();
+    await resumed.close();
+  });
 }

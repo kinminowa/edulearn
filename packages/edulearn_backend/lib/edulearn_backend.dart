@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'live_query.dart';
 export 'live_query.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 export 'package:supabase_flutter/supabase_flutter.dart'
@@ -110,6 +111,28 @@ void validateClientConfiguration(String url, String key) {
 }
 
 class EdulearnBackend {
+  /// True while the app is in the foreground (browser tab visible). Safety-net polls pause
+  /// when it is hidden, so background tabs do not keep querying the database.
+  static bool get appVisible {
+    try {
+      final state = WidgetsBinding.instance.lifecycleState;
+      return state == null || state == AppLifecycleState.resumed;
+    } catch (_) {
+      return true; // no binding (pure Dart tests)
+    }
+  }
+
+  static final StreamController<void> _resumed = StreamController<void>.broadcast();
+  static AppLifecycleListener? _lifecycle;
+
+  /// Fires when the app becomes visible again, so live views catch up at once.
+  static Stream<void> get resumed {
+    try {
+      _lifecycle ??= AppLifecycleListener(onResume: () => _resumed.add(null));
+    } catch (_) {}
+    return _resumed.stream;
+  }
+
   EdulearnBackend._();
   static const enabled = String.fromEnvironment('BACKEND') == 'supabase';
   static Future<void>? _initialization;
@@ -343,6 +366,8 @@ class EdulearnBackend {
     List<String> dependencies = const [],
   }) => liveQuery(
     changes: changes([table, ...dependencies]),
+    shouldPoll: () => appVisible,
+    resumed: resumed,
     fetch: () async {
       final rows = <Map<String, dynamic>>[];
       for (var offset = 0; ; offset += 1000) {
