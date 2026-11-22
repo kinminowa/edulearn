@@ -64,6 +64,8 @@ test('completing a quest day marks the learner Present — pending, for today in
   const ana=sheet.students.find(s=>s.id===roster.ana);
   assert.deepEqual([ana.status,ana.confirmed,ana.source,ana.questDayId],['present',false,'quest','q1-d1']);
   assert.equal(sheet.students.find(s=>s.id===roster.cara).status,null,'learners who did not play stay unmarked');
+  assert.equal(ana.week.length,7,'the week view covers Monday to Sunday');
+  assert.ok(ana.week.some(w=>w.day===today&&w.status==='present'),"today's pending mark appears in the week, even on a weekend");
 });
 
 test('a teacher mark is never overwritten by a quest, and teacher saves are always final',async()=>{

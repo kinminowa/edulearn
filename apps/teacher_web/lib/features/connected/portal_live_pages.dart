@@ -18,22 +18,10 @@ String isoDay(DateTime d) =>
 
 DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
-/// Nearest school day (Mon–Fri) on or before [d].
-DateTime schoolDayOnOrBefore(DateTime d) {
-  var day = _dateOnly(d);
-  while (day.weekday > 5) {
-    day = day.subtract(const Duration(days: 1));
-  }
-  return day;
-}
-
-DateTime _stepSchoolDay(DateTime d, int step) {
-  var day = _dateOnly(d).add(Duration(days: step));
-  while (day.weekday > 5) {
-    day = day.add(Duration(days: step));
-  }
-  return day;
-}
+/// Today's date in Asia/Manila (UTC+8, no daylight saving), whatever the device's time zone.
+/// Quests are played every day, so attendance covers every calendar day, weekends included.
+DateTime manilaToday([DateTime? now]) =>
+    _dateOnly((now ?? DateTime.now()).toUtc().add(const Duration(hours: 8)));
 
 const _statuses = [
   ('present', 'Present', Tone.green),
@@ -89,7 +77,8 @@ class AttendancePage extends StatefulWidget {
 }
 
 class _AttendancePageState extends State<AttendancePage> {
-  late DateTime day = schoolDayOnOrBefore(widget.initialDay ?? DateTime.now());
+  late DateTime day = _dateOnly(widget.initialDay ?? manilaToday());
+  bool _matchedServerToday = false;
   DateTime? today;
   Map<String, dynamic>? sheet;
   final marks = <String, String?>{};
@@ -153,6 +142,15 @@ class _AttendancePageState extends State<AttendancePage> {
     try {
       final next = await widget.loadSheet(isoDay(day));
       if (!mounted || mine != turn) return;
+      // Open on the server's "today" (Asia/Manila) even if this device's clock is elsewhere.
+      final serverToday = DateTime.tryParse('${next['today']}');
+      if (widget.initialDay == null && !_matchedServerToday && serverToday != null) {
+        _matchedServerToday = true;
+        if (isoDay(serverToday) != isoDay(day)) {
+          day = serverToday;
+          return load(quiet: quiet);
+        }
+      }
       for (final c in remarks.values) {
         c.dispose();
       }
@@ -181,7 +179,7 @@ class _AttendancePageState extends State<AttendancePage> {
   }
 
   void go(int step) {
-    final next = _stepSchoolDay(day, step);
+    final next = _dateOnly(day).add(Duration(days: step));
     if (step > 0 && today != null && next.isAfter(today!)) return;
     setState(() => day = next);
     load();
@@ -248,7 +246,7 @@ class _AttendancePageState extends State<AttendancePage> {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         IconButton.outlined(
-          tooltip: 'Previous school day',
+          tooltip: 'Previous day',
           onPressed: loading ? null : () => go(-1),
           icon: const Icon(Icons.chevron_left_rounded),
         ),
@@ -261,7 +259,7 @@ class _AttendancePageState extends State<AttendancePage> {
           ),
         ),
         IconButton.outlined(
-          tooltip: 'Next school day',
+          tooltip: 'Next day',
           onPressed: loading || atToday ? null : () => go(1),
           icon: const Icon(Icons.chevron_right_rounded),
         ),

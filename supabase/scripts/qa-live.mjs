@@ -388,9 +388,22 @@ async function attendanceCheck() {
   console.log(JSON.stringify(out,null,2));
 }
 
+// Only the learner side: clear today's mark, then complete one quest day (no confirming).
+async function attendancePlay() {
+  const account=await load();const n=Number(args[0]??2);const s=account.students.find(x=>x.n===n);
+  const today=(await sql(`select private.school_today()::text d;`))[0].d;
+  await sql(`delete from public.attendance where student_id='${uuid(s.studentId)}' and day='${today}';`);
+  const token=await refresh(s);await save(account);
+  const before=(await game(token,'getStudentQuestTrack')).data.summary.completedDays;
+  let summary;for(let i=0;i<12;i++){summary=await earn(token);if(summary.completedDays>before)break;}
+  if(summary.completedDays<=before){const track=(await game(token,'getStudentQuestTrack')).data;
+    await game(token,'completeDay',{_trackId:track.curriculum.trackId});}
+  console.log(JSON.stringify({learner:s.name,today,completedDaysBefore:before}));
+}
+
 const [command,...args]=process.argv.slice(2);
 if(import.meta.url===`file:///${process.argv[1].replace(/\\/g,'/')}`||process.argv[1]?.endsWith('qa-live.mjs')) {
-  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck}[command];
+  const run={seed,play:()=>play(args[0]??1,Number(args[1]??1)),status,cleanup,ai:aiCheck,grading:gradingCheck,automation:automationCheck,attendance:attendanceCheck,'attendance-play':attendancePlay}[command];
   if(!run){console.error('Usage: qa-live.mjs seed|play [learner] [times]|status|cleanup');process.exit(2);}
   await run();
 }

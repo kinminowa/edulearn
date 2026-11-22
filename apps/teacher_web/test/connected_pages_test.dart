@@ -354,14 +354,14 @@ void main() {
         const Size(1280, 900),
         AttendancePage(
           className: 'Grade 4 – Rizal',
-          initialDay: DateTime(2026, 10, 31), // Saturday → Friday
+          initialDay: DateTime(2026, 10, 31), // weekends are attendance days too (daily quests)
           loadSheet: (d) async => sheetFor(d),
           saveSheet: (_, records) async => saved = records,
           confirmAll: (_) async => 1,
           errorText: (e) => '$e',
         ),
       );
-      expect(find.text('Friday, Oct 30'), findsOneWidget);
+      expect(find.text('Saturday, Oct 31'), findsOneWidget);
       expect(find.text('1 pending confirmation'), findsOneWidget);
       expect(find.text('Confirmed'), findsOneWidget);
       expect(find.text('Present — pending confirmation · completed quest q1-d3'), findsOneWidget);
@@ -465,4 +465,32 @@ void main() {
       expect(sent!.$3, isNull);
     },
   );
+
+  test('attendance "today" is the Asia/Manila date, weekends included', () {
+    // 17:00 UTC Saturday is already 01:00 Sunday in Manila.
+    expect(isoDay(manilaToday(DateTime.utc(2026, 11, 21, 17))), '2026-11-22');
+    expect(isoDay(manilaToday(DateTime.utc(2026, 11, 21, 3))), '2026-11-21');
+  });
+
+  testWidgets("attendance opens on the server's Manila day and steps through weekends", (tester) async {
+    final asked = <String>[];
+    await pumpPage(
+      tester,
+      const Size(1280, 900),
+      AttendancePage(
+        className: 'Grade 4 – Rizal',
+        loadSheet: (d) async {
+          asked.add(d);
+          return {...sheetFor(d), 'today': '2026-11-22'};
+        },
+        saveSheet: (_, _) async {},
+        errorText: (e) => '$e',
+      ),
+    );
+    expect(find.text('Sunday, Nov 22'), findsOneWidget);
+    await tester.tap(find.byTooltip('Previous day'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saturday, Nov 21'), findsOneWidget);
+    expect(asked.last, '2026-11-21');
+  });
 }
