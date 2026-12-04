@@ -2,7 +2,7 @@ name: edulearn
 description: Interactive Araling Panlipunan student application.
 publish_to: none
 resolution: workspace
-version: 0.1.0+36
+version: 0.1.0+37
 environment:
   sdk: ^3.11.0
 dependencies:
@@ -54,6 +54,7 @@ flutter:
     - assets/audio/gabay/
     - assets/fonts/NotoSansSC-OFL.txt
     - assets/animations/students-green.json
+    - assets/images/onboarding_rizal_pencil.webp
     - assets/images/pcc_logo.png
     - assets/fonts/Baloo-OFL.txt
     - assets/fonts/Montserrat-OFL.txt

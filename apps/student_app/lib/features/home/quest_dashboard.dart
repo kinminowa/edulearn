@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/route_cover.dart';
 import '../../core/student_store.dart';
 import '../../core/theme.dart';
@@ -6,12 +7,88 @@ import 'running_dashboard_background.dart';
 import '../journey/journey_map.dart';
 import '../classroom/classroom_screen.dart';
 import '../profile/student_profile.dart';
+import '../onboarding/student_session.dart';
 
-class QuestDashboard extends StatelessWidget {
+class QuestDashboard extends StatefulWidget {
   const QuestDashboard({super.key, required this.store, this.background});
   final StudentStore store;
   // Allows navigation tests to substitute the platform video view.
   final Widget? background;
+
+  @override
+  State<QuestDashboard> createState() => _QuestDashboardState();
+}
+
+class _QuestDashboardState extends State<QuestDashboard> {
+  StudentStore get store => widget.store;
+  Widget? get background => widget.background;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _showFirstTutorial());
+  }
+
+  Future<void> _showFirstTutorial() async {
+    final preferences = await SharedPreferences.getInstance();
+    if (!mounted) {
+      return;
+    }
+    final studentId = StudentSession.maybeOf(context)?.enrollment.studentId;
+    final tutorialKey = studentId == null
+        ? 'game_tutorial_seen_preview_v1'
+        : 'game_tutorial_seen_v1_$studentId';
+    if (preferences.getBool(tutorialKey) == true) {
+      return;
+    }
+    await _showTutorial();
+    await preferences.setBool(tutorialKey, true);
+  }
+
+  Future<void> _showTutorial() => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (sheetContext) => SafeArea(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'How to Play',
+                style: Theme.of(sheetContext).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 16),
+              const Text('1. Tap Play the Game to open your journey map.'),
+              const SizedBox(height: 12),
+              const Text(
+                '2. Choose an unlocked day, read the lesson, and complete its activities.',
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                '3. Follow the instructions on each question. Try again when you need to.',
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                '4. Finish the day to save your progress and earn rewards. Your teacher can see your saved progress.',
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(sheetContext),
+                  child: const Text('Let’s Play'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 
   void _achievements(BuildContext context) {
     showModalBottomSheet<void>(
@@ -246,6 +323,11 @@ class QuestDashboard extends StatelessWidget {
                             const Spacer(),
                             const Spacer(flex: 5),
                             const SizedBox(height: 12),
+                            TextButton.icon(
+                              onPressed: _showTutorial,
+                              icon: const Icon(Icons.help_outline),
+                              label: const Text('How to Play'),
+                            ),
                             ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: 420),
                               child: SizedBox(
