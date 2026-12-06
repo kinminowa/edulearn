@@ -40,6 +40,33 @@ String? lessonUploadMessage(Object? details) {
   };
 }
 
+String _gameProgressStatus(Map? summary) {
+  if (summary == null || summary.isEmpty) return 'Not started';
+  final day = '${summary['currentDayId'] ?? ''}';
+  final quarter = summary['quarter'];
+  return '${quarter == null ? '' : 'Quarter $quarter · '}${day.isEmpty ? 'Day unknown' : day}\n'
+      '${summary['discoveries'] ?? 0} discoveries · ${summary['explorationClues'] ?? 0} clues';
+}
+
+String _gameProgressDetails(Map? summary) {
+  if (summary == null || summary.isEmpty) return 'Game not started';
+  final quarters = (summary['quarterProgress'] as List? ?? const [])
+      .whereType<Map>()
+      .map(
+        (q) => 'Q${q['quarter']}: ${q['completedDays']}/${q['totalDays']} days',
+      )
+      .join(' · ');
+  return [
+    _gameProgressStatus(summary),
+    '${summary['completedDays'] ?? 0}/${summary['totalDays'] ?? 0} days',
+    '${summary['xp'] ?? 0} XP · ${summary['coins'] ?? 0} coins · ${summary['collectibles'] ?? 0} collectibles',
+    '${summary['explorerLessons'] ?? 0} explorer lessons',
+    if (quarters.isNotEmpty) quarters,
+    if (summary['characterId'] != null) 'Character: ${summary['characterId']}',
+    if (summary['yearComplete'] == true) 'Year complete',
+  ].join('\n');
+}
+
 /// Connected classroom workspace. The original Firebase portal remains available
 /// separately until the rest of its feature migrations pass their acceptance gates.
 class ConnectedTeacherPortal extends StatelessWidget {
@@ -845,7 +872,7 @@ class _WorkspaceState extends State<_Workspace> {
       child: DataTable(
         headingRowHeight: 44,
         dataRowMinHeight: 56,
-        dataRowMaxHeight: 60,
+        dataRowMaxHeight: 90,
         horizontalMargin: 0,
         columnSpacing: 32,
         dividerThickness: 1,
@@ -855,7 +882,9 @@ class _WorkspaceState extends State<_Workspace> {
           DataColumn(label: Text('Student')),
           DataColumn(label: Text('Number')),
           DataColumn(label: Text('Game progress')),
+          DataColumn(label: Text('Current game status')),
           DataColumn(label: Text('XP')),
+          DataColumn(label: Text('Rewards')),
           DataColumn(label: Text('Lessons read')),
           DataColumn(label: Text('Access')),
         ],
@@ -884,7 +913,13 @@ class _WorkspaceState extends State<_Workspace> {
                 ),
                 DataCell(Text('${s['student_number']}')),
                 DataCell(GameProgress(s['summary'] as Map?)),
+                DataCell(Tooltip(
+                  message: _gameProgressDetails(s['summary'] as Map?),
+                  child: Text(_gameProgressStatus(s['summary'] as Map?)),
+                )),
                 DataCell(Text('${(s['summary'] as Map?)?['xp'] ?? 0}')),
+                DataCell(Text('${(s['summary'] as Map?)?['coins'] ?? 0} coins · '
+                    '${(s['summary'] as Map?)?['collectibles'] ?? 0} collectibles')),
                 DataCell(Text('${s['lessonReads'] ?? 0}')),
                 DataCell(
                   TextButton(

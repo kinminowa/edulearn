@@ -61,6 +61,7 @@ class Student {
     this.collectibles = 0,
     this.completedDays = 0,
     this.totalDays = 0,
+    this.gameSummary = const {},
     this.attendanceRate,
     this.averageScore,
     this.recentScore,
@@ -83,6 +84,8 @@ class Student {
   /// 0.0 – 1.0 share of assigned work submitted (last 30 days).
   final double questProgress;
   final int xp, coins, collectibles, completedDays, totalDays;
+  /// Full saved mobile game summary, including the current day and discoveries.
+  final Map<String, dynamic> gameSummary;
   final double? attendanceRate;
 
   /// Average of all returned work this quarter.
@@ -102,6 +105,8 @@ class Student {
 
   factory Student.fromDoc(Doc doc) {
     final d = dataOf(doc);
+    final summary = d['gameSummary'] as Map? ?? const {};
+    int gameNumber(String key) => (summary[key] as num?)?.toInt() ?? 0;
     return Student(
       id: doc.id,
       name: readString(d['name'], 'Student'),
@@ -109,6 +114,12 @@ class Student {
       gradeLevel: readInt(d['gradeLevel']),
       studentNumber: readString(d['studentNumber']),
       questProgress: readDouble(d['questProgress']),
+      xp: gameNumber('xp'),
+      coins: gameNumber('coins'),
+      collectibles: gameNumber('collectibles'),
+      completedDays: gameNumber('completedDays'),
+      totalDays: gameNumber('totalDays'),
+      gameSummary: Map<String, dynamic>.from(summary),
       attendanceRate: readDoubleOrNull(d['attendanceRate']),
       averageScore: readDoubleOrNull(d['averageScore']),
       recentScore: readDoubleOrNull(d['recentScore']),

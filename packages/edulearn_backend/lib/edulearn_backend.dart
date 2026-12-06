@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'live_query.dart';
 export 'live_query.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -116,7 +117,11 @@ class EdulearnBackend {
   static bool get appVisible {
     try {
       final state = WidgetsBinding.instance.lifecycleState;
-      return state == null || state == AppLifecycleState.resumed;
+      // An unfocused web window may still be visible while the student plays.
+      // Keep the missed-event refresh active until the tab is truly hidden.
+      return state == null ||
+          state == AppLifecycleState.resumed ||
+          (kIsWeb && state == AppLifecycleState.inactive);
     } catch (_) {
       return true; // no binding (pure Dart tests)
     }
