@@ -23,6 +23,11 @@ val acceptanceBuild = providers.gradleProperty("edulearnQa").orNull == "true" ||
         runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) == "EDULEARN_QA=true" }
             .getOrDefault(false)
     }
+// Local phase previews use a separate package, preserving installed live and QA apps.
+val phaseBuild = providers.gradleProperty("dart-defines").orNull.orEmpty().split(',').any { encoded ->
+    runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) == "EDULEARN_PHASE=true" }
+        .getOrDefault(false)
+}
 val performanceBuild = providers.gradleProperty("dart-defines").orNull.orEmpty().split(',').any { encoded ->
     runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) == "EDULEARN_PERF=true" }
         .getOrDefault(false)
@@ -45,11 +50,13 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = when {
+            phaseBuild -> "ph.edulearn.edulearn.phase"
             performanceBuild -> "ph.edulearn.edulearn.perf"
             acceptanceBuild -> "ph.edulearn.edulearn.qa"
             else -> "ph.edulearn.edulearn"
         }
         manifestPlaceholders["appLabel"] = when {
+            phaseBuild -> "EduLearn Phase"
             performanceBuild -> "EduLearn Perf"
             acceptanceBuild -> "EduLearn QA"
             else -> "EduLearn"
