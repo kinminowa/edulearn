@@ -44,10 +44,11 @@ function updateDestination(){
    const route=world.nav.route(at,target.position,state.frontier);
    pointerWaypoint=route.find(p=>distance(at,p)>.75)??target.position;
   }catch(_){pointerWaypoint=target.position;}
-  $('destinationLabel').textContent=target.label;
  }
  $('destinationArrow').style.transform=`rotate(${destinationAngle(at,pointerWaypoint,world.yaw)}rad)`;
- $('destinationDistance').textContent=`${Math.ceil(distance(at,target.position))} m away`;
+ const metres=Math.ceil(distance(at,target.position));
+ $('destinationDistance').textContent=`${metres} m`;
+ panel.setAttribute('aria-label',`Next destination ${metres} metres`);
  panel.hidden=false;
 }
 

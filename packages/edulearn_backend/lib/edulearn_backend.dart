@@ -259,43 +259,72 @@ class EdulearnBackend {
   /// Only invalidation signals leave this boundary; every refresh rechecks RLS.
   static Stream<void> changes(List<String> tables) {
     RealtimeChannel? channel;
+    Timer? retry;
+    var stopped = false;
+    var failures = 0;
     late StreamController<void> controller;
+    Future<void> connect() async {
+      if (stopped) return;
+      final previous = channel;
+      channel = null;
+      if (previous != null) await client.removeChannel(previous);
+      if (stopped) return;
+      final next = client.channel(
+        'edulearn.${++_channelCount}.${DateTime.now().microsecondsSinceEpoch}',
+        opts: const RealtimeChannelConfig(replicationReady: true),
+      );
+      channel = next;
+      void retryConnection() {
+        if (stopped || channel != next || retry != null) return;
+        // A channel can report SUBSCRIBED before replication is ready. When
+        // replication later fails, replace that channel and read again on join.
+        final seconds = 1 << (failures > 4 ? 4 : failures);
+        failures++;
+        retry = Timer(Duration(seconds: seconds), () {
+          retry = null;
+          unawaited(connect());
+        });
+      }
+      for (final table in tables.toSet()) {
+        next.onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: table,
+          callback: (_) {
+            if (!stopped && !controller.isClosed) controller.add(null);
+          },
+        );
+      }
+      next.onSystemEvents((payload) {
+        if (payload is! Map || stopped || channel != next) return;
+        if (payload['status'] == 'error') {
+          retryConnection();
+        } else if ((payload['extension'] == 'system' ||
+                payload['extension'] == 'postgres_changes') &&
+            payload['status'] == 'ok' &&
+            !controller.isClosed) {
+          controller.add(null);
+        }
+      });
+      next.subscribe((status, error) {
+        if (stopped || channel != next) return;
+        if (status == RealtimeSubscribeStatus.subscribed) {
+          failures = 0;
+          if (!controller.isClosed) controller.add(null);
+        } else if (status == RealtimeSubscribeStatus.channelError ||
+            status == RealtimeSubscribeStatus.timedOut ||
+            status == RealtimeSubscribeStatus.closed) {
+          retryConnection();
+        }
+      });
+    }
     controller = StreamController<void>(
       onListen: () {
-        channel = client.channel(
-          'edulearn.${++_channelCount}.${DateTime.now().microsecondsSinceEpoch}',
-          opts: const RealtimeChannelConfig(replicationReady: true),
-        );
-        for (final table in tables.toSet()) {
-          channel!.onPostgresChanges(
-            event: PostgresChangeEvent.all,
-            schema: 'public',
-            table: table,
-            callback: (_) {
-              if (!controller.isClosed) controller.add(null);
-            },
-          );
-        }
-        // Joining the channel can precede Postgres replication readiness. A
-        // Refresh at both connection and table subscription readiness; either
-        // can arrive after the channel join, including after reconnecting.
-        channel!.onSystemEvents((payload) {
-          if (payload is Map &&
-              (payload['extension'] == 'system' ||
-                  payload['extension'] == 'postgres_changes') &&
-              payload['status'] == 'ok' &&
-              !controller.isClosed) {
-            controller.add(null);
-          }
-        });
-        channel!.subscribe((status, error) {
-          if (status == RealtimeSubscribeStatus.subscribed &&
-              !controller.isClosed) {
-            controller.add(null);
-          }
-        });
+        unawaited(connect());
       },
       onCancel: () async {
+        stopped = true;
+        retry?.cancel();
         if (channel != null) await client.removeChannel(channel!);
       },
     );

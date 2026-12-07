@@ -193,6 +193,15 @@ class _WorkspaceState extends State<_Workspace> {
       }
       return;
     }
+    // Start listening before the snapshot: a quest completed during the read
+    // must queue another read instead of waiting for the safety-net poll.
+    updates ??= EdulearnBackend.changes([
+      'classroom_events',
+      'classes',
+      'roster',
+      'profiles',
+      'enrollments',
+    ]).listen((_) => refresh());
     final turn = ++generation;
     refreshing = true;
     try {
@@ -213,13 +222,6 @@ class _WorkspaceState extends State<_Workspace> {
           classId = active.isEmpty ? null : active.first['id'] as String;
         }
       });
-      updates ??= EdulearnBackend.changes([
-        'classroom_events',
-        'classes',
-        'roster',
-        'profiles',
-        'enrollments',
-      ]).listen((_) => refresh());
     } on PostgrestException catch (e) {
       if (mounted && turn == generation) {
         setState(() {
