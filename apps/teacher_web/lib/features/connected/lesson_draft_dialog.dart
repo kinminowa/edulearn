@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:edulearn_backend/edulearn_backend.dart';
@@ -24,8 +25,12 @@ class SupabaseAiLessonApi implements AiLessonApi {
       final r = await EdulearnBackend.client.functions.invoke(
         'ai-api',
         body: {'action': 'draftLesson', 'classId': classId, 'source': source},
-      );
+      ).timeout(const Duration(seconds: 110));
       return Map<String, dynamic>.from(r.data as Map);
+    } on TimeoutException {
+      throw const AiFailure(
+        'Drafting took too long. No lesson was published. Try a shorter PDF, DOCX or TXT file, or paste the lesson text.',
+      );
     } on FunctionException catch (e) {
       final details = e.details;
       final message = details is Map ? details['message'] : null;
@@ -284,7 +289,12 @@ class _LessonDraftDialogState extends State<LessonDraftDialog> {
                     ),
                     Text(file?.name ?? 'No file chosen', overflow: TextOverflow.ellipsis),
                   ]),
-                if (busy) ...[const SizedBox(height: 16), const LinearProgressIndicator()],
+                if (busy) ...[
+                  const SizedBox(height: 16),
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: 8),
+                  const Text('Reading the file and preparing a draft. This can take up to two minutes.'),
+                ],
               ] else ...[
                 field(title, 'Lesson title'),
                 field(summary, 'Summary', lines: 3),

@@ -36,6 +36,8 @@ String? lessonUploadMessage(Object? details) {
     ('invalid_text', _) =>
       'Text lessons must be UTF-8. Re-save the file as UTF-8 text and try again.',
     ('invalid_file', _) => 'Choose a PDF or UTF-8 TXT file up to 10 MB.',
+    ('upload_failed', _) =>
+      'The manuscript could not be stored. Check your connection and try again.',
     _ => null,
   };
 }
@@ -95,7 +97,7 @@ class _Workspace extends StatefulWidget {
 class _WorkspaceState extends State<_Workspace> {
   final email = TextEditingController(), password = TextEditingController();
   Map<String, dynamic>? data;
-  String? classId, error, notice;
+  String? classId, error, notice, busyLabel;
   int page = 0, generation = 0;
   bool loading = true, busy = false, refreshing = false, recovery = false;
   Timer? poll;
@@ -253,19 +255,27 @@ class _WorkspaceState extends State<_Workspace> {
       .toList();
   List<Map<String, dynamic>> selected(String key) =>
       rows(key).where((r) => r['class_id'] == classId).toList();
-  Future<void> act(Future<void> Function() operation) async {
+  Future<void> act(Future<void> Function() operation, {String? progress}) async {
     if (busy) return;
     setState(() {
       busy = true;
+      busyLabel = progress;
       error = null;
     });
     try {
       await operation();
       await refresh();
     } catch (e) {
-      if (mounted) setState(() => error = message(e));
+      if (mounted) {
+        setState(() => error = message(e));
+      }
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted) {
+        setState(() {
+          busy = false;
+          busyLabel = null;
+        });
+      }
     }
   }
 
@@ -408,13 +418,18 @@ class _WorkspaceState extends State<_Workspace> {
                 : 'text/plain',
             'base64': base64Encode(picked.bytes!),
           },
+        ).timeout(const Duration(seconds: 75));
+      } on TimeoutException {
+        throw const BackendFailure(
+          'upload_timeout',
+          'The manuscript upload took too long. Check the manuscript list before trying again; a smaller PDF or a stronger connection may help.',
         );
       } on FunctionException catch (e) {
         final explained = lessonUploadMessage(e.details);
         if (explained != null) throw BackendFailure('upload', explained);
         rethrow;
       }
-    });
+    }, progress: 'Uploading manuscript. This may take up to 75 seconds.');
   }
 
   Future<void> editWork(String type, [Map<String, dynamic>? work]) async {
@@ -1222,6 +1237,10 @@ class _WorkspaceState extends State<_Workspace> {
               const SizedBox(height: 20),
               if (busy) ...[
                 const LinearProgressIndicator(),
+                if (busyLabel != null) ...[
+                  const SizedBox(height: 8),
+                  Text(busyLabel!, style: AppText.meta),
+                ],
                 const SizedBox(height: 12),
               ],
               if (error != null)
