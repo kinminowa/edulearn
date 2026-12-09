@@ -32,6 +32,11 @@ class AdminRepository {
       ? EdulearnBackend.watch(
           'classes',
           order: 'grade_level',
+          // Classwork and roster submissions give live completion and scores.
+          // Student activity bumps classroom_events, which refreshes this read.
+          select:
+              '*, classwork(id,status,config), roster!roster_class_id_fkey(id,active,submissions(work_id,score,max_score))',
+          dependencies: const ['classroom_events', 'roster'],
         ).map((rows) => rows.map(classFromSupabase).toList())
       : _classes
             .orderBy('gradeLevel')
@@ -48,7 +53,7 @@ class AdminRepository {
       ? EdulearnBackend.watch(
           'roster',
           select:
-              '*, classes!roster_class_id_fkey(grade_level), student_progress(summary,updated_at), attendance(status,confirmed,day)',
+              '*, classes!roster_class_id_fkey(grade_level,classwork(id,status,config)), student_progress(summary,updated_at), attendance(status,confirmed,day), submissions(work_id,score,max_score)',
           dependencies: const ['classroom_events', 'classes', 'attendance'],
           order: 'name',
         ).map(
