@@ -62,3 +62,13 @@ test('The single pointer rotates with camera yaw and world bearing',()=>{
  close(destinationAngle(from,{x:1,z:0},0),Math.PI/2);
  close(destinationAngle(from,{x:-1,z:0},Math.PI/2),0);
 });
+
+test('The pointer uses a one-way arrow, not a rotationally symmetric glyph',async()=>{
+ // A rotated equilateral triangle looks the same every 120°, so a correctly
+ // rotated ▲ can appear to point somewhere else entirely.
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('../assets/village/index.html',import.meta.url),'utf8');
+ const arrow=html.match(/<span id="destinationArrow"[^>]*>([\s\S]*?)<\/span>/)?.[1]??'';
+ assert.doesNotMatch(arrow,/[▲△▴▵⏶]/);
+ assert.match(arrow,/<svg[\s\S]*<path d="M20 3 L36 36 L20 27 L4 36 Z"/);
+});
