@@ -14,16 +14,66 @@ Teacher teacherFromSupabase(Map<String, dynamic> row) => Teacher(
   createdAt: DateTime.tryParse(row['created_at'] as String? ?? ''),
 );
 
-ClassRoom classFromSupabase(Map<String, dynamic> row) => ClassRoom(
-  id: row['id'] as String,
-  teacherId: row['teacher_id'] as String,
-  gradeLevel: row['grade_level'] as int,
-  section: row['section'] as String,
-  subject: row['subject'] as String,
-  classCode: row['class_code'] as String,
-  status: ClassStatus.parse(row['status']),
-  studentCount: row['student_count'] as int? ?? 0,
-);
+List<Map> _rows(Object? value) => [for (final r in (value as List? ?? const [])) r as Map];
+
+/// Whether a student is expected to turn in [work]: published or closed work
+/// for the whole class, or work assigned to them by name. Mirrors
+/// private.work_assigned(), plus closed work, which still counts as missing.
+bool classworkAssigned(Map work, String studentId) {
+  if (work['status'] != 'published' && work['status'] != 'closed') return false;
+  final ids = (work['config'] as Map?)?['assignedStudentIds'] as List? ?? const [];
+  return ids.isEmpty || ids.contains(studentId);
+}
+
+/// Score as a 0–1 ratio, or null when ungraded. Same rule as the teacher portal.
+double? submissionRatio(Map submission) {
+  final score = submission['score'], max = submission['max_score'];
+  if (score is! num || max is! num || max <= 0) return null;
+  return (score / max).toDouble();
+}
+
+/// One student's classwork standing from their submissions and their class's work.
+({double? average, int missing, int assigned, int turnedIn}) classworkStanding(
+  String studentId,
+  List<Map> work,
+  List<Map> submissions,
+) {
+  final ratios = submissions.map(submissionRatio).whereType<double>().toList();
+  final turnedIn = {for (final s in submissions) s['work_id']};
+  final assigned = work.where((w) => classworkAssigned(w, studentId)).toList();
+  final done = assigned.where((w) => turnedIn.contains(w['id'])).length;
+  return (
+    average: ratios.isEmpty ? null : ratios.reduce((a, b) => a + b) / ratios.length,
+    missing: assigned.length - done,
+    assigned: assigned.length,
+    turnedIn: done,
+  );
+}
+
+ClassRoom classFromSupabase(Map<String, dynamic> row) {
+  // Live figures when the read embeds classwork and the roster's submissions.
+  final work = _rows(row['classwork']);
+  var assigned = 0, turnedIn = 0;
+  final averages = <double>[];
+  for (final student in _rows(row['roster']).where((r) => r['active'] != false)) {
+    final standing = classworkStanding('${student['id']}', work, _rows(student['submissions']));
+    assigned += standing.assigned;
+    turnedIn += standing.turnedIn;
+    if (standing.average != null) averages.add(standing.average!);
+  }
+  return ClassRoom(
+    id: row['id'] as String,
+    teacherId: row['teacher_id'] as String,
+    gradeLevel: row['grade_level'] as int,
+    section: row['section'] as String,
+    subject: row['subject'] as String,
+    classCode: row['class_code'] as String,
+    status: ClassStatus.parse(row['status']),
+    studentCount: row['student_count'] as int? ?? 0,
+    completionRate: assigned == 0 ? 0 : turnedIn / assigned,
+    averageScore: averages.isEmpty ? 0 : averages.reduce((a, b) => a + b) / averages.length,
+  );
+}
 
 Student studentFromSupabase(Map<String, dynamic> row) {
   final progress = row['student_progress'] as Map?;
@@ -34,6 +84,11 @@ Student studentFromSupabase(Map<String, dynamic> row) {
   final attendance = [for (final a in (row['attendance'] as List? ?? const [])) a as Map];
   final confirmed = attendance.where((a) => a['confirmed'] != false).toList();
   int countOf(String status) => confirmed.where((a) => a['status'] == status).length;
+  final standing = classworkStanding(
+    row['id'] as String,
+    _rows((row['classes'] as Map?)?['classwork']),
+    _rows(row['submissions']),
+  );
   return Student(
     id: row['id'] as String,
     name: row['name'] as String,
@@ -52,6 +107,8 @@ Student studentFromSupabase(Map<String, dynamic> row) {
     absences: countOf('absent'),
     lateCount: countOf('late'),
     pendingAttendance: attendance.length - confirmed.length,
+    averageScore: standing.average,
+    missingCount: standing.missing,
   );
 }
 
