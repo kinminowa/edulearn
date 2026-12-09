@@ -21,7 +21,12 @@ Deno.serve(async request=>{
   const server=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data:{user},error:authError}=await server.auth.getUser(bearer.slice(7));
   if(authError||!user)return reply({error:'unauthenticated'},401);
-  if(user.app_metadata?.role!=='teacher')return fail('permission_denied','Only teachers can use AI drafting.',403);
+  // Same rule as private.is_teacher(): an active teacher profile, signed in with a teacher or
+  // admin token. A teacher who is also an administrator carries role 'admin' in the token.
+  const jwtRole=user.app_metadata?.role;
+  const {data:me}=jwtRole==='teacher'||jwtRole==='admin'
+    ?await server.from('profiles').select('active,role').eq('user_id',user.id).maybeSingle():{data:null};
+  if(me?.active!==true||me?.role!=='teacher')return fail('permission_denied','Only teachers can use AI drafting.',403);
   const config=aiConfig();
   let body:Record<string,unknown>;
   try{body=await request.json();}catch{return reply({error:'invalid_request'},400);}

@@ -188,10 +188,10 @@ test('mock provider drafts the requested mix with valid answers drawn from the l
 });
 
 // ---------------------------------------------------------------- ai-api endpoint (stubbed database)
-function stubDb({role='teacher',owns=true,limit=10}={}) {
+function stubDb({role='teacher',profileRole='teacher',active=true,owns=true,limit=10}={}) {
   const state={drafts:[],used:0,releases:0,inserts:0};
   const me='11111111-1111-4111-8111-111111111111',cls='33333333-3333-4333-8333-333333333333';
-  const tables={classes:()=>owns?[{id:cls,status:'active',teacher_id:me}]:[],profiles:()=>[{user_id:me,active:true,role:'teacher'}],
+  const tables={classes:()=>owns?[{id:cls,status:'active',teacher_id:me}]:[],profiles:()=>[{user_id:me,active,role:profileRole}],
     ai_quiz_drafts:()=>state.drafts};
   const builder=table=>{const filters=[];let insert=null;const q={
     select:()=>q,eq:(k,v)=>{filters.push([k,v]);return q;},
@@ -234,6 +234,15 @@ test('ai-api refuses scanned PDFs, PowerPoint, non-teachers, other classes and o
   s=stubDb({owns:false});api=await loadEdge('ai-api',{client:s.client});
   assert.equal((await api.call({...base,classId:s.cls,source:{kind:'text',text:LESSON}})).status,403);
   s=stubDb({role:'student'});api=await loadEdge('ai-api',{client:s.client});
+  assert.equal((await api.call({...base,classId:s.cls,source:{kind:'text',text:LESSON}})).status,403);
+  // A teacher who is also an administrator has role 'admin' in the token but still teaches.
+  s=stubDb({role:'admin'});api=await loadEdge('ai-api',{client:s.client});
+  assert.equal((await api.call({...base,classId:s.cls,source:{kind:'text',text:LESSON}})).status,200);
+  assert.equal((await api.call({action:'draftLesson',classId:s.cls,source:{kind:'text',text:LESSON}})).status,200);
+  // An administrator without a teacher profile, or a disabled teacher, is still refused.
+  s=stubDb({role:'admin',profileRole:'admin'});api=await loadEdge('ai-api',{client:s.client});
+  assert.equal((await api.call({...base,classId:s.cls,source:{kind:'text',text:LESSON}})).status,403);
+  s=stubDb({active:false});api=await loadEdge('ai-api',{client:s.client});
   assert.equal((await api.call({...base,classId:s.cls,source:{kind:'text',text:LESSON}})).status,403);
   s=stubDb({limit:1});api=await loadEdge('ai-api',{client:s.client});
   assert.equal((await api.call({...base,classId:s.cls,source:{kind:'text',text:LESSON}})).status,200);
