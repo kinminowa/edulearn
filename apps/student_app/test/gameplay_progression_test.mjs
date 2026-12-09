@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {nextGameAction,pickTarget,finishGuidance} from '../assets/village/gameplay_progression.mjs';
+import {nextGameAction,pickTarget,finishGuidance,nextDestination,destinationAngle} from '../assets/village/gameplay_progression.mjs';
 test('Next waits for completion, walks pending arrivals and loads the next group',()=>{
  const s={currentDayId:'level-5',completed:[],levelNumber:5};
  assert.equal(nextGameAction(s),null);
@@ -39,4 +39,36 @@ test('Finish guidance appears only while the level is ready and unfinished',()=>
  assert.equal(finishGuidance({readyToComplete:false,completed:[]},day),null);
  assert.match(finishGuidance({readyToComplete:true,completed:[]},day),/Walk to the Day 1 marker to finish/);
  assert.equal(finishGuidance({readyToComplete:true,completed:[day.id]},day),null);
+});
+
+test('The pointer advances from unclaimed interaction to the finish marker',()=>{
+ const level={...day,interactions:[fisher,chest]};
+ const state={claims:[],completed:[],readyToComplete:false};
+ assert.equal(nextDestination(state,level)?.id,'fisher');
+ state.claims.push('fisher');
+ assert.equal(nextDestination(state,level)?.id,'shore');
+ state.claims.push('shore');
+ assert.equal(nextDestination(state,level),null);
+ state.readyToComplete=true;
+ assert.equal(nextDestination(state,level)?.id,day.id);
+ state.completed.push(day.id);
+ assert.equal(nextDestination(state,level),null);
+});
+
+test('The single pointer rotates with camera yaw and world bearing',()=>{
+ const from={x:0,z:0};
+ const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-9);
+ close(destinationAngle(from,{x:0,z:-1},0),0);
+ close(destinationAngle(from,{x:1,z:0},0),Math.PI/2);
+ close(destinationAngle(from,{x:-1,z:0},Math.PI/2),0);
+});
+
+test('The pointer uses a one-way arrow, not a rotationally symmetric glyph',async()=>{
+ // A rotated equilateral triangle looks the same every 120°, so a correctly
+ // rotated ▲ can appear to point somewhere else entirely.
+ const {readFile}=await import('node:fs/promises');
+ const html=await readFile(new URL('../assets/village/index.html',import.meta.url),'utf8');
+ const arrow=html.match(/<span id="destinationArrow"[^>]*>([\s\S]*?)<\/span>/)?.[1]??'';
+ assert.doesNotMatch(arrow,/[▲△▴▵⏶]/);
+ assert.match(arrow,/<svg[\s\S]*<path d="M20 3 L36 36 L20 27 L4 36 Z"/);
 });

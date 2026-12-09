@@ -46,6 +46,7 @@ Student studentFromSupabase(Map<String, dynamic> row) {
     collectibles: number('collectibles'),
     completedDays: completed,
     totalDays: total,
+    gameSummary: Map<String, dynamic>.from(summary),
     lastActiveAt: DateTime.tryParse(progress?['updated_at'] as String? ?? ''),
     attendanceRate: confirmed.isEmpty ? null : (countOf('present') + countOf('late')) / confirmed.length,
     absences: countOf('absent'),

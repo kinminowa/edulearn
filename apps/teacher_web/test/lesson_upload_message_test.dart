@@ -18,7 +18,7 @@ void main() {
 
   test('other failures fall back to the general connection message', () {
     expect(lessonUploadMessage({'error': 'permission_denied'}), isNull);
-    expect(lessonUploadMessage({'error': 'upload_failed'}), isNull);
+    expect(lessonUploadMessage({'error': 'upload_failed'}), contains('could not be stored'));
     expect(lessonUploadMessage('not a map'), isNull);
     expect(lessonUploadMessage(null), isNull);
   });

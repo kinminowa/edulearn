@@ -2,7 +2,7 @@ import { TerritoryWorld } from './territory_world.mjs';
 
 import { TouchController } from './touch_controller.mjs';
 
-import {nextGameAction,pickTarget,finishGuidance} from './gameplay_progression.mjs';
+import {nextGameAction,pickTarget,finishGuidance,nextDestination,destinationAngle} from './gameplay_progression.mjs';
 
 import { JourneyTransition } from './journey_transition.mjs';
 
@@ -15,6 +15,7 @@ const send=data=>{const text=JSON.stringify(data);if(window.EduBridge)window.Edu
 let evidenceOpen=false;
 
 let world,venue,state,ready=false,paused=false,appPaused=false,pageHidden=document.hidden,contextLost=false,question=null,pending=false,near=null,transition=null,arrivalFailed=false,finishing=false;
+let pointerTargetId=null,pointerWaypoint=null,pointerOrigin=null;
 function syncPause(){paused=appPaused||pageHidden||contextLost;controls.reset();}
 
 const controls=new TouchController($('world'),$('stick'),$('knob'),interact,closeQuestion);
@@ -31,7 +32,25 @@ $('retry').onclick=()=>location.reload();
 
 const timeout=setTimeout(()=>{if(!ready)fail('The world could not finish loading. Please retry.');},30000);
 
-function sync(next){state=next;world?.sync(state);const day=currentDay(),n=day.interactions.filter(i=>state.claims.includes(i.id)).length;$('level').textContent=`Level ${state.levelNumber || day.number} · ${venue.code}`;$('progress').textContent=`${n}/${day.interactions.length} discoveries`;$('balance').textContent=`${state.xp} XP · ${state.coins} coins · ${state.collectibles} treasures`;$('hint').textContent=finishGuidance(state,day)??(day.adventure?`${day.adventure.title} · ${(day.adventure.clues||[]).filter(c=>(state.explorationClues||[]).includes(c.id)).length}/${day.adventure.clues.length} clues`:day.title);$('journal').hidden=!day.adventure;}
+function sync(next){state=next;world?.sync(state);pointerTargetId=null;const day=currentDay(),n=day.interactions.filter(i=>state.claims.includes(i.id)).length;$('level').textContent=`Level ${state.levelNumber || day.number} · ${venue.code}`;$('progress').textContent=`${n}/${day.interactions.length} discoveries`;$('balance').textContent=`${state.xp} XP · ${state.coins} coins · ${state.collectibles} treasures`;$('hint').textContent=finishGuidance(state,day)??(day.adventure?`${day.adventure.title} · ${(day.adventure.clues||[]).filter(c=>(state.explorationClues||[]).includes(c.id)).length}/${day.adventure.clues.length} clues`:day.title);$('journal').hidden=!day.adventure;}
+
+function updateDestination(){
+ const target=nextDestination(state,currentDay()),panel=$('destination');
+ if(!target||question||evidenceOpen||transition||finishing){panel.hidden=true;return;}
+ const at=position();
+ if(target.id!==pointerTargetId||!pointerWaypoint||!pointerOrigin||distance(at,pointerOrigin)>1.2||distance(at,pointerWaypoint)<.75){
+  pointerTargetId=target.id;pointerOrigin=at;
+  try{
+   const route=world.nav.route(at,target.position,state.frontier);
+   pointerWaypoint=route.find(p=>distance(at,p)>.75)??target.position;
+  }catch(_){pointerWaypoint=target.position;}
+ }
+ $('destinationArrow').style.transform=`rotate(${destinationAngle(at,pointerWaypoint,world.yaw)}rad)`;
+ const metres=Math.ceil(distance(at,target.position));
+ $('destinationDistance').textContent=`${metres} m`;
+ panel.setAttribute('aria-label',`Next destination ${metres} metres`);
+ panel.hidden=false;
+}
 
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,5000);}
 
@@ -162,8 +181,8 @@ async function receive(data){
 
     else if(data.type==='gabayDirection'){
       if(question||evidenceOpen)closeQuestion();
-      const day=currentDay(),target=day.interactions.find(i=>!state.claims.includes(i.id))||{position:day.destination,label:'the level finish marker'};
-      if(!transition){world.showGuide(target,state.frontier);toast(`Gabay: Follow the golden trail to ${target.label}. You control your character.`);}
+      const target=nextDestination(state,currentDay());
+      if(target&&!transition){pointerTargetId=null;updateDestination();toast(`Follow the pointer to ${target.label}. You control your character.`);}
     }
     else if(data.type==='question')openQuestion(data);
 
@@ -244,6 +263,7 @@ function frame(now){
   }
 
   world.yaw=controls.yaw;world.pitch=controls.pitch;
+  updateDestination();
 
   near=null;
 

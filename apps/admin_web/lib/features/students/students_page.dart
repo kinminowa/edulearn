@@ -105,7 +105,7 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
               TableCol('Class', flex: 16),
               TableCol('Teacher', flex: 15),
               TableCol('Quest Completion', flex: 14),
-              TableCol('XP / Rewards', flex: 15),
+              TableCol('Game progress / rewards', flex: 27),
               TableCol('Avg Score', flex: 9),
               TableCol('Attendance', flex: 9),
               TableCol('Status', flex: 13),
@@ -120,7 +120,16 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
                 Text(teacherById[c?.teacherId]?.displayName ?? '—',
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.meta),
                 RateCell(s.questProgress),
-                Text('${s.xp} XP / ${s.coins} coins / ${s.collectibles} collectibles', style: AppText.meta),
+                Tooltip(
+                  message: _gameDetails(s),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(_gameStatus(s), style: AppText.meta),
+                      Text('${s.xp} XP · ${s.coins} coins · ${s.collectibles} collectibles', style: AppText.meta),
+                    ],
+                  ),
+                ),
                 Text(percent(s.averageScore), style: AppText.body),
                 Text(
                   s.pendingAttendance > 0
@@ -137,6 +146,8 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
               children: [
                 PersonCell(name: s.name, subtitle: '${s.numberLabel} · ${classById[s.classId]?.name ?? ''}'),
                 const SizedBox(height: 6),
+                Text(_gameDetails(s), style: AppText.meta),
+                const SizedBox(height: 4),
                 Text(
                   '${s.xp} XP / ${s.coins} coins / ${s.collectibles} collectibles / Quests ${percent(s.questProgress)} · Avg ${percent(s.averageScore)} · '
                   'Attendance ${percent(s.attendanceRate)}${s.pendingAttendance > 0 ? ' (${s.pendingAttendance} pending)' : ''} · Missing ${s.missingCount}',
@@ -150,6 +161,34 @@ class _AdminStudentsPageState extends ConsumerState<AdminStudentsPage> {
       ],
     );
   }
+}
+
+String _gameStatus(Student s) {
+  final summary = s.gameSummary;
+  if (summary.isEmpty) return 'Not started';
+  final day = '${summary['currentDayId'] ?? ''}';
+  final quarter = summary['quarter'];
+  return '${quarter == null ? '' : 'Quarter $quarter · '}${day.isEmpty ? 'Day unknown' : day}\n'
+      '${s.completedDays}/${s.totalDays} days · ${summary['discoveries'] ?? 0} discoveries';
+}
+
+String _gameDetails(Student s) {
+  final summary = s.gameSummary;
+  if (summary.isEmpty) return 'Game not started';
+  final quarters = (summary['quarterProgress'] as List? ?? const [])
+      .whereType<Map>()
+      .map(
+        (q) => 'Q${q['quarter']}: ${q['completedDays']}/${q['totalDays']} days',
+      )
+      .join(' · ');
+  return [
+    _gameStatus(s),
+    '${s.xp} XP · ${s.coins} coins · ${s.collectibles} collectibles',
+    '${summary['explorationClues'] ?? 0} clues · ${summary['explorerLessons'] ?? 0} explorer lessons',
+    if (quarters.isNotEmpty) quarters,
+    if (summary['characterId'] != null) 'Character: ${summary['characterId']}',
+    if (summary['yearComplete'] == true) 'Year complete',
+  ].join('\n');
 }
 
 class _StudentActions extends ConsumerWidget {

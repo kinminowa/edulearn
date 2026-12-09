@@ -36,8 +36,37 @@ String? lessonUploadMessage(Object? details) {
     ('invalid_text', _) =>
       'Text lessons must be UTF-8. Re-save the file as UTF-8 text and try again.',
     ('invalid_file', _) => 'Choose a PDF or UTF-8 TXT file up to 10 MB.',
+    ('upload_failed', _) =>
+      'The manuscript could not be stored. Check your connection and try again.',
     _ => null,
   };
+}
+
+String _gameProgressStatus(Map? summary) {
+  if (summary == null || summary.isEmpty) return 'Not started';
+  final day = '${summary['currentDayId'] ?? ''}';
+  final quarter = summary['quarter'];
+  return '${quarter == null ? '' : 'Quarter $quarter · '}${day.isEmpty ? 'Day unknown' : day}\n'
+      '${summary['discoveries'] ?? 0} discoveries · ${summary['explorationClues'] ?? 0} clues';
+}
+
+String _gameProgressDetails(Map? summary) {
+  if (summary == null || summary.isEmpty) return 'Game not started';
+  final quarters = (summary['quarterProgress'] as List? ?? const [])
+      .whereType<Map>()
+      .map(
+        (q) => 'Q${q['quarter']}: ${q['completedDays']}/${q['totalDays']} days',
+      )
+      .join(' · ');
+  return [
+    _gameProgressStatus(summary),
+    '${summary['completedDays'] ?? 0}/${summary['totalDays'] ?? 0} days',
+    '${summary['xp'] ?? 0} XP · ${summary['coins'] ?? 0} coins · ${summary['collectibles'] ?? 0} collectibles',
+    '${summary['explorerLessons'] ?? 0} explorer lessons',
+    if (quarters.isNotEmpty) quarters,
+    if (summary['characterId'] != null) 'Character: ${summary['characterId']}',
+    if (summary['yearComplete'] == true) 'Year complete',
+  ].join('\n');
 }
 
 /// Connected classroom workspace. The original Firebase portal remains available
@@ -68,7 +97,7 @@ class _Workspace extends StatefulWidget {
 class _WorkspaceState extends State<_Workspace> {
   final email = TextEditingController(), password = TextEditingController();
   Map<String, dynamic>? data;
-  String? classId, error, notice;
+  String? classId, error, notice, busyLabel;
   int page = 0, generation = 0;
   bool loading = true, busy = false, refreshing = false, recovery = false;
   Timer? poll;
@@ -166,6 +195,15 @@ class _WorkspaceState extends State<_Workspace> {
       }
       return;
     }
+    // Start listening before the snapshot: a quest completed during the read
+    // must queue another read instead of waiting for the safety-net poll.
+    updates ??= EdulearnBackend.changes([
+      'classroom_events',
+      'classes',
+      'roster',
+      'profiles',
+      'enrollments',
+    ]).listen((_) => refresh());
     final turn = ++generation;
     refreshing = true;
     try {
@@ -186,13 +224,6 @@ class _WorkspaceState extends State<_Workspace> {
           classId = active.isEmpty ? null : active.first['id'] as String;
         }
       });
-      updates ??= EdulearnBackend.changes([
-        'classroom_events',
-        'classes',
-        'roster',
-        'profiles',
-        'enrollments',
-      ]).listen((_) => refresh());
     } on PostgrestException catch (e) {
       if (mounted && turn == generation) {
         setState(() {
@@ -224,19 +255,27 @@ class _WorkspaceState extends State<_Workspace> {
       .toList();
   List<Map<String, dynamic>> selected(String key) =>
       rows(key).where((r) => r['class_id'] == classId).toList();
-  Future<void> act(Future<void> Function() operation) async {
+  Future<void> act(Future<void> Function() operation, {String? progress}) async {
     if (busy) return;
     setState(() {
       busy = true;
+      busyLabel = progress;
       error = null;
     });
     try {
       await operation();
       await refresh();
     } catch (e) {
-      if (mounted) setState(() => error = message(e));
+      if (mounted) {
+        setState(() => error = message(e));
+      }
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted) {
+        setState(() {
+          busy = false;
+          busyLabel = null;
+        });
+      }
     }
   }
 
@@ -379,13 +418,18 @@ class _WorkspaceState extends State<_Workspace> {
                 : 'text/plain',
             'base64': base64Encode(picked.bytes!),
           },
+        ).timeout(const Duration(seconds: 75));
+      } on TimeoutException {
+        throw const BackendFailure(
+          'upload_timeout',
+          'The manuscript upload took too long. Check the manuscript list before trying again; a smaller PDF or a stronger connection may help.',
         );
       } on FunctionException catch (e) {
         final explained = lessonUploadMessage(e.details);
         if (explained != null) throw BackendFailure('upload', explained);
         rethrow;
       }
-    });
+    }, progress: 'Uploading manuscript. This may take up to 75 seconds.');
   }
 
   Future<void> editWork(String type, [Map<String, dynamic>? work]) async {
@@ -845,7 +889,7 @@ class _WorkspaceState extends State<_Workspace> {
       child: DataTable(
         headingRowHeight: 44,
         dataRowMinHeight: 56,
-        dataRowMaxHeight: 60,
+        dataRowMaxHeight: 90,
         horizontalMargin: 0,
         columnSpacing: 32,
         dividerThickness: 1,
@@ -855,7 +899,9 @@ class _WorkspaceState extends State<_Workspace> {
           DataColumn(label: Text('Student')),
           DataColumn(label: Text('Number')),
           DataColumn(label: Text('Game progress')),
+          DataColumn(label: Text('Current game status')),
           DataColumn(label: Text('XP')),
+          DataColumn(label: Text('Rewards')),
           DataColumn(label: Text('Lessons read')),
           DataColumn(label: Text('Access')),
         ],
@@ -884,7 +930,13 @@ class _WorkspaceState extends State<_Workspace> {
                 ),
                 DataCell(Text('${s['student_number']}')),
                 DataCell(GameProgress(s['summary'] as Map?)),
+                DataCell(Tooltip(
+                  message: _gameProgressDetails(s['summary'] as Map?),
+                  child: Text(_gameProgressStatus(s['summary'] as Map?)),
+                )),
                 DataCell(Text('${(s['summary'] as Map?)?['xp'] ?? 0}')),
+                DataCell(Text('${(s['summary'] as Map?)?['coins'] ?? 0} coins · '
+                    '${(s['summary'] as Map?)?['collectibles'] ?? 0} collectibles')),
                 DataCell(Text('${s['lessonReads'] ?? 0}')),
                 DataCell(
                   TextButton(
@@ -1185,6 +1237,10 @@ class _WorkspaceState extends State<_Workspace> {
               const SizedBox(height: 20),
               if (busy) ...[
                 const LinearProgressIndicator(),
+                if (busyLabel != null) ...[
+                  const SizedBox(height: 8),
+                  Text(busyLabel!, style: AppText.meta),
+                ],
                 const SizedBox(height: 12),
               ],
               if (error != null)

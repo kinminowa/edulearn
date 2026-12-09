@@ -77,7 +77,7 @@ test('class insights come from real answers and activity, for the owning teacher
 });
 
 test('weekly summaries are drafts the owning teacher approves or dismisses',async()=>{
-  const [{id}]=await query(`insert into public.ai_class_summaries(class_id,week_start,insight,generated_by) values($1,current_date,$2,'schedule') returning id`,
+  const [{id}]=await query(`insert into public.ai_class_summaries(class_id,week_start,insight,generated_by) values($1,current_date,$2,'teacher') returning id`,
     [classA,{summary:'Draft',highlights:[],recommendations:[]}]);
   assert.equal((await as('ana',()=>query('select id from public.ai_class_summaries'))).length,0);
   assert.equal((await as('otherTeacher',()=>query('select id from public.ai_class_summaries'))).length,0);
